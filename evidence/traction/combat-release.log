@@ -1,0 +1,78 @@
+8 outclose no defense 5 transfers 36 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'grip', 5.84, 0 ],
+  [ 366, 'hand', 6.91, 10 ]
+]
+8 outclose parry 5 transfers 36 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'parry', 5.76, 0 ],
+  [ 366, 'hand', 6.905, 10 ],
+  [ 366, 'parry', 6.92, 0 ]
+]
+8 outclose shove 5 transfers 26 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'shove', 5.76, 0 ],
+  [ 366, 'shove', 6.96, 0 ]
+]
+16 outclose no defense 4 transfers 25 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 245, 'hand', 6.055, 9 ],
+  [ 841, 'hand', 6.275, 5 ],
+  [ 841, 'grip', 6.355, 0 ]
+]
+16 outclose parry 4 transfers 19 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 841, 'parry', 5.46, 0 ],
+  [ 245, 'parry', 6.13, 0 ],
+  [ 841, 'hand', 6.27, 4 ],
+  [ 245, 'hand', 6.52, 4 ]
+]
+16 outclose shove 4 transfers 27 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 841, 'shove', 5.46, 0 ],
+  [ 245, 'hand', 6.01, 10 ],
+  [ 841, 'hand', 6.08, 6 ],
+  [ 245, 'shove', 6.24, 0 ]
+]
+24 outclose no defense 1 transfers 47 damage [
+  [ 355, 'hand', 5.085, 10 ],
+  [ 355, 'mouth', 5.125, 23 ],
+  [ 355, 'hand', 5.925, 4 ]
+]
+24 outclose parry 1 transfers 10 damage [ [ 355, 'parry', 5.085, 0 ], [ 355, 'parry', 6.12, 0 ] ]
+24 outclose shove 3 transfers 13 damage [
+  [ 355, 'shove', 5.04, 0 ],
+  [ 355, 'hand', 5.3, 3 ],
+  [ 355, 'shove', 5.82, 0 ]
+]
+32 outclose no defense 4 transfers 50 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'mouth', 5.17, 14 ],
+  [ 808, 'hand', 5.655, 2 ],
+  [ 808, 'hand', 6.01, 2 ]
+]
+32 outclose parry 4 transfers 55 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'parry', 4.78, 0 ],
+  [ 808, 'mouth', 5.18, 15 ],
+  [ 808, 'hand', 5.63, 4 ],
+  [ 808, 'hand', 6, 4 ],
+  [ 808, 'parry', 6, 0 ]
+]
+32 outclose shove 4 transfers 43 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'shove', 4.78, 0 ],
+  [ 808, 'hand', 5.98, 6 ],
+  [ 808, 'shove', 5.98, 0 ],
+  [ 419, 'hand', 7.795, 5 ],
+  [ 419, 'shove', 7.8, 0 ]
+]
+Paired damage { plain: 158, parry: 120, shove: 109 }
+42 forward no defense 1 transfers 8 damage []
+42 none no defense 0 transfers 4 damage []
+29 forward no defense 1 transfers 16 damage [
+  [ 746, 'hand', 11.65, 5 ],
+  [ 746, 'grip', 11.72, 0 ],
+  [ 746, 'hand', 12.605, 4 ]
+]
+29 none no defense 0 transfers 7 damage []

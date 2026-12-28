@@ -1,5 +1,15 @@
 # Zombie Lab status
 
+## Phase 2 · 28 December 2026, evening
+
+[Current handover](HANDOVER_4.md) · [Recipe book](docs/PHASE_2_RECIPE_BOOK.md) · [Scenes](docs/PHASE_2_EXPERIMENTS.md) · [Aftershock](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4)
+
+The yard supports eleven fully articulated pursuers. The district scales to 6,000 using 11, 17 or 23 articulated slots. The platform lab runs 11, 23 or 47 powered bodies. The teenager can sprint through a pack, transfer weight and brace with his hands. Repeating the climb on fresh layouts is the open problem. No one reached the player in the [2,016 matched trials](evidence/siege/pack-comparison.md) at 2.90 m.
+
+The local Git baseline is `a690a8ef6583`. Build with `npm --prefix web run build` after installing dependencies. The follow-up guide adds `npm --prefix web run verify:handover` to compare the built assets, training checkpoints and recorded evidence.
+
+## Archived Phase 1 status
+
 **28 December 2026, 09:30. The page was built at 09:17.** Eleven zombies chase you, take a hit, fall and get up again, all by physics and learned control. Ten stand and one crawls. Open http://localhost:4173 (`README.md` has the keys).
 
 No person has played this build yet, and nobody has listened to the sound. Everything below was measured by programs pressing real keys, or on the page's own physics.
@@ -48,7 +58,7 @@ Twenty tries each. "Up in 12 s" is back on its feet and chasing within 12 second
 
 ## Where things are
 
-- **`docs/PHASE_2_RECIPE_BOOK.md`: findings, recipes and gotchas for the next agent. Start there.** `HANDOVER_3.md`: the short version. `NIGHT_LOG.md`: everything, newest first.
+- [Phase 1 findings and recipes](docs/PHASE_1_RECIPE_BOOK.md) · [Overnight handover](HANDOVER_3.md) · [Training log](NIGHT_LOG.md)
 - `docs/ACCEPTANCE_RESULTS.md`: the full tables. `docs/FILM_ZOMBIE_MOTION_STUDY.md`: the film measurements.
 - `evidence/film/zombie_lab_film_1080p.mp4` (and `_phone`): the one-minute film, all from the 09:17 page.
 - `evidence/clips/`: `lab3_*` and `lab2_*`, filmed in the page on earlier builds; `lab4_*` show the version that was too strong for about twenty minutes; `critic_pick_1` to `3` are the critic's choice.

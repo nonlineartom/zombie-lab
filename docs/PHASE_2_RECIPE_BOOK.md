@@ -1,226 +1,588 @@
-# Findings and recipe book, for the agent doing phase two
+# Zombie Lab · Phase 2 recipe book
 
-Written 28 December 2026, at the end of the night that finished phase one. You were not there; this is everything I would tell you over a coffee. Read it once in full, then keep it open. Numbers were measured unless marked *guess*.
+**28 December 2026** · [Handover](../HANDOVER_4.md) · [Scene picker](PHASE_2_EXPERIMENTS.md) · [Original PPO recipes](PHASE_1_RECIPE_BOOK.md) · [Film](../evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4)
 
-Companions: [STATUS.md](../STATUS.md) (where it stands), [NIGHT_LOG.md](../NIGHT_LOG.md) (every run, failure and number, newest first), [critiques/](critiques/) (three full reviews by a film critic agent), [ACCEPTANCE_RESULTS.md](ACCEPTANCE_RESULTS.md).
+Use this book to reproduce an observation, test one change, or make a film. The starting point is Git commit `a690a8ef6583`. The guide and the optional `verify:handover` command are in the following commit.
 
-## 1. What phase two is
-
-Nobody has written a phase two plan. The only definition is in the original [HANDOVER.md](../HANDOVER.md): *after phase 1, revisit learned prone dragging, richer impairments, **tiny shared controllers**, and eventually **6,000 individual zombies**, with a separate model trained on the resulting poses and displacement for distant bodies.*
-
-Prone dragging and impairments now exist. So phase two is **the crowd**. Confirm that with Tom before building: ask what he wants to see first (ten zombies round you? a street? a horizon full?). My proposal for the order is in section 7.
-
-## 2. Tom's rules. They do not bend
-
-- Physics and learned control only. **No motion capture, no animation, no scripted movement in play.** Placing a zombie when a scene (re)starts is fine; touching it afterwards is not.
-- Very floppy necks, heavy heads struggling to stay up, eyes locked on the player.
-- Stiffness and looseness in the right places. **No superhuman, spring-loaded rising.** Check it with `power.py` before every ship (gotcha 1).
-- The legless one drags itself on its belly.
-- Arms do the work of getting up.
-- He is a film-maker. He judges by eye, on his phone. Send small inline clips, and look at the frames before you send them.
-- Tell him when a number you gave him was wrong. It happened four times this night; each time saying so was right.
-
-## 3. How it is built
-
-```
-bodygen.py --mesh-fit  ->  model/bodies/NAME.xml      9 to 15 parts (crawler 9, one-armed man 13), 14 to 26 motors, muscle limits
-model/characters.json                                 who each zombie is (no training needed to change it)
-zfast/zenv.c  (C, threads)  ->  zfast/ppo.py          training, 55-95k steps/s on the laptop, 60-70k on ogma alone
-zlab/core.py                                          reference physics in Python (scoring, clips)
-web/src/sim.ts + traits.ts                            the same physics in the browser
-zfast/export.py -> bundles/ID/policy.json -> npm run build -> web/dist (port 4173)
-```
-
-**The three twins.** `zenv.c`, `core.py` and `sim.ts` implement the same laws: muscle force-speed, action filter, limp, and "tone" (loose spine, dead arms, knock-out after a fall, set-bent spine, `feeble`). Change one, change all three, then prove it:
-
-```bash
-cd train && zsh zfast/build.sh && for b in office_worker one_arm legless bloated_giant; do .venv/bin/python -m zfast.check_env $b; done
-.venv/bin/python ../web/tests/parity_trainer.py        # must say: all 18 runs agree
-```
-
-**The controller** sees 117 numbers (75 for the crawler): own joints, touch, direction and distance of the player, the speed asked, and 11 context values (limb strengths, neck, lean, reach, vigour, rest heights, mass). It knows nothing of walls, other zombies or the past. 384-256 ELU network (the critic is 512-256), 50 decisions a second over 200 Hz physics. Sizes: 117 in, 26 out, 150,554 parameters; one-armed man 113 in, 25 out, 148,761; crawler 75 in, 14 out, 88,846.
-
-**The urge** (`speed_request` in zenv.c, `SpeedRequest` in traits.ts and score.py; keep all three alike) surges, drags and stops the requested speed. It is the only "director" there is.
-
-## 4. What we learned
-
-### Worked, roughly by value
-
-| Finding | Evidence |
+| I want to… | Go to |
 | --- | --- |
-| **Change the body before the reward.** Loose spine, dead arms until 1.9 m, motors at 8% for 0.7 to 2 s after a fall, a spine set bent: all looked right at once, untrained | Rise time 2-4 s to 4-7 s (film 4-9); arms 9-13 deg from hanging; 119 of 120 falls still recovered |
-| **Traits are free.** Raising `lean` in characters.json did more for the stoop than two training rounds | At 06:10 the nine walkers leaned 4-14 deg; with the trait raised they leaned 9-16 at 08:12, seven of the nine on the same controller |
-| **Copy a habit from another body.** No reward made the six standard zombies use their hands. Starting them from the giant's controller did | `train/recipes/giant_to_family.py`; hands 6-8% to 17-26% of the push in 36M steps. **Most of it was lost again** by the time they also walked well: see section 6, gotchas 1 and 2 |
-| **Find the strength margin first.** If a tiny harness changes success a lot, it is strength, not skill | Giant: 0% alone, 73% with the harness at 0.25 (42M pilot). With 15% more muscle and noise 0.1 instead of 0.35: 11% to 95% in 7M steps |
-| **Harness that weakens as it succeeds**, per environment, separate level for "as its own character" | Every zombie got up this way; before it, 0 of 20 |
-| **Start loose, tighten slowly** (`--anneal`) | All-at-once rules gave lying still, buzzing, hopping |
-| **Judge without training noise, on the page's own physics** | `trial.sh`, 30 s |
-| **A sceptic with fresh eyes.** An agent told to judge "as a hard-nosed director, not a proud engineer", with frame strips and numbers, moved the work more than any metric | Three critiques |
+| Build a fresh copy, check the server or get back to a known state | [1. Start and recover](#1-start-and-recover-the-lab) |
+| Try the player, inspect hands and ankles, pick a camera | [2. Controls](#2-drive-the-player-and-inspect-a-body) |
+| Make waves and runners, test a crowd model or measure the cost | [3. Swarms](#3-build-and-measure-a-swarm) |
+| See the teenager use a pile, a block or moving teammates | [4. Climbing](#4-read-the-climbing-experiments) |
+| Rank the 28 crowd settings at the wall | [5. Platform](#5-compare-the-high-platform-packs) |
+| Run through a crowd and separate the effects of sprinting | [6. Sprint](#6-run-the-teenager-through-a-pack) |
+| Train a new hand, sprint, crowd or walking policy | [7. Training](#7-train-without-overwriting-a-winner) |
+| Capture a comparison or rebuild Aftershock | [8. Film](#8-film-and-export-for-a-phone) |
+| Check the release, investigate failures or hand off a run | [9. Verification](#9-verify-the-release) |
 
-### Failed. Do not repeat without a new idea
+All shell blocks start at the repository root unless specified. They use zsh on macOS. A leading `(` runs directory changes inside a subshell. A command that saves output under `scratch/` assumes the setup step has created it. The long simulations are optional. The stored results are available immediately.
 
-| Tried | What happened |
+## 1. Start and recover the lab
+
+### Existing machine
+
+```sh
+cd /Users/tom/CLAUDE/zombies
+git status -sb
+df -h .
+mkdir -p scratch
+lsof -nP -iTCP:4173 -sTCP:LISTEN
+```
+
+If there is already a listener, open [the lab](http://localhost:4173/) or [the horde](http://localhost:4173/horde.html?fight&defend&attention&footing&variety&student&seed=972&view=close). If this is the previously built checkout and no one is serving it, run `npm --prefix web run preview`. Leave that terminal running. The server uses a strict port. Stop only a process you started.
+
+### Fresh checkout
+
+The tested toolchain was macOS on Apple silicon, Node 26.0.0, npm 11.12.1, Vite 8.4.6 and MuJoCo 4.2.0. The training and test scripts import TypeScript directly in Node. An older Node without native type stripping cannot run those commands. A web build needs neither Torch nor native MuJoCo.
+
+```sh
+node --version
+npm --version
+mkdir -p scratch
+npm --prefix web ci
+npm --prefix web run build
+npm --prefix web run verify:handover
+npm --prefix web run preview
+```
+
+Expect 12 visible controllers, six hidden, default `family_preview`, 11 rigs and 11 characters. The sync step rebuilds `web/public/lab` from the fitted models, spec and exported bundles. Check `web/public/lab/manifest.json` if the roster changes. A fallback to the original GLB means a fitted file is missing. Fix the source before assessing the skin.
+
+- **Production preview** serves `web/dist` on 4173. A fresh build followed by a reload updates it.
+- **Development** uses `npm --prefix web run dev` and [port 5173](http://localhost:5173/horde.html?seed=8). The film and measurement tools create their own temporary Vite servers.
+- **Separate run** for a change that should leave the open lab alone. Create a new directory and branch with unique names. The commands below put a second working tree beside the first and leave both on disk. Change ports for a second preview.
+
+```sh
+git worktree add -b experiment/teen-approach ../zombies-approach HEAD
+(
+  cd ../zombies-approach || exit 1
+  npm --prefix web ci
+  npm --prefix web run build
+  cd web || exit 1
+  ./node_modules/.bin/vite preview --port 4183 --strictPort
+)
+```
+
+To inspect the frozen scene without changing any current files, use `git worktree add --detach ../zombies-baseline a690a8ef6583` and build there. That first commit predates the verification helper. For a limited recovery, compare `git diff a690a8ef6583 -- web/public/teen-steer.json`, copy a reference into `scratch/` with `git show a690a8ef6583:web/public/teen-steer.json > scratch/steer-reference.json` and inspect it. Restore a complete matching policy, source and report set together when accepting a rollback.
+
+**Space.** Check `du -sh .git web/dist web/public/lab train/runs evidence/mobile evidence/showcase` first. Give scratch runs unique names. The original project also has a large local training library and motion-study folder. Preserve `train/runs/keep`, source models, accepted checkpoints, original sound files, the matching audio continuation files and finished films. Check `git status --short --ignored` before treating anything as disposable. A new checkout contains both Aftershock MP4s, the edit and source audio. Raw shot videos, the night footage and most experiment clips remain on the original disk.
+
+## 2. Drive the player and inspect a body
+
+[Full pursuit](http://localhost:4173/horde.html?fight&defend&attention&footing&variety&student&seed=972&view=close) · [Attack without auto-defence](http://localhost:4173/horde.html?fight&attention&footing&variety&student&seed=972&view=close) · [Footing](http://localhost:4173/horde.html?footing&seed=1019&view=close) · [Solo](http://localhost:4173/)
+
+In the full chase, let the pilot move first. Then hold WASD and Shift to run. Release movement for the pilot to resume. Tap **Q** just before a strike to parry or **E** to shove. Test the same approach with automatic defence removed. Compare damage, impulse and time in contact. A changed player route can change all later encounters.
+
+| Context | Controls |
 | --- | --- |
-| Paying hands for bearing weight (`w_hands` > 0.3) | They stay down on all fours. Kept at 0.3 |
-| Paying hands for lift, upward work, a planted foot, or fining an empty-handed kneel | Hand share stayed 6-8%. A habit that always works cannot be paid away |
-| Weaker legs near the floor (`feeble` > 0.3) | They stop rising instead of using their arms |
-| Fining steps (`c_stopstep`, `c_quick`) without exception | The recovery step was fined too: farmer 58 and nurse 37 falls in 200 walking bumps. `step_free` 1 plus more walking charges in training (`p_walkin` 0.55) brought that to 26 and 5; the live set is at 6 and 9 |
-| Mirror training for lopsided characters | Learns symmetry; only use for symmetric bodies |
-| Starting on walls (`p_wall`), scripted bumps (`p_bump`) | No gain against a proper control run |
-| Paying for lean on the chest angle | They tuck the hips and lean back. Use `lean_line` (hips to neck) |
-| Paying for a face "in shot" by multiplying (`in_shot` 1) | Once the face is hidden there is no slope back. Keep at 0.35 |
-| Crawler: roll penalty + steeper chin target + leg grab together | Face back on the floor |
-| Clawing pay (`w_claw`) | Never discovered: 0 pulls. See section 6 |
+| Horde | Click a physical zombie to follow it. Drag to orbit and scroll to zoom. **1–4** select cameras, **C** cycles, **I** shows information, **H** hides the interface, **Space** pauses. |
+| Repeat | **R** repeats this start. **N** samples another. Record the full URL, including the seed, roster, camera, policy and flags. |
+| District | **B** shows network tiers. **F** shows local reports, **P** left and right approaches, **V** wave paths and pressure when available. **J** changes the step camera in the crossing scene. |
+| Platform | **M** opens the 28-setting card. **V** toggles contacts, **L** repeats and **J** toggles support isolation where available. With continuous effort off, hold **Shift** to sprint. **G** toggles continuous effort. |
+| Solo | Click to play. **N** changes character. **F** starts on the ground. **V** starts or stops recording. **M** switches skin and collision shapes. These keys have different functions on the horde page. |
 
-## 5. Recipes
+Query switches such as `fight`, `raw` and `bare` are present-or-absent flags. `&fight=false` still enables the switch. Remove the key to disable it. Numerical options such as `gain=0` take a value.
 
-**Judge any controller (always in this order)**
+### Diagnose a frozen ankle, floppy hand or missing hit
 
-```bash
-cd /Users/tom/CLAUDE/zombies/train
-zsh judge.sh runs/NAME/latest.pt                       # the six: falls, walk, lean, stops, hands. 40 s when idle
-zsh trial.sh runs/NAME/latest.pt "one_arm"             # any body
-.venv/bin/python power.py BUNDLE office_worker,nurse   # peak W/kg as itself: stay under about 20
-python3 ../web/tests/bumps.py office_worker,farmer BUNDLE    # falls in 200 walking bumps: under about 20 (live set: 2 to 10)
-.venv/bin/python eye_view.py out.jpg --ck runs/NAME/latest.pt,runs/keep/final2_40M.pt --bodies nurse,farmer    # what the player sees. LOOK. Paths need a folder in them
-.venv/bin/python clip.py BUNDLE --body farmer --fallen up --seconds 9 --out x.mp4   # side view. LOOK
+1. Start with the same rig and camera. Inspect the bone, weighted shoe or palm, then the physical part. The foot and toe can move as one while the ankle still rotates. Use [the office-worker trace](../evidence/gaze/ankles.log) and [the hand-on-stone audit](../evidence/gaze/stone.md).
+2. Run the relevant checks below. The display constraints are in [skin.ts](../web/src/skin.ts) and [stepIK.ts](../web/src/stepIK.ts). The worker's joint limits come from the fitted body XML. Preserve the contact solver when adjusting appearance.
+3. For a missed bite or shove, inspect the contact part, closing velocity, positive normal impulse, cooldown and parry state. Use the [attack report](../evidence/interaction/README.md) and [defence report](../evidence/defense/README.md) for the paired measurements.
+
+```sh
+(
+  set -e
+  cd web
+  node tests/eyes.mjs
+  node tests/skin.mjs office_worker hoodie_teen
+  node --no-wasm-tier-up tests/anatomy.mjs
+  node --no-wasm-tier-up tests/gaze.mjs
+  node --no-wasm-tier-up tests/interaction.mjs
+  node --no-wasm-tier-up tests/defense-horde.mjs
+)
 ```
 
-`BUNDLE` is a folder in `bundles/`. For a trial, export with `--id dev_x` and put a file called `HIDDEN` in it so the page never lists it. `judge.sh` leaves its controller behind as the hidden bundle `dev_j`, so `BUNDLE` can be `dev_j` straight after it; for the same reason never run two `judge.sh` at once. For any other body:
+## 3. Build and measure a swarm
 
-```bash
-.venv/bin/python -m zfast.export runs/NAME/latest.pt --id dev_x --speed 0.7 --neck 0.3 --lurch 0.5 && echo h > ../bundles/dev_x/HIDDEN
+[1,000 with crossings](http://localhost:4173/horde.html?crowd=1000&near=23&seed=7&view=track&handoff&forward&travel&footing&fight&defend&attention&specialists&watch=pair) · [6,000 Wild draw](http://localhost:4173/horde.html?crowd=6000&near=23&seed=81&swarm&waves&strain=draw&view=track&fight&defend&attention&footing&travel&specialists&pulse) · [6,000 Fever](http://localhost:4173/horde.html?crowd=6000&near=23&seed=81&swarm&waves&strain=fever&view=track&fight&defend&attention&footing&travel&specialists&pulse)
+
+Start at 1,000 and keep the same seed. For a contact issue, watch an isolated crossing and then the complete pressure around it. For a pathfinding issue, choose the wide camera and watch both sides of a container. The route graph follows visible corners and traffic costs. A walker can use its last sighting or a peer's report. Inspect its information before adjusting the steering model.
+
+| Parameter or choice | Effect and useful control |
+| --- | --- |
+| `crowd=1000&near=11` | Eleven articulated slots and 989 reduced walkers. `near` accepts 11, 17 or 23 if at least eleven additional walkers fit. Invalid values fall back to eleven. |
+| `swarm&waves` | Uneven groups and arrivals. At 6,000 packs are the default. At 3,000 or more with waves, the yard expands to 148 m unless `compact` is present. |
+| `swarm&uniform` | The earlier even-start comparison. Uniform disables wild strains. Use `direct` alone without `swarm` or `strain` to select the original steering. |
+| `strain=cell42` / `cell66` / `cell59` | Bursts, Push and Roam. Compare local stops, acceleration, flanking, collisions and the fraction reaching the player. |
+| `echo`, `vortex`, `tangle`, `stampede` | Four specialist values for `strain`. `mix`, `fever` and `draw` combine behaviour in different ways. See [wild crowds](../evidence/swarm/wildcards.md). |
+| `gain=0` | Turn down the local influence for a comparison. Preserve the chosen strain and layout. The pilot can diverge after first contact. |
+| `student`, `specialists`, `full` | Compact family policy, additional compact specialists, and a full-network control. The district enables compact control by default unless `full` is set. |
+| `handoff&forward` | Explore transferring a compatible walker into the nearby articulated pool. First-person views can expose the transition. Wide and tracking cameras can inhibit exchanges. |
+
+### Benchmark the whole application
+
+Use this headless Chrome measurement on a quiet Mac. Stop unrelated training first. The harness measures submitted frames and worker activity. A 25 or 50 fps MP4 says nothing about sustained simulation speed. Keep the browser build, zoom, camera, pixel count, player and seed fixed.
+
+```sh
+(
+  set -e
+  cd web
+  node scripts/bench-horde.mjs \
+    'crowd=1000&near=11&seed=7&view=wide&travel&fight&defend&attention&footing&specialists&warm=3&seconds=30' \
+    'crowd=1000&near=23&seed=7&view=wide&travel&fight&defend&attention&footing&specialists&warm=3&seconds=30' \
+    > ../scratch/budget.jsonl
+)
 ```
 
-**Start, watch, stop**
+Then try `crowd=6000&near=23&swarm&waves&strain=draw&view=track&seed=81&travel&fight&defend&attention&footing&specialists&seconds=78`. Check `all.sim / all.wall` near 1, `all.fps`, `all.p95`, `all.stalled` and `all.tick.over`. The tick budget is 20 ms. Compare `tick.net`, `tick.solve` and `tick.flow` before choosing an optimisation. Inspect `final` for the crush and `first` for the opening. [Reference output for the two 30-second runs](../evidence/handover/budget.jsonl).
 
-```bash
-zsh start.sh NAME --init runs/keep/final2_40M.pt --reset-std 0.15 --level 0.02 --level-chr 0.03 \
-  --bodies office_worker,nurse,builder,hoodie_teen,farmer,hoodie_premium --envs 2040 --threads 13 --ent 0 --std-min 0.06 --keep 1 \
-  --env '{"w_lean":4}' --anneal '{"c_quick":[8,12,2,20]}'
-zsh watch_runs.sh 15 "laptop runs" "ogma runs"         # returns after 15 min or when one stops
-echo '{"env":{"c_quick":14}}' > runs/NAME/control.json # live change; wins over the schedule
-kill $(cat runs/NAME.pid)                              # saves first
+### Separate steering, contact and shoe sliding
+
+```sh
+(
+  set -e
+  cd web
+  node tests/swarm-archive.mjs --summary
+  node --no-wasm-tier-up tests/crowd-traction.mjs 8 16 500 packs check
+  node --no-wasm-tier-up tests/crowd-live-contacts.mjs 7 14 1000 23 strain=stampede strict
+  node --no-wasm-tier-up tests/crowd-crossings.mjs 7 20
+  node --no-wasm-tier-up tests/crowd-pose-overlap.mjs 1000 30 5
+)
 ```
 
-The numbers in `--env` and `--anneal` only show the form: `final2_40M.pt` already has `w_lean` 4.5 and `c_quick` 17. Leave both out to carry on as it is, and read the current values from the bundle's `meta.env_params` before you override anything. `--hidden` is ignored with `--init`: the checkpoint's own shape wins.
+If the whole body slides after a shove, inspect the velocity carried from the contact correction in [crowdFlow.ts](../web/src/crowdFlow.ts). If the fallen body drifts, inspect [crowdContacts.ts](../web/src/crowdContacts.ts) and [stepOver.ts](../web/src/stepOver.ts). A floor-level body may become a tread. During a transfer the previous support must stay clear until dismount. If the hip and core behave but the shoe slides, inspect [groundStride.ts](../web/src/groundStride.ts). The [traction report](../evidence/traction/README.md) explains the measured trade-offs.
 
-`--init` also inherits the old run's settings; `--env` only overrides. `--keep 1` keeps every 10M save: **always use it in the last rounds**, the best moment is rarely the last (section 6, hands).
+## 4. Read the climbing experiments
 
-**Ship**
+Use continuous normal-speed playback to judge balance, then slow the **same start** to identify a plant. Change one input at a time. Use the side camera for clearance and the cutaway for load transfer. A floating skin or a planted palm can look convincing without carrying force.
 
-```bash
-.venv/bin/python -m zfast.export runs/keep/X.pt --id family_preview --label "Standard zombies" --speed 0.7 --neck 0.3 --lurch 0.5 --make-current
-cd ../web && npm test && npm run build && node tests/floor.mjs && zsh tests/accept_all.sh
-```
-
-**A new zombie.** The folder name is the zombie's id everywhere, and the page only draws zombies that have a folder in `assets/zombies/`. From `train/`:
-
-```bash
-.venv/bin/python rig_recentre.py ../assets/zombies/NAME/NAME_rigged.glb ../assets/zombies_fit/NAME/NAME_rigged.glb
-.venv/bin/python bodygen.py --mesh-fit ../assets/zombies_fit/NAME/NAME_rigged.glb
-.venv/bin/python body_check.py NAME
-```
-
-Then a line in `model/characters.json` and a name in `web/src/roster.ts`; train from the nearest existing controller with `--level 0.3`. If its limbs were always at full strength before, run `open_inputs.py` first (gotcha 6).
-
-**Teach a new way of moving:** find or make one body that does it, transfer (`recipes/giant_to_family.py`), let it learn to rise with a loose rule set, then bring back the *other* rules in groups, judging the habit after each (`recipes/hands_stage2.py`). Never bring everything back at once.
-
-**Diagnose "it will not learn X":** `stages.py` (where in the rise it fails), then `EXTRA='{"strength":1.1}'` (is it strength?), then `nonoise.py --noise 0,0.1,0.2` (is it noise?), then film it. Only then touch rewards.
-
-**Film** (this is how the one-minute film was made; about a minute and a half in all)
-
-```bash
-cd /Users/tom/CLAUDE/zombies/web
-node tests/live/shots.mjs http://localhost:4173/ ../evidence/film/takes farmer,hit,crawler   # real keys, the page's own recorder
-cd ../evidence/film && ../../train/.venv/bin/python make_film.py                            # cuts by cut.json
-```
-
-`cut.json` lists each shot: take, in-point, length, crop, caption. This ffmpeg cannot draw text, so captions are made as pictures. Single clips: `web/tests/live/floor_clip.mjs`, `record.mjs`. For the phone: 720 to 960 px wide, faststart, about 5 MB or less.
-
-## 6. Gotchas
-
-1. **I shipped superhuman strength, and it was live for about twenty minutes** (08:56 to 09:17 on 28 December). The hands-first set trained with `feeble` -0.5 (legs and back 1.5 times stronger while the hips are low) and without slow muscles (`vig_muscle` 0). It looked slow and heavy, passed every test I had, and peaked at 25-26 W/kg at full strength, where the set before it peaked at 14-16. No test caught it, because none measured power as part of shipping. **Run `power.py` before every ship.** What the pieces do, untrained:
-
-   | Set | Falls it got up from (six zombies, 20 each) | Peak power |
-   | --- | --- | --- |
-   | `feeble` -0.5, normal muscles (what I shipped) | 120 of 120 | 25-26 W/kg at full strength |
-   | `feeble` -0.15 | 118 of 120 | 22 |
-   | `feeble` 0 | **67 of 120** | 21 |
-   | `feeble` -0.5, slow muscles (`vig_muscle` 0.4) | 120 of 120 | 15-17 as themselves, teenager 23, but the office worker fell at 69 of 200 walking bumps |
-   | the last row after 40M more steps (**live now**) | 120 of 120 | 15-18 as themselves, teenager 22 (worst 26) |
-   | the earlier set, for comparison | 120 of 120 | 10-13 as themselves, teenager 16 |
-
-   So the live set **still leans on 1.5 times leg and back strength near the floor**. Slow muscles cap the power; they do not remove the extra strength. Getting rid of `feeble` -0.5 without losing the rises is unfinished work, and the teenager is still too springy.
-2. **Hands fade.** At 36M steps the hands did 17-26% of the push, at 39M 13-17%, with the walking rules back 9-13% at 50M and 5-12% at 104M. The live set does **8-11%, against 6-11% for the earlier set**: a small gain in share. The clearer gain is how hard they lean on their hands at the peak (46-58% of body weight, was 34-48%). The best hands are in `runs/keep/hands_u3b.pt`, which cannot walk well. Save often, pick the moment, and stop.
-3. **The training log lies both ways.** Noise shakes stuck zombies loose (too good) and trips strong slow ones (too bad: the giant 1 of 100 at noise 0.35, 49 without). `nonoise.py` itself was unfair until it skipped the first, shortened episodes.
-4. **20 trials hide a 15% fault.** Use 200 for walking bumps. And try a trait before more training: 40M steps took the office worker from 69 falls to 34, then raising his bad leg (`l_leg`) to 0.7 took him to 9 in a minute.
-5. **Measure what the eye sees.** Chest tilt said they leaned; the critic saw them leaning back.
-6. **An input that never moved in training is poison.** The normaliser's width is near zero, so any new value explodes. The page clamps to the trained range, which hides it.
-7. **Rewards that multiply to zero have no way back.** Add a slope everywhere the zombie can wander.
-8. **Bodies and controllers belong together.** After changing `model/bodies/X.xml`, do not build the page until its controller has been retrained or re-tested.
-9. **Run names are for ever.** `start.sh` refuses a used name; ogma has its own list. Three times a run "started" and did not.
-10. **`npm run build` ships whatever is in `web/src`**, including another agent's half-finished file. Ask, or wait.
-11. **`clip.py` and `eye_view.py` paint the man in a hoodie's head blue.** Only there; the page is right. Do not send those frames.
-12. **Resets differ:** page falls, trainer falls and limp heaps are three different tests with different success rates. Say which.
-13. **The player's body keeps a fallen zombie down.** Step back, or it looks broken.
-14. **Speeds are clamped** to the trained range times body size; a slider can ask for less than you get.
-15. **Load ruins timing.** Agents running tests next to training reached a load of 159. Two heavy jobs at most.
-16. **Scratch folders vanish on reboot.** Anything worth keeping goes into the project the same hour.
-17. **A controller only fits the bodies it was trained on, and the tools do not warn you.** `trial.sh` ran the family controller on the one-armed man without complaint; he just lay on the floor. The six standard zombies share one; the other five have their own.
-18. **A test can be wrong too.** Softer falls broke two sound checks that assumed every fall ends with a hard thud. I loosened them (`web/tests/sound.mjs`: a fall now passes with one hard landing or four soft ones; a fall may spare the head). If you change how they fall, look there first, and be suspicious of my loosening.
-19. **Not yours:** `assets/zombies/` sources, `tools/premium_head.py`, `.env`. No git repository exists; copy before you cut (`archive/`).
-
-## 7. Phase two: the crowd. Proposed order
-
-Measured on this laptop, one zombie, one core, per second played: **14.5 ms** in all (crawler 7.8), of which about 5 ms is the controller (0.10 ms a decision). So at best 60 to 70 full zombies fill one core *before* they touch each other, and contact between bodies will cost more. 6,000 cannot be full physics; the brief already says so.
-
-| Step | Do | Done when |
+| Live fixture | Use it for | Matched control |
 | --- | --- | --- |
-| 0 | Agree the picture with Tom | One sentence and a reference frame |
-| 1 | **Two zombies in one world.** Contact between them, both chasing. They have never met another body: expect falls, and no sense of a neighbour. Give the urge a little steering away from neighbours first; a learned neighbour input only if that fails | 10 minutes, no blow-ups, 18 of 20 arrive |
-| 2 | **Ten near ones** in a web worker or WASM threads, physics at 200 Hz, controllers batched | 60 pictures a second on this laptop |
-| 3 | **Tiny shared controller.** Distil: record the big controllers on the page's physics (with falls, bumps, all characters), train 64-64 to imitate, then a short PPO polish. The 11 context inputs already let one network play six zombies | Same judge.sh numbers at a tenth of the cost |
-| 4 | **Middle distance:** same bodies at 100 Hz physics and 25 Hz control, no hands or necks (*guess*: a third of the cost). Needs its own parity test | Nobody notices the change at 15 m |
-| 5 | **Far:** a small model trained on recorded poses and travel of the real ones, drawn as instanced skins. This is *learned from our physics*, so it stays inside Tom's rule, but show him before relying on it | A horizon that shuffles and never repeats |
-| 6 | **Hand-over between levels** when one falls, is hit or comes near | No visible pop |
+| [48 cm](http://localhost:4173/horde.html?ramp=hands), [51 cm](http://localhost:4173/horde.html?ramp=three), [55 cm](http://localhost:4173/horde.html?ramp=push) | The teenager traverses a gravity-settled pile. The supporting bodies are unpowered. | Add `&bare` to remove the pile. Original gait uses `ramp=walk`, `ramp=base51` or `ramp=base55` respectively. |
+| [2.05 m](http://localhost:4173/horde.html?ramp=boost) | The left hand reaches the player's ankle with the right foot loaded. | [No pile](http://localhost:4173/horde.html?ramp=boost&bare) and [original gait](http://localhost:4173/horde.html?ramp=base205). |
+| [Steep bank](http://localhost:4173/horde.html?ramp=bank), [five slopes](http://localhost:4173/horde.html?ramp=five), [high brace](http://localhost:4173/horde.html?ramp=hold) | Examine when the hand takes weight and the feet reach the top. | Use **Disable trained arms** on the same geometry. |
+| [Double brace](http://localhost:4173/horde.html?ramp=steady), [backstep](http://localhost:4173/horde.html?ramp=catch) | Compare brief positive rises with how much height the whole sequence retains. | Add `&bare` for the arm control on a bank. |
+| [Eleven powered bodies](http://localhost:4173/horde.html?ramp=live&focus), [keep balance](http://localhost:4173/horde.html?ramp=balance&focus) | Look for the feet loading different walkers. **Focus** changes what is drawn. | The `-bare` test variants compare the original motor response. |
 
-**Nothing logs poses yet.** The recorder's traces and the `acceptance.mjs` log hold positions, forces and up/down only. Record data for steps 3 and 5 early by adding, in `World.tick` of `acceptance.mjs` once per decision, a copy of `sim.data.qpos`, the vector from `sim.observe()` and the action from `policy.act()`.
+**Why the controls differ.** [climbRuns.ts](../web/src/climbRuns.ts) maps links to the correct class and JSON. [BodyRamp](../web/src/bodyRamp.ts) can remove the resting pile. [Incline](../web/src/incline.ts) keeps the geometry for the arm control. [ActiveClimb](../web/src/activeClimb.ts) keeps the powered cast. In the browser URL use `&bare`. The test runner writes the suffix `-bare` instead.
 
-**Step 1, how to put a second zombie in a world.** One of my checking agents did this in a scratch script: the merged world compiled, stepped for a second, and the two bodies touched. Nothing beyond that is proven. Today's `Sim` cannot drive it unchanged.
+### Check an alleged climb
 
-- *The world file:* build the XML as text. From the second body take the `<body name="pelvis">` tree, the `<exclude>` lines, the `<actuator>` lines except `a_player_*`, and the `<sensor>` lines. Add the **suffix** `_2` to every `name`, `joint`, `site`, `body1` and `body2` (not a prefix: `sim.ts` reads the limb from letters 3 and 4 of a motor's name), and paste them into the first file's sections. Drop any `<keyframe>`. Contact settings need no change.
-- *`sim.ts`:* give `Sim` a suffix for its names (`pelvis`, `root`, `head_ref`, `chest`), a first-motor offset (28 for a zombie behind a 26-motor one, since the player's two motors sit between them) and a first-sensor offset (10), wherever it now counts from 0. Split `step()` into drive and muscle limits per zombie and **one** `mj_step` per world. `place()` must reset only its own joints.
-- *Prove it in Node first:* copy `World` from `web/tests/acceptance.mjs` into a new `web/tests/two.mjs`, with two `Sim`s on one model, each with its own `Traits` and `SpeedRequest`.
-- *The page:* `main.ts` holds one `sim`. `physicsStep` must set actions for each zombie and step once, and `buildStage` needs a skin per zombie. The merged file will be marked `stale`, because its fingerprint is not the trained one; that is expected.
+- Measure contact at the 200 Hz solver rate. At 50 Hz a brief touch may fall between output frames. Find who is on top, what part carries weight, force as a fraction of that actor's body weight and whether it persists.
+- A body-to-body support edge in [bodyStack.ts](../web/src/bodyStack.ts) requires at least 15% load and 8 cm vertical hip separation for three qualifying 50 Hz samples. A foot step additionally needs an upright walker and a loaded sole. A long chain can run sideways.
+- `stack.teenPeak` is hip gain above the teenager's own standing reference while a sole carries weight. Zero can include a good plant below standing height. Use `teenBases` and `footTime` too. The broader pack report uses its own sustained lower-body threshold for rises above 8.5 cm.
+- Require positive normal force on the player for a touch. A supported touch requires concurrent support. Upright hips above and inside the deck determine arrival. A hand above the edge or a frame of apparent contact is insufficient evidence.
 
-**Step 2:** the threaded MuJoCo is already installed as `@mujoco/mujoco/mt`. Browsers load it only if the page is served with `Cross-Origin-Opener-Policy: same-origin` and `Cross-Origin-Embedder-Policy: require-corp`, which `web/vite.config.ts` does not set. Untested.
+### Replay the hand catch and recovery
 
-**Step 3:** there is no distilling script. It must write a full checkpoint in the form of `save()` in `ppo.py` (`net`, `rms`, `prms`, `ret`, `args` with `hidden` "64,64" and its `hidden_v`, `env_params`, `bodies`, `steps`, `levels`), and the polish then starts from that file. A 64-64 network has 13,402 parameters, about an eleventh of today's.
+[Hand catch](http://localhost:4173/horde.html?platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&catchHand&loads&supports&loop&view=track&pan=-1.61&look=-.65,.25&tilt=.13&zoom=.49) · [Regain footing](http://localhost:4173/horde.html?platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&replant&loads&supports&loop&view=track&pan=-1.61&look=-.65,.25&tilt=.13&zoom=.49)
 
-## 8. Open faults, with where I would start
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up training/step-trace.mjs tangle-palm \
+    '{"begin":7,"end":13,"every":5}' > ../scratch/loads.jsonl
+  node --no-wasm-tier-up tests/siege-load.mjs > ../scratch/support-tests.log
+)
+tail -1 scratch/loads.jsonl | python3 -c '
+import json, sys
+r = json.load(sys.stdin)
+print(r["start"], r["peak"], r.get("hit"))
+for c in r["chain"]:
+    if c["span"] >= 0.1:
+        print(c["tag"], c["start"], c["end"], c["rise"])
+'
+```
 
-1. **The grab does not pull.** The elbow request sits pinned past its stop, so exploration never bends it. Start from a pose with the hands on the player and the elbow bent (like `p_bear` for rising), short episodes, loose rules. A scripted reflex works (`docs/patches_not_merged/claw_reflex_untrained.py`), but Tom must decide: it is scripted.
-2. **They step too fast** (104 to 135 a minute, film 60 to 95). Long steps need hip strength and balance on one leg; try slower `speed` per character first.
-3. **Mutant and stalker** have not had the hands-first transfer (the stalker already uses his hands, 19%; the mutant's first try waved his arms, `runs/keep/hands_start_mutant_arm.pt`).
-4. **The giant** barely leans, and one man seldom floors him.
-5. **Corners.** The controller cannot sense walls. A wall-distance input would change every twin and every controller: do it together with a neighbour input in phase two, not alone.
-6. **Sound** has never been heard by a person.
-7. **Extra strength near the floor** (`feeble` -0.5) and the springy teenager: gotcha 1.
+Expect start `2244618747`, the left foot on body 15's right shin and roughly 0.333 m rise. The peak in the 50 Hz report is at 8.48 s and the solver-rate maximum at 8.485 s. A `null` hit is correct. The time filter limits recorded detail. The simulation still begins at reset. Repeat with `tangle-regain` to compare the earlier hand catch. The original audit is in [replant-check.jsonl](../evidence/siege/replant-check.jsonl).
 
-**Decisions that are Tom's, not yours:** the picture for phase two; whether a clawing reflex counts as scripted.
+## 5. Compare the high-platform packs
 
-**Decided by Tom, 28 December 2026:** the page keeps the new hands-first set (`final2_40M.pt`) as the standard zombies. He was told they use 1.5 times leg and back strength near the floor, and chose them for the deeper stoop and the harder use of their hands. Do not swap them back or remove `feeble` without asking him. His rule against springy, superhuman rising still stands, so keep peak power at or below today's (15 to 18 W/kg, teenager 22).
+All actors in these trials have powered joints. The player stays on the 2.90 m deck. Select **Pile-up** or open [Stampede](http://localhost:4173/horde.html?platform&siege&rigs=23&dense&mixed&brace&senseFeet&strain=stampede&seed=4420697&view=track&loads&loop) and [#59 · Roam](http://localhost:4173/horde.html?platform&siege&rigs=23&dense&mixed&brace&senseFeet&strain=cell59&seed=4420697&view=track&loads&loop). Match the motor policy and roster before attributing differences to the crowd.
 
-## 9. What is where
-
-| | |
+| Flag or panel name | Meaning |
 | --- | --- |
-| Shipped controllers | `train/runs/keep/`, by time; the newest line in NIGHT_LOG says which is live |
-| Hands-first family line | `giant_g2.pt` > `giant_g4.pt` > `giant_as_family.pt` > `hands_u3b.pt` (best hands) > `hands_first_50M.pt` > `hands3_110M.pt` (too strong, do not ship) > **`final2_40M.pt` (live)** |
-| Older bodies | `model/bodies_v1`, `bodies_v2`; controllers from before 23:01 on 27 December do not fit today's bodies |
-| Reviews by agents | `docs/critiques/`; read any workflow's results with `python journal.py WORKFLOW_ID` |
-| Patches tried, not merged | `docs/patches_not_merged/` |
-| Second machine | `ssh ogma`, `~/zombie-lab/train`; rsync `zfast zlab` and `model`, then `zsh zfast/build.sh` there |
+| `platform&siege` | Powered platform trial. `rigs=11`, `23` or `47`. `dense` requests a close start. `press` selects a different formation. |
+| `raw23` / `lift23` | Original and Lift on the standard 23. Browser switches are `raw` and the default Siege motor choice respectively. |
+| `brace23` / `mixed23` | Brace on standard or mixed 23. The mixed roster has five crawlers and two giants. Add `brace` or `brace&mixed`. |
+| `footing23` / `grounding23` | Same two rosters with `brace&senseFeet`. Use `mixed` for `grounding23`. |
+| `direct` / `packs` | CLI model names. In a Siege URL, `direct` disables pack steering. Omit both `direct` and `strain` for Packs. |
+| `loads`, `supports`, `loop` | Show contacts, isolate support bodies when available, repeat. Use **J** to check the wider context. |
 
-Every setting is one line in the `PARAMS` list at the top of `zenv.c`, with a comment where the name does not explain itself (157 of them). The exact settings of any controller are inside its checkpoint (`env_params`) and its bundle (`meta.env_params`).
+### A quick matched pair
+
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up training/siege-panel.mjs \
+    '{"groups":["grounding23"],"models":["stampede","cell59"],"first":4420697,"count":1,"threads":1}' \
+    > ../scratch/pair.jsonl
+  node --no-wasm-tier-up training/chain-trace.mjs \
+    grounding23/4420697/stampede grounding23/4420697/cell59 \
+    > ../scratch/chain.jsonl
+)
+python3 - <<'PY'
+import json
+rows = [json.loads(line) for line in open('scratch/pair.jsonl')]
+assert len(rows) == 2 and len({r['start'] for r in rows}) == 1
+for r in rows:
+    print(r['mode'], r['start'], r['stack']['peak'], r['touch'], r['deckTime'])
+PY
+```
+
+Both starts should read `811499929`. Stampede makes a five-body support chain and Roam reaches three. Neither gets the player. Look in `chain.jsonl` for the actual body IDs and heights. An array of IDs alone says nothing about whether a chain supports an upright walker.
+
+### Reproduce the larger panel
+
+The cheap check is `(cd web && node training/siege-report.mjs --check)`. It recomputes the [table](../evidence/siege/pack-comparison.md) from the saved rows, validates the exact starting configurations and compares both the Markdown and the in-app card.
+
+For a **new simulation** of all 2,016 trials use the following. Start with one layout and two models if time is limited. This is a substantial CPU job. The default schedule is 12 seeds beginning at 4013553, spaced 50893 apart, 15 s each.
+
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up training/siege-panel.mjs \
+    '{"groups":["brace23","mixed23","grounding23","footing23","lift23","raw23"],"threads":4}' \
+    > ../scratch/panel.jsonl
+)
+python3 - <<'PY'
+import json, collections
+rows = [json.loads(s) for s in open("scratch/panel.jsonl")]
+assert len(rows) == len({(x["tag"], x["mode"], x["seed"]) for x in rows}) == 2016
+starts = collections.defaultdict(set)
+for x in rows:
+    starts[(tuple(x["assembly"]), x["seed"])].add(x["start"])
+assert len(starts) == 24 and all(len(a) == 1 for a in starts.values())
+for name in sorted({x["tag"] for x in rows}):
+    a = [x for x in rows if x["tag"] == name]
+    print(name, len(a), sum(x["stack"]["peak"] >= 4 for x in a),
+          sum(x["touch"] is not None for x in a), sum(x["deckTime"] > 0 for x in a))
+PY
+```
+
+Workers finish out of order. Compare rows by group, mode and seed. The original data is split into [three Brace groups](../evidence/siege/paired-brace.jsonl), [Lift and Original](../evidence/siege/paired-walk.jsonl) and [footing23](../evidence/siege/footing23.jsonl). The old `footing23` data has an implicit tag. The report handles that historical convention. The baseline has zero touches and zero deck arrivals. Investigate any new hit at solver rate.
+
+## 6. Run the teenager through a pack
+
+[Steer](http://localhost:4173/horde.html?platform&siege&surge&field&drive&pace&style=steer&rigs=23&seed=31274193&strain=cell42&view=close&who=5&pan=-.39&tilt=.55&zoom=1.15&loads&loop) · [Matched walk](http://localhost:4173/horde.html?platform&siege&surge&field&drive&pace&style=steer&rigs=23&seed=31274193&strain=cell42&view=close&who=5&pan=-.39&tilt=.55&zoom=1.15&loads&loop&walk) · [Tuck through](http://localhost:4173/horde.html?platform&siege&surge&field&drive&pace&style=tuck&rigs=23&seed=31213645&strain=cell42&view=close&who=5&pan=-.46&tilt=.76&zoom=1.22&loads&loop) · [Flow in Aftershock](http://localhost:4173/horde.html?platform&siege&surge&field&drive&pace&style=flow&rigs=23&seed=31107686&strain=cell42&view=close&who=5&pan=-.46&tilt=.76&zoom=1.22&loads&loop)
+
+`surge&field` gives the teenager a run-up from the back. Leave `surge` and `field` in the URL and add `walk` for the control. Removing the runner setup can change the starting positions. For the in-pack experiment use the ordinary shuffled start with `burst` or `meter`. In the lab, turn off continuous sprint with **G** and hold **Shift** for an individual burst.
+
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up training/surge-compare.mjs \
+    '{"sizes":[23],"models":["cell42"],"seeds":[31274193],"threads":1,"field":true,"dense":false,"seconds":9,"pace":"pace2","weights":"trafficH"}' \
+    > ../scratch/steer.jsonl
+)
+python3 - <<'PY'
+import json
+r = json.load(open("scratch/steer.jsonl"))
+for key in ["on", "off"]:
+    a = r[key]
+    print(key, r["start"], round(a["peak"], 2), round(a["moved"], 2),
+          a["passed"], a["scatter"], a["down"])
+PY
+```
+
+| Replayed seed 31274193 | Start | Peak m/s | Advance m | Passed | Sideways | Fell |
+| --- | ---: | ---: | ---: | ---: | ---: | --- |
+| Steer | 776253369 | 2.34 | 7.50 | 5 | 2 | No |
+| Walk | 776253369 | 0.84 | 1.51 | 0 | 0 | No |
+
+This is a selected success. The [144-run comparison](../evidence/surge/comparison.md) reports a 78.5% fall rate for Steer. The pass count can include a walker already down. The sideways score counts an initially upright contact recipient moving at least 22 cm within 0.85 s. The contact itself requires 6 N·s of outward impulse. Add `"detail":true` to inspect actual contact recipients and signed impulses.
+
+| Profile | CLI training record | Runtime weights |
+| --- | --- | --- |
+| Sprint | `trafficB` | `teen-drive.json` |
+| Tuck through | `trafficF` | `teen-tuck.json` |
+| Flow | `trafficG` | `teen-flow.json` |
+| Steer | `trafficH` | `teen-steer.json` |
+
+The speed controller is `pace2` → `teen-pace.json`. Change only `weights` for a same-start comparison. Test other layouts as well as this chosen run. To reconstruct one pair in the [28-pack sprint panel](../evidence/surge/platform-28.md), use the following. The runner begins among the other zombies, with ordinary Transfer and foot feedback.
+
+```sh
+(
+  cd web || exit 1
+  node --no-wasm-tier-up training/surge-compare.mjs \
+    '{"sizes":[23],"models":["direct"],"seeds":[4013553],"threads":1,"field":false,"dense":true,"seconds":15,"pace":"pace2","weights":"trafficG","reserve":true,"fit":"tangle-mantle","mixed":true,"senseFeet":true,"brace":true,"detail":true}' \
+    > ../scratch/inside.jsonl
+)
+```
+
+Use `node training/surge-report.mjs --check` and `node training/surge-platform.mjs --check` from `web` to recover the stored summaries. The first groups comparisons by layout, keeping the six conditions together when estimating uncertainty. The second validates all 336 reset fingerprints against the mixed pack comparison.
+
+## 7. Train without overwriting a winner
+
+Choose the smallest controller that can change the behaviour. Local turn decisions belong in the swarm model. A bad step after a shoulder impact belongs in the sprint controller. A slipping palm belongs in the climb and support path. Use a new full locomotion policy when the underlying gait or recovery is the problem.
+
+Run new fits under unique names. The examples below are **short installation checks**. They create disposable weights, never register them in the browser, and are deliberately too short for judging a model. The guard against an existing file prevents accidental reuse. Pick a new name for a second run.
+
+### A. Evolve a crowd model and a novelty archive
+
+This is the lightest standalone training path. The shared policy controls local preferences. The same walkers still use the route graph, contact rules and terrain. The archive preserves several measured kinds of movement. Fresh starts test whether an apparent novelty recurs.
+
+```sh
+(
+  set -eu
+  mkdir -p scratch
+  work=$(mktemp -d "$PWD/scratch/swarm.XXXXXX")
+  scripts="$PWD/web/training"
+  cd "$work"
+  node "$scripts/swarm-learn.mjs" rebound \
+    '{"wild":"stampede","shocks":true,"threads":3,"iters":4,"pairs":4,"seed":170453}' > rebound.log
+  node "$scripts/swarm-diversity.mjs" scout \
+    '{"seed":784201,"threads":3,"iters":4,"size":12}' > scout.log
+  node "$scripts/measure-archive.mjs" results/scout.json 3 3 > scout-panel.jsonl
+  wc -l scout-panel.jsonl
+  printf '%s\n' "$work"
+)
+```
+
+The clean run wrote 42 comparison rows across three starts. The first command trains a single pressure model. The second conducts an independent archive search. The last scores the archive alongside four specialists. [Swarm training notes](../evidence/swarm/reproduce.md) give the longer experiments and [the independent selection panel](../evidence/swarm/wildcards.md) explains the 19 shipped variants.
+
+- `swarm-learn.mjs` saves its best development checkpoint in `results/NAME.json` below **the current working directory**. Other trainers below resolve paths relative to their source files. Keep that distinction when using a different machine.
+- Look at [shock-arena.mjs](../web/training/shock-arena.mjs) for directed impacts, [wild-arena.mjs](../web/training/wild-arena.mjs) for specialist rewards, [fever-arena.mjs](../web/training/fever-arena.mjs) for blending and [swarm-diversity.mjs](../web/training/swarm-diversity.mjs) for the archive. Vary layouts and escape paths together for both sides of a comparison.
+- Preserve differences in projected arrival time, stops and restarts, changes in approach direction and successive shoves. Check distance gained, pressure, falls and actors stuck at obstacles alongside them. A chain triggered by overlap correction is a measurement failure.
+- The Mac mini previously ran the standalone Node jobs. On a second machine, use the same checkout and Node version, confirm its current load and free space, and run the block from the project root. Copy back the run configuration, checkpoint, log and panel. Training can finish after the best generation, so retain both file and log. No online inference service is needed.
+
+### B. Add a hand-support response
+
+```sh
+(
+  set -eu
+  cd web
+  test ! -e ../evidence/siege/probe-palm.json
+  cfg=$(node -p "JSON.stringify({...require('../evidence/siege/tangle-palm.json').training,threads:2,pop:6,gens:1})")
+  node --no-wasm-tier-up training/clutch.mjs probe-palm "$cfg" > ../scratch/climb.log
+  node --no-wasm-tier-up training/step-trace.mjs probe-palm '{"end":13}' > ../scratch/probe.json
+  tail -1 ../scratch/climb.log
+)
+```
+
+The last line should include `"verified":true`. The fitter can branch from a saved solver state just before a sensor activates. The learned response sees local measurements. The training routine checks the winning branch and the step trace reruns from the floor. A verified branch can still be a poor controller on a new start.
+
+| Stored fit in `evidence/siege/` | Source | What it adds |
+| --- | --- | --- |
+| `tangle-vault` | Base motor policy | First rise-sensitive intervention, Teen step |
+| `tangle-spring` | Vault | Stronger high reach |
+| `tangle-mantle` | Spring | Transfer onto the next support |
+| `tangle-group` | Mantle | Nearby walkers react to sensed rise |
+| `tangle-balance` | Group | Intermediate balance adjustment |
+| `tangle-regain` | Balance | Hand catch after loading two feet |
+| `tangle-palm` | Regain | Response to palm pressure, Regain footing |
+
+The saved `training` object specifies the seed, assembly, search size, gate and source. For a full reproduction keep those values and select a unique output name. For a new study choose **several starts before fitting**. `clutch.mjs` specialises one configuration at a time. Multiplying its generations on the same seed will not test transfer. [prospects.mjs](../web/training/prospects.mjs) can sample candidate layouts. Record any filter such as requiring a crawler directly ahead.
+
+To test transfer, use [siege.mjs](../web/training/siege.mjs) from the same initial positions with the extra layer present and absent. The following two quick runs are **eleven-body** probes. The 23-body version also needs the same `assembly` array as the saved fit.
+
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up training/siege.mjs \
+    '{"models":["tangle"],"seeds":[51078109],"dense":true,"policy":"platform","brace":true,"seconds":15,"threads":1}' \
+    > ../scratch/start-default.jsonl
+  node --no-wasm-tier-up training/siege.mjs \
+    '{"models":["tangle"],"seeds":[51078109],"dense":true,"policy":"platform","brace":true,"seconds":15,"threads":1,"fit":"tangle-palm"}' \
+    > ../scratch/start-fit.jsonl
+)
+```
+
+Check the fingerprint first, then sustained sole load, `stack.teenPeak`, change of base, hand interval, release and recovery. Include runs with no qualifying step. For the uneven bank use the independent [bank evaluation protocol](../evidence/palms/BANKS.md#reproduction). For resting bodies use the controls in [the pile report](../evidence/reach/README.md). Do not mix those outcomes into the powered pack counts.
+
+### C. Fit sprint steering
+
+```sh
+(
+  set -eu
+  cd web
+  test ! -e ../evidence/surge/probe-steer.json
+  cfg=$(node -p "JSON.stringify({...require('../evidence/surge/trafficH.json').args,threads:2,pop:6,reps:2,iters:1,ticks:160})")
+  node --no-wasm-tier-up training/traffic-fit.mjs probe-steer "$cfg" > ../scratch/fit.log
+  node --no-wasm-tier-up training/surge-compare.mjs \
+    '{"sizes":[23],"models":["cell42"],"seeds":[31274193],"threads":1,"field":true,"dense":false,"seconds":9,"pace":"pace2","weights":"probe-steer"}' \
+    > ../scratch/probe-steer.jsonl
+)
+```
+
+This takes the Steer recipe, initialises from Flow and adds the steering outputs. The short fit includes a fixed development panel. A useful training run needs enough ticks to see the fall and recovery. The saved [Steer search](../evidence/surge/trafficH.json) used 450 ticks, 42 generations, 15 candidates and six cases per generation plus its selection evaluations. Evaluate the admitted model separately on the same nine-second trials as the control. Compare movement after the first hit alongside passing, lateral impulse, air time, upright time, head-first collision and final posture.
+
+On a laptop, start with one or two worker threads for full-body runs. Increase after checking memory and elapsed time. The [worker start guard](../web/training/startup.mjs) serialises MuJoCo initialisation before the jobs run independently. Several trainers at once can compete for solver memory. Keep timing benchmarks separate.
+
+### D. Rebuild the native trainer and test a walking checkpoint
+
+The tested native setup used Apple silicon, Python 3.12.13, uv, the locked MuJoCo 4.2.0 package and Apple command line tools. [build.sh](../train/zfast/build.sh) uses a macOS dynamic library and its install name. It needs the environment under `train/.venv`. Rebuild after moving the checkout or changing `zenv.c`.
+
+```sh
+(
+  set -e
+  cd train
+  uv sync --frozen
+  zsh zfast/build.sh
+  .venv/bin/python -m zfast.check_env office_worker one_arm legless bloated_giant
+  .venv/bin/python ../web/tests/parity_trainer.py
+)
+```
+
+The last check should say **all 18 runs agree with the training environment**. The three implementations are [zenv.c](../train/zfast/zenv.c), [core.py](../train/zlab/core.py) and [sim.ts](../web/src/sim.ts). Keep observation layout, motor limits, action filtering, strength, limp, falling and recovery consistent. If disk space is tight, `uv sync --frozen --no-cache` installs the locked dependencies without retaining a second download cache.
+
+For a bounded one-update check, run the following from the root. It creates a fresh checkpoint and evaluates the teenager over 20 real falls. The small training step tests the machinery. It does not establish an improvement.
+
+```sh
+(
+  set -eu
+  cd train
+  test ! -e runs/probe_walk
+  .venv/bin/python -m zfast.ppo --run probe_walk --init runs/keep/final2_40M.pt \
+    --bodies office_worker,nurse,builder,hoodie_teen,farmer,hoodie_premium \
+    --envs 192 --threads 2 --torch-threads 1 --horizon 32 --steps 6144 --seed 81
+  test -s runs/probe_walk/latest.pt
+  zsh trial.sh runs/probe_walk/latest.pt "hoodie_teen" --speed 0.7 --neck 0.3 --lurch 0.5
+)
+```
+
+For a longer run, use a fresh run name and an explicit step budget. `zsh start.sh NAME ...` writes `runs/NAME.log` and `runs/NAME.pid`. Inspect the PID and the command before signalling it. To stop a training process cleanly, set `"stop":true` in its existing `runs/NAME/control.json`, preserving any other fields. Check the log and `latest.pt`. `--init` starts a new step count. `--resume` continues an existing checkpoint with its optimiser and previous step count. Keep the same body set and provide a total step target beyond the saved count.
+
+The six standard bodies share a network. Judge **all six** before accepting a new family checkpoint. Use [the checkpoint table](../HANDOVER_4.md#checkpoints-and-model-ownership) and [the overnight recipes](PHASE_1_RECIPE_BOOK.md) for the specialist bodies, recovery power, walking bumps and known failed approaches. [Distillation](../evidence/student/README.md#reproduce) is an independent pass. Changing the teacher can invalidate the compact policy even if its dimensions are unchanged.
+
+### E. Promote a candidate deliberately
+
+First save the input checkpoint, exact flags, training and held-out seeds, original and candidate reports, sensor ablations and matching clip. In a separate working tree, inspect the source-to-export mapping. The training search output is never hot-loaded into the user's running lab.
+
+| Component | Comparison command from `web` | What a deliberate publish changes |
+| --- | --- | --- |
+| Teacher PPO | `zsh trial.sh` from `train`, then native parity and browser acceptance | `zfast.export` writes a named bundle. `--make-current` also replaces the default. Retain the body XML, context defaults and policy ID used by the reviewed model. |
+| Compact specialist nets | `node scripts/export-specialists.mjs --check` | Without `--check` writes `public/specialists.json` |
+| Resting pile and reach | `node scripts/export-teen.mjs --check` | Writes `public/ramps.json` without the check flag |
+| Active supports | `node scripts/export-active.mjs --check`, again with `--balance` | Writes the selected `active-*.json` file without the check flag |
+| Sprint and pack climbing | `node scripts/export-surge.mjs` and `node scripts/export-traffic.mjs` | These compare by default. Only `--install` writes the mapped `teen-*.json` assets. |
+| Flock and waves | `node training/swarm-export.mjs --check` and again with `--model=pack-a` | Without `--check` regenerates the corresponding TypeScript weight module |
+| Experts and numbered variants | `node training/wild-export.mjs --check` and `node training/variant-export.mjs --check` | Without `--check` regenerates the expert, gating or variant modules |
+| Comparison cards | `node training/siege-report.mjs --check` and `node training/surge-platform.mjs --check` | Without `--check` rewrites the stored summaries and in-app comparison JSON |
+
+Point the exporter at the accepted result and rerun the controls before committing it. Browser selection is defined in [roster.ts](../web/src/roster.ts). A new visible name can change which controller is preferred. Keep experimental bundles hidden until reviewed. For a new checkpoint under `train/runs/keep` add its exact path to the allowlist in [the ignore file](../.gitignore). Confirm the saved bundle, training copy and all fitted XML still match. Rebuild after export.
+
+## 8. Film and export for a phone
+
+### One live experiment, no overlays
+
+[film-horde.mjs](../web/scripts/film-horde.mjs) launches a temporary browser profile. It captures the scene at fixed steps and feeds FFmpeg directly. For a clean picture leave off analysis flags such as `loads`, `meters`, `pulse`, `signals`, `label` and `trace`. The following uses the teenager's live Flow run. It produces a silent, eight-second H.264 clip.
+
+```sh
+(
+  set -e
+  cd web
+  node scripts/film-horde.mjs ../scratch/flow.mp4 \
+    'node&platform&siege&surge&rigs=23&field&pace&style=flow&strain=cell42&seed=31107686&view=close&who=5&pan=-.46&tilt=.76&zoom=1.22&frames=200&hd'
+)
+ffprobe -v error -show_entries stream=codec_name,width,height,nb_frames,duration -of compact scratch/flow.mp4
+```
+
+- Default is 25 fps and 960 × 540. `hd` gives 1280 × 720. At 25 fps, 200 frames represent eight seconds on screen.
+- For the **same camera and start** append `&walk` to the sprint query and write `../scratch/walk.mp4`. For a contact close-up use `start=2.6&frames=100&slow` in place of `frames=200`. At half speed those four screen seconds show two simulation seconds.
+- `fps50` records real time at 50 fps. `rate=2` doubles speed. The renderer rejects combining `slow` with higher rates or `fps50`.
+- Use `node` for the articulated Node route. For a large district use `crowd=1000&near=23&seed=7&view=wide&footing&travel&fight&defend&attention&specialists&frames=250&hd` without `node`. For a bank use `ramp=steady&frames=275&hd`.
+- Use an unmodified speed for evaluation. If the point is a measured load, keep a second diagnostic take. Inspect the action at the claimed instant and then play continuously before posting it.
+
+### Rebuild the one-minute cut
+
+[Aftershock phone version](../evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Master](../evidence/mobile/Zombie-Lab-Aftershock.mp4) · [Shot guide](../evidence/showcase/README.md) · [Camera setups](../evidence/showcase/cuts.json) · [Timeline](../evidence/showcase/timeline.json)
+
+Playback requires no rebuilding. To check the committed MP4s, install FFmpeg and run `python3 evidence/showcase/verify.py`. The test verifies timeline consistency, stream types and durations, MP4 fast start, full decode, the two intentional black intervals and identical encoded sound.
+
+For a rebuild use a spare worktree with the web project built, local Chrome, FFmpeg/ffprobe and the Python environment from section 7. The last two edit commands **replace the two exported films in that checkout**. The master and phone versions both come from the original takes.
+
+```sh
+(
+  set -e
+  cd web
+  node scripts/showcase.mjs --serial
+  cd ..
+  train/.venv/bin/python evidence/showcase/mix.py
+  python3 evidence/showcase/edit.py
+  python3 evidence/showcase/edit.py --phone
+  python3 evidence/showcase/verify.py
+)
+```
+
+The repository contains the camera and source settings, take metadata, timeline, original sound recordings and finished MP4s. A fresh checkout needs the first command to render the 29 intermediate videos. With the original takes still present, skip that step. For a fast framing test from `web` use `node scripts/showcase.mjs --proof --serial splitHigh`. For one final replacement omit `--proof`. [cinema.ts](../web/src/cinema.ts) handles the camera and grade. [edit.py](../evidence/showcase/edit.py) uses first source frame and exclusive timeline end. [mix.py](../evidence/showcase/mix.py) reads the three original sound files and builds a stereo 48 kHz mix. Keep those sources and their paired continuation files together.
+
+| Output | Acceptance |
+| --- | --- |
+| Phone | 1280 × 600, H.264 High 3.1, 4:2:0, stereo AAC-LC, roughly 32 MB |
+| Master | 1920 × 900, H.264 High 4.1, 4:2:0, stereo AAC-LC, roughly 98 MB |
+| Both | 1,500 pictures at 25 fps, exactly 60.000 s, no captions or HUD. Black at 56.08–56.92 s, lunge, hard cut at 59.32 s. |
+
+The film intercuts separate runs. The ankle touch is the lower 2.05 m test. The high wall shows a pile and a hand catch. The final aerial views show the reduced district crowd. Keep these distinctions in any description.
+
+## 9. Verify the release
+
+### Day-to-day checks
+
+From the root, after installing the locked dependencies, run the following. Use an isolated checkout when the visible preview should remain unchanged.
+
+```sh
+(
+  set -e
+  cd web
+  npm run build
+  npm run verify:handover
+  npm test
+  npm run test:horde
+  npm run test:phase2
+)
+```
+
+| Check | What a pass establishes |
+| --- | --- |
+| `verify:handover` | The built public files match the synced lab, the fitted assets and eight checkpoint pairs agree, exporter checks pass, and the saved evidence still supports the December tables. It reads historical comparisons. |
+| `npm test` | Type checking, solo parity, motion, eyes, skin, characters, page, sound and pilot checks |
+| `test:horde` | Pursuit, packing, seeded yard rollouts, contacts and solver health |
+| `test:phase2` | 60 checks covering neural switching, contact, defence, piles, slopes, sprint, routes, waves, traction, overlap and promotion |
+| `live-ramps.mjs` | A fresh Chrome worker and Node agree on each pose and recorded load, including a repeated reset |
+| `verify.py` | Both MP4s decode and meet the cut and stream checks. Still review the picture and sound. |
+
+### Shipped worker against Node
+
+Build first. The browser tests use the installed Chrome binary or the path supplied in `CHROME`. The temporary profile is separate from the user's browser. Keep the browser test separate from any timing benchmark.
+
+```sh
+(
+  set -e
+  cd web
+  node --no-wasm-tier-up tests/live-ramps.mjs --siege \
+    push stack lift pile surge run walk contact off fever charge glance rise vault \
+    steer tuck flow breakaway cluster wave waveWalk launch wedge trial roam dash \
+    replant catch relay carry toes floor control > ../scratch/worker.jsonl
+  node --no-wasm-tier-up tests/live-ramps.mjs \
+    live live-bare balance balance-bare hands walk hands-bare three base51 three-bare \
+    push base55 push-bare boost base205 boost-bare hold hold-bare steady steady-bare \
+    catch catch-bare > ../scratch/ramps.jsonl
+)
+```
+
+For a shorter smoke test pass just `--siege replant steer wave waveWalk` to the first command. The full first list has 33 cases and 66 output rows. The second list has 22 cases and 44 rows. The reference generation can take several minutes before the first line appears. `firstDifference` and `firstLoadDifference` must both be −1. Siege compares 751 frames and each ordinary ramp uses 551. Only the active ramp trials emit a separate per-frame support record. A zero `loadFrames` count is expected for the unpowered piles and banks. See the [clean checkout results](../evidence/handover/README.md). If a repeated run alone fails, check the reset of controller memory, sprint permission, load meter, contact history and random state.
+
+### Troubleshooting
+
+| Symptom | First thing to check |
+| --- | --- |
+| Port 4173 is busy | Reuse the running page. Use a different preview port for an independent build. |
+| Missing rig, blank scene, wrong controller | Run `npm --prefix web run build` and inspect the manifest. Compare `bundles/current` with the selected policy and the `source` field of each fitted body. The `lab` folder is generated. |
+| Unexpectedly different outcome | Compare all query flags, roster, seed, `start`, control interval, body XML, policy version and randomised traits. A changed reset fingerprint invalidates a position-matched comparison. |
+| A training result vanishes in the browser | Test from ground reset at the default speed. Check which model is loaded, regenerate its runtime export, rebuild and run the appropriate worker comparison. Look for missing sensor gates or residual state crossing resets. |
+| Hands appear to lift but the reading is zero | Inspect normal force and the loaded interval in the solver. Check the rendered wrist separately. Record whether the pelvis rose during that interval. |
+| 60 fps but the player moves slowly | Compare simulated time with real time. Inspect `tick.over`, repeated frames and the final half of the benchmark. Reduce `near` for solver cost or compare identical cameras for render cost. |
+| TypeScript import fails in Node | Check `node --version` and the terminal's PATH. The release was tested with Node 26.0.0. Run `npm ci` inside `web` in a separate checkout. |
+| PyTorch stops inside Xbyak before creating the run directory | On the test Mac, a restricted runner blocked native ARM code. The same locked one-update run and trial worked in a normal macOS execution context. Check start-up before changing the model or reinstalling packages. |
+| Training cannot load `libzenv.dylib` | Build from `train` after `uv sync --frozen`. The native build embeds a path into that checkout. |
+| Film tool cannot start or save | Check Chrome's path, local server access, free space and `ffmpeg -version`. Confirm the destination directory exists. A new checkout needs the shot render before conforming the timeline. |
+
+### What to leave for the next person
+
+Save the Git revision, machine, command and full scene URL. Record actor IDs, seed set, placement filter, roster, policy names, enabled sensors, control condition and capture speed. Keep raw measurements and an unedited clip of at least one failure. Report the chosen example and held-out denominator separately. For a body-supported reach, give the contact part, supporting actor, duration, hip rise, whether the player was struck and whether anyone was upright on the deck.

@@ -27,6 +27,7 @@ MUJOCO_LOG.TXT
 /web/dist/
 /web/public/lab/
 /web/.vite/
+/web/results/
 /archive/
 /renders/
 /scratch/
@@ -81,7 +82,21 @@ MUJOCO_LOG.TXT
 /evidence/showcase/preview/
 /evidence/showcase/sound/local/
 /evidence/showcase/sound/mix.wav
+/evidence/siege/probe-palm.json
+/evidence/surge/probe-steer.json
 /evidence/platform/*/touches.jsonl
+# Historic trainer sources and logs used by the linked reproducibility guides.
+!/evidence/swarm/*-training.tgz
+!/evidence/swarm/chain-lab.tgz
+!/evidence/swarm/wild-lab.tgz
+!/evidence/swarm/pulses-source.tar.gz
+!/evidence/swarm/organic-probe.tar.gz
+!/evidence/kernel/run.log
+!/evidence/kernel/run-final.log
+!/evidence/kernel/jsc-final.log
+!/evidence/kernel/jsc-independent.log
+!/evidence/traction/sprint-ship.log
+!/evidence/traction/combat-release.log
 !/evidence/traction/before.tgz
 !/evidence/gaze/ankles.log
 !/evidence/swarm/*.log

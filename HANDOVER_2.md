@@ -1,5 +1,7 @@
 # Zombie Lab: handover 2 (27 Dec 2026, end of day 1 of building)
 
+This is a historical snapshot. Continue from the [Phase 2 handover](HANDOVER_4.md) and [recipe book](docs/PHASE_2_RECIPE_BOOK.md).
+
 Read `HANDOVER.md` (the original brief), `docs/PHASE_1_ACCEPTANCE.md` and `STATUS.md` first. This file says where the build stopped, what is measured, what failed, and how to carry on. Nothing is training right now: every run on both machines was stopped on purpose and all checkpoints are on the laptop.
 
 There is no git repository. Tom has not asked for one; do not commit or push unless asked.

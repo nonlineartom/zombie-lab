@@ -1,6 +1,6 @@
 # Zombie locomotion lab
 
-**Engineering handover for Phase 1 · 27 December 2026 · Start here**
+**Original Phase 1 brief · 27 December 2026** · [Current handover](HANDOVER_4.md) · [Recipe book](docs/PHASE_2_RECIPE_BOOK.md)
 
 ## The job
 

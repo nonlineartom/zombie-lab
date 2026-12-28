@@ -1,0 +1,20 @@
+Apple M5 Pro v26.0.0 milliseconds 2026-12-28T11:15:42.619Z
+previous allocated Wasm array bytes incl scratch and page rounding for 6 originals + 1 student 7340032
+compact allocated Wasm array bytes incl scratch and page rounding for 6 originals + 1 student 3866624
+bit-identical to scalar on 5500 solver traces
+roster-11 {"previous":{"p10":0.409575,"p50":0.468109,"p90":0.580187,"mean":0.478172},"compact":{"p10":0.271098,"p50":0.311631,"p90":0.387056,"mean":0.319742},"savedPercent":33.43}
+roster-6student-5full {"previous":{"p10":0.263036,"p50":0.297041,"p90":0.400995,"mean":0.314385},"compact":{"p10":0.170674,"p50":0.187728,"p90":0.252168,"mean":0.197241},"savedPercent":36.8}
+one-family {"previous":{"p10":0.027911,"p50":0.030884,"p90":0.038269,"mean":0.032006},"compact":{"p10":0.022504,"p50":0.025096,"p90":0.035149,"mean":0.026584},"savedPercent":18.74}
+one-student {"previous":{"p10":0.009579,"p50":0.010406,"p90":0.011999,"mean":0.010714},"compact":{"p10":0.008251,"p50":0.008956,"p90":0.011279,"mean":0.009286},"savedPercent":13.93}
+seed 7 full physical equality 750 ticks 0 student actions
+seed 10 full physical equality 750 ticks 0 student actions
+seed 27 full physical equality 750 ticks 0 student actions
+previous full single tick {"p10":2.100792,"p50":2.655042,"p90":3.761542,"mean":2.902683} 10 ticks per block {"p10":2.378833,"p50":2.815238,"p90":3.413954,"mean":2.902683}
+compact full single tick {"p10":1.963125,"p50":2.467584,"p90":3.446291,"mean":2.673658} 10 ticks per block {"p10":2.236892,"p50":2.594454,"p90":3.142337,"mean":2.673658}
+paired block ms saved {"p10":-0.217559,"p50":0.188058,"p90":0.682879,"mean":0.229025}
+seed 7 selector physical equality 750 ticks 1582 student actions
+seed 10 selector physical equality 750 ticks 1749 student actions
+seed 27 selector physical equality 750 ticks 1488 student actions
+previous selector single tick {"p10":2.0455,"p50":2.62925,"p90":3.756417,"mean":2.854596} 10 ticks per block {"p10":2.30245,"p50":2.732475,"p90":3.370379,"mean":2.854596}
+compact selector single tick {"p10":1.909292,"p50":2.446708,"p90":3.534959,"mean":2.670688} 10 ticks per block {"p10":2.130717,"p50":2.520921,"p90":3.189992,"mean":2.670688}
+paired block ms saved {"p10":-0.224529,"p50":0.159963,"p90":0.653454,"mean":0.183908}

@@ -1,6 +1,6 @@
 # Handover 3: the night of 27 to 28 December 2026
 
-For whoever continues. `STATUS.md` says where things stand; `NIGHT_LOG.md` is the full record with every number, failure and reason, newest first; `README.md` is for playing. This page is the short version; **`docs/PHASE_2_RECIPE_BOOK.md` is the full findings report, recipes and gotchas for phase two.**
+This is the overnight Phase 1 handover. Its original [findings and recipes](docs/PHASE_1_RECIPE_BOOK.md) are preserved with the [night log](NIGHT_LOG.md). For the current browser lab, Git history and next experiments, start with [Handover 4](HANDOVER_4.md).
 
 ## What Tom asked for, in his words
 

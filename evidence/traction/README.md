@@ -74,5 +74,5 @@ node tests/shove-chain.mjs
 node tests/sprint-render.mjs
 ```
 
-[Phase 2 regression log](../phase2-final.log) · [Earlier contact fixes](contact-fixes.md) · [Promotion and defense](combat-findings.md)
+[Latest Phase 2 regression log](../siege/phase2.log) · [Earlier contact fixes](contact-fixes.md) · [Promotion and defense](combat-findings.md)
 

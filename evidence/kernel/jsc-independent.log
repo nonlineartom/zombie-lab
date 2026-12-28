@@ -1,0 +1,20 @@
+relaxed SIMD valid false
+bitwise vectors per kernel 5500
+milliseconds per 11 full and hybrid, p10 p50 p90
+stock 0.303440 0.321600 0.340400 0.192640 0.203280 0.219680
+relaxed SIMD valid false
+bitwise vectors per kernel 5500
+milliseconds per 11 full and hybrid, p10 p50 p90
+portable-16 0.335520 0.343440 0.367040 0.211760 0.216480 0.221840
+relaxed SIMD valid false
+bitwise vectors per kernel 5500
+milliseconds per 11 full and hybrid, p10 p50 p90
+portable-32 0.328880 0.336800 0.351440 0.210160 0.214400 0.218000
+relaxed SIMD valid false
+bitwise vectors per kernel 5500
+milliseconds per 11 full and hybrid, p10 p50 p90
+native 0.320320 0.336960 0.356560 0.204240 0.220160 0.236640
+relaxed SIMD valid false
+bitwise vectors per kernel 5500
+milliseconds per 11 full and hybrid, p10 p50 p90
+stock 0.289920 0.304880 0.322080 0.187680 0.201680 0.218080

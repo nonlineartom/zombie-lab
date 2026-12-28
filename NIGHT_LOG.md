@@ -1,5 +1,7 @@
 # Night log, 27-28 Dec 2026
 
+The original overnight recipe book is preserved as [Phase 1 recipes](docs/PHASE_1_RECIPE_BOOK.md). The [current handover](HANDOVER_4.md) covers the work that followed.
+
 Working notes for the overnight run (until 10:00 on 28 Dec). Written so the work can be picked up cold, after a context reset or a usage limit. Newest state at the top of each section. The finished account goes into `STATUS.md` and a new handover.
 
 ## Tom's instructions tonight

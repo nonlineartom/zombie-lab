@@ -10,6 +10,7 @@
     "test": "tsc --noEmit && node tests/parity_v2.mjs && node tests/feel.mjs && node tests/eyes.mjs && node tests/skin.mjs && node tests/characters.mjs && node tests/page.mjs && node tests/sound.mjs && node tests/autopilot.mjs",
     "test:horde": "tsc --noEmit && node tests/pursuit.mjs && node tests/pack.mjs && node tests/horde.mjs 17 7,8,27,81 --check",
     "test:phase2": "tsc --noEmit && node tests/phase2.mjs",
+    "verify:handover": "node scripts/check-handover.mjs",
     "preview": "vite preview --port 4173 --strictPort"
   },
   "dependencies": {

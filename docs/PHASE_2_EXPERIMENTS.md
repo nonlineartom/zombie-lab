@@ -1,5 +1,9 @@
 # Zombie Lab · Phase 2
 
+[Current handover](../HANDOVER_4.md) · [Training, tests and filming](PHASE_2_RECIPE_BOOK.md)
+
+Both Aftershock exports are in Git. The individual development clips linked below live in the original Mac's media library. Use the live links to run the experiments on a fresh checkout.
+
 Run `npm --prefix web run preview` from the project root to serve the current build. Select the experiment name under **Zombie Lab** to switch scenes. The [original yard guide](PHASE_2_HORDE.md) covers the cameras and the rollout history.
 
 **Aftershock** · [One-minute film for phones](../evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Full resolution](../evidence/mobile/Zombie-Lab-Aftershock.mp4) · [Shot list and export](../evidence/showcase/README.md)
