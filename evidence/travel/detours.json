@@ -1,0 +1,156 @@
+[
+  {
+    "learned": true,
+    "id": "office_worker",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 23.927
+  },
+  {
+    "learned": true,
+    "id": "hoodie_premium",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 16.992
+  },
+  {
+    "learned": true,
+    "id": "nurse",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 23.76
+  },
+  {
+    "learned": true,
+    "id": "farmer",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 26.91
+  },
+  {
+    "learned": true,
+    "id": "legless",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 73.91
+  },
+  {
+    "learned": true,
+    "id": "hoodie_teen",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 16.715
+  },
+  {
+    "learned": true,
+    "id": "one_arm",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 16.325
+  },
+  {
+    "learned": true,
+    "id": "mutant_arm",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 22.765
+  },
+  {
+    "learned": true,
+    "id": "lanky_stalker",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 20.373
+  },
+  {
+    "learned": true,
+    "id": "builder",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 24.527
+  },
+  {
+    "learned": true,
+    "id": "bloated_giant",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 35.288
+  },
+  {
+    "learned": false,
+    "id": "office_worker",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 22.979
+  },
+  {
+    "learned": false,
+    "id": "hoodie_premium",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 15.496
+  },
+  {
+    "learned": false,
+    "id": "nurse",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 24.931
+  },
+  {
+    "learned": false,
+    "id": "farmer",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 29.244
+  },
+  {
+    "learned": false,
+    "id": "legless",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 77.754
+  },
+  {
+    "learned": false,
+    "id": "hoodie_teen",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 13.881
+  },
+  {
+    "learned": false,
+    "id": "one_arm",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 14.937
+  },
+  {
+    "learned": false,
+    "id": "mutant_arm",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 20.712
+  },
+  {
+    "learned": false,
+    "id": "lanky_stalker",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 16.604
+  },
+  {
+    "learned": false,
+    "id": "builder",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 27.371
+  },
+  {
+    "learned": false,
+    "id": "bloated_giant",
+    "requested": 16,
+    "arrived": 16,
+    "meanSec": 35.171
+  }
+]

@@ -1,0 +1,13 @@
+office_worker speed m/s 0.39 0.81 stronger arm min % of original 70 leg 89
+hoodie_premium speed m/s 0.63 1.27 stronger arm min % of original 76 leg 92
+nurse speed m/s 0.39 0.81 stronger arm min % of original 64 leg 88
+farmer speed m/s 0.35 0.61 stronger arm min % of original 86 leg 95
+legless speed m/s 0.11 0.21 stronger arm min % of original 80 leg -
+hoodie_teen speed m/s 0.77 1.28 stronger arm min % of original 86 leg 95
+one_arm speed m/s 0.59 1.21 stronger arm min % of original 64 leg 88
+mutant_arm speed m/s 0.43 0.88 stronger arm min % of original 79 leg 93
+lanky_stalker speed m/s 0.62 1.28 stronger arm min % of original 76 leg 92
+builder speed m/s 0.35 0.67 stronger arm min % of original 73 leg 91
+bloated_giant speed m/s 0.34 0.54 stronger arm min % of original 82 leg 95
+Passed 11,264 seeded profiles. No amplified torque, invalid trait, state override, or lost asymmetry.
+Horde integration passed. Repeated yard and contact seeds matched after reset. Platform and capacity modes stayed unchanged.

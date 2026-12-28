@@ -1,0 +1,89 @@
+teacher 150554 coefficients. JS export max abs error: 2.384185791015625e-7
+student 46778 coefficients. JS export max abs error: 7.748603820800781e-7
+teacher 24.23 µs per body per control decision, 95th percentile 30.87
+student 7.03 µs per body per control decision, 95th percentile 8.88
+Median SIMD speedup 3.446
+office_worker walk teacher 10/10 ok 0.425m/s 0 fell 13.8 W/kg
+office_worker walk hybrid 10/10 ok 0.413m/s 0 fell 13.3 W/kg
+office_worker walk student 10/10 ok 0.413m/s 0 fell 13.3 W/kg
+office_worker P1 teacher 10/10 ok 12.78s 0 fell 13.9 W/kg
+office_worker P1 hybrid 9/10 ok 9.71s 0 fell 13.9 W/kg
+office_worker P1 student 9/10 ok 9.71s 0 fell 13.9 W/kg
+office_worker C1 teacher 10/10 ok 3.66s 0 fell 16.1 W/kg
+office_worker C1 hybrid 10/10 ok 3.84s 0 fell 17.5 W/kg
+office_worker C1 student 10/10 ok 3.87s 0 fell 16.2 W/kg
+office_worker rise teacher 10/10 ok 6.32s  23.9 W/kg
+office_worker rise hybrid 10/10 ok 6.32s  23.9 W/kg
+office_worker rise student 10/10 ok 5.57s  22.9 W/kg
+nurse walk teacher 10/10 ok 0.420m/s 0 fell 13.4 W/kg
+nurse walk hybrid 10/10 ok 0.429m/s 0 fell 14.5 W/kg
+nurse walk student 10/10 ok 0.429m/s 0 fell 14.5 W/kg
+nurse P1 teacher 10/10 ok 11.75s 0 fell 15.2 W/kg
+nurse P1 hybrid 9/10 ok 11.38s 0 fell 15.0 W/kg
+nurse P1 student 10/10 ok 12.02s 0 fell 13.5 W/kg
+nurse C1 teacher 10/10 ok 3.60s 0 fell 21.2 W/kg
+nurse C1 hybrid 10/10 ok 3.48s 0 fell 19.8 W/kg
+nurse C1 student 8/10 ok 4.19s 2 fell 18.8 W/kg
+nurse rise teacher 10/10 ok 4.75s  25.4 W/kg
+nurse rise hybrid 10/10 ok 4.75s  25.4 W/kg
+nurse rise student 10/10 ok 5.01s  24.5 W/kg
+builder walk teacher 10/10 ok 0.436m/s 0 fell 13.1 W/kg
+builder walk hybrid 10/10 ok 0.432m/s 0 fell 13.1 W/kg
+builder walk student 10/10 ok 0.432m/s 0 fell 13.1 W/kg
+builder P1 teacher 10/10 ok 13.03s 0 fell 12.1 W/kg
+builder P1 hybrid 10/10 ok 13.20s 0 fell 12.7 W/kg
+builder P1 student 10/10 ok 13.17s 0 fell 12.0 W/kg
+builder C1 teacher 10/10 ok 3.84s 0 fell 14.3 W/kg
+builder C1 hybrid 10/10 ok 3.68s 0 fell 12.8 W/kg
+builder C1 student 9/10 ok 3.63s 1 fell 13.7 W/kg
+builder rise teacher 10/10 ok 5.50s  19.6 W/kg
+builder rise hybrid 10/10 ok 5.50s  19.6 W/kg
+builder rise student 10/10 ok 5.92s  20.1 W/kg
+hoodie_teen walk teacher 10/10 ok 0.666m/s 0 fell 21.1 W/kg
+hoodie_teen walk hybrid 10/10 ok 0.653m/s 0 fell 18.3 W/kg
+hoodie_teen walk student 10/10 ok 0.653m/s 0 fell 18.3 W/kg
+hoodie_teen P1 teacher 7/10 ok 5.88s 0 fell 19.9 W/kg
+hoodie_teen P1 hybrid 8/10 ok 7.75s 0 fell 19.3 W/kg
+hoodie_teen P1 student 7/10 ok 5.82s 0 fell 18.5 W/kg
+hoodie_teen C1 teacher 10/10 ok 3.21s 0 fell 21.3 W/kg
+hoodie_teen C1 hybrid 10/10 ok 3.02s 0 fell 21.7 W/kg
+hoodie_teen C1 student 8/10 ok 3.11s 2 fell 21.5 W/kg
+hoodie_teen rise teacher 10/10 ok 5.21s  29.7 W/kg
+hoodie_teen rise hybrid 10/10 ok 5.21s  29.7 W/kg
+hoodie_teen rise student 10/10 ok 5.07s  28.4 W/kg
+farmer walk teacher 10/10 ok 0.370m/s 0 fell 14.6 W/kg
+farmer walk hybrid 10/10 ok 0.370m/s 0 fell 15.7 W/kg
+farmer walk student 10/10 ok 0.370m/s 0 fell 15.7 W/kg
+farmer P1 teacher 10/10 ok 14.18s 0 fell 14.2 W/kg
+farmer P1 hybrid 10/10 ok 13.96s 0 fell 14.9 W/kg
+farmer P1 student 10/10 ok 13.93s 0 fell 13.4 W/kg
+farmer C1 teacher 9/10 ok 3.79s 1 fell 17.9 W/kg
+farmer C1 hybrid 10/10 ok 4.20s 0 fell 17.4 W/kg
+farmer C1 student 10/10 ok 4.12s 0 fell 15.4 W/kg
+farmer rise teacher 10/10 ok 6.13s  22.6 W/kg
+farmer rise hybrid 10/10 ok 6.13s  22.6 W/kg
+farmer rise student 9/10 ok 6.73s  22.4 W/kg
+hoodie_premium walk teacher 10/10 ok 0.616m/s 0 fell 14.3 W/kg
+hoodie_premium walk hybrid 10/10 ok 0.607m/s 0 fell 14.5 W/kg
+hoodie_premium walk student 10/10 ok 0.607m/s 0 fell 14.5 W/kg
+hoodie_premium P1 teacher 8/10 ok 10.43s 0 fell 14.8 W/kg
+hoodie_premium P1 hybrid 8/10 ok 10.52s 0 fell 13.5 W/kg
+hoodie_premium P1 student 9/10 ok 7.88s 0 fell 13.8 W/kg
+hoodie_premium C1 teacher 10/10 ok 2.74s 0 fell 15.6 W/kg
+hoodie_premium C1 hybrid 10/10 ok 2.79s 0 fell 17.3 W/kg
+hoodie_premium C1 student 10/10 ok 2.77s 0 fell 16.6 W/kg
+hoodie_premium rise teacher 9/10 ok 5.65s  26.1 W/kg
+hoodie_premium rise hybrid 9/10 ok 5.37s  26.1 W/kg
+hoodie_premium rise student 10/10 ok 7.79s  25.9 W/kg
+All walk teacher 60/60 ok 0.489m/s 0 fell 14.2 W/kg
+All walk hybrid 60/60 ok 0.484m/s 0 fell 14.5 W/kg
+All walk student 60/60 ok 0.484m/s 0 fell 14.5 W/kg
+All P1 teacher 55/60 ok 10.43s 0 fell 14.7 W/kg
+All P1 hybrid 54/60 ok 10.52s 0 fell 14.0 W/kg
+All P1 student 55/60 ok 9.73s 0 fell 13.7 W/kg
+All C1 teacher 59/60 ok 3.52s 1 fell 17.2 W/kg
+All C1 hybrid 60/60 ok 3.50s 0 fell 17.5 W/kg
+All C1 student 55/60 ok 3.63s 5 fell 16.6 W/kg
+All rise teacher 59/60 ok 5.50s  24.0 W/kg
+All rise hybrid 59/60 ok 5.50s  23.9 W/kg
+All rise student 59/60 ok 5.67s  23.7 W/kg

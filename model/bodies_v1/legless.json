@@ -1,0 +1,57 @@
+{
+ "name": "legless",
+ "source": "../assets/zombies/legless/legless_rigged.glb",
+ "parts": {},
+ "missing": [
+  "l_leg",
+  "r_leg"
+ ],
+ "mass_rule": {
+  "height_m": null,
+  "reference_volume_m3": 0.0326,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0326,
+ "mass_kg": 26.1,
+ "hip_height": 0.332,
+ "torque_scale": 0.25,
+ "arm_torque_scale": {
+  "l": 0.75,
+  "r": 0.75
+ },
+ "motors": 13,
+ "has_legs": false,
+ "torso": {
+  "pelvis_r": 0.128,
+  "abdomen_r": 0.111,
+  "chest_r": 0.119,
+  "half_width": 0.125
+ },
+ "limbs": {
+  "l_arm": {
+   "kind": "full",
+   "y": 0.155,
+   "z": 0.251,
+   "ua": 0.181,
+   "fa": 0.191,
+   "ru": 0.056,
+   "rf": 0.037,
+   "hand_len": 0.152,
+   "rh": 0.039,
+   "rest_abduct": 0.15
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.141,
+   "z": 0.251,
+   "ua": 0.184,
+   "fa": 0.189,
+   "ru": 0.06,
+   "rf": 0.037,
+   "hand_len": 0.142,
+   "rh": 0.039,
+   "rest_abduct": 0.15
+  }
+ }
+}

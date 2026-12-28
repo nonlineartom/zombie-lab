@@ -1,0 +1,25 @@
+[
+  {
+    "key": "joint1/center",
+    "n": 1,
+    "lifts": 1,
+    "viable": 1,
+    "hold": 1,
+    "hits": 0,
+    "credit": 0,
+    "best": 0.13795,
+    "longest": 0.4,
+    "near": 0.4309905,
+    "quality": 1,
+    "aggregate": 0.8921918,
+    "pressure": 1.3407878,
+    "maxProgress": 0.32795,
+    "standing": 0.9443636,
+    "energy": 5.4586378,
+    "peak": 42.5596608,
+    "bearing": 0.7,
+    "lifted": 0.13795,
+    "gap": 0.4309905,
+    "height": 2.6410227
+  }
+]

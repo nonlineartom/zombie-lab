@@ -1,0 +1,276 @@
+{
+  "queue": {
+    "total": {
+      "placements": 180,
+      "bothContact": 41,
+      "largerImpulse": 19,
+      "weak": {
+        "contacts": 51,
+        "passes": 3,
+        "impulse": 34.2403,
+        "allImpulse": 7.96917,
+        "lateral": 13.03769,
+        "time": 0.10695,
+        "rearTravel": 1.14242,
+        "frontTravel": 0.85203,
+        "side": 0.06118
+      },
+      "strong": {
+        "contacts": 43,
+        "passes": 7,
+        "impulse": 31.0163,
+        "allImpulse": 7.12075,
+        "lateral": 7.15451,
+        "time": 0.08305,
+        "rearTravel": 1.1825,
+        "frontTravel": 0.87948,
+        "side": 0.04881
+      }
+    },
+    "each": {
+      "hoodie_premium behind office_worker": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      },
+      "hoodie_premium behind nurse": {
+        "placements": 20,
+        "bothContact": 14,
+        "largerImpulse": 5,
+        "weak": {
+          "contacts": 19,
+          "passes": 2,
+          "impulse": 21.16536,
+          "allImpulse": 14.88965,
+          "lateral": 9.97749,
+          "time": 0.09571,
+          "rearTravel": 1.1512,
+          "frontTravel": 0.84202,
+          "side": 0.06371
+        },
+        "strong": {
+          "contacts": 14,
+          "passes": 4,
+          "impulse": 13.31642,
+          "allImpulse": 9.32149,
+          "lateral": 1.73308,
+          "time": 0.03571,
+          "rearTravel": 1.20791,
+          "frontTravel": 0.84065,
+          "side": 0.05012
+        }
+      },
+      "hoodie_premium behind farmer": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      },
+      "hoodie_teen behind office_worker": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      },
+      "hoodie_teen behind nurse": {
+        "placements": 20,
+        "bothContact": 7,
+        "largerImpulse": 2,
+        "weak": {
+          "contacts": 12,
+          "passes": 1,
+          "impulse": 23.35397,
+          "allImpulse": 9.6299,
+          "lateral": 10.99616,
+          "time": 0.08357,
+          "rearTravel": 1.37007,
+          "frontTravel": 0.83997,
+          "side": 0.07694
+        },
+        "strong": {
+          "contacts": 9,
+          "passes": 2,
+          "impulse": 16.84354,
+          "allImpulse": 6.39855,
+          "lateral": 7.27231,
+          "time": 0.045,
+          "rearTravel": 1.39429,
+          "frontTravel": 0.8453,
+          "side": 0.05222
+        }
+      },
+      "hoodie_teen behind farmer": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      },
+      "one_arm behind office_worker": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      },
+      "one_arm behind nurse": {
+        "placements": 20,
+        "bothContact": 20,
+        "largerImpulse": 12,
+        "weak": {
+          "contacts": 20,
+          "passes": 0,
+          "impulse": 47.20298,
+          "allImpulse": 47.20298,
+          "lateral": 15.89436,
+          "time": 0.123,
+          "rearTravel": 1.0566,
+          "frontTravel": 0.86325,
+          "side": 0.05389
+        },
+        "strong": {
+          "contacts": 20,
+          "passes": 1,
+          "impulse": 48.36668,
+          "allImpulse": 48.36668,
+          "lateral": 10.90828,
+          "time": 0.1295,
+          "rearTravel": 1.09059,
+          "frontTravel": 0.91862,
+          "side": 0.0467
+        }
+      },
+      "one_arm behind farmer": {
+        "placements": 20,
+        "bothContact": 0,
+        "largerImpulse": 0,
+        "weak": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        },
+        "strong": {
+          "contacts": 0,
+          "passes": 0,
+          "impulse": null,
+          "allImpulse": 0,
+          "lateral": null,
+          "time": null,
+          "rearTravel": null,
+          "frontTravel": null,
+          "side": null
+        }
+      }
+    }
+  }
+}

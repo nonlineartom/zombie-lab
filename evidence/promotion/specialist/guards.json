@@ -1,0 +1,198 @@
+[
+  {
+    "rig": "legless",
+    "reason": "specialists disabled"
+  },
+  {
+    "rig": "legless",
+    "reason": "heading outside sampled range"
+  },
+  {
+    "rig": "legless",
+    "reason": "too slow"
+  },
+  {
+    "rig": "legless",
+    "reason": "too fast"
+  },
+  {
+    "rig": "legless",
+    "reason": "target locked"
+  },
+  {
+    "rig": "legless",
+    "reason": "posture lost"
+  },
+  {
+    "rig": "legless",
+    "reason": "combat locked"
+  },
+  {
+    "rig": "legless",
+    "reason": "airborne"
+  },
+  {
+    "rig": "legless",
+    "reason": "deep floor overlap"
+  },
+  {
+    "rig": "legless",
+    "reason": "incoming occupied"
+  },
+  {
+    "rig": "legless",
+    "reason": "outgoing occupied"
+  },
+  {
+    "rig": "legless",
+    "reason": "positive control and 50 stable live decisions"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "specialists disabled"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "heading outside sampled range"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "too slow"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "too fast"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "target locked"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "posture lost"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "combat locked"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "airborne"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "deep floor overlap"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "incoming occupied"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "outgoing occupied"
+  },
+  {
+    "rig": "one_arm",
+    "reason": "positive control and 50 stable live decisions"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "specialists disabled"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "heading outside sampled range"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "too slow"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "too fast"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "target locked"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "posture lost"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "combat locked"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "airborne"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "deep floor overlap"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "incoming occupied"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "outgoing occupied"
+  },
+  {
+    "rig": "mutant_arm",
+    "reason": "positive control and 50 stable live decisions"
+  },
+  {
+    "rig": "lanky_stalker",
+    "reason": "rejected unstable stride bank"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "specialists disabled"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "heading outside sampled range"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "too slow"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "too fast"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "target locked"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "posture lost"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "combat locked"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "airborne"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "deep floor overlap"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "incoming occupied"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "outgoing occupied"
+  },
+  {
+    "rig": "bloated_giant",
+    "reason": "positive control and 50 stable live decisions"
+  }
+]

@@ -1,0 +1,38 @@
+{
+  "id": "jam",
+  "frames": 86,
+  "start": 3.84,
+  "source": "node&platform&siege&rigs=47&press&brace&senseFeet&strain=fever&seed=4013553",
+  "extra": "",
+  "lens": {
+    "from": [
+      -5.31,
+      6.05,
+      3.75
+    ],
+    "to": [
+      -0.66,
+      5.81,
+      1.68
+    ],
+    "at": [
+      -1.54,
+      0,
+      0.97
+    ],
+    "endAt": [
+      -1.07,
+      0.12,
+      0.76
+    ],
+    "fov": 30,
+    "lag": 0.13,
+    "iris": 3.7,
+    "jitter": 0.34,
+    "sun": [
+      -12,
+      -13,
+      17
+    ]
+  }
+}

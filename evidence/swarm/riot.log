@@ -1,0 +1,27 @@
+start {"seed":840312,"threads":8,"iters":96,"size":24}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":1,"episodes":72,"elapsed":4.838,"entries":5,"top":10.768705699057131,"best":"423","peak":1.5,"links":4.5}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":4,"episodes":264,"elapsed":12.555,"entries":7,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":8,"episodes":520,"elapsed":22.727,"entries":9,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":12,"episodes":776,"elapsed":33.674,"entries":9,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":16,"episodes":1032,"elapsed":42.865,"entries":10,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":20,"episodes":1288,"elapsed":52.016,"entries":11,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":24,"episodes":1544,"elapsed":64.142,"entries":13,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":28,"episodes":1800,"elapsed":73.218,"entries":15,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":32,"episodes":2056,"elapsed":81.708,"entries":15,"top":13.220697028915911,"best":"423","peak":2,"links":4}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":36,"episodes":2312,"elapsed":91.51,"entries":15,"top":13.631478438474835,"best":"423","peak":2,"links":5}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":40,"episodes":2568,"elapsed":100.95100000000001,"entries":15,"top":13.631478438474835,"best":"423","peak":2,"links":5}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":44,"episodes":2824,"elapsed":108.061,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":48,"episodes":3080,"elapsed":116.94500000000001,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":52,"episodes":3336,"elapsed":125.516,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":56,"episodes":3592,"elapsed":133.963,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":60,"episodes":3848,"elapsed":142.661,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":64,"episodes":4104,"elapsed":151.518,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":68,"episodes":4360,"elapsed":161.37,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":72,"episodes":4616,"elapsed":170.376,"entries":16,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":76,"episodes":4872,"elapsed":180.316,"entries":17,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":80,"episodes":5128,"elapsed":190.056,"entries":18,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":84,"episodes":5384,"elapsed":198.821,"entries":19,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":88,"episodes":5640,"elapsed":206.978,"entries":19,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":92,"episodes":5896,"elapsed":216.102,"entries":19,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+archive {"id":"riot","args":{"seed":840312,"threads":8,"iters":96,"size":24},"iter":96,"episodes":6152,"elapsed":225.336,"entries":19,"top":14.138283700517805,"best":"323","peak":2.5,"links":2}
+complete riot 6152

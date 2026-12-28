@@ -1,0 +1,43 @@
+{
+  "node": "v26.0.0",
+  "kit": "wild-lab.tgz",
+  "sha256": "ff70fb423a8ff1125c81ee3f856fe9b6d276d7bcbbd71a8d5235c83650f05b54",
+  "verifiedFiles": 50,
+  "installedPackages": 0,
+  "commands": "reproduce.md#training",
+  "runs": [
+    {
+      "run": "rebound",
+      "args": {
+        "wild": "stampede",
+        "shocks": true,
+        "threads": 3,
+        "iters": 4,
+        "pairs": 4,
+        "seed": 170453
+      },
+      "episodes": 100,
+      "savedNetworks": 1
+    },
+    {
+      "run": "scout",
+      "args": {
+        "seed": 784201,
+        "threads": 3,
+        "iters": 4,
+        "size": 12
+      },
+      "episodes": 166,
+      "savedNetworks": 10
+    }
+  ],
+  "coefficientsPerNetwork": 189,
+  "allFinite": true,
+  "comparisonModels": 14,
+  "comparisonSeeds": [
+    9916171,
+    9926064,
+    9935957
+  ],
+  "comparisonTrials": 42
+}

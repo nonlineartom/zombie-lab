@@ -1,0 +1,40 @@
+{
+  "id": "chase",
+  "frames": 87,
+  "start": 3.13,
+  "source": "node&fight&defend&attention&variety&footing&student&seed=972",
+  "extra": "",
+  "lens": {
+    "target": "p",
+    "from": [
+      3.27,
+      -0.48,
+      0.86
+    ],
+    "to": [
+      2.98,
+      0.81,
+      1.55
+    ],
+    "at": [
+      -0.38,
+      0.012,
+      1.06
+    ],
+    "endAt": [
+      -0.61,
+      -0.13,
+      0.89
+    ],
+    "lag": 0.066,
+    "fov": 39,
+    "jitter": 0.73,
+    "iris": 3.5,
+    "ev": 1.08,
+    "sun": [
+      -15,
+      6,
+      16
+    ]
+  }
+}

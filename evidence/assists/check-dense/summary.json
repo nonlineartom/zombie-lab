@@ -1,0 +1,58 @@
+[
+  {
+    "key": "-",
+    "n": 72,
+    "lifts": 0,
+    "viable": 0,
+    "hold": 0,
+    "hits": 0,
+    "credit": 0,
+    "best": 0,
+    "longest": 0,
+    "near": 20,
+    "quality": 0.0405068,
+    "aggregate": 0.0019879,
+    "pressure": 0.0164541,
+    "maxProgress": 0.0045901,
+    "standing": 0.8007993,
+    "energy": 5.9162493,
+    "peak": 33.0530465,
+    "bearing": 0,
+    "lifted": 0,
+    "gap": 0.9271013,
+    "height": 2.4006858
+  },
+  {
+    "key": "pressure1/center",
+    "n": 72,
+    "lifts": 3,
+    "viable": 0,
+    "hold": 1,
+    "hits": 0,
+    "credit": 0,
+    "best": 0.1568617,
+    "longest": 0.2,
+    "near": 2.3379587,
+    "quality": 0.0975234,
+    "aggregate": 0.0173712,
+    "pressure": 0.0648951,
+    "maxProgress": 0.0469636,
+    "standing": 0.7983229,
+    "energy": 6.3273078,
+    "peak": 32.9448935,
+    "bearing": 0.0075,
+    "lifted": 0.0048944,
+    "gap": 0.9695128,
+    "height": 2.3884531,
+    "sign": {
+      "pos": 3,
+      "neg": 0,
+      "p": 0.25
+    },
+    "held": {
+      "pos": 1,
+      "neg": 0,
+      "p": 1
+    }
+  }
+]

@@ -1,0 +1,13 @@
+1 outclose no defense 4 transfers 48 damage [
+  [ 753, 'hand', 6.13, 10 ],
+  [ 753, 'mouth', 6.48, 14 ],
+  [ 753, 'hand', 6.94, 8 ]
+]
+1 outclose parry 4 transfers 41 damage [
+  [ 753, 'hand', 6.13, 10 ],
+  [ 753, 'parry', 6.14, 0 ],
+  [ 753, 'mouth', 6.505, 15 ]
+]
+1 outclose shove 4 transfers 26 damage [ [ 753, 'hand', 6.13, 10 ], [ 753, 'shove', 6.14, 0 ] ]
+17 forward no defense 2 transfers 51 damage [ [ 431, 'hand', 24.58, 10 ], [ 431, 'grip', 24.66, 0 ] ]
+17 none no defense 0 transfers 12 damage []

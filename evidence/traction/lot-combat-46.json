@@ -1,0 +1,119 @@
+{
+  "crowd": 1000,
+  "physical": 11,
+  "seed": 46,
+  "seconds": 24,
+  "view": "forward",
+  "delay": 2,
+  "batch": 3,
+  "events": [],
+  "position": {
+    "x": -0.9060665725262382,
+    "y": -6.787298796858673,
+    "vx": 0.3679616959633139,
+    "vy": 0.2018240553377878
+  },
+  "contacts": 1,
+  "combat": {
+    "defense": "",
+    "afterSwap": true,
+    "hits": [
+      {
+        "kind": "hand",
+        "i": 5,
+        "t": 3.3199999999999514,
+        "x": -0.5157993183853294,
+        "y": -0.9170568498690952,
+        "z": 1.0503430161074432,
+        "damage": 7,
+        "id": 5
+      }
+    ],
+    "stats": {
+      "hp": 93,
+      "damage": 7,
+      "hands": 1,
+      "mouths": 0,
+      "latches": 0,
+      "grips": 0,
+      "parries": 0,
+      "shoves": 0,
+      "guard": 0,
+      "push": 0,
+      "ready": 0,
+      "event": {
+        "kind": "hand",
+        "i": 5,
+        "t": 3.3199999999999514,
+        "x": -0.5157993183853294,
+        "y": -0.9170568498690952,
+        "z": 1.0503430161074432,
+        "damage": 7
+      },
+      "press": null,
+      "target": -1,
+      "pad": null
+    },
+    "totals": {
+      "damage": 7,
+      "hands": 1,
+      "mouths": 0,
+      "latches": 0,
+      "parries": 0,
+      "shoves": 0,
+      "held": 0.015,
+      "maxHold": 0.01499999999999968,
+      "gripPull": 0.25421469317389644,
+      "handContacts": 1,
+      "mouthContacts": 0,
+      "maxForce": 27.58006357354252,
+      "hitImpulse": 0.6463805528153194
+    }
+  },
+  "within6m": 10.305,
+  "nearest": 1.8779859986935052,
+  "warnings": 0,
+  "steps": 720,
+  "transferBytes": 16564,
+  "scratch": {
+    "arena": 4194304,
+    "peak": 178384,
+    "model": 617027,
+    "data": 490959,
+    "warnings": 0
+  },
+  "per20ms": {
+    "horde": {
+      "mean": 2.331061888695658,
+      "p95": 3.1046660000001793,
+      "max": 3.9026250000000573
+    },
+    "flowAndHandoffs": {
+      "mean": 0.535289273913043,
+      "p95": 1.304290999999921,
+      "max": 3.113499999999931
+    },
+    "packBoth": {
+      "mean": 0.02595595391304009,
+      "p95": 0.050915999999915584,
+      "max": 0.12341599999990649
+    },
+    "copyDisplay": {
+      "mean": 0.011017807826093481,
+      "p95": 0.021666000000095664,
+      "max": 0.09845799999993687
+    },
+    "swapFrames": null
+  },
+  "initMs": 36.70579200000003,
+  "elapsed": 3648.267292,
+  "student": {
+    "active": 1,
+    "mask": 1,
+    "eligible": 6,
+    "decisions": 13200,
+    "compact": 3312,
+    "switches": 37,
+    "failed": false
+  }
+}

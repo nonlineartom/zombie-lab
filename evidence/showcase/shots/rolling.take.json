@@ -1,0 +1,38 @@
+{
+  "id": "rolling",
+  "frames": 78,
+  "start": 15.84,
+  "source": "crowd=6000&seed=81&near=23&fight&defend&attention&footing&travel&specialists&swarm&waves&strain=stampede&view=track",
+  "extra": "",
+  "lens": {
+    "from": [
+      -8.43,
+      -1.6,
+      4.61
+    ],
+    "to": [
+      -1.71,
+      2.54,
+      2.04
+    ],
+    "at": [
+      -4,
+      -19,
+      1.32
+    ],
+    "endAt": [
+      -5,
+      -13,
+      1.39
+    ],
+    "fov": 23.5,
+    "lag": 0.12,
+    "iris": 3.9,
+    "haze": 0.94,
+    "sun": [
+      -8,
+      -15,
+      17
+    ]
+  }
+}

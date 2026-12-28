@@ -1,0 +1,133 @@
+
+> zombie-lab-web@0.1.0 test
+> tsc --noEmit && node tests/parity_v2.mjs && node tests/feel.mjs && node tests/eyes.mjs && node tests/skin.mjs && node tests/characters.mjs && node tests/page.mjs && node tests/sound.mjs && node tests/autopilot.mjs
+
+ok   dev_one_arm on one_arm (obs v2, 108 inputs, filter 0.4)
+     one tick:  obs 0.0e+0  action 3.6e-7  motor targets 0.0e+0  state after 20 ms 3.5e-8 (tick 68)
+     free run:  300 ticks, first player contact tick 68; first divergence {"qpos":{"tick":144,"time_s":2.88,"error":0.000126,"element":13},"obs":{"tick":146,"time_s":2.92,"error":0.00112,"element":"linvel[1]"},"action":{"tick":165,"time_s":3.3,"error":0.00102,"element":21}}
+                state error after 0.5 / 1 / 2 / 4 s and at the end: 1.7e-7  1.2e-7  3.9e-6  3.1e-2  5.0e-2
+ok   combo_e_132M on mannequin (obs v1, 103 inputs, filter 0)
+     one tick:  obs 0.0e+0  action 9.5e-7  motor targets 0.0e+0  state after 20 ms 2.7e-8 (tick 72)
+     free run:  300 ticks, first player contact tick 71; first divergence {"qpos":{"tick":151,"time_s":3.02,"error":0.00012,"element":14},"obs":{"tick":154,"time_s":3.08,"error":0.00277,"element":"touch[2]"},"action":{"tick":154,"time_s":3.08,"error":0.00105,"element":2}}
+                state error after 0.5 / 1 / 2 / 4 s and at the end: 2.2e-7  2.4e-7  1.7e-6  1.7e-1  7.3e-1
+ok   wild_legless on legless (obs v1, 61 inputs, filter 0)
+     one tick:  obs 0.0e+0  action 1.9e-6  motor targets 0.0e+0  state after 20 ms 9.7e-8 (tick 82)
+     free run:  300 ticks, first player contact tick 73; first divergence {"qpos":{"tick":91,"time_s":1.82,"error":0.000142,"element":14},"obs":{"tick":96,"time_s":1.92,"error":0.0025,"element":"touch[2]"},"action":{"tick":96,"time_s":1.92,"error":0.00213,"element":2}}
+                state error after 0.5 / 1 / 2 / 4 s and at the end: 3.4e-7  9.4e-7  6.8e-4  1.2e+0  7.5e-1
+all 3 cases agree (native MuJoCo 4.2.0)
+ok   office_worker, walk-in: still until contact, then at most 1.5 degrees and 1.0 cm, under 0.3 degrees again 0.23 s after first contact (impulse 197 N s)
+ok   office_worker: at rest the floor carries 100.0% of its weight (l_foot, r_foot, l_hand, r_hand, trunk), sliding power 0.00 W
+ok   office_worker, run-in: still until contact, then at most 3.2 degrees and 2.3 cm, under 0.3 degrees again 0.41 s after first contact (impulse 4769 N s)
+ok   office_worker: at rest the floor carries 100.0% of its weight (l_foot, r_foot, l_hand, r_hand, trunk), sliding power 0.00 W
+ok   bloated_giant, run-in: still until contact, then at most 3.9 degrees and 2.8 cm, under 0.3 degrees again 0.43 s after first contact (impulse 353 N s)
+ok   bloated_giant: at rest the floor carries 100.0% of its weight (l_foot, r_foot, trunk), sliding power 0.06 W
+ok   legless, run-in: still until contact, then at most 2.2 degrees and 1.5 cm, under 0.3 degrees again 0.29 s after first contact (impulse 226 N s)
+ok   legless: at rest the floor carries 100.0% of its weight (trunk), sliding power 0.00 W
+ok   switched off: no movement at all
+ok   head upright                  eye off the player   0.0 deg, turned   2 deg in its socket
+ok   head rolled 45                eye off the player   0.0 deg, turned   2 deg in its socket
+ok   head chin down 30             eye off the player   0.0 deg, turned  29 deg in its socket
+ok   head chin down 25, rolled 40  eye off the player   0.0 deg, turned  24 deg in its socket
+ok   head turned 35                eye off the player   0.0 deg, turned  37 deg in its socket
+ok   head head back 30             eye off the player   0.0 deg, turned  33 deg in its socket
+ok   head turned 90                eye off the player  50.2 deg, turned  42 deg in its socket (out of reach: should hold at the edge)
+ok   head chin down 70             eye off the player  40.6 deg, turned  31 deg in its socket (out of reach: should hold at the edge)
+ok   head wobbling at 2 Hz: eyes never more than 0.0 deg off the player
+ok   bloated_giant  skull within 1.8 cm and 3.6 degrees of the physics head, size within 0.4%; 2 hands within 0.3 cm of their capsules
+ok   builder        skull within 1.9 cm and 3.6 degrees of the physics head, size within 0.3%; 2 hands within 0.4 cm of their capsules
+ok   farmer         skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.2%; 2 hands within 0.2 cm of their capsules
+ok   hoodie_premium skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.2 cm of their capsules
+ok   hoodie_teen    skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.1%; 2 hands within 0.2 cm of their capsules
+ok   lanky_stalker  skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.0 cm of their capsules
+ok   legless        skull within 1.4 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.6 cm of their capsules; stump 3.4 cm into the floor with the hips 38 degrees down
+ok   mutant_arm     skull within 1.1 cm and 3.6 degrees of the physics head, size within 2.2%; 2 hands within 1.2 cm of their capsules
+ok   nurse          skull within 1.5 cm and 3.6 degrees of the physics head, size within 0.1%; 2 hands within 0.0 cm of their capsules
+ok   office_worker  skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.2 cm of their capsules
+ok   one_arm        skull within 1.5 cm and 3.6 degrees of the physics head, size within 0.0%; 1 hands within 0.2 cm of their capsules
+ok   a character for each of the 11 bodies
+ok   one-line notes and ten sensible values each 
+ok   no two alike: the closest pair, office_worker and nurse, still differs in 4 of 10 values by more than 15%
+ok   bloated_giant_preview: 1 zombies start as themselves, inside the trained ranges
+ok   earlier_set: 6 zombies start as themselves, inside the trained ranges (held back: hoodie_teen lean 0.46 -> 0.45)
+ok   family_preview: 6 zombies start as themselves, inside the trained ranges (held back: hoodie_teen lean 0.46 -> 0.45)
+ok   hands_first: 6 zombies start as themselves, inside the trained ranges (held back: hoodie_teen lean 0.46 -> 0.45)
+ok   lanky_stalker_preview: 1 zombies start as themselves, inside the trained ranges
+ok   legless_preview: 1 zombies start as themselves, inside the trained ranges
+ok   mutant_arm_preview: 1 zombies start as themselves, inside the trained ranges
+ok   one_arm_preview: 1 zombies start as themselves, inside the trained ranges
+ok   the default controller drives the zombies it knows
+ok   a finished controller goes before a newer preview
+ok   the most trained of the old ones, and none for a stranger
+ok   the list: Office worker, Nurse, One-armed man, Some new one, Mannequin (first test body)
+ok   remarks in brackets are read from the label
+ok   every body has a controller to load
+ok   and a name without underscores
+ok   a second to look, then what to do
+ok   when it holds the player
+ok   a hit is left to be seen, then the advice
+ok   down: step back; then watch
+ok   lying against the player: he is in its way
+ok   once more
+ok   after the second knock-down: what else there is, then silence
+ok   later only when the player pins it
+ok   the builder: its weight, and to try again
+ok   nothing for someone who has been here
+ok   the body's own name finds its voice: bloated_giant 43 Hz, builder 64 Hz, farmer 108 Hz, hoodie_premium 104 Hz, hoodie_teen 136 Hz, lanky_stalker 148 Hz, legless 122 Hz, mutant_arm 78 Hz, nurse 172 Hz, office_worker 92 Hz, one_arm 118 Hz
+ok   no two of them share a pitch
+ok   the heaviest, bloated_giant, is the lowest
+ok   a body nobody cast gets one by size and name: 115 Hz, another 108 Hz, at 400 kg 52 Hz
+ok   office_worker: 47 footfalls, every one a foot taking load within the last 60 ms
+ok   office_worker: they are not all alike: strength 0.06 to 0.69
+ok   office_worker: run into (heard as a hit), down at 4.4 s
+ok   office_worker: the body lands part by part: head 0.61, trunk 0.20, head 0.16, trunk 0.26, r_leg 0.18, trunk 0.18
+ok   office_worker: the skull comes down 1 times and is heard each time, never off the floor (3 knocks)
+ok   office_worker: getting up is harder than walking, effort 0.58 against 0.34
+ok   office_worker: and it can be heard: oof 3.2, groan 5.1, heave 6.9, strain 7.9, growl 9.2, heave 10.1, hum 13.7, rattle 22.4
+ok   office_worker: never the same voice twice running
+ok   office_worker: 0.010 ms a frame on average, 0.08 ms at the 99th percentile (graph not included)
+ok   nurse: 62 footfalls, every one a foot taking load within the last 60 ms
+ok   nurse: they are not all alike: strength 0.12 to 1.00
+ok   nurse: run into (heard as a hit), down at 4.1 s
+ok   nurse: the body lands part by part: l_leg 0.60, l_arm 0.45, trunk 0.41, r_arm 0.42, head 0.82, trunk 0.22
+ok   nurse: the skull comes down 1 times and is heard each time, never off the floor (1 knocks)
+ok   nurse: getting up is harder than walking, effort 0.61 against 0.40
+ok   nurse: and it can be heard: oof 3.2, groan 4.6, heave 6.5, oof 6.9, strain 8.0, rattle 12.1, moan 14.2, hum 23.9
+ok   nurse: never the same voice twice running
+ok   nurse: 0.004 ms a frame on average, 0.03 ms at the 99th percentile (graph not included)
+ok   farmer: 59 footfalls, every one a foot taking load within the last 60 ms
+ok   farmer: they are not all alike: strength 0.07 to 1.00
+ok   farmer: run into (heard as a hit), down at 4.3 s
+ok   farmer: the body lands part by part: r_arm 0.59, l_arm 0.45, l_arm 0.24, trunk 0.31, head 0.39
+ok   farmer: the skull comes down 1 times and is heard each time, never off the floor (1 knocks)
+ok   farmer: getting up is harder than walking, effort 0.54 against 0.35
+ok   farmer: and it can be heard: oof 3.4, heave 4.2, oof 4.7, strain 6.4, heave 8.1, growl 9.3, sigh 18.1, hiss 20.8, rattle 23.8
+ok   farmer: never the same voice twice running
+ok   farmer: 0.004 ms a frame on average, 0.03 ms at the 99th percentile (graph not included)
+ok   a skull did come down in these falls (3 times), so the knock was tested
+ok   legless: the wet drag follows the sliding of its belly, r = 0.80, and dies between pulls (0.000 against 0.413)
+ok   legless: 76 hands on the floor and no footstep
+ok   two blows 0.3 s apart are two sounds (0.45, 0.45)
+ok   a blow while it leans on the player already is heard (0.11, 0.44)
+ok   one that builds up over 30 ms is heard, once (1)
+ok   leaning on is not a row of blows (1)
+ok   eight blows in twelve seconds knock the wind out of it 2 times, not eight
+ok   no such thing: the game goes on in silence 
+ok   no device: the game goes on in silence 
+ok   breaks half way: the game goes on in silence 
+ok   never allowed: the game goes on in silence 
+ok   no controller, no effort, no breath: a dead body lies silent (voices 0, throat 0.0000, drag 0.000)
+ok   another zombie takes over: new vocal folds in 5 ms
+ok   nothing out of range reached the audio graph (2300 sources started)
+This checks causes and numbers. Whether it sounds right takes a person with ears.
+ok   Office worker                74 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Man in a hoodie              82 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Nurse                        60 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Farmer                       75 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Legless crawler              27 kg  reached and shoved 4 of 4 times (on its belly: nothing to knock over); shortest run-up 3.6 m
+ok   Teenager in a hoodie         77 kg  charges needed: 2, 1, 2, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   One-armed man                78 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Mutant                       76 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Stalker                      31 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m
+ok   Builder                     146 kg  charges needed: 1, 1, 2, 1 (at most 10 wanted); shortest run-up 3.2 m
+ok   Giant                       476 kg  charges needed: not in 10, not in 10, not in 10, not in 10 (too heavy: no blame); shortest run-up 3.2 m
+ok   Mannequin (first test body)  71 kg  charges needed: 1, 1, 1, 1 (at most 2 wanted); shortest run-up 3.2 m

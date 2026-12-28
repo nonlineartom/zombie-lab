@@ -1,0 +1,656 @@
+{
+  "walk": {
+    "total": {
+      "fixed": {
+        "n": 440,
+        "up": 0.98675,
+        "power": 3.28093,
+        "peakMedian": 8.40697,
+        "peakMax": 19.30715,
+        "completed": 427,
+        "duration": 5,
+        "speed": 0.6087,
+        "speedSD": 0.21105,
+        "minSpeed": 0.17512,
+        "maxSpeed": 1.13176,
+        "withinBodySD": 0.01692
+      },
+      "varied": {
+        "n": 440,
+        "up": 0.98736,
+        "power": 3.24658,
+        "peakMedian": 7.78785,
+        "peakMax": 17.3327,
+        "completed": 426,
+        "duration": 5,
+        "speed": 0.6004,
+        "speedSD": 0.21983,
+        "minSpeed": 0.1221,
+        "maxSpeed": 1.11538,
+        "withinBodySD": 0.07565
+      }
+    },
+    "each": {
+      "office_worker": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 2.77646,
+          "peakMedian": 7.06982,
+          "peakMax": 7.46131,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.55137,
+          "speedSD": 0.00906,
+          "minSpeed": 0.53343,
+          "maxSpeed": 0.5664
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 2.79905,
+          "peakMedian": 7.16953,
+          "peakMax": 7.57602,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.53846,
+          "speedSD": 0.05763,
+          "minSpeed": 0.42519,
+          "maxSpeed": 0.63776
+        }
+      },
+      "hoodie_premium": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 3.29585,
+          "peakMedian": 7.67475,
+          "peakMax": 8.42166,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.8284,
+          "speedSD": 0.00781,
+          "minSpeed": 0.81014,
+          "maxSpeed": 0.84575
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.17666,
+          "peakMedian": 7.49433,
+          "peakMax": 8.42131,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.79382,
+          "speedSD": 0.06752,
+          "minSpeed": 0.67141,
+          "maxSpeed": 0.92922
+        }
+      },
+      "nurse": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 2.99149,
+          "peakMedian": 8.44386,
+          "peakMax": 9.31203,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.61943,
+          "speedSD": 0.00304,
+          "minSpeed": 0.61308,
+          "maxSpeed": 0.62586
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.00017,
+          "peakMedian": 7.73125,
+          "peakMax": 8.80562,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.63131,
+          "speedSD": 0.06777,
+          "minSpeed": 0.46668,
+          "maxSpeed": 0.73359
+        }
+      },
+      "farmer": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 2.72243,
+          "peakMedian": 6.89925,
+          "peakMax": 7.29503,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.49517,
+          "speedSD": 0.01271,
+          "minSpeed": 0.47446,
+          "maxSpeed": 0.51731
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 2.748,
+          "peakMedian": 6.74804,
+          "peakMax": 7.41281,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.48393,
+          "speedSD": 0.04595,
+          "minSpeed": 0.41431,
+          "maxSpeed": 0.57024
+        }
+      },
+      "legless": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 3.15871,
+          "peakMedian": 10.853,
+          "peakMax": 10.95661,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.18263,
+          "speedSD": 0.00349,
+          "minSpeed": 0.17512,
+          "maxSpeed": 0.18954
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.06445,
+          "peakMedian": 10.3362,
+          "peakMax": 11.10844,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.17395,
+          "speedSD": 0.02291,
+          "minSpeed": 0.1221,
+          "maxSpeed": 0.21559
+        }
+      },
+      "hoodie_teen": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 4.26922,
+          "peakMedian": 10.77356,
+          "peakMax": 11.40393,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.97769,
+          "speedSD": 0.00533,
+          "minSpeed": 0.96621,
+          "maxSpeed": 0.99012
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 4.16794,
+          "peakMedian": 10.45552,
+          "peakMax": 11.69016,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.94408,
+          "speedSD": 0.07428,
+          "minSpeed": 0.80031,
+          "maxSpeed": 1.02145
+        }
+      },
+      "one_arm": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 3.54708,
+          "peakMedian": 8.89805,
+          "peakMax": 9.6092,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.80188,
+          "speedSD": 0.00267,
+          "minSpeed": 0.7942,
+          "maxSpeed": 0.8067
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.63676,
+          "peakMedian": 9.18979,
+          "peakMax": 10.7614,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.83281,
+          "speedSD": 0.12526,
+          "minSpeed": 0.53507,
+          "maxSpeed": 1.04191
+        }
+      },
+      "mutant_arm": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 3.07914,
+          "peakMedian": 7.42017,
+          "peakMax": 7.57065,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.58813,
+          "speedSD": 0.00571,
+          "minSpeed": 0.57722,
+          "maxSpeed": 0.59968
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.29156,
+          "peakMedian": 7.21975,
+          "peakMax": 7.73411,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.59781,
+          "speedSD": 0.08474,
+          "minSpeed": 0.42069,
+          "maxSpeed": 0.72586
+        }
+      },
+      "lanky_stalker": {
+        "fixed": {
+          "n": 40,
+          "up": 0.8542,
+          "power": 4.35913,
+          "peakMedian": 12.65874,
+          "peakMax": 19.30715,
+          "completed": 27,
+          "duration": 5,
+          "speed": 0.6878,
+          "speedSD": 0.12409,
+          "minSpeed": 0.47878,
+          "maxSpeed": 1.13176
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.861,
+          "power": 3.95166,
+          "peakMedian": 12.18879,
+          "peakMax": 17.3327,
+          "completed": 26,
+          "duration": 5,
+          "speed": 0.66349,
+          "speedSD": 0.15487,
+          "minSpeed": 0.434,
+          "maxSpeed": 1.11538
+        }
+      },
+      "builder": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 2.8391,
+          "peakMedian": 6.09131,
+          "peakMax": 6.34483,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.56963,
+          "speedSD": 0.00927,
+          "minSpeed": 0.54437,
+          "maxSpeed": 0.58412
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 2.73276,
+          "peakMedian": 5.56627,
+          "peakMax": 6.67769,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.53791,
+          "speedSD": 0.07912,
+          "minSpeed": 0.39424,
+          "maxSpeed": 0.65073
+        }
+      },
+      "bloated_giant": {
+        "fixed": {
+          "n": 40,
+          "up": 1,
+          "power": 3.05159,
+          "peakMedian": 11.65446,
+          "peakMax": 12.97197,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.39355,
+          "speedSD": 0.00293,
+          "minSpeed": 0.38751,
+          "maxSpeed": 0.39678
+        },
+        "varied": {
+          "n": 40,
+          "up": 1,
+          "power": 3.14334,
+          "peakMedian": 11.49962,
+          "peakMax": 12.70307,
+          "completed": 40,
+          "duration": 5,
+          "speed": 0.40686,
+          "speedSD": 0.05214,
+          "minSpeed": 0.33084,
+          "maxSpeed": 0.5034
+        }
+      }
+    }
+  },
+  "rise": {
+    "total": {
+      "fixed": {
+        "n": 400,
+        "up": 0.09472,
+        "power": 6.88542,
+        "peakMedian": 16.58282,
+        "peakMax": 28.5768,
+        "completed": 392,
+        "duration": 5.76825,
+        "speed": 0.02994,
+        "speedSD": 0.12774,
+        "minSpeed": -0.26006,
+        "maxSpeed": 0.38771
+      },
+      "varied": {
+        "n": 400,
+        "up": 0.09217,
+        "power": 6.71733,
+        "peakMedian": 15.95821,
+        "peakMax": 28.04141,
+        "completed": 390,
+        "duration": 6.0414,
+        "speed": 0.02477,
+        "speedSD": 0.11822,
+        "minSpeed": -0.25249,
+        "maxSpeed": 0.37189
+      }
+    },
+    "each": {
+      "office_worker": {
+        "fixed": {
+          "n": 40,
+          "up": 0.08764,
+          "power": 6.7422,
+          "peakMedian": 16.83583,
+          "peakMax": 18.99931,
+          "completed": 40,
+          "duration": 5.907,
+          "speed": 0.00956,
+          "speedSD": 0.08754,
+          "minSpeed": -0.12748,
+          "maxSpeed": 0.22504
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.08172,
+          "power": 6.54925,
+          "peakMedian": 16.3127,
+          "peakMax": 18.81768,
+          "completed": 40,
+          "duration": 6.577,
+          "speed": 0.01085,
+          "speedSD": 0.08477,
+          "minSpeed": -0.13172,
+          "maxSpeed": 0.22106
+        }
+      },
+      "hoodie_premium": {
+        "fixed": {
+          "n": 40,
+          "up": 0.08355,
+          "power": 7.07051,
+          "peakMedian": 17.31697,
+          "peakMax": 20.61556,
+          "completed": 40,
+          "duration": 6.2995,
+          "speed": 0.04048,
+          "speedSD": 0.10447,
+          "minSpeed": -0.16815,
+          "maxSpeed": 0.22581
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.08059,
+          "power": 6.8499,
+          "peakMedian": 16.87144,
+          "peakMax": 20.7956,
+          "completed": 40,
+          "duration": 6.6295,
+          "speed": 0.01732,
+          "speedSD": 0.10243,
+          "minSpeed": -0.18444,
+          "maxSpeed": 0.21861
+        }
+      },
+      "nurse": {
+        "fixed": {
+          "n": 40,
+          "up": 0.09636,
+          "power": 6.76879,
+          "peakMedian": 16.73436,
+          "peakMax": 19.2976,
+          "completed": 40,
+          "duration": 5.338,
+          "speed": 0.04078,
+          "speedSD": 0.1072,
+          "minSpeed": -0.17301,
+          "maxSpeed": 0.25891
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.09596,
+          "power": 6.67303,
+          "peakMedian": 15.93027,
+          "peakMax": 18.22179,
+          "completed": 40,
+          "duration": 5.4155,
+          "speed": 0.03884,
+          "speedSD": 0.09702,
+          "minSpeed": -0.11527,
+          "maxSpeed": 0.24187
+        }
+      },
+      "farmer": {
+        "fixed": {
+          "n": 40,
+          "up": 0.07059,
+          "power": 6.29417,
+          "peakMedian": 15.17896,
+          "peakMax": 17.29964,
+          "completed": 38,
+          "duration": 7.6735,
+          "speed": 0.0348,
+          "speedSD": 0.08524,
+          "minSpeed": -0.09887,
+          "maxSpeed": 0.25548
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.06859,
+          "power": 6.34773,
+          "peakMedian": 14.87551,
+          "peakMax": 18.17315,
+          "completed": 37,
+          "duration": 8.103,
+          "speed": 0.02842,
+          "speedSD": 0.08508,
+          "minSpeed": -0.10655,
+          "maxSpeed": 0.2024
+        }
+      },
+      "hoodie_teen": {
+        "fixed": {
+          "n": 40,
+          "up": 0.09761,
+          "power": 7.8028,
+          "peakMedian": 21.4693,
+          "peakMax": 24.16276,
+          "completed": 40,
+          "duration": 5.54,
+          "speed": 0.02485,
+          "speedSD": 0.11578,
+          "minSpeed": -0.2074,
+          "maxSpeed": 0.19365
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.09148,
+          "power": 7.74469,
+          "peakMedian": 21.10805,
+          "peakMax": 23.97401,
+          "completed": 39,
+          "duration": 6.02,
+          "speed": 0.01279,
+          "speedSD": 0.10595,
+          "minSpeed": -0.2083,
+          "maxSpeed": 0.21557
+        }
+      },
+      "one_arm": {
+        "fixed": {
+          "n": 40,
+          "up": 0.12379,
+          "power": 5.65288,
+          "peakMedian": 13.74382,
+          "peakMax": 15.60488,
+          "completed": 40,
+          "duration": 4.107,
+          "speed": 0.04186,
+          "speedSD": 0.13238,
+          "minSpeed": -0.20535,
+          "maxSpeed": 0.29721
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.11971,
+          "power": 5.49609,
+          "peakMedian": 13.4356,
+          "peakMax": 15.27152,
+          "completed": 40,
+          "duration": 4.258,
+          "speed": 0.04595,
+          "speedSD": 0.1266,
+          "minSpeed": -0.21608,
+          "maxSpeed": 0.28921
+        }
+      },
+      "mutant_arm": {
+        "fixed": {
+          "n": 40,
+          "up": 0.12926,
+          "power": 5.49047,
+          "peakMedian": 15.18701,
+          "peakMax": 17.67386,
+          "completed": 40,
+          "duration": 3.9165,
+          "speed": 0.00845,
+          "speedSD": 0.1037,
+          "minSpeed": -0.17813,
+          "maxSpeed": 0.20816
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.12559,
+          "power": 5.32307,
+          "peakMedian": 14.68898,
+          "peakMax": 16.81602,
+          "completed": 40,
+          "duration": 4.1985,
+          "speed": 0.00697,
+          "speedSD": 0.0947,
+          "minSpeed": -0.17437,
+          "maxSpeed": 0.18718
+        }
+      },
+      "lanky_stalker": {
+        "fixed": {
+          "n": 40,
+          "up": 0.11391,
+          "power": 6.91653,
+          "peakMedian": 17.59534,
+          "peakMax": 20.65643,
+          "completed": 40,
+          "duration": 4.4525,
+          "speed": 0.00146,
+          "speedSD": 0.18939,
+          "minSpeed": -0.26006,
+          "maxSpeed": 0.38771
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.11127,
+          "power": 6.64127,
+          "peakMedian": 17.08321,
+          "peakMax": 20.09853,
+          "completed": 40,
+          "duration": 4.531,
+          "speed": 0.00345,
+          "speedSD": 0.16889,
+          "minSpeed": -0.24899,
+          "maxSpeed": 0.36557
+        }
+      },
+      "builder": {
+        "fixed": {
+          "n": 40,
+          "up": 0.07138,
+          "power": 5.53429,
+          "peakMedian": 14.29836,
+          "peakMax": 16.5945,
+          "completed": 36,
+          "duration": 7.3225,
+          "speed": 0.01964,
+          "speedSD": 0.09968,
+          "minSpeed": -0.15042,
+          "maxSpeed": 0.30373
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.06845,
+          "power": 5.37264,
+          "peakMedian": 13.50742,
+          "peakMax": 16.30801,
+          "completed": 35,
+          "duration": 8.0145,
+          "speed": 0.01963,
+          "speedSD": 0.09433,
+          "minSpeed": -0.25249,
+          "maxSpeed": 0.19094
+        }
+      },
+      "bloated_giant": {
+        "fixed": {
+          "n": 40,
+          "up": 0.0731,
+          "power": 10.58156,
+          "peakMedian": 24.37344,
+          "peakMax": 28.5768,
+          "completed": 38,
+          "duration": 7.126,
+          "speed": 0.07754,
+          "speedSD": 0.18405,
+          "minSpeed": -0.25876,
+          "maxSpeed": 0.36275
+        },
+        "varied": {
+          "n": 40,
+          "up": 0.07835,
+          "power": 10.17565,
+          "peakMedian": 24.57701,
+          "peakMax": 28.04141,
+          "completed": 39,
+          "duration": 6.667,
+          "speed": 0.06348,
+          "speedSD": 0.16864,
+          "minSpeed": -0.23433,
+          "maxSpeed": 0.37189
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"count":1000,"ticks":900,"ms50":0.474,"ms95":0.847,"ms99":1.129,"peakStepMm":110,"fast":5,"contacts":0,"pairMm":247.191,"wallMm":0.001,"playerMm":0,"ownerMm":0,"hits":183450,"hard":51573,"detail":[899,888,650,-0.19,-1.59,-1,-1],"down":0}
+{"count":6000,"ticks":900,"ms50":3.109,"ms95":3.96,"ms99":4.218,"peakStepMm":127.806,"fast":6,"contacts":0,"pairMm":242.989,"wallMm":0.001,"playerMm":0,"ownerMm":245.294,"hits":787237,"hard":276611,"detail":[889,4412,4043,1.34,-0.97,-1,-1],"down":0}

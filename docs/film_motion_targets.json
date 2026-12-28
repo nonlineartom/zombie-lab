@@ -1,0 +1,1619 @@
+{
+ "version": 2,
+ "date": "2026-12-27",
+ "purpose": "Comparison targets for a simulated zombie. Not motion to copy, and not a source of poses.",
+ "study": "docs/FILM_ZOMBIE_MOTION_STUDY.md",
+ "basis_codes": {
+  "M": "measured or read by eye from film frames in the browser",
+  "R": "reported in a cited source",
+  "J": "judgement",
+  "calc": "arithmetic from cited values",
+  "MP": "measured from video with SAM 3D Body (tools/pose3d); accuracy in tools/pose3d/README.md"
+ },
+ "reference_body": {
+  "leg_length_m": 0.92,
+  "scaling": "speed x sqrt(L/0.92), cadence / sqrt(L/0.92), lengths x L/0.92; ratios and angles unchanged"
+ },
+ "styles": {
+  "classic_heavy_shambler": "slow, heavy, both legs impaired",
+  "one_sided_limper": "one dead or weak side",
+  "fast_aggressor_now": "brisk pursuer inside the present 1.2 m/s limit, with the step rate of the 1968 cemetery zombie (its speed could not be measured)",
+  "fast_aggressor_film": "the running infected of 2002-2016; not reachable with present settings"
+ },
+ "scoring": {
+  "rule": "score 1 inside [lo, hi]; outside, exp(-(d / tol)^2) with d the distance to the nearer edge and tol = max(half the range width, 10% of the larger edge); weighted mean by weight; skip metrics that are null or not computed. A {weak, strong} target compares the weaker limb with 'weak' and the stronger with 'strong'; a plain range applies to both sides and the worse side counts. Compare side_lean by size. Where a metric has an 'or' range for the style, the better of the two counts. For a zombie with a loose neck, 'targets_loose_neck' replaces 'targets'.",
+  "warning": "Use it to compare controllers and pick reward settings. The ranges for weight 1 rows and all J rows are soft."
+ },
+ "suggested_settings": {
+  "status": "starting points by judgement, untested",
+  "presets": {
+   "classic_heavy_shambler": {
+    "speed_mps": 0.6,
+    "lean_rad": 0.22,
+    "reach": 0.85,
+    "strength": {
+     "l_arm": 0.8,
+     "r_arm": 0.65,
+     "l_leg": 0.8,
+     "r_leg": 0.65
+    },
+    "speed_pattern": "1.5-4 s at 0.5-0.8 m/s, then 0.4-1.2 s near zero; up to 0.9 inside 2 m"
+   },
+   "one_sided_limper": {
+    "speed_mps": 0.5,
+    "lean_rad": 0.28,
+    "reach": 0.85,
+    "strength": {
+     "l_arm": 0.15,
+     "r_arm": 1.0,
+     "l_leg": 0.45,
+     "r_leg": 1.0
+    },
+    "speed_pattern": "as the shambler; keep the same side weak for the whole life of the zombie"
+   },
+   "fast_aggressor_now": {
+    "speed_mps": 1.2,
+    "lean_rad": 0.33,
+    "reach": 1.0,
+    "strength": {
+     "l_arm": 1,
+     "r_arm": 1,
+     "l_leg": 1,
+     "r_leg": 1
+    },
+    "speed_pattern": "constant, no pauses"
+   },
+   "fast_aggressor_film": {
+    "speed_mps": 3.5,
+    "lean_rad": 0.25,
+    "reach": 1.0,
+    "strength": {
+     "l_arm": 1,
+     "r_arm": 1,
+     "l_leg": 1,
+     "r_leg": 1
+    },
+    "speed_pattern": "constant; outside the trained range of 0.5-1.2 m/s and needs a flight phase, which training now penalises (w_flight)"
+   }
+  }
+ },
+ "reads_most_on_screen": [
+  "cadence",
+  "pause_fraction",
+  "heading_error",
+  "step_time_asymmetry",
+  "sway_side",
+  "arm_raise_far",
+  "contact_speed",
+  "rise_time"
+ ],
+ "current_controller": {
+  "name": "combo_e_132M",
+  "file": "evidence/scores/combo_e_132M.json",
+  "note": "speed request 1.0, condition 'pursue' and 'rise', per-side values are [left, right]"
+ },
+ "metrics": [
+  {
+   "id": "speed_mps",
+   "label": "Speed over the ground",
+   "unit": "m/s",
+   "weight": 2,
+   "how": "mean horizontal speed of the centre of mass while walking",
+   "metrics_py": "walking.speed_mps",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.45,
+     0.8
+    ],
+    "one_sided_limper": [
+     0.35,
+     0.65
+    ],
+    "fast_aggressor_now": [
+     1.1,
+     1.5
+    ],
+    "fast_aggressor_film": [
+     3.0,
+     4.5
+    ]
+   },
+   "basis": "shambler M+R, limper R, runner R",
+   "settings": "speed (direct)",
+   "note": "scale by sqrt(leg length / 0.92) for other bodies",
+   "combo_e_132M": 0.988,
+   "tolerance": null
+  },
+  {
+   "id": "cadence",
+   "label": "Cadence",
+   "unit": "steps/min",
+   "weight": 3,
+   "how": "60 x landings / time between first and last landing, both feet",
+   "metrics_py": "walking.cadence_steps_per_min",
+   "targets": {
+    "classic_heavy_shambler": [
+     60,
+     95
+    ],
+    "one_sided_limper": [
+     55,
+     85
+    ],
+    "fast_aggressor_now": [
+     115,
+     140
+    ],
+    "fast_aggressor_film": [
+     165,
+     200
+    ]
+   },
+   "basis": "shambler M+R, limper R+J, now M (1968 zombie 135), runner R",
+   "settings": "speed down; longer swing (air_target about 0.5 s)",
+   "note": "film range seen 60-135 for walkers; scale by 1/sqrt(leg length / 0.92)",
+   "combo_e_132M": 279.8,
+   "tolerance": null
+  },
+  {
+   "id": "step_length_over_leg",
+   "label": "Step length / leg length",
+   "unit": "ratio",
+   "weight": 2,
+   "how": "foot-to-foot distance along travel at each landing / leg length; mean of the two medians",
+   "metrics_py": "walking.step_length_over_leg",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.4,
+     0.6
+    ],
+    "one_sided_limper": [
+     0.33,
+     0.52
+    ],
+    "fast_aggressor_now": [
+     0.58,
+     0.78
+    ],
+    "fast_aggressor_film": [
+     1.1,
+     1.65
+    ]
+   },
+   "basis": "R, checked against two TWD walkers (M)",
+   "settings": "follows from speed and cadence",
+   "note": "speed = step x leg x cadence / 60, so keep the three together",
+   "combo_e_132M": 0.213,
+   "tolerance": null
+  },
+  {
+   "id": "step_length_each",
+   "label": "Each foot lands ahead of the other",
+   "unit": "ratio",
+   "weight": 2,
+   "how": "the smaller of the two per-foot step lengths / leg length",
+   "metrics_py": "min(walking.step_length_over_leg_lr)",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.3,
+     0.6
+    ],
+    "one_sided_limper": [
+     0.18,
+     0.45
+    ],
+    "fast_aggressor_now": [
+     0.5,
+     0.78
+    ],
+    "fast_aggressor_film": [
+     1.0,
+     1.65
+    ]
+   },
+   "basis": "R+J",
+   "settings": "heading error first; leg strengths",
+   "note": "below 0 means one foot never passes the other: a skip or crab walk",
+   "combo_e_132M": -0.363,
+   "tolerance": null
+  },
+  {
+   "id": "step_time_asymmetry",
+   "label": "Step-time asymmetry",
+   "unit": "|L-R| / mean",
+   "weight": 3,
+   "how": "|median left step time - median right| / mean of the two",
+   "metrics_py": "walking.step_time_asymmetry",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.08,
+     0.25
+    ],
+    "one_sided_limper": [
+     0.25,
+     0.55
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.15
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.12
+    ]
+   },
+   "basis": "shambler M (Day 1985 about 0.2 over 4 steps, weak), limper J: set above the published stroke median of about 0.18 (R) so that it reads",
+   "settings": "one leg strength lower (0.4-0.6)",
+   "note": "healthy people stay under about 0.08; the step onto the weak leg should be the slow one",
+   "combo_e_132M": 0.545,
+   "tolerance": null
+  },
+  {
+   "id": "step_length_asymmetry",
+   "label": "Step-length asymmetry",
+   "unit": "|L-R| / mean",
+   "weight": 2,
+   "how": "|median left step length - median right| / mean size",
+   "metrics_py": "walking.step_length_asymmetry",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.05,
+     0.2
+    ],
+    "one_sided_limper": [
+     0.2,
+     0.5
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.12
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.1
+    ]
+   },
+   "basis": "limper R (0.28 and 0.32 from two published stroke groups; the pooled average is only 0.12), rest J",
+   "settings": "one leg strength lower",
+   "note": "2.0 is not a limp: one foot always lands behind",
+   "combo_e_132M": 2.0,
+   "tolerance": null
+  },
+  {
+   "id": "step_time_cv",
+   "label": "Step-time irregularity",
+   "unit": "SD / mean",
+   "weight": 2,
+   "how": "standard deviation / mean of step time, each side separately, then averaged",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.1,
+     0.25
+    ],
+    "one_sided_limper": [
+     0.08,
+     0.2
+    ],
+    "fast_aggressor_now": [
+     0.05,
+     0.12
+    ],
+    "fast_aggressor_film": [
+     0.03,
+     0.1
+    ]
+   },
+   "basis": "ataxia R (0.06 stride, 0.09 length), Day 1985 M (0.18 over 4 steps), widened J",
+   "settings": "none directly: needs varied friction, delay or a varying speed request",
+   "note": "a perfectly even gait reads as a machine",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "swing_time_s",
+   "label": "Time each foot is in the air",
+   "unit": "s",
+   "weight": 2,
+   "how": "median lift-off to landing",
+   "metrics_py": "walking.swing_time_s",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.4,
+     0.6
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0.45,
+      0.7
+     ],
+     "strong": [
+      0.3,
+      0.5
+     ]
+    },
+    "fast_aggressor_now": [
+     0.34,
+     0.44
+    ],
+    "fast_aggressor_film": [
+     0.38,
+     0.5
+    ]
+   },
+   "basis": "calc from R; runner J",
+   "settings": "air_target",
+   "note": "",
+   "combo_e_132M": [
+    0.14,
+    0.26
+   ],
+   "tolerance": null
+  },
+  {
+   "id": "double_support",
+   "label": "Both feet loaded",
+   "unit": "fraction",
+   "weight": 1,
+   "how": "share of walking frames with both feet over 5% of body weight",
+   "metrics_py": "walking.double_support_fraction",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.3,
+     0.45
+    ],
+    "one_sided_limper": [
+     0.3,
+     0.45
+    ],
+    "fast_aggressor_now": [
+     0.18,
+     0.28
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.02
+    ]
+   },
+   "basis": "R",
+   "settings": "speed down",
+   "note": "",
+   "combo_e_132M": 0.054,
+   "tolerance": null
+  },
+  {
+   "id": "swing_knee",
+   "label": "Peak knee bend in swing",
+   "unit": "deg",
+   "weight": 2,
+   "how": "median over swings of the largest knee angle",
+   "metrics_py": "walking.peak_swing_knee_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     42,
+     62
+    ],
+    "one_sided_limper": {
+     "weak": [
+      20,
+      40
+     ],
+     "strong": [
+      50,
+      65
+     ]
+    },
+    "fast_aggressor_now": [
+     55,
+     72
+    ],
+    "fast_aggressor_film": [
+     90,
+     120
+    ]
+   },
+   "basis": "R; film legs look at or below this (J)",
+   "settings": "leg strength (scales the knee reward); knee_target 1.0 rad = 57 deg",
+   "note": "stiff-knee gait is defined as under about 44",
+   "combo_e_132M": [
+    68.9,
+    99.3
+   ],
+   "tolerance": null
+  },
+  {
+   "id": "stance_knee",
+   "label": "Knee bend while loaded",
+   "unit": "deg",
+   "weight": 1,
+   "how": "median over stances of the mean knee angle",
+   "metrics_py": "walking.mean_stance_knee_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     8,
+     22
+    ],
+    "one_sided_limper": {
+     "weak": [
+      3,
+      20
+     ],
+     "strong": [
+      10,
+      25
+     ]
+    },
+    "fast_aggressor_now": [
+     12,
+     25
+    ],
+    "fast_aggressor_film": [
+     20,
+     35
+    ]
+   },
+   "basis": "R for the low end, Tom's note + J for the high end",
+   "settings": "leg strength; w_stance",
+   "note": "healthy slow walking is nearly straight (5-9 at early stance)",
+   "combo_e_132M": [
+    16.9,
+    22.5
+   ],
+   "tolerance": null
+  },
+  {
+   "id": "foot_clearance",
+   "label": "Foot lift in swing",
+   "unit": "m",
+   "weight": 1,
+   "how": "median over swings of the highest point reached by the lowest part of the foot",
+   "metrics_py": "walking.foot_clearance_m",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.02,
+     0.07
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0,
+      0.03
+     ],
+     "strong": [
+      0.03,
+      0.08
+     ]
+    },
+    "fast_aggressor_now": [
+     0.03,
+     0.09
+    ],
+    "fast_aggressor_film": [
+     0.08,
+     0.2
+    ]
+   },
+   "basis": "J: could not be measured from film",
+   "settings": "leg strength; do not penalise a light toe scrape",
+   "note": "not the same quantity as published minimum toe clearance (14-24 mm)",
+   "combo_e_132M": [
+    0.093,
+    0.274
+   ],
+   "tolerance": null
+  },
+  {
+   "id": "toe_drag",
+   "label": "Toe drag, weak side",
+   "unit": "fraction",
+   "weight": 1,
+   "how": "share of the forward-moving part of swing with the toe sensor touching",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     0.15
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0.15,
+      0.5
+     ],
+     "strong": [
+      0,
+      0.1
+     ]
+    },
+    "fast_aggressor_now": [
+     0,
+     0.05
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.03
+    ]
+   },
+   "basis": "J; sources disagree on dragging",
+   "settings": "leg strength 0.3-0.5 on one side",
+   "note": "a cue for the limper only; Nicotero tells performers not to drag",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "foot_slip",
+   "label": "Loaded foot sliding",
+   "unit": "m/s",
+   "weight": 2,
+   "how": "load-weighted speed of the loaded foot",
+   "metrics_py": "walking.foot_slip_mps",
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     0.08
+    ],
+    "one_sided_limper": [
+     0,
+     0.12
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.08
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.15
+    ]
+   },
+   "basis": "J",
+   "settings": "c_slip",
+   "note": "anything visible reads as weightless",
+   "combo_e_132M": [
+    0.214,
+    0.597
+   ],
+   "tolerance": null
+  },
+  {
+   "id": "lean",
+   "label": "Trunk lean toward the player",
+   "unit": "deg",
+   "weight": 2,
+   "how": "pelvis-to-neck line, forward angle from vertical, mean",
+   "metrics_py": "walking.torso_line_lean_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     2,
+     16
+    ],
+    "one_sided_limper": [
+     8,
+     22
+    ],
+    "fast_aggressor_now": [
+     12,
+     30
+    ],
+    "fast_aggressor_film": [
+     8,
+     20
+    ]
+   },
+   "basis": "M by eye (Day 1985 under 5, TWD 5-10, Dawn 1978 0-25), runner R (7-15)",
+   "settings": "lean 0.15-0.30 rad; 0.35 aggressor",
+   "note": "film shamblers are more upright than people remember",
+   "combo_e_132M": 13.9,
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     6,
+     18
+    ],
+    "fast_aggressor_now": [
+     12,
+     22
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 1, 7, 8, 15 degrees; strength fair: 4 performers, 5 degrees of camera doubt",
+    "fast_aggressor_now": "2026-12-27, study section 'Measured from footage': seen 33 degrees in one chase; strength weak: one shot"
+   }
+  },
+  {
+   "id": "sway_side",
+   "label": "Side-to-side rock",
+   "unit": "deg, half range",
+   "weight": 3,
+   "how": "half the 5th-95th percentile range of trunk side tilt after removing its 2 s mean",
+   "metrics_py": "walking.trunk_sway_side_amp_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     2,
+     8
+    ],
+    "one_sided_limper": [
+     6,
+     14
+    ],
+    "fast_aggressor_now": [
+     2,
+     6
+    ],
+    "fast_aggressor_film": [
+     2,
+     6
+    ]
+   },
+   "basis": "Thriller M (about 4), ataxia R (about 5), widened J",
+   "settings": "one leg weaker; lower speed; w_lean lower lets it move",
+   "note": "",
+   "combo_e_132M": 6.39,
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     4,
+     10
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 2, 3, 3, 4, 6, 7, 8 degrees; strength fair; stretches were too short to remove the 2 s mean"
+   }
+  },
+  {
+   "id": "sway_fore",
+   "label": "Forward-back rock",
+   "unit": "deg, half range",
+   "weight": 2,
+   "how": "same, forward tilt",
+   "metrics_py": "walking.trunk_sway_fore_amp_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     4,
+     11
+    ],
+    "one_sided_limper": [
+     4,
+     10
+    ],
+    "fast_aggressor_now": [
+     2,
+     6
+    ],
+    "fast_aggressor_film": [
+     2,
+     6
+    ]
+   },
+   "basis": "R low end (2), Tom's note + clicker M (10-50 slow swings) high end J",
+   "settings": "lower w_lean or draw lean slowly between two values",
+   "note": "",
+   "combo_e_132M": 6.84,
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     3,
+     8
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 4, 7, 11 degrees; strength weak"
+   }
+  },
+  {
+   "id": "sway_hz",
+   "label": "Rock frequency",
+   "unit": "Hz",
+   "weight": 2,
+   "how": "dominant frequency of the detrended side tilt",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.3,
+     0.8
+    ],
+    "one_sided_limper": [
+     0.4,
+     0.75
+    ],
+    "fast_aggressor_now": [
+     0.9,
+     1.2
+    ],
+    "fast_aggressor_film": [
+     1.3,
+     1.7
+    ]
+   },
+   "basis": "Thriller M (0.3-0.4), rest = half the step rate (calc)",
+   "settings": "follows from cadence",
+   "note": "it should rock once per two steps or slower, never faster",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "side_lean",
+   "label": "Constant tilt to one side",
+   "unit": "deg, size",
+   "weight": 2,
+   "how": "|mean trunk side tilt|",
+   "metrics_py": "walking.trunk_side_lean_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     6
+    ],
+    "one_sided_limper": [
+     4,
+     12
+    ],
+    "fast_aggressor_now": [
+     0,
+     5
+    ],
+    "fast_aggressor_film": [
+     0,
+     4
+    ]
+   },
+   "basis": "J from frames; stroke trunk tilt is only about 2 (R)",
+   "settings": "unequal legs",
+   "note": "current value comes with walking sideways, not with a limp",
+   "combo_e_132M": -21.96,
+   "tolerance": null
+  },
+  {
+   "id": "heading_error",
+   "label": "Body facing away from the player",
+   "unit": "deg",
+   "weight": 3,
+   "how": "mean angle between pelvis forward and the player",
+   "metrics_py": "walking.heading_error_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     25
+    ],
+    "one_sided_limper": [
+     0,
+     30
+    ],
+    "fast_aggressor_now": [
+     0,
+     12
+    ],
+    "fast_aggressor_film": [
+     0,
+     10
+    ]
+   },
+   "basis": "J from frames",
+   "settings": "w_face",
+   "note": "film walkers wander in path but their chest stays on the target",
+   "combo_e_132M": 66.7,
+   "tolerance": null
+  },
+  {
+   "id": "head_pitch",
+   "label": "Head hung forward of the trunk",
+   "unit": "deg",
+   "weight": 1,
+   "how": "head pitch minus chest pitch, mean",
+   "metrics_py": "walking.head_pitch_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     -10,
+     30
+    ],
+    "one_sided_limper": [
+     8,
+     30
+    ],
+    "fast_aggressor_now": [
+     -20,
+     5
+    ],
+    "fast_aggressor_film": [
+     -20,
+     10
+    ]
+   },
+   "basis": "J from frames",
+   "settings": "w_look pulls the other way",
+   "note": "a range for the whole cast: how far a head hangs is chosen per character. Since anatomy v3 (27 December, 23:00) the neck also tilts sideways",
+   "combo_e_132M": null,
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     8,
+     30
+    ],
+    "fast_aggressor_now": [
+     -10,
+     10
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen -10, -1, +2, +26 degrees; to be chosen per character; strength fair",
+    "fast_aggressor_now": "2026-12-27, study section 'Measured from footage': seen -12 degrees in one chase (the head tips back so that the face stays on the victim); strength weak"
+   }
+  },
+  {
+   "id": "head_wobble_fore",
+   "label": "Head nods on a loose neck",
+   "unit": "deg, half range",
+   "weight": 2,
+   "how": "half the 5th-95th percentile range of the head's forward tilt against the chest, over each stretch of walking",
+   "metrics_py": "walking.head_wobble_fore_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     2,
+     16
+    ],
+    "one_sided_limper": [
+     2,
+     16
+    ],
+    "fast_aggressor_now": [
+     2,
+     16
+    ],
+    "fast_aggressor_film": null
+   },
+   "targets_loose_neck": {
+    "classic_heavy_shambler": [
+     8,
+     16
+    ],
+    "one_sided_limper": [
+     8,
+     16
+    ],
+    "fast_aggressor_now": [
+     8,
+     16
+    ]
+   },
+   "loose_neck_when": "neck strength below 0.5 (in our bodies the head stays up by itself from about 0.5)",
+   "basis": "MP: 2, 9, 10, 12, 16 degrees in 5 stretches of 3 performers; weight J",
+   "settings": "neck strength, head mass",
+   "note": "the stiffest neck seen (2) and the loosest (16) were both in the same film: set it per character",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "head_wobble_side",
+   "label": "Head rolls from side to side",
+   "unit": "deg, half range",
+   "weight": 1,
+   "how": "the same, sideways tilt",
+   "metrics_py": "walking.head_wobble_side_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     3,
+     10
+    ],
+    "one_sided_limper": [
+     3,
+     10
+    ],
+    "fast_aggressor_now": [
+     3,
+     10
+    ],
+    "fast_aggressor_film": null
+   },
+   "basis": "MP: 1 to 5 degrees seen, raised for the known under-reading (about 40% at this picture quality); partly J",
+   "settings": "neck strength, head mass",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "head_lead",
+   "label": "Head turns before the body",
+   "unit": "s",
+   "weight": 1,
+   "how": "delay between head yaw and pelvis yaw after the player moves sideways",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.3,
+     1.0
+    ],
+    "one_sided_limper": [
+     0.3,
+     1.0
+    ],
+    "fast_aggressor_now": [
+     0.1,
+     0.3
+    ],
+    "fast_aggressor_film": [
+     0.05,
+     0.2
+    ]
+   },
+   "basis": "R that it leads (Mainland, Notary, Park); size J",
+   "settings": "needs a reaction delay on the player direction",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "arm_raise_far",
+   "label": "Arm angle from hanging, player far",
+   "unit": "deg",
+   "weight": 3,
+   "how": "angle of the shoulder-to-hand line from straight down, player beyond 1.8 m",
+   "metrics_py": "walking.arm_raise_far_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     8,
+     30
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0,
+      12
+     ],
+     "strong": [
+      20,
+      55
+     ]
+    },
+    "fast_aggressor_now": [
+     25,
+     60
+    ],
+    "fast_aggressor_film": [
+     30,
+     70
+    ]
+   },
+   "basis": "M by eye (Day 15-25, Night 30-40, Dawn 35-45, Tarman 45-70)",
+   "settings": "reach 0.8-0.9 gives low arms far away and high arms close up",
+   "note": "out from the sides and not swinging, rather than straight in front",
+   "combo_e_132M": [
+    70.3,
+    46.3
+   ],
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     12,
+     35
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 9 to 26 degrees, one reaching arm 39; strength good: 6 performers"
+   }
+  },
+  {
+   "id": "arm_difference",
+   "label": "Left-right arm difference",
+   "unit": "deg",
+   "weight": 2,
+   "how": "|left - right| of the angle above",
+   "metrics_py": "derived from walking.arm_raise_far_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     15
+    ],
+    "one_sided_limper": [
+     25,
+     60
+    ],
+    "fast_aggressor_now": [
+     0,
+     25
+    ],
+    "fast_aggressor_film": [
+     0,
+     20
+    ]
+   },
+   "basis": "J from frames; one-arm reach seen in Shaun (M)",
+   "settings": "arm strengths, e.g. 0.15 and 1.0",
+   "note": "'or' is a second range that counts as well: one arm held out, the other hanging",
+   "combo_e_132M": 24.0,
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     8,
+     25
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 1 to 6 degrees walking, 56 when one arm reaches; strength good"
+   },
+   "or": {
+    "classic_heavy_shambler": [
+     40,
+     60
+    ]
+   }
+  },
+  {
+   "id": "elbow",
+   "label": "Elbow bend, player far",
+   "unit": "deg",
+   "weight": 1,
+   "how": "mean elbow angle",
+   "metrics_py": "walking.elbow_flex_far_deg",
+   "targets": {
+    "classic_heavy_shambler": [
+     15,
+     65
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0,
+      20
+     ],
+     "strong": [
+      25,
+      60
+     ]
+    },
+    "fast_aggressor_now": [
+     30,
+     80
+    ],
+    "fast_aggressor_film": [
+     60,
+     100
+    ]
+   },
+   "basis": "M by eye",
+   "settings": "reach",
+   "note": "",
+   "combo_e_132M": [
+    134.2,
+    0.5
+   ],
+   "tolerance": null,
+   "previous": {
+    "classic_heavy_shambler": [
+     15,
+     45
+    ]
+   },
+   "changed": {
+    "classic_heavy_shambler": "2026-12-27, study section 'Measured from footage': seen 18 to 33 degrees, cemetery ghoul 43 to 73, nightgown woman 80; strength weak"
+   }
+  },
+  {
+   "id": "arm_swing",
+   "label": "Arm swing",
+   "unit": "deg, half range",
+   "weight": 1,
+   "how": "half the 5th-95th percentile range of shoulder pitch relative to the chest",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     6
+    ],
+    "one_sided_limper": [
+     0,
+     8
+    ],
+    "fast_aggressor_now": [
+     5,
+     20
+    ],
+    "fast_aggressor_film": [
+     20,
+     45
+    ]
+   },
+   "basis": "healthy total range 32, ataxia 15 (R); shambler M by eye: almost none",
+   "settings": "none; penalise alternating arm swing",
+   "note": "normal arm swing turns a zombie back into a person",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "reach_onset",
+   "label": "Distance at which arms come up",
+   "unit": "m",
+   "weight": 2,
+   "how": "pelvis-to-player distance when either arm passes 45 deg",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     1.1,
+     1.8
+    ],
+    "one_sided_limper": [
+     1.1,
+     1.8
+    ],
+    "fast_aggressor_now": [
+     1.2,
+     2.5
+    ],
+    "fast_aggressor_film": [
+     1.2,
+     2.5
+    ]
+   },
+   "basis": "M roughly (TWD, Shaun)",
+   "settings": "the reward now ramps from 3.0 m to 1.5 m: start later",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "reach_time",
+   "label": "Time to raise the arm",
+   "unit": "s",
+   "weight": 1,
+   "how": "time from 45 deg to 80% of the final extension",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.35,
+     0.8
+    ],
+    "one_sided_limper": [
+     0.4,
+     0.9
+    ],
+    "fast_aggressor_now": [
+     0.15,
+     0.35
+    ],
+    "fast_aggressor_film": [
+     0.1,
+     0.3
+    ]
+   },
+   "basis": "TWD and Shaun M (0.4-0.6); aggressor J",
+   "settings": "arm strength 0.6-0.8",
+   "note": "the sudden change from dangling to grabbing is the scare",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "arm_extension_near",
+   "label": "Hand ahead of shoulder, player in reach",
+   "unit": "fraction of arm",
+   "weight": 2,
+   "how": "forward hand-to-shoulder distance / arm length, player within contact radius + 0.3 m",
+   "metrics_py": "arm_extension, measured near",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.55,
+     0.95
+    ],
+    "one_sided_limper": {
+     "weak": [
+      0,
+      0.3
+     ],
+     "strong": [
+      0.6,
+      0.95
+     ]
+    },
+    "fast_aggressor_now": [
+     0.6,
+     1.0
+    ],
+    "fast_aggressor_film": [
+     0.6,
+     1.0
+    ]
+   },
+   "basis": "M by eye",
+   "settings": "reach 0.8-1.0",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "pause_fraction",
+   "label": "Time spent nearly stopped",
+   "unit": "fraction",
+   "weight": 3,
+   "how": "share of the approach with 0.3 s mean speed under 30% of the trial median",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.05,
+     0.2
+    ],
+    "one_sided_limper": [
+     0.05,
+     0.2
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.05
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.03
+    ]
+   },
+   "basis": "Day 1985 and Shaun M (pauses of 1 s and over 3 s), share J",
+   "settings": "vary the speed request: 1.5-4 s walking, then 0.4-1.2 s near zero",
+   "note": "covering 6 m in 12 s still needs about 0.5 m/s on average, pauses included",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "surge_ratio",
+   "label": "Surge",
+   "unit": "ratio",
+   "weight": 2,
+   "how": "95th / 50th percentile of 0.5 s mean speed",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     1.25,
+     1.8
+    ],
+    "one_sided_limper": [
+     1.2,
+     1.7
+    ],
+    "fast_aggressor_now": [
+     1.1,
+     1.5
+    ],
+    "fast_aggressor_film": [
+     1.1,
+     1.5
+    ]
+   },
+   "basis": "R that they surge (Notary, Park); size J",
+   "settings": "vary the speed request up to 1.3-1.6 x for 1-2 s near the player",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "contact_speed",
+   "label": "Speed kept at contact",
+   "unit": "ratio",
+   "weight": 3,
+   "how": "speed toward the player in the last 0.3 s before contact / approach speed",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.8,
+     1.3
+    ],
+    "one_sided_limper": [
+     0.8,
+     1.3
+    ],
+    "fast_aggressor_now": [
+     0.9,
+     1.6
+    ],
+    "fast_aggressor_film": [
+     0.9,
+     1.6
+    ]
+   },
+   "basis": "R (Park, Jones), M in TWD: no slowing before the car",
+   "settings": "do not cut the speed request until after contact",
+   "note": "braking politely is a person",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "stagger",
+   "label": "Hit to trunk on the floor",
+   "unit": "s",
+   "weight": 2,
+   "how": "first contact to trunk or pelvis loaded, for hits that do fell it",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0.8,
+     2.8
+    ],
+    "one_sided_limper": [
+     0.7,
+     2.2
+    ],
+    "fast_aggressor_now": [
+     0.3,
+     1.2
+    ],
+    "fast_aggressor_film": [
+     0.3,
+     1.2
+    ]
+   },
+   "basis": "Shaun M (one fall, about 2.5), rest J",
+   "settings": "leg strength; push training",
+   "note": "several steps backward with the arms flung wide",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "fall_brace",
+   "label": "Falls broken by a hand",
+   "unit": "fraction",
+   "weight": 1,
+   "how": "share of falls in which a hand carries 5% of body weight before trunk or pelvis",
+   "metrics_py": null,
+   "targets": {
+    "classic_heavy_shambler": [
+     0,
+     0.35
+    ],
+    "one_sided_limper": [
+     0,
+     0.35
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.35
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.35
+    ]
+   },
+   "basis": "R (Park, Heo), M in Shaun",
+   "settings": "no reward for hands during the fall, only once down",
+   "note": "",
+   "combo_e_132M": null,
+   "tolerance": null
+  },
+  {
+   "id": "rise_time",
+   "label": "Floor to standing",
+   "unit": "s",
+   "weight": 3,
+   "how": "motors on, lying, to the start of standing that lasts 0.5 s",
+   "metrics_py": "rising.time_s",
+   "targets": {
+    "classic_heavy_shambler": [
+     4.0,
+     9.0
+    ],
+    "one_sided_limper": [
+     5.0,
+     11.0
+    ],
+    "fast_aggressor_now": [
+     1.0,
+     2.2
+    ],
+    "fast_aggressor_film": [
+     1.0,
+     2.0
+    ]
+   },
+   "basis": "aggressor M (1.1 and 1.65), shambler between healthy older 4-6 (R) and Shaun about 15 (M)",
+   "settings": "leg strengths 0.5-0.8; lower vz_free",
+   "note": "12 s is the project's own limit for falls",
+   "combo_e_132M": 1.76,
+   "tolerance": null
+  },
+  {
+   "id": "rise_head_speed",
+   "label": "Fastest upward head speed",
+   "unit": "m/s",
+   "weight": 2,
+   "how": "peak vertical head speed in the rise",
+   "metrics_py": "rising.head_up_speed_mps",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.4,
+     1.1
+    ],
+    "one_sided_limper": [
+     0.4,
+     1.1
+    ],
+    "fast_aggressor_now": [
+     1.5,
+     3.0
+    ],
+    "fast_aggressor_film": [
+     1.5,
+     3.0
+    ]
+   },
+   "basis": "J, from rise times",
+   "settings": "vz_free 0.6-0.8 for shamblers; leg strength",
+   "note": "",
+   "combo_e_132M": 2.59,
+   "tolerance": null
+  },
+  {
+   "id": "rise_hand_share",
+   "label": "Hands' share of the push",
+   "unit": "fraction",
+   "weight": 2,
+   "how": "hand impulse / total floor impulse after the trunk leaves the floor",
+   "metrics_py": "rising.lift_hand_share",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.25,
+     0.45
+    ],
+    "one_sided_limper": [
+     0.25,
+     0.5
+    ],
+    "fast_aggressor_now": [
+     0.2,
+     0.4
+    ],
+    "fast_aggressor_film": [
+     0.2,
+     0.4
+    ]
+   },
+   "basis": "J; hands stay down until the hips are high in the Busan, Dawn 2004 and Shaun rises (M)",
+   "settings": "arm strengths at or above 0.7 on one side; w_hands",
+   "note": "",
+   "combo_e_132M": 0.239,
+   "tolerance": null
+  },
+  {
+   "id": "rise_knee_share",
+   "label": "Knees' share of the push",
+   "unit": "fraction",
+   "weight": 1,
+   "how": "knee impulse / total after the trunk leaves the floor",
+   "metrics_py": "rising.lift_knee_share",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.05,
+     0.35
+    ],
+    "one_sided_limper": [
+     0.1,
+     0.4
+    ],
+    "fast_aggressor_now": [
+     0,
+     0.08
+    ],
+    "fast_aggressor_film": [
+     0,
+     0.08
+    ]
+   },
+   "basis": "shambler R (all fours, then half-kneel), aggressor M (feet and hands only)",
+   "settings": "leg strength",
+   "note": "",
+   "combo_e_132M": 0.0,
+   "tolerance": null
+  },
+  {
+   "id": "rise_all_fours",
+   "label": "Time on hands with knees or feet",
+   "unit": "s",
+   "weight": 2,
+   "how": "longest stretch with hands plus knees or feet loaded and trunk clear",
+   "metrics_py": "rising.all_fours_s",
+   "targets": {
+    "classic_heavy_shambler": [
+     0.8,
+     3.5
+    ],
+    "one_sided_limper": [
+     1.0,
+     4.0
+    ],
+    "fast_aggressor_now": [
+     0.3,
+     0.9
+    ],
+    "fast_aggressor_film": [
+     0.3,
+     0.9
+    ]
+   },
+   "basis": "aggressor M (0.6-0.9), shambler M (Shaun, several s) trimmed J",
+   "settings": "as rise_time",
+   "note": "",
+   "combo_e_132M": 0.24,
+   "tolerance": null
+  }
+ ],
+ "clips_viewed": [
+  {
+   "film": "Night of the Living Dead (1968)",
+   "url": "https://www.youtube.com/watch?v=_d68kyNY0jI",
+   "uploader": "Movieclips"
+  },
+  {
+   "film": "Dawn of the Dead (1978)",
+   "url": "https://www.youtube.com/watch?v=7zK_44APmbY",
+   "uploader": "Michael Watt (fan upload)"
+  },
+  {
+   "film": "Dawn of the Dead (1978)",
+   "url": "https://www.youtube.com/watch?v=OVry0sp0PkE",
+   "uploader": "John WR (fan upload)"
+  },
+  {
+   "film": "Day of the Dead (1985)",
+   "url": "https://www.youtube.com/watch?v=MFUr-0PERJc",
+   "uploader": "Empire State Studios (fan upload)"
+  },
+  {
+   "film": "The Walking Dead",
+   "url": "https://www.youtube.com/watch?v=F2w38bbneys",
+   "uploader": "Milan Nedeljkovic (fan upload)"
+  },
+  {
+   "film": "Shaun of the Dead (2004)",
+   "url": "https://www.youtube.com/watch?v=mqQ8Y9Sjp7o",
+   "uploader": "Movieclips"
+  },
+  {
+   "film": "Shaun of the Dead (2004)",
+   "url": "https://www.youtube.com/watch?v=Q0hH8mn3AzU",
+   "uploader": "Universal Pictures At Home"
+  },
+  {
+   "film": "28 Days Later (2002)",
+   "url": "https://www.youtube.com/watch?v=65TGOZHJadc",
+   "uploader": "JoBlo Movie Clips"
+  },
+  {
+   "film": "28 Days Later (2002)",
+   "url": "https://www.youtube.com/watch?v=byHQUe9B0vI",
+   "uploader": "FilmIsNow Epic Scenes"
+  },
+  {
+   "film": "28 Weeks Later (2007)",
+   "url": "https://www.youtube.com/watch?v=SC-eHCYXRqg",
+   "uploader": "JoBlo Horror 4K"
+  },
+  {
+   "film": "Dawn of the Dead (2004)",
+   "url": "https://www.youtube.com/watch?v=NKdSwLNrh7E",
+   "uploader": "Action Picks"
+  },
+  {
+   "film": "Train to Busan (2016)",
+   "url": "https://www.youtube.com/watch?v=bRRfZRwG6nM",
+   "uploader": "StudiocanalUK"
+  },
+  {
+   "film": "Train to Busan (2016)",
+   "url": "https://www.youtube.com/watch?v=4VIrWisQNRI",
+   "uploader": "It'sNEW"
+  },
+  {
+   "film": "World War Z (2013)",
+   "url": "https://www.youtube.com/watch?v=KV-T9QUagzw"
+  },
+  {
+   "film": "World War Z (2013)",
+   "url": "https://www.youtube.com/watch?v=zvOfPhPxlSo",
+   "uploader": "Movieclips"
+  },
+  {
+   "film": "The Last of Us (2023)",
+   "url": "https://www.youtube.com/watch?v=oGttAmCrPBQ",
+   "uploader": "Crime City (fan upload)"
+  },
+  {
+   "film": "The Return of the Living Dead (1985)",
+   "url": "https://www.youtube.com/watch?v=OrSYy8PlN08",
+   "uploader": "JoBlo Horror 4K"
+  },
+  {
+   "film": "Thriller (1983)",
+   "url": "https://www.youtube.com/watch?v=sOnqjkJTMaA",
+   "uploader": "Michael Jackson (official)"
+  }
+ ],
+ "changes": {
+  "2": "2026-12-27, study section 'Measured from footage': ranges marked 'changed' (old ones under 'previous'), a second range under 'or', and two new measures for loose necks. Only the styles named in the study's table were changed; the limper and the film runner keep their ranges"
+ }
+}

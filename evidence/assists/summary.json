@@ -1,0 +1,524 @@
+{
+  "first": {
+    "starts": 48,
+    "seconds": 8,
+    "draws": 48,
+    "rows": [
+      {
+        "label": "reference",
+        "dir": "check-field",
+        "key": "-",
+        "lifts": 0,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0,
+        "longest50": 0,
+        "longest200": 0,
+        "meanUpright": 0.839683,
+        "meanAbsolutePower": 5.076346,
+        "medianPositivePeakOnLiftedStarts": null,
+        "maxPositivePeakOnLiftedStarts": 0,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 1
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      {
+        "label": "pressure",
+        "dir": "transfer-check",
+        "key": "joint1/center",
+        "lifts": 1,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.116106,
+        "longest50": 0.08,
+        "longest200": 0.085,
+        "meanUpright": 0.832306,
+        "meanAbsolutePower": 5.110736,
+        "medianPositivePeakOnLiftedStarts": 12.802874,
+        "maxPositivePeakOnLiftedStarts": 12.802874
+      },
+      {
+        "label": "compression",
+        "dir": "first-brace",
+        "key": "brace1/center",
+        "lifts": 0,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0,
+        "longest50": 0,
+        "longest200": 0,
+        "meanUpright": 0.821908,
+        "meanAbsolutePower": 5.329598,
+        "medianPositivePeakOnLiftedStarts": null,
+        "maxPositivePeakOnLiftedStarts": 0,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 1
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    ]
+  },
+  "unrestricted": {
+    "starts": 192,
+    "seconds": 9.5,
+    "draws": 192,
+    "rows": [
+      {
+        "label": "reference",
+        "dir": "blind",
+        "key": "-",
+        "lifts": 0,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0,
+        "longest50": 0,
+        "longest200": 0,
+        "meanUpright": 0.786736,
+        "meanAbsolutePower": 5.05149,
+        "medianPositivePeakOnLiftedStarts": null,
+        "maxPositivePeakOnLiftedStarts": 0,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 1
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      {
+        "label": "pressure",
+        "dir": "blind",
+        "key": "joint1/center",
+        "lifts": 1,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.087629,
+        "longest50": 0.1,
+        "longest200": 0.09,
+        "meanUpright": 0.78896,
+        "meanAbsolutePower": 5.131791,
+        "medianPositivePeakOnLiftedStarts": 14.956119,
+        "maxPositivePeakOnLiftedStarts": 14.956119
+      },
+      {
+        "label": "compression",
+        "dir": "blind-brace",
+        "key": "brace1/center",
+        "lifts": 1,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.141655,
+        "longest50": 0.06,
+        "longest200": 0.05,
+        "meanUpright": 0.776997,
+        "meanAbsolutePower": 5.386097,
+        "medianPositivePeakOnLiftedStarts": 15.463793,
+        "maxPositivePeakOnLiftedStarts": 15.463793,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 1,
+            "lost": 1
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      }
+    ]
+  },
+  "aligned": {
+    "starts": 96,
+    "seconds": 8,
+    "draws": 48803,
+    "rows": [
+      {
+        "label": "reference",
+        "dir": "natural-align",
+        "key": "-",
+        "lifts": 1,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.088128,
+        "longest50": 0.08,
+        "longest200": 0.075,
+        "meanUpright": 0.82388,
+        "meanAbsolutePower": 4.897156,
+        "medianPositivePeakOnLiftedStarts": 17.723348,
+        "maxPositivePeakOnLiftedStarts": 17.723348,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 1,
+            "lost": 3
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 2
+          }
+        }
+      },
+      {
+        "label": "pressure",
+        "dir": "natural-align",
+        "key": "joint1/center",
+        "lifts": 3,
+        "held50": 2,
+        "held200": 2,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.166711,
+        "longest50": 0.46,
+        "longest200": 0.31,
+        "meanUpright": 0.82233,
+        "meanAbsolutePower": 4.974571,
+        "medianPositivePeakOnLiftedStarts": 13.866478,
+        "maxPositivePeakOnLiftedStarts": 18.855788
+      },
+      {
+        "label": "compression",
+        "dir": "natural-brace",
+        "key": "brace1/center",
+        "lifts": 6,
+        "held50": 3,
+        "held200": 1,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.178655,
+        "longest50": 0.5,
+        "longest200": 0.23,
+        "meanUpright": 0.813149,
+        "meanAbsolutePower": 5.130798,
+        "medianPositivePeakOnLiftedStarts": 16.845517,
+        "maxPositivePeakOnLiftedStarts": 20.189979,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 3,
+            "lost": 0
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 1
+          }
+        }
+      }
+    ]
+  },
+  "confirmAligned": {
+    "starts": 128,
+    "seconds": 8,
+    "draws": 70159,
+    "rows": [
+      {
+        "label": "reference",
+        "dir": "confirm-aligned",
+        "key": "-",
+        "lifts": 0,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0,
+        "longest50": 0,
+        "longest200": 0,
+        "meanUpright": 0.830169,
+        "meanAbsolutePower": 4.949109,
+        "medianPositivePeakOnLiftedStarts": null,
+        "maxPositivePeakOnLiftedStarts": 0,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 2
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 0
+          }
+        }
+      },
+      {
+        "label": "pressure",
+        "dir": "confirm-aligned",
+        "key": "joint1/center",
+        "lifts": 2,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.101543,
+        "longest50": 0.06,
+        "longest200": 0.025,
+        "meanUpright": 0.828397,
+        "meanAbsolutePower": 5.022519,
+        "medianPositivePeakOnLiftedStarts": 17.010635,
+        "maxPositivePeakOnLiftedStarts": 18.942539
+      },
+      {
+        "label": "compression",
+        "dir": "confirm-aligned",
+        "key": "brace1/center",
+        "lifts": 6,
+        "held50": 3,
+        "held200": 3,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.170916,
+        "longest50": 0.24,
+        "longest200": 0.24,
+        "meanUpright": 0.817241,
+        "meanAbsolutePower": 5.14453,
+        "medianPositivePeakOnLiftedStarts": 16.372613,
+        "maxPositivePeakOnLiftedStarts": 18.845981,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 4,
+            "lost": 0
+          },
+          "holds": {
+            "gained": 3,
+            "lost": 0
+          }
+        }
+      }
+    ]
+  },
+  "pairs": {
+    "starts": 244,
+    "seconds": 4.4,
+    "draws": 244,
+    "rows": [
+      {
+        "label": "pressure",
+        "dir": "joint-check",
+        "key": "joint1/center",
+        "lifts": 32,
+        "held50": 11,
+        "held200": 4,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.210956,
+        "longest50": 0.5,
+        "longest200": 0.515,
+        "meanUpright": 0.926416,
+        "meanAbsolutePower": 6.272845,
+        "medianPositivePeakOnLiftedStarts": 16.506387,
+        "maxPositivePeakOnLiftedStarts": 20.519598
+      },
+      {
+        "label": "compression",
+        "dir": "brace-check",
+        "key": "brace1/center",
+        "lifts": 34,
+        "held50": 13,
+        "held200": 9,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.218582,
+        "longest50": 1.04,
+        "longest200": 1.05,
+        "meanUpright": 0.923677,
+        "meanAbsolutePower": 6.290082,
+        "medianPositivePeakOnLiftedStarts": 16.073271,
+        "maxPositivePeakOnLiftedStarts": 21.916257,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 9,
+            "lost": 7
+          },
+          "holds": {
+            "gained": 6,
+            "lost": 1
+          }
+        }
+      },
+      {
+        "label": "elevation",
+        "dir": "rise-check",
+        "key": "joint1/center",
+        "lifts": 32,
+        "held50": 18,
+        "held200": 8,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.203735,
+        "longest50": 0.68,
+        "longest200": 0.54,
+        "meanUpright": 0.923836,
+        "meanAbsolutePower": 6.261134,
+        "medianPositivePeakOnLiftedStarts": 16.123651,
+        "maxPositivePeakOnLiftedStarts": 20.634374,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 0
+          },
+          "holds": {
+            "gained": 5,
+            "lost": 1
+          }
+        }
+      }
+    ]
+  },
+  "confirmPairs": {
+    "starts": 320,
+    "seconds": 4.5,
+    "draws": 320,
+    "rows": [
+      {
+        "label": "reference",
+        "dir": "confirm-pair",
+        "key": "-",
+        "lifts": 0,
+        "held50": 0,
+        "held200": 0,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0,
+        "longest50": 0,
+        "longest200": 0,
+        "meanUpright": 0.940965,
+        "meanAbsolutePower": 5.703739,
+        "medianPositivePeakOnLiftedStarts": null,
+        "maxPositivePeakOnLiftedStarts": 0,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 32
+          },
+          "holds": {
+            "gained": 0,
+            "lost": 4
+          }
+        }
+      },
+      {
+        "label": "pressure",
+        "dir": "confirm-pair",
+        "key": "joint1/center",
+        "lifts": 32,
+        "held50": 14,
+        "held200": 4,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.16889,
+        "longest50": 0.76,
+        "longest200": 0.54,
+        "meanUpright": 0.922868,
+        "meanAbsolutePower": 6.290596,
+        "medianPositivePeakOnLiftedStarts": 15.934702,
+        "maxPositivePeakOnLiftedStarts": 19.530873
+      },
+      {
+        "label": "compression",
+        "dir": "confirm-pair",
+        "key": "brace1/center",
+        "lifts": 42,
+        "held50": 21,
+        "held200": 8,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.205312,
+        "longest50": 0.72,
+        "longest200": 0.73,
+        "meanUpright": 0.924722,
+        "meanAbsolutePower": 6.295719,
+        "medianPositivePeakOnLiftedStarts": 15.679269,
+        "maxPositivePeakOnLiftedStarts": 21.584147,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 16,
+            "lost": 6
+          },
+          "holds": {
+            "gained": 7,
+            "lost": 3
+          }
+        }
+      },
+      {
+        "label": "elevation",
+        "dir": "confirm-rise",
+        "key": "joint1/center",
+        "lifts": 32,
+        "held50": 14,
+        "held200": 6,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.189178,
+        "longest50": 0.8,
+        "longest200": 0.545,
+        "meanUpright": 0.922118,
+        "meanAbsolutePower": 6.283747,
+        "medianPositivePeakOnLiftedStarts": 16.017173,
+        "maxPositivePeakOnLiftedStarts": 22.710145,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 0,
+            "lost": 0
+          },
+          "holds": {
+            "gained": 3,
+            "lost": 1
+          }
+        }
+      },
+      {
+        "label": "both",
+        "dir": "confirm-rise",
+        "key": "brace1/center",
+        "lifts": 42,
+        "held50": 20,
+        "held200": 11,
+        "handContacts": 0,
+        "supportedStrikes": 0,
+        "peakLift": 0.211177,
+        "longest50": 0.82,
+        "longest200": 0.825,
+        "meanUpright": 0.923847,
+        "meanAbsolutePower": 6.315164,
+        "medianPositivePeakOnLiftedStarts": 16.063524,
+        "maxPositivePeakOnLiftedStarts": 19.85039,
+        "changeComparedToPressure": {
+          "lifts": {
+            "gained": 16,
+            "lost": 6
+          },
+          "holds": {
+            "gained": 9,
+            "lost": 2
+          }
+        }
+      }
+    ]
+  }
+}

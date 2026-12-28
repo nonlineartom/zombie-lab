@@ -1,0 +1,41 @@
+{
+  "id": "heel",
+  "frames": 67,
+  "start": 0.25,
+  "source": "node&platform&siege&surge&rigs=23&field&pace&style=steer&strain=cell42&seed=31274193",
+  "extra": "slow",
+  "lens": {
+    "target": "5",
+    "lockZ": 0,
+    "from": [
+      0.21,
+      -1.21,
+      0.17
+    ],
+    "to": [
+      -0.78,
+      -1.18,
+      0.29
+    ],
+    "at": [
+      0.26,
+      0,
+      0.31
+    ],
+    "endAt": [
+      0.05,
+      0,
+      0.39
+    ],
+    "fov": 34,
+    "iris": 6.7,
+    "lag": 0.054,
+    "ev": 1.17,
+    "sun": [
+      18,
+      9,
+      20
+    ],
+    "jitter": 0.6
+  }
+}

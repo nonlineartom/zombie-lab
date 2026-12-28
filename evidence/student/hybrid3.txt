@@ -1,0 +1,33 @@
+teacher 150554 coefficients. JS export max abs error: 2.384185791015625e-7
+student 46778 coefficients. JS export max abs error: 4.76837158203125e-7
+teacher 30.01 µs per body per control decision, 95th percentile 51.31
+student 8.82 µs per body per control decision, 95th percentile 18.56
+Median SIMD speedup 3.401
+office_worker walk hybrid 4/4 ok 0.471m/s 0 fell 13.0 W/kg
+office_worker P1 hybrid 4/4 ok 11.33s 0 fell 15.4 W/kg
+office_worker C1 hybrid 4/4 ok 4.74s 0 fell 16.7 W/kg
+office_worker rise hybrid 4/4 ok 4.95s  23.7 W/kg
+nurse walk hybrid 4/4 ok 0.490m/s 0 fell 14.3 W/kg
+nurse P1 hybrid 4/4 ok 12.38s 0 fell 14.4 W/kg
+nurse C1 hybrid 4/4 ok 4.79s 0 fell 17.1 W/kg
+nurse rise hybrid 4/4 ok 4.40s  21.8 W/kg
+builder walk hybrid 4/4 ok 0.478m/s 0 fell 13.3 W/kg
+builder P1 hybrid 4/4 ok 12.21s 0 fell 11.7 W/kg
+builder C1 hybrid 4/4 ok 3.24s 0 fell 15.4 W/kg
+builder rise hybrid 4/4 ok 7.95s  22.0 W/kg
+hoodie_teen walk hybrid 4/4 ok 0.785m/s 0 fell 19.4 W/kg
+hoodie_teen P1 hybrid 3/4 ok 6.04s 0 fell 20.3 W/kg
+hoodie_teen C1 hybrid 4/4 ok 3.54s 0 fell 23.3 W/kg
+hoodie_teen rise hybrid 4/4 ok 6.50s  28.2 W/kg
+farmer walk hybrid 4/4 ok 0.418m/s 0 fell 16.2 W/kg
+farmer P1 hybrid 4/4 ok 12.88s 0 fell 13.7 W/kg
+farmer C1 hybrid 4/4 ok 4.42s 0 fell 16.7 W/kg
+farmer rise hybrid 4/4 ok 8.71s  23.2 W/kg
+hoodie_premium walk hybrid 4/4 ok 0.705m/s 0 fell 14.1 W/kg
+hoodie_premium P1 hybrid 4/4 ok 9.18s 0 fell 15.5 W/kg
+hoodie_premium C1 hybrid 4/4 ok 3.60s 0 fell 16.8 W/kg
+hoodie_premium rise hybrid 4/4 ok 5.96s  23.6 W/kg
+All walk hybrid 24/24 ok 0.558m/s 0 fell 14.1 W/kg
+All P1 hybrid 23/24 ok 10.60s 0 fell 14.4 W/kg
+All C1 hybrid 24/24 ok 3.60s 0 fell 16.7 W/kg
+All rise hybrid 24/24 ok 5.48s  23.0 W/kg

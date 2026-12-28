@@ -1,0 +1,982 @@
+[
+  {
+    "key": "steady",
+    "hz": 24,
+    "before": {
+      "n": 18,
+      "upward": 18,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 40.4161,
+        "median": 39.0257,
+        "p95": 53.2837,
+        "max": 53.7304
+      },
+      "vertexMM": {
+        "mean": 38.853,
+        "median": 37.5312,
+        "p95": 53.0603,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 120.0574,
+        "median": 128.4634,
+        "p95": 130.145,
+        "max": 130.3022
+      },
+      "contactToMeshMM": {
+        "mean": 16.7704,
+        "median": 17.78,
+        "p95": 28.446,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.0207,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 14.1832,
+          "median": 11.6788,
+          "p95": 34.3042,
+          "max": 50.1146
+        }
+      }
+    },
+    "after": {
+      "n": 18,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0707,
+        "median": 4.9532,
+        "p95": 7.2152,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.418,
+        "median": 3.8779,
+        "p95": 7.0249,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.0481,
+        "median": 54.3298,
+        "p95": 76.5576,
+        "max": 80.7025
+      },
+      "contactToMeshMM": {
+        "mean": 17.8322,
+        "median": 17.4671,
+        "p95": 21.7964,
+        "max": 22.3112
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.0207,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 12.5608,
+          "median": 11.6788,
+          "p95": 24.9676,
+          "max": 32.4606
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 30,
+    "before": {
+      "n": 24,
+      "upward": 24,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.9458,
+        "median": 37.3208,
+        "p95": 53.2837,
+        "max": 53.8982
+      },
+      "vertexMM": {
+        "mean": 38.1976,
+        "median": 36.6372,
+        "p95": 51.9912,
+        "max": 52.8579
+      },
+      "tiltDeg": {
+        "mean": 120.0617,
+        "median": 128.1093,
+        "p95": 130.005,
+        "max": 130.4684
+      },
+      "contactToMeshMM": {
+        "mean": 16.3468,
+        "median": 17.2595,
+        "p95": 30.7668,
+        "max": 30.7707
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.2084,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 59,
+        "depthMM": {
+          "mean": 13.7857,
+          "median": 12.8473,
+          "p95": 32.5772,
+          "max": 49.0903
+        }
+      }
+    },
+    "after": {
+      "n": 24,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 4.9577,
+        "median": 4.9836,
+        "p95": 7.4784,
+        "max": 7.7713
+      },
+      "vertexMM": {
+        "mean": 4.3957,
+        "median": 3.4539,
+        "p95": 7.2675,
+        "max": 7.6134
+      },
+      "tiltDeg": {
+        "mean": 60.8407,
+        "median": 53.9604,
+        "p95": 77.6696,
+        "max": 81.8912
+      },
+      "contactToMeshMM": {
+        "mean": 17.9042,
+        "median": 17.4671,
+        "p95": 21.7964,
+        "max": 22.5249
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.2084,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 59,
+        "depthMM": {
+          "mean": 12.7651,
+          "median": 13.3168,
+          "p95": 23.4975,
+          "max": 29.5176
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 50,
+    "before": {
+      "n": 45,
+      "upward": 44,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.154,
+        "median": 36.6568,
+        "p95": 53.8982,
+        "max": 54.229
+      },
+      "vertexMM": {
+        "mean": 37.3555,
+        "median": 35.3326,
+        "p95": 51.9355,
+        "max": 53.615
+      },
+      "tiltDeg": {
+        "mean": 120.0443,
+        "median": 125.5864,
+        "p95": 130.4124,
+        "max": 132.0194
+      },
+      "contactToMeshMM": {
+        "mean": 15.7953,
+        "median": 15.8565,
+        "p95": 30.0315,
+        "max": 31.9893
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.4207,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 96,
+        "depthMM": {
+          "mean": 12.55,
+          "median": 11.5558,
+          "p95": 28.1456,
+          "max": 49.8746
+        }
+      }
+    },
+    "after": {
+      "n": 45,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 4.9001,
+        "median": 4.8494,
+        "p95": 7.4224,
+        "max": 8.7546
+      },
+      "vertexMM": {
+        "mean": 4.3661,
+        "median": 3.3234,
+        "p95": 7.2675,
+        "max": 8.5973
+      },
+      "tiltDeg": {
+        "mean": 60.5611,
+        "median": 54.0126,
+        "p95": 79.0124,
+        "max": 86.3646
+      },
+      "contactToMeshMM": {
+        "mean": 17.8313,
+        "median": 17.4433,
+        "p95": 21.7964,
+        "max": 22.6779
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.4207,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 96,
+        "depthMM": {
+          "mean": 13.0408,
+          "median": 14.9863,
+          "p95": 23.9337,
+          "max": 33.6469
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 60,
+    "before": {
+      "n": 47,
+      "upward": 47,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.8014,
+        "median": 37.1849,
+        "p95": 53.7304,
+        "max": 54.1628
+      },
+      "vertexMM": {
+        "mean": 38.0991,
+        "median": 36.1021,
+        "p95": 52.4127,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 119.5907,
+        "median": 126.4666,
+        "p95": 130.3022,
+        "max": 130.4684
+      },
+      "contactToMeshMM": {
+        "mean": 16.3311,
+        "median": 17.096,
+        "p95": 30.7668,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3229,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 121,
+        "depthMM": {
+          "mean": 13.9564,
+          "median": 12.5659,
+          "p95": 34.4457,
+          "max": 51.223
+        }
+      }
+    },
+    "after": {
+      "n": 47,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0497,
+        "median": 4.9114,
+        "p95": 7.4784,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.4421,
+        "median": 3.4786,
+        "p95": 7.3792,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.3863,
+        "median": 53.9874,
+        "p95": 79.4985,
+        "max": 85.5994
+      },
+      "contactToMeshMM": {
+        "mean": 18.0551,
+        "median": 17.4937,
+        "p95": 21.7964,
+        "max": 22.5331
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3229,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 121,
+        "depthMM": {
+          "mean": 12.6949,
+          "median": 13.1834,
+          "p95": 25.2778,
+          "max": 32.2568
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 120,
+    "before": {
+      "n": 93,
+      "upward": 93,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.6586,
+        "median": 37.1849,
+        "p95": 53.5627,
+        "max": 54.1628
+      },
+      "vertexMM": {
+        "mean": 37.9629,
+        "median": 36.0616,
+        "p95": 52.4127,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 119.7141,
+        "median": 126.4666,
+        "p95": 130.1883,
+        "max": 130.5464
+      },
+      "contactToMeshMM": {
+        "mean": 16.192,
+        "median": 17.096,
+        "p95": 28.6104,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3238,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 244,
+        "depthMM": {
+          "mean": 14.0604,
+          "median": 12.4489,
+          "p95": 34.5839,
+          "max": 52.218
+        }
+      }
+    },
+    "after": {
+      "n": 93,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0119,
+        "median": 4.9531,
+        "p95": 7.3792,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.3872,
+        "median": 3.4539,
+        "p95": 7.3426,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.187,
+        "median": 53.9936,
+        "p95": 78.5107,
+        "max": 85.5994
+      },
+      "contactToMeshMM": {
+        "mean": 17.9761,
+        "median": 17.4937,
+        "p95": 21.7964,
+        "max": 22.6185
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3238,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 244,
+        "depthMM": {
+          "mean": 12.5902,
+          "median": 13.1834,
+          "p95": 25.2775,
+          "max": 32.94
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 24,
+    "before": {
+      "n": 12,
+      "upward": 12,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.0256,
+        "median": 15.2785,
+        "p95": 19.1511,
+        "max": 20.6929
+      },
+      "vertexMM": {
+        "mean": 12.5185,
+        "median": 14.0524,
+        "p95": 18.1506,
+        "max": 20.6434
+      },
+      "tiltDeg": {
+        "mean": 131.3637,
+        "median": 134.75,
+        "p95": 136.4354,
+        "max": 136.5113
+      },
+      "contactToMeshMM": {
+        "mean": 17.7518,
+        "median": 19.3901,
+        "p95": 20.4873,
+        "max": 20.5615
+      },
+      "limits": {
+        "maxBend": 61.4735,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 20,
+        "depthMM": {
+          "mean": 13.8966,
+          "median": 5.8367,
+          "p95": 38.4257,
+          "max": 47.0613
+        }
+      }
+    },
+    "after": {
+      "n": 12,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.7971,
+        "median": 4.3847,
+        "p95": 4.9923,
+        "max": 5.2044
+      },
+      "vertexMM": {
+        "mean": 1.7851,
+        "median": 2.0508,
+        "p95": 4.1975,
+        "max": 4.2965
+      },
+      "tiltDeg": {
+        "mean": 41.421,
+        "median": 40.6067,
+        "p95": 44.9094,
+        "max": 59.9932
+      },
+      "contactToMeshMM": {
+        "mean": 10.228,
+        "median": 8.2914,
+        "p95": 15.5839,
+        "max": 20.9295
+      },
+      "limits": {
+        "maxBend": 66.5569,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 31,
+        "depthMM": {
+          "mean": 9.6817,
+          "median": 5.9083,
+          "p95": 35.5709,
+          "max": 40.1032
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 30,
+    "before": {
+      "n": 16,
+      "upward": 16,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3639,
+        "median": 15.2785,
+        "p95": 20.1137,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.6789,
+        "median": 14.0524,
+        "p95": 20.1137,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.6381,
+        "median": 134.75,
+        "p95": 136.4904,
+        "max": 136.6164
+      },
+      "contactToMeshMM": {
+        "mean": 17.8298,
+        "median": 19.4049,
+        "p95": 20.4151,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.4735,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 24,
+        "depthMM": {
+          "mean": 13.7244,
+          "median": 7.1239,
+          "p95": 43.5724,
+          "max": 45.4807
+        }
+      }
+    },
+    "after": {
+      "n": 16,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.9131,
+        "median": 4.3847,
+        "p95": 5.0547,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7935,
+        "median": 1.8954,
+        "p95": 4.1975,
+        "max": 4.2479
+      },
+      "tiltDeg": {
+        "mean": 40.9743,
+        "median": 40.3432,
+        "p95": 44.9094,
+        "max": 59.9932
+      },
+      "contactToMeshMM": {
+        "mean": 10.15,
+        "median": 7.603,
+        "p95": 16.2268,
+        "max": 20.9295
+      },
+      "limits": {
+        "maxBend": 66.5569,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 37,
+        "depthMM": {
+          "mean": 10.5894,
+          "median": 7.1239,
+          "p95": 35.7313,
+          "max": 36.1528
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 50,
+    "before": {
+      "n": 28,
+      "upward": 28,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3922,
+        "median": 15.2785,
+        "p95": 20.4245,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.8119,
+        "median": 14.0524,
+        "p95": 20.2409,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.2915,
+        "median": 133.8769,
+        "p95": 136.5241,
+        "max": 136.6636
+      },
+      "contactToMeshMM": {
+        "mean": 17.7887,
+        "median": 19.4049,
+        "p95": 20.6331,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5846,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 41,
+        "depthMM": {
+          "mean": 12.9966,
+          "median": 4.9554,
+          "p95": 43.5724,
+          "max": 48.0495
+        }
+      }
+    },
+    "after": {
+      "n": 28,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 3.0947,
+        "median": 4.3637,
+        "p95": 5.7012,
+        "max": 8.2051
+      },
+      "vertexMM": {
+        "mean": 2.0956,
+        "median": 2.004,
+        "p95": 4.3668,
+        "max": 8.2051
+      },
+      "tiltDeg": {
+        "mean": 41.4072,
+        "median": 40.5468,
+        "p95": 59.9932,
+        "max": 65.9093
+      },
+      "contactToMeshMM": {
+        "mean": 10.2694,
+        "median": 6.7398,
+        "p95": 20.9295,
+        "max": 24.8682
+      },
+      "limits": {
+        "maxBend": 66.5853,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 57,
+        "depthMM": {
+          "mean": 10.7204,
+          "median": 6.9064,
+          "p95": 34.6799,
+          "max": 35.2873
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 60,
+    "before": {
+      "n": 31,
+      "upward": 31,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3247,
+        "median": 14.836,
+        "p95": 20.5025,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.662,
+        "median": 13.4528,
+        "p95": 20.2547,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.4995,
+        "median": 134.0262,
+        "p95": 136.5113,
+        "max": 136.6164
+      },
+      "contactToMeshMM": {
+        "mean": 17.8802,
+        "median": 19.3022,
+        "p95": 20.6506,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5661,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 13.7042,
+          "median": 5.6923,
+          "p95": 43.5724,
+          "max": 47.3245
+        }
+      }
+    },
+    "after": {
+      "n": 31,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.8628,
+        "median": 4.0837,
+        "p95": 5.4592,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7897,
+        "median": 1.5408,
+        "p95": 4.2935,
+        "max": 4.3115
+      },
+      "tiltDeg": {
+        "mean": 41.182,
+        "median": 39.8217,
+        "p95": 59.9932,
+        "max": 64.9243
+      },
+      "contactToMeshMM": {
+        "mean": 10.2183,
+        "median": 6.6968,
+        "p95": 20.9295,
+        "max": 24.3576
+      },
+      "limits": {
+        "maxBend": 66.5806,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 74,
+        "depthMM": {
+          "mean": 10.0944,
+          "median": 6.4833,
+          "p95": 34.7057,
+          "max": 35.8537
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 120,
+    "before": {
+      "n": 60,
+      "upward": 60,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.5382,
+        "median": 15.0514,
+        "p95": 20.4787,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.8495,
+        "median": 13.7468,
+        "p95": 20.2547,
+        "max": 20.6434
+      },
+      "tiltDeg": {
+        "mean": 131.7726,
+        "median": 134.3929,
+        "p95": 136.5113,
+        "max": 136.6177
+      },
+      "contactToMeshMM": {
+        "mean": 18.0572,
+        "median": 19.3901,
+        "p95": 20.5908,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5661,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 99,
+        "depthMM": {
+          "mean": 13.7322,
+          "median": 5.9918,
+          "p95": 43.5724,
+          "max": 47.3245
+        }
+      }
+    },
+    "after": {
+      "n": 60,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.8342,
+        "median": 4.3682,
+        "p95": 5.2044,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7552,
+        "median": 1.5408,
+        "p95": 4.2935,
+        "max": 4.3964
+      },
+      "tiltDeg": {
+        "mean": 40.8549,
+        "median": 39.8217,
+        "p95": 44.9719,
+        "max": 64.9243
+      },
+      "contactToMeshMM": {
+        "mean": 10.0007,
+        "median": 6.7141,
+        "p95": 16.2268,
+        "max": 24.3576
+      },
+      "limits": {
+        "maxBend": 66.5806,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 148,
+        "depthMM": {
+          "mean": 10.0382,
+          "median": 6.5454,
+          "p95": 35.0086,
+          "max": 35.8537
+        }
+      }
+    }
+  }
+]

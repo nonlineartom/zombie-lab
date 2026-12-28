@@ -1,0 +1,77 @@
+{
+ "name": "mutant_arm",
+ "source": "../assets/zombies/mutant_arm/mutant_arm_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.31,
+  "reference_volume_m3": 0.0519,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.1053,
+ "mass_kg": 65.6,
+ "hip_height": 0.757,
+ "torque_scale": 0.76,
+ "arm_torque_scale": {
+  "l": 1.15,
+  "r": 5.85
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.127,
+  "abdomen_r": 0.123,
+  "chest_r": 0.036,
+  "half_width": 0.164
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.114,
+   "hip_z": -0.076,
+   "th": 0.336,
+   "sh": 0.304,
+   "rt": 0.112,
+   "rs": 0.086,
+   "ankle_h": 0.153,
+   "foot_len": 0.16,
+   "foot_r": 0.051
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.175,
+   "z": 0.241,
+   "ua": 0.131,
+   "fa": 0.363,
+   "ru": 0.059,
+   "rf": 0.057,
+   "hand_len": 0.132,
+   "rh": 0.06,
+   "rest_abduct": 0.202
+  },
+  "r_leg": {
+   "hip_y": -0.111,
+   "hip_z": -0.076,
+   "th": 0.336,
+   "sh": 0.325,
+   "rt": 0.108,
+   "rs": 0.066,
+   "ankle_h": 0.146,
+   "foot_len": 0.188,
+   "foot_r": 0.04
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.233,
+   "z": 0.258,
+   "ua": 0.234,
+   "fa": 0.307,
+   "ru": 0.105,
+   "rf": 0.101,
+   "hand_len": 0.296,
+   "rh": 0.106,
+   "rest_abduct": 0.193
+  }
+ }
+}

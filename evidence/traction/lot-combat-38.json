@@ -1,0 +1,100 @@
+{
+  "crowd": 1000,
+  "physical": 11,
+  "seed": 38,
+  "seconds": 24,
+  "view": "forward",
+  "delay": 2,
+  "batch": 3,
+  "events": [],
+  "position": {
+    "x": -9.18312296214858,
+    "y": -4.017094133845114,
+    "vx": 0.30771634427135525,
+    "vy": -0.36609515492896055
+  },
+  "contacts": 1,
+  "combat": {
+    "defense": "",
+    "afterSwap": true,
+    "hits": [],
+    "stats": {
+      "hp": 100,
+      "damage": 0,
+      "hands": 0,
+      "mouths": 0,
+      "latches": 0,
+      "grips": 0,
+      "parries": 0,
+      "shoves": 0,
+      "guard": 0,
+      "push": 0,
+      "ready": 0,
+      "event": null,
+      "press": null,
+      "target": -1,
+      "pad": null
+    },
+    "totals": {
+      "damage": 0,
+      "hands": 0,
+      "mouths": 0,
+      "latches": 0,
+      "parries": 0,
+      "shoves": 0,
+      "held": 0,
+      "maxHold": 0,
+      "gripPull": 0,
+      "handContacts": 0,
+      "mouthContacts": 0,
+      "maxForce": 0,
+      "hitImpulse": 0
+    }
+  },
+  "within6m": 10.238333333333333,
+  "nearest": 2.0928823253304936,
+  "warnings": 0,
+  "steps": 720,
+  "transferBytes": 16444,
+  "scratch": {
+    "arena": 4194304,
+    "peak": 161864,
+    "model": 617027,
+    "data": 490959,
+    "warnings": 0
+  },
+  "per20ms": {
+    "horde": {
+      "mean": 2.2200007034782585,
+      "p95": 2.8460829999999078,
+      "max": 5.3356659999999465
+    },
+    "flowAndHandoffs": {
+      "mean": 0.5200108034782539,
+      "p95": 1.3383330000001479,
+      "max": 4.276959000000261
+    },
+    "packBoth": {
+      "mean": 0.02425111999999988,
+      "p95": 0.04570899999998801,
+      "max": 0.1289999999999054
+    },
+    "copyDisplay": {
+      "mean": 0.009613399130437598,
+      "p95": 0.021125000000211003,
+      "max": 0.06654100000014296
+    },
+    "swapFrames": null
+  },
+  "initMs": 35.94991699999997,
+  "elapsed": 3459.441542,
+  "student": {
+    "active": 4,
+    "mask": 526,
+    "eligible": 6,
+    "decisions": 13200,
+    "compact": 3878,
+    "switches": 48,
+    "failed": false
+  }
+}

@@ -1,0 +1,299 @@
+===== a72619886d54ea16e
+## verdict
+ - Close up, these are zombies. From five metres or from the side, most of them are living people out for a walk. Black out the pictures and only the farmer and the mutant read as dead (strips/silhouettes.jpg). The office worker, nurse, builder and man in a hoodie walk upright with level heads and even steps, and never hesitate. They fall like stuntmen and are on their feet again in about 2 to 4 s.
+
+The cheapest wins are physical, not more training. With the shipped controllers I softened the spine springs, let the arms go dead until 1.9 m, and made the body limp after a fall. All three look right at once: compare strips/combo4.jpg with strips/n_office_walk.jpg, and strips/stun_two.jpg with strips/rise0.jpg. Three faults do need training: they ignore every request to stop, they balance on one leg over 90% of the time, and the grab is a frozen sleepwalker pose.
+
+**What I did**
+- All eleven were filmed on the real page with real keys, first person and from an outside camera: 60 pictures a second in the takes I read, and no page errors in the takes I checked.
+- The player was my script, which looks straight ahead. The stalker's and mutant's faces being out of frame in the grab is partly its fault.
+- Most numbers come from native physics with each zombie's own character, 6 to 12 trials each.
+- The three trial changes were run natively only, never in the page. The full combination (soft spine, dead arms and limp spell together) has not been tried through a fall.
+
+**Known and not ranked**
+- The giant cannot get up. In one take he was still on all fours 16 s after going down.
+- The builder stayed up through all 10 charges in two takes.
+
+Strips and recordings are under /private/tmp/claude-501/s/389638243586/scratchpad/crit/film/ (203 MB, temporary; my large logs are deleted). No project files were changed.
+## best
+ - Faces up close. The office worker, one-arm and builder tilt a heavy head and keep their eyes on you: strips/ow_fp.jpg at 9.4 to 11.9 s, strips/oa_fp.jpg at 5.9 to 8.3 s, strips/fp4.jpg bottom row. Do not lose this.
+ - The farmer's grab. Head hung on his chest, then the face lifts and one hand comes up across the lens (strips/last4.jpg, bottom two rows, 13.5 to 15.75 s). It is the only grab that feels like an attack, and his is the best walking silhouette.
+ - The crawler really drags himself: bent forearm planted, arms alternating, stump trailing, 0.14 to 0.18 m/s, no hopping (strips/leg_side.jpg).
+ - The mutant's stoop under the great arm. You could pick him out by outline alone.
+ - The arms come up late and quickly, about 1 to 1.5 m away and in 0.3 to 0.4 s for the office worker, nurse and farmer. That matches the film study.
+## problems
+ - {"rank": 1, "problem": "The trunk is a plank carried upright, so the walk reads as a healthy pedestrian. Nothing sags and nothing lags behind the hips.", "zombies": "Office worker, nurse, builder, stalker and man in a hoodie worst; one-arm and teenager less so", "evidence": "strips/n_office_walk.jpg, n_nurse_walk.jpg and n_builder_walk.jpg, 3.0 to 5.4 s. Fore-and-aft rock of the chest is only 1.2 to 2.8 degrees each way in all nine (film study proposes 4 to 11). Mean lean is 3 to 9 degrees for these five.", "cause": "The chest is one rigid body from waist to neck on a single waist joint (bodygen.py), held by a firm spring (TONE lumbar_y, kp 220). w_lean 0.9 then pays for holding one exact angle (sigma 0.18 rad), so every rock costs.", "fix": "Add a spine tone trait per zombie that multiplies kp and kv of the three lumbar motors, peak torque unchanged. Apply it only while standing: fade back to full below 0.7 to 0.85 of hip height, as limp_flex already does. Keep zenv.c, core.py and sim.ts alike. Tried natively without training: at x0.2 the rock rose to 8.0 (office worker), 5.9 (nurse) and 5.2 (builder) degrees with 6 of 6 arrivals and no falls; the stalker rocked 6.3 at x0.3. The man in a hoodie fell 6 of 6 at x0.3, so keep him at 0.5. With dead arms as well, x0.2 made the office worker fall in 2 of 6 and the nurse in 1 of 6, while x0.35 was safe for seven of eight (the teenager fell once in 6). Start at 0.35, then fine-tune with the trait drawn from 0.2 to 1 and w_lean halved. Success: rock of 4 to 8 degrees, 20 of 20 arrivals, rises kept.", "kind": "body"}
+ - {"rank": 2, "problem": "Nobody ever lies there. They hit the floor already rolling, throw a leg in the air and are up at once, all by the same route: roll, kneel, lunge. It reads as a stunt performer or a game character.", "zombies": "All nine that get up; nurse and stalker most mechanical", "evidence": "strips/rise0.jpg, rise1.jpg and rise2.jpg; on the page strips/ow_rise_page.jpg 32.6 to 35.9 s. Time lying still after landing was 0.00 s in every fall measured (46 falls). Median time from falling to standing: nurse about 2.1 s, office worker, one-arm, stalker and teenager about 2.3 to 2.4, farmer 3.7 (film shambler 4 to 9). A light hit on the page sent the office worker's legs over his head (strips/ow_hit.jpg, 26.8 to 27.2 s).", "cause": "Full motor strength is there at the instant of landing, and height is paid from the first moment. Nothing in training or the page makes a fall cost strength.", "fix": "Add a limp spell in sim.ts, with twins in core.py and zenv.c. When it falls, cut all motor limits to 8% for about 0.7 to 2 s (longer for low vigour), then bring them back over 0.8 s. This changes motor torque only. Tried natively on the shipped controllers: 88 of 90 falls still recovered within 18 s, medians about 3.9 to 5.5 s. With the spine soft only while standing, 59 of 60 recovered, medians: farmer 5.2, office worker 4.4, one-arm 6.4, teenager 4.1, man in a hoodie 5.1 s. It does not cure the raised legs: the nurse had a foot above her hips for longer (1.06 s against 0.29). Raise c_kick in the next run for that. Success: at least 0.5 s still, 4 to 6 s to stand, 19 of 20 recovered.", "kind": "client"}
+ - {"rank": 3, "problem": "Arms are held in a pose instead of hanging. One-arm walks with his hand against his own face as if on the phone, the giant has his hands on his hips, and the stalker and nurse fold their hands in front of the crotch.", "zombies": "One-arm and giant worst; stalker, nurse, teenager, man in a hoodie", "evidence": "strips/n_one_arm_walk.jpg and oa_fp.jpg 3.5 to 5.5 s: upper arm 76 degrees from hanging, elbow bent 122. strips/page_gf.jpg 8 to 11.75 s: giant 78 and 79 degrees, elbows 107 and 105. Stalker's hands 22 cm apart (shoulders 34): strips/fp4.jpg rows 3 and 4. Film arms hang 9 to 26 degrees from vertical. The teenager's 'dead' right arm is held bent at 76 to 80 degrees.", "cause": "When far away, w_reach pays only for the hand being 0.28 of an arm length forward, and a folded, raised arm satisfies that. No term looks at hand height. c_swing then punishes swinging. Arm motors are so strong that 12% of their torque still holds one-arm's arm up, so a strength of 0.1 in characters.json is not dead.", "fix": "In traits.ts, while standing, set arm strength to 0 beyond 1.9 m and bring it up to the zombie's own by 1.3 m. Leave arms at full while it is down, since it needs them to rise. Tried natively: one-arm's upper arm fell to 9 degrees and his elbow to 2, the nurse to 8 and 7, the teenager's elbows from 37 and 80 to 2 and 5. No falls in 48 approaches by eight zombies, and the hands still arrived (strips/slack_all.jpg). Exclude the mutant, who fell in all 6 at zero but walked at 0.12. The giant was never trained with weak limbs, so he needs a run with trait_p above 0. In that run add a cost for a hand above half of head height when far. Success: arms 5 to 25 degrees from vertical beyond 2 m.", "kind": "client"}
+ - {"rank": 4, "problem": "They never stop. No hesitation, no forgetting, no shifting weight: an even march from first sight to contact.", "zombies": "All ten walkers", "evidence": "Asked for 0 m/s for 3 s, eight zombies kept walking at 0.32 to 0.63 m/s and 1.7 to 2.0 steps a second. In 26 natural pauses the median speed was 0.31 to 0.66 m/s. On the page: 90 to 135 steps a minute (film shambler 60 to 95), step times varying 4 to 10% (film about 15), longest gap between steps 0.75 s.", "cause": "There is no slope toward stopping. At a zero request the tracking pay (sigma 0.14 and 0.15 m/s) and w_still (0.12 m/s) are all practically zero at 0.4 m/s, so slowing a little earns nothing. Pauses are also short (0.5 to 1.6 s) and rare (0 to 12% of the time).", "fix": "In zenv.c, for a request under 0.05 m/s, add a straight slope to both terms, clamp(1 - speed/0.6, 0, 1), at about half their weight. Charge about 2 for each foot landing while the request is zero. In training make pauses 1.2 to 3.0 s and about 25% of the time. Give the page the same pause length once it is learned. Success: under 0.1 m/s within 1 s of a stop request, at most one step in the next 2 s, and at least one visible stop per 6 m from the nurse and stalker.", "kind": "training"}
+ - {"rank": 5, "problem": "The grab is a freeze-frame. Arms go out straight like a sleepwalker's and stay there while the feet tap on the spot. No pulling, clawing or weight falling on you.", "zombies": "Office worker, nurse, builder, man in a hoodie; one-arm fails completely; the stalker's hands stay at your thighs", "evidence": "strips/grab0.jpg, grab1.jpg and grab2.jpg. From 1 to 4 s after contact they take 1.8 to 2.3 steps a second on the spot, and hands move only 5 to 13 cm/s for these four. One-arm's hand touches the player 0% of the time; his forearm does, 86%. First person, the man in a hoodie stands 3 s like a passport photo, hands out of frame (strips/last4.jpg, 5.75 to 8.5 s).", "cause": "w_grab, w_hold and w_raise pay for a hand resting there and nothing pays for it doing anything. w_raise (1.2) pays for height alone, so one-arm earns it with his hand at his own face.", "fix": "In zenv.c: multiply w_raise by how far the hand is extended toward the player. Once a hand is on the player, count it as arrived so stepping earns nothing. Add a claw term paying for one loaded hand drawing back 10 to 20 cm while the other holds, once per pull. Raise the requested lean by about 0.2 rad inside 0.6 m so the body hangs on the player. Success: hand contact above 80% including one-arm, 20 to 60 pulls a minute, under 0.7 steps a second while holding.", "kind": "training"}
+ - {"rank": 6, "problem": "Balanced, springy feet. They stand cleanly on one leg nearly all the time, like marching. Dead weight shuffles with both feet down. The quick ones also skate.", "zombies": "All ten walkers for the one-leg balance; skating: teenager, one-arm, stalker, man in a hoodie", "evidence": "Both feet carry weight only 4 to 9% of the time while walking (about 20% in ordinary living walking, more when slow; general knowledge, not the film study). Swinging feet lift 4 to 10 cm. Loaded feet slide 16 and 22 cm/s for the teenager and 10 to 14 for the other three, against 3 to 7 for the slow ones.", "cause": "The step pay (w_step 8 to 9) grows with the square of time in the air toward air_target 0.6 to 0.7 s, so long one-legged swings are the best-paid thing it can do. ds_target affects only the slow running score, never the pay at landing. c_slip 0.6 is weak at 1 m/s.", "fix": "Multiply the pay at touchdown by 0.3 + 0.7 x (time both feet were down / ds_target). Set ds_target to 0.25 s and air_target back to about 0.5, so slowness comes from standing, not hanging in the air. Raise c_slip to 1.2 for vigour above 0.5. Success: both feet down 20 to 35% of the time for the slow ones and 15% for the teenager, loaded slide under 8 cm/s, cadence under 100 for the slow ones.", "kind": "training"}
+ - {"rank": 7, "problem": "Take away the costumes and most share one performance: same upright stance, same bent-knee step, same arms-out grab, same way of getting up.", "zombies": "Office worker, nurse, man in a hoodie and builder are interchangeable; stalker and giant differ only in body shape", "evidence": "strips/silhouettes.jpg: rows 1 and 2 (walk) and row 4 (grab, six near-identical arms-out poses). The four sit at 3 to 9 degrees of lean and 104 to 129 steps a minute. Left and right step times differ by only 0 to 0.09 s.", "cause": "characters.json varies strengths and small angles, but the shared controller evens them out. There is no trait for spine tone, side lean or arm tone, which are what an audience reads in outline.", "fix": "After ranks 1 and 3, set spine tone, arm tone and lean per zombie in characters.json, far apart. Suggested start: office worker spine 0.25, both arms dead; nurse 0.3, long stops, lean 0.2; builder 0.6, upright, arms low; farmer as now; stalker 0.3, arms dead; man in a hoodie 0.5, one arm forward. Add a side-lean request (0 to 8 degrees) in the next run, for example office worker left and one-arm right. Success: shown black silhouettes of a walk scaled to one height, a person names at least 7 of 10.", "kind": "trait"}
+ - {"rank": 8, "problem": "At the moment of contact two of them show you hair instead of a face.", "zombies": "Teenager and mutant", "evidence": "strips/fp4.jpg row 2, 5.25 to 6.75 s: the teenager's fringe fills the frame. In the grab his face is 35 degrees off the player's eyes and the mutant's 45, within 20 degrees 0% and 2% of the time (office worker 5 degrees off, nurse 6, builder 4).", "cause": "Both have a large lean request (0.40 and 0.36 rad), and in contact they fold further with the head jammed against the player. For the teenager it is not neck strength: raising his neck from 0.4 to 0.8 changed nothing (35 to 36 degrees).", "fix": "Mutant: neck 0.5 to 0.8 in characters.json, which brought him to 26 degrees in a native trial. Teenager: train it. Fade the lean request down to about 0.2 inside 0.7 m for zombies already above 0.3, and raise w_near from 1.2 to 2 in the family run. Success: under 20 degrees off for 70% of the grab. Leave the farmer's hanging head alone; it is his character and it lifts at the right moment.", "kind": "training"}
+ - {"rank": 9, "problem": "The crawler hauls well but does not look at you. His head swings from arm to arm like a front-crawl swimmer's, and his belly hangs clear of the floor.", "zombies": "Legless crawler", "evidence": "strips/leg_fp.jpg 14 to 19.75 s and leg_side.jpg. His face is 71 to 81 degrees off the line to the player's eyes, within 30 degrees 0% of the time. Chest and belly touch the floor 4 to 6% of the time and carry 3 to 4% of his weight; the pelvis carries 40 to 45%.", "cause": "The face pay is aimed at eyes 1.54 m up, close to or past what his neck allows when flat, and the pay is nearly flat that far off. Neck strength is not the cause: 0.55 and 0.8 left him 76 and 77 degrees off. Belly contact was a weak term in the shipped run (cr_press 0.5 to 0.7).", "fix": "The running z5_legless already raises cr_press and cr_belly; judge it by chest load. For the face, give crawlers their own target: chin forward and up 20 to 40 degrees toward the player's direction, paid at any distance, plus a small cost for the head turning more than 25 degrees from the direction of travel. Success: face within 35 degrees of that target 60% of the time, chest or belly down over 40%, speed still above 0.14 m/s.", "kind": "training"}
+ - {"rank": 10, "problem": "Turning is like a gun turret. Walk round one and hips, chest and head follow you together at once. It should be head first, then shoulders, then the feet stumbling after.", "zombies": "All nine tested; stalker and one-arm tightest", "evidence": "strips/nurse_turn.jpg 17 to 20.8 s and oa_turn.jpg 15.5 to 20.3 s. With the player circling at 1.6 m/s, 1.8 m away, the hips stay on average 5 to 13 degrees off him (stalker 4.6, one-arm 6.4, mutant 12.6). Film turns were not measured, so the target is my judgement.", "cause": "w_face pays hips and chest equally from the first degree, and all progress pay is multiplied by the worse of the two, so any lag costs money. Nothing pays for the head leading.", "fix": "In zenv.c give free play before facing pay or progress drops: 40 degrees for the hips and 20 for the chest, wider at low vigour. Keep the head pay as it is. Success with the same circling test: hips 20 to 40 degrees behind for the slow ones, head within 15, and every zombie still reaching a circling player in 20 of 20.", "kind": "training"}
+===== a03a3a3d8bc605076
+## summary
+ - I rewrote web/src/sound.ts and added a test, web/tests/sound.mjs. NO PERSON HAS HEARD IT, and neither have I: everything below comes from measurements and spectrograms. It is not on port 4173 yet, because web/dist still needs a build.
+
+What was weak before:
+- The "groan" was almost pure noise (2-20% voiced, giant about 45%).
+- The noise sat at two fixed resonances, about 20 near-identical breaths a minute. Some zombies' voices were only 0.3 dB apart in spectrum.
+- The 476 kg giant had the quietest footsteps of the five zombies I compared.
+- Slaps could open with a 0.3 ms click.
+
+What it does now:
+- Each zombie has its own throat, footwear and habits. Getting up brings strains, and landings or run-ins knock the wind out of it.
+- The crawler drags wet, in time with its real pulls.
+- A fall is heard part by part.
+
+How I checked it:
+- I rendered the old and new engines offline from identical physics, for all eleven zombies.
+- I also recorded farmer and crawler twice in the real page with real keys: 60 fps, no page errors. The second pair was made just before two last small edits to how a zombie picks its sounds; the final code was checked offline and by the tests.
+
+Cost is 0.03 ms a frame on average and 0.7 ms at worst on the main thread.
+
+Test status: tsc, sound, page and autopilot tests pass. `npm test` as a whole FAILS at tests/characters.mjs, because model/characters.json gained `spine` and `slack` fields (file changed 03:44) that the test does not know. That is not from the sound.
+
+Listening files, before and after from the same physics, are in /private/tmp/claude-501/s/389638243586/scratchpad/crit/sound/listen/. Start with farmer_run_in_fall_rise_before.m4a against farmer_run_in_fall_rise_after.m4a, then all_eleven_walk_12s_each_after.m4a.
+## changes
+ - {"change": "A voice for each zombie: synthesised vocal folds (uneven beats, growl, creak) through four throat resonances, cast by the body's own name in the CAST table. Unknown bodies get a voice from their mass and name.", "before": "Spectral distance between zombies' voices: median 3.3 dB, closest pair 0.3 dB. Voiced 3-18% of the time (giant 43%).", "after": "Median 6.8 dB, closest pair 2.1 dB. Voiced 20-45% of the time (stalker 4%, meant to be mostly hiss and creak). Pitch runs from 43 Hz (giant) to 172 Hz (nurse).", "keep": true}
+ - {"change": "Eleven kinds of breath (sigh, groan, moan, hum, growl, hiss, rattle, heave, strain, oof, plain breath) in place of one, never the same voiced one twice running except oof", "before": "About 20 near-identical breaths a minute; consecutive ones differ by about 5 dB", "after": "5-18 voices a minute depending on the zombie, no immediate repeats in about 90 s of walking for each of 8 zombies; consecutive ones differ by about 10 dB", "keep": true}
+ - {"change": "Breath and voice follow effort: strains when power jumps while it is off its feet, wind knocked out by landings and run-ins, voice shaken by footfalls, silence with no controller", "before": "The same breath, slightly louder, while getting up", "after": "Typical farmer fall: oof (hit), heave, oof (landing), then a strain or growl on the way up. Effort 0.55 getting up against 0.29 walking (office worker).", "keep": true}
+ - {"change": "Footfalls built from the real push, peak and slip of each contact, with a sole for each foot (the office worker has one leather shoe and one bare foot)", "before": "Giant's step -33.5 dB, quieter than the 31 kg stalker's at -30.2 dB; every step rings about 32 ms", "after": "Giant about -25 dB, the loudest of the five compared; stalker about -31 dB. Heavy steps ring 120-150 ms, the stalker's 52 ms. Steps vary by 3-5 dB with the contact.", "keep": true}
+ - {"change": "Drags: level from sliding power, grain speed and tone from slip speed, wet texture for the open belly", "before": "Crawler: hiss centred on 1343 Hz, level follows sliding power r=0.83, 16 dB between pull and pause. Farmer's dragging feet r=0.68.", "after": "Crawler: dull and wet, centred on 618 Hz, r=0.82 (no better), 18 dB between pull and pause. Farmer's feet r=0.84.", "keep": true}
+ - {"change": "Falls land part by part (hand, skull, arm, trunk, thigh), each with its own thud; a skull knock when the heavy head stops short just above the floor", "before": "One generic thud for the whole trunk", "after": "Example, farmer: hand 0.54, head 0.80, arm 1.00, trunk 0.45, leg 0.38 within a second, in the solver's order", "keep": true}
+ - {"change": "Comfort: gentler compression and a hard ceiling on the mix", "before": "True peak up to -1.2 dBFS, loudest moment -11.5 LUFS, quiet walks -28 to -32 LUFS", "after": "True peak never above -4.8 dBFS, loudest moment -14.3 LUFS, walks -25 to -29 LUFS, all at full level; the default volume is 4 dB lower still", "keep": true}
+ - {"change": "Removed a click at the start of the one-shot sounds (a new gain node let a sample through at full strength); the test now guards against it", "before": "A 0.3 ms tick visible in the old engine's waveform on a hand slap; the same fault gave 21 ticks in 25 s of crawling in my first version", "after": "0 ticks in the scenes counted; the test fails if the fault is put back", "keep": true}
+ - {"change": "Timing and direction checked; the timing design is unchanged", "before": "Offline, a footfall is heard about 33 ms after its event; 3.5 dB between the ears with the zombie at 90 degrees", "after": "Timing about the same (22-36 ms); about 5 dB between the ears; level still falls with distance (11 dB from 0.7 to 4.2 m)", "keep": true}
+ - {"change": "Cost", "before": "Audio thread about 39-48 ms per second of sound; set-up at the first click 10-20 ms", "after": "Audio thread about 36-47 ms per second; main thread 0.03 ms a frame on average, 0.7 ms at worst; set-up 14-30 ms once; changing zombie 5-15 ms", "keep": true}
+## files
+ - /Users/tom/CLAUDE/zombies/web/src/sound.ts
+ - /Users/tom/CLAUDE/zombies/web/tests/sound.mjs
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/sound/listen/
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/sound/before/sound.ts
+## patch
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/sound/sound.patch (old sound.ts to new; already applied in web/src). To go back, copy /private/tmp/claude-501/s/389638243586/scratchpad/crit/sound/before/sound.ts over web/src/sound.ts and delete web/tests/sound.mjs. The public interface used by main.ts is unchanged. There are two new event kinds, `knock` and `voice`, so recordings' traces now also list sound_knock and sound_voice (with the kind of voice).
+## settings
+ - All taste settings are in web/src/sound.ts. CAST has one line per zombie: f0 (pitch), tract (throat size), rough (growl), creak, air, wet, talk (share of breaths with a voice), pace, soles (left, right: 0 bare to 1 hard heel), likes (which sounds it favours). KINDS shapes each sound. Voice against footsteps: the 1.4 in `set(h.out.gain, 1.4 * ...)`. Overall level: `this.bus = gain(0.48, limit)`. Ceiling: `top = 0.6`. Wetness of the crawler's drag: the last 0.75 in the `this.slime` drag.
+## left
+ - Someone has to listen. Numbers cannot say whether a groan is frightening, funny or synthetic. Most doubtful: the nurse's moan, the stalker's rattle and the crawler's wet bubbles.
+ - Ship it: web/dist does not have it yet. It needs `npm run build` from whoever owns the build, together with the other changes now in web/src.
+ - `npm test` stops at tests/characters.mjs (unknown `spine` and `slack` in model/characters.json, from another task). The owner of that change needs to update the test.
+ - tests/sound.mjs is not in the `test` script, because package.json is not my file: add `&& node tests/sound.mjs` (it takes about 3 s).
+ - In recordings the sound trails the picture by roughly 55-70 ms, before and after this work. This is a rough estimate from two hits, one in an old and one in a new recording. About 33 ms is the engine; the rest comes from the recording path (web/src/record.ts, not mine). Until that is fixed, slide the audio about 60 ms earlier in the edit.
+ - How closely the crawler's drag follows the sliding did not improve (r 0.83 before, 0.82 now); its texture and the contrast between pulls did.
+ - The giant's getting up was not judged, because he cannot rise yet. Not tested: slow motion, other browsers, real loudspeakers or headphones.
+ - The player still makes no footsteps or breath of his own; I did not add any.
+===== a420481f64fbd9b3a
+## summary
+ - I did not find a training change that cures falls beside walls. Do not switch the patch on expecting a cure. Later controllers have already fixed most of both original faults without it. All work was in scratch, no project file was changed, and the two project training runs are still going.
+
+**Where the faults stand now** (controllers served since 03:18, 9 walkers, 60 trials each):
+- **C4, held against a wall:** 526/540, was 162/180.
+- **C1, walking bump:** 528/540, was 168/180.
+- **Stalker:** no longer topples at half the bumps. He fell 5 times in 200.
+- **Mutant arm:** now the worst at a bump, 26 falls in 200.
+
+**What is left at the walls.** C4 seldom puts a zombie on the floor, so I wrote a harder test, wall.mjs. Recovery within 20 s:
+
+| Fall | Recovered |
+| --- | --- |
+| In the open | 360/360 |
+| Shoved down at a wall | 318/327 |
+| Heap against a wall | 336/360 |
+| Heap in a corner | 320/360 |
+| Shoved down in a corner | 215/246 |
+
+Worst are the farmer shoved into a corner (26/38) and the builder in a corner heap (28/40).
+
+**Why (frames and traces):**
+- The walls are in the training body files at 12 m, as on the page. But starts are within 5 m of the centre and the scripted player turns back at 9.5 m, so training practically never meets a wall.
+- The farmer plants his hands and the wall blocks the forward move he learned. The builder wedges upside down with his legs up the wall.
+- Training noise hides it. The same wall heaps recover 92-94% of the time with training noise and 73-77% without. The page plays without noise.
+- The mutant is caught with his feet side by side, rocks onto his heels and takes no step back.
+
+**What I tried:**
+- **Wall starts (p_wall), family, 12M steps:** no gain. Corner heaps 309/360 against 308/360 for the ordinary run, wall heaps 327 against 332.
+- **Wall starts with low noise and no pushes, 12M more:** worse. Corner shoves 223/318 against 251/291, ordinary falls 339/355 against 349/349.
+- **Walking bumps (p_bump, with wall starts and more charges), mutant, 8M:** falls went from 26 to 11 in 200, but 8M of ordinary training gave 9. The bumps earned nothing.
+- **The same for the stalker, 8M:** no gain at bumps (9 falls in 200 against 5), and ordinary falls slipped from 200/200 to 194/200.
+- **One arm, wall starts, 6M:** no gain.
+- **A page trait (motor noise once the head has been low for 3 s):** the only thing that helped. On fresh seeds eight walkers went from 1114 to 1146 of 1170 wall falls (37 gained, 5 lost). It hurts the builder: 124 to 107 of 142, and ordinary falls 36/36 to 30/36. Leaving him out was decided after seeing that.
+
+**Also found: train/nonoise.py reads too low.** The first reset starts each episode clock up to 90% through (the `e->t = ...` line under JOB_RESET in zenv.c), so many zombies have no time to rise. The same controller scores about 0.80 on first episodes and 0.91-0.99 on second ones. The night log's "the training log flatters rises" rests on that tool and should be rechecked. Fix: run 2000 steps and discard the stats of the first 1000.
+
+**Limits:** the short runs had 960 environments and 6-12M steps, so a long run with p_wall is untested. Everything was measured before the knock-out and dead-weight rules merged at 03:41, so repeat wall.mjs on the next controllers.
+## changes
+ - {"change": "p_wall in zenv.c (default 0): share of starts beside a wall, about a third of them in a corner; family run, 12M steps at 0.45", "before": "Ordinary run p3_family at 60M: wall heaps 332/360, corner heaps 308/360, shoved at a wall 309/326, shoved in a corner 251/291, ordinary falls 349/349", "after": "Wall heaps 327/360, corner heaps 309/360, shoved at a wall 321/334, shoved in a corner 271/315, ordinary falls 354/356. No gain", "keep": false}
+ - {"change": "p_wall 0.45 with low noise (reset-std 0.08, std-min 0.05) and push 0, 12M more steps from the run above", "before": "Same ordinary run: shoved in a corner 251/291, wall heaps 332/360, ordinary falls 349/349", "after": "Shoved in a corner 223/318, wall heaps 316/360, ordinary falls 339/355. Worse, although step times varied more (6-16%)", "keep": false}
+ - {"change": "p_bump in zenv.c (default 0): share of charges that are a walk leaning on for 0.3-0.9 s; mutant arm, 8M steps with p_bump 0.5, p_wall 0.4, charge 0.5", "before": "26 falls in 200 walking bumps (hands1 at 10M). Control, 8M more steps of ordinary training: 9 falls in 200", "after": "11 falls in 200, ordinary falls 200/200. No better than the control", "keep": false}
+ - {"change": "p_bump 0.5 and p_wall 0.4 for the stalker, 8M steps", "before": "5 falls in 200 walking bumps, ordinary falls 200/200", "after": "9 falls in 200 (difference not significant), ordinary falls 194/200", "keep": false}
+ - {"change": "p_wall 0.4 for one arm, 6M steps", "before": "Shoved at a wall 59/60, shoved in a corner 45/57, wall heaps 55/60, corner heaps 56/60", "after": "57/60, 44/56, 55/60, 50/60. No gain", "keep": false}
+ - {"change": "Optional page trait stirAfter (sim.ts) / stir_after (core.py), default 0 = off: after 3 s with the head low, the existing 0.3 motor twitch runs until it is up. Never for the crawler, and paused during a knock-out", "before": "Fresh seeds, wall and corner falls: eight walkers 1114/1170, builder 124/142; builder's ordinary falls 36/36", "after": "Eight walkers 1146/1170, builder 107/142; builder's ordinary falls 30/36. Use per character, not for the builder, and only after re-measuring with the knock-out rules", "keep": true}
+ - {"change": "New test wall.mjs: shoved down at a wall (S) or in a corner (K), limp heap at a wall (H), in a corner (L), in the open (F)", "before": "C4 was the only wall test and seldom ends in a fall, so it hid the remaining fault", "after": "About 10-40 s per zombie depending on load; also runs on the sim.ts that was live at 03:58", "keep": true}
+## files
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/robust.patch
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/apply_robust.py
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/stir_after_optional.patch
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/wall.mjs
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/wall_failures.jpg
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/mutant_bump.jpg
+ - /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/results
+## patch
+ - **Trainer patch (p_wall and p_bump, both default 0):** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/robust.patch
+
+Made against the zenv.c saved at 04:05:31, which was still the live file at 04:15. Apply it from the project root, then rebuild:
+patch train/zfast/zenv.c < /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/robust.patch
+
+zenv.c changed twice while I worked. If the patch no longer fits, this script makes the same edits by exact text and writes nothing if any anchor is missing:
+python /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/apply_robust.py train/zfast/zenv.c
+
+Checks on that version:
+- zfast.check_env is OK on office_worker, one_arm and legless.
+- With both settings at 0, output is byte-identical to the shipped library over 288,000 environment steps, also with tone, stun and w_claw on.
+- With them on, 1.44M random-action steps over six bodies gave no blow-ups.
+- Known flaw: when the player is made to stand over a heap at a wall (p_crowd), 2 of 900 starts overlap him by more than 3 cm, 9.5 cm at worst.
+- The trial runs used the same edits on the 03:18 zenv.c. The first family run and the mutant run also had a since-fixed player placement bug, affecting about 0.4% of family episodes.
+
+**Optional page trait (default off):** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust/patches/stir_after_optional.patch
+
+Covers web/src/sim.ts and train/zlab/core.py; apply with patch -p1 from the project root. It still fitted the live files at 04:15. With stirAfter 0, sim.ts gives identical trials for the farmer and the crawler. I did not run the core.py half. The gain was measured with a trial version of the same rule on the 03:18 sim.ts, not with this patch. Nothing sets the value yet: it needs a per-character entry read by traits.ts and score.py.
+
+**Test:** copy patches/wall.mjs to web/tests/wall.mjs.
+## settings
+ - **Recommended now**
+- Leave p_wall and p_bump at 0.
+- Mutant arm: export a later ordinary checkpoint. 8M more ordinary steps cut his falls at a bump from 26 to 9 in 200.
+- Stalker: keep the shipped controller or its ordinary continuation.
+
+**Optional trait, after re-measuring with the knock-out rules**
+- stirAfter 3 (seconds) for every walker except the builder, who stays at 0. I did not test it on the giant; leave him at 0 too.
+- Keep the twitch at 0.3. On the tuning seeds, 0.2 recovered 489/537, 0.3 recovered 508, and 0.45 recovered 443, against 474 with no trait.
+
+**Settings of the trial runs** (all: 960 envs, 3 threads, nice 10, ent 0, level 0, level-chr 0.02)
+- rb_family: from p3_family 20M, --reset-std 0.2 --std-min 0.08 --env '{"p_wall":0.45}', 12M
+- rb_family2: from rb_family, --reset-std 0.08 --std-min 0.05 --env '{"p_wall":0.45,"push":0}', 12M
+- rb_mutant: from hands1_mutant_arm, --reset-std 0.2 --std-min 0.1 --env '{"p_wall":0.4,"p_bump":0.5,"charge":0.5}', 8M
+- mutant control: the same with --env '{}', 8M
+- rb_stalker: from hands1_lanky_stalker, --reset-std 0.2 --std-min 0.1 --env '{"p_wall":0.4,"p_bump":0.5}', 8M
+- rb_onearm: from hands1_one_arm, --reset-std 0.2 --std-min 0.1 --env '{"p_wall":0.4}', 6M
+
+**Wall test**, from web/: LAB=$PWD/dist/lab node tests/wall.mjs farmer 40 S,K,H,L,F (SEED0=9000 gives fresh seeds)
+## left
+ - Falls beside walls and in corners are not cured. Worst cases on the served controllers: farmer shoved into a corner 26/38, builder in a corner heap 28/40.
+ - Untested: p_wall over a long run (40M steps or more with 2000 environments). My short runs give no sign that it would work.
+ - Untested idea: the controller has no input that tells it a wall is there, only touch. A wall distance and direction input might be what is missing, but it would change the observation, the browser and every controller.
+ - Everything was measured without the knock-out, loose spine and slack arms merged at 03:41. Repeat wall.mjs, C1 and R2 on the next controllers before deciding on the trait.
+ - train/nonoise.py should skip the first, shortened episode; earlier decisions based on its numbers may need another look.
+ - The builder is close to his strength limit: any added shaking costs him rises. If he should get up reliably in corners, look at his leg strength (0.9 / 0.68) or vigour (0.05) first.
+ - The trial controllers were deleted, since none beat ordinary training. The settings above and the two start checkpoints would be needed to repeat them; the p3_family 20M checkpoint was a scratch copy and is gone too.
+===== ae9aef9ab50b9fa2a
+## verdict
+ - partly
+## reasons
+ - NOBODY HAS HEARD THIS, me included. Everything here is measurement and spectrogram, in headless Chrome only.
+ - MAIN FAULT, player hits often silent: in 44 played scenes of 40 s (all eleven zombies, shipped controllers), 85 of 161 falls had no hit sound in the 1.6 s before the zombie went down. The stalker was run into and floored five times in his first scene without one hit sound. A touch that built up over more than one physics step, or a blow while he already leaned on the player, was dropped. The original engine used the same rule. Fixed: 4 of 161.
+ - SKULL, the 'heavy head': only 119 of 196 real skull landings faster than 0.8 m/s were heard. 17 of 157 knocks sounded with the skull 3 to 19 cm off the floor, ten of them the crawler's. Fixed: 188 of 196 heard, none in the air.
+ - 'A fall is heard part by part' was true only below 300 Hz, which small speakers barely play. At 300-1200 Hz a full-strength skull landing rose 8 dB above the sliding hiss (nurse) and the trunk 2 to 4 dB. Now the skull rises 10 to 13 dB and the trunk 10 to 13 dB, with overall loudness about 1 to 2 dB lower in the two falls compared.
+ - Lying on the floor, the giant said 'oof' every 1.5 s for as long as he rocked: 56 times in four 40 s scenes. Now 12.
+ - If the browser refuses audio, the old code threw an error on every key press and the V recording did not start. Fixed, and tested in the real page with five kinds of refusal.
+ - SOUND LAG IN RECORDINGS IS WORSE THAN REPORTED: not 55-70 ms but 76-84 ms after the picture. I turned the view and played a knock in the same frame, ten times in each of three recordings; the spread within a recording was 3 to 4 ms. About 20 ms is the engine's own delay; the rest is the recording path. Not fixed, because record.ts is not mine.
+ - Zombies do have their own voices, but the 6.8 dB figure flatters. I get a median of 5.4 dB between two zombies, against 3.0 dB between two takes of the same one. Matching one take to the other by average spectrum gets 8 of 11 right. Farmer, one-arm and the premium hoodie are the closest.
+ - Two figures hold only for certain scenes. The stalker was voiced 27-36% of the time in my takes, not 4%. '5-18 voices a minute' is walking only; in a fight it is about 28 a minute, mostly heave, oof and strain.
+ - CONFIRMED: true peak never above -4.7 dBFS (they said -4.8); walks -25.6 to -29.2 LUFS; no ticks found, though my finder catches only about two in three single-sample ticks at -34 dBFS; no whistles or metallic ringing; main thread 0.03 ms a frame on average, 0.9 ms at worst; audio thread 40-50 ms per second of sound; footfalls reported a median 10 ms after first touch. The shoes match the pictures, including the office worker's bare left foot and right shoe.
+ - TEN MINUTES of real-page play with the final code (50 falls, 277 voices): memory 8.5 to 10.9 MB and level after the third minute, audio clock exact, 60 fps, loudness steady within about 1 dB, no drop-outs, no audible-length loop found, no two voices near identical, no page errors.
+ - ODD CASES pass in the real page: tab hidden (silent within about 1 s, returns cleanly), mute before and during a groan (the recording keeps its sound), pause, and half and quarter speed. Changing zombie mid-groan leaves no tick and the old voice is gone in about 0.15 s. 60 changes in the page (code as I received it) and 200 on a bare audio engine leaked nothing.
+ - `npm test` no longer fails: tests/characters.mjs passes now (someone else's update). Type check, parity_v2, feel, eyes, skin, characters, sound, page and autopilot all passed when run one by one at 04:18.
+## fixed
+ - web/src/sound.ts, hits: each new blow is measured against what was already pressing, so a second blow, a blow during a grab and a softer run-in are all heard. Steady leaning still counts as one touch.
+ - web/src/sound.ts, skull: the knock comes from the real height and speed of the skull at the moment it reaches the floor.
+ - web/src/sound.ts, falls: foot skids have a lower ceiling, all sliding noise dips for about a tenth of a second under a blow, and bone and flesh are stronger in the range small speakers play. This is a matter of taste and needs ears.
+ - web/src/sound.ts, 'oof': it now depends on how hard the zombie itself is shoved, so the giant hardly notices the player, and it cannot repeat endlessly.
+ - web/src/sound.ts, start-up: a missing, refused or half-broken audio device leaves the game and its recordings running in silence.
+ - web/tests/sound.mjs: 11 new checks (skull landings for two zombies, five on blows and gasps, four on refused audio). Nine of them fail on the version I was given; all pass now.
+ - Differences from the version I received: /private/tmp/claude-501/s/389638243586/scratchpad/crit/soundcheck/check_sound.patch and /private/tmp/claude-501/s/389638243586/scratchpad/crit/soundcheck/check_test.patch. The version I received is /private/tmp/claude-501/s/389638243586/scratchpad/crit/soundcheck/sound.theirs.ts.
+ - My slip: for a short time around 04:00 web/src/sound.ts had a syntax error. If anyone's build failed then, that was me. My servers and browsers are stopped and the large files deleted.
+## advice
+ - Ship the corrected sound.ts with the next `npm run build`; port 4173 still has the old sound. Tom should listen before anyone tunes further.
+
+**Listen first:** the files are in /private/tmp/claude-501/s/389638243586/scratchpad/crit/soundcheck/listen/. Start with farmer_run_in_fall_rise_original.m4a against farmer_run_in_fall_rise_final.m4a, then the same pair for the stalker, then all_eleven_walk_12s_each_final.m4a. The maker's own 'after' files are now out of date.
+
+**Questions for his ears:**
+- Is the skull knock too woody or too loud? It is the 0.9 in `bone()`.
+- Are there too many heaves and strains in a long fight?
+- Do farmer, one-arm and the premium hoodie sound too alike? Pitch and throat size are in CAST.
+
+**Recordings:** until record.ts is corrected, slide the sound 80 ms earlier in the edit, which is two frames at 25 fps. The owner of record.ts could write that offset into the trace file or correct it when saving.
+
+**Test script:** add `&& node tests/sound.mjs` to `test` in web/package.json; it takes about 3 s.
+
+**Still untested:** real loudspeakers or headphones, Safari and Firefox, and the giant getting up, since he cannot yet.
+===== a7543f671ccf9651f
+## verdict
+ - partly
+## reasons
+ - **Overall:** the main advice holds: leave p_wall and p_bump off. But the "where the faults stand now" numbers are out of date, and the optional twitch (stirAfter) is better than reported. It now also helps the builder. It must stay off for the giant.
+ - **The build changed during the work.** Port 4173 has served generation e1 since 04:26 (knock-out, loose spine, dead arms, stoop). I measured the old 03:18 controllers, d1 and the served e1, all with new seeds.
+ - **His numbers for the old controllers hold up.** Mutant falls at a walking bump came out at exactly 26 in 200 on his seeds, and 36 in 200 on fresh ones. Wall falls on fresh seeds (all four kinds) recovered 1150/1275, against his 1189/1293.
+ - **Both original faults are partly back in the served build:**
+- **C4 (held against a wall):** 332/360 and 331/360, about 92%, where he reported 526/540. This is slowness: given 30 s instead of 14 s, 360/360 recover.
+- **C1 (walking bump), 200 trials each:** 109 falls in 1800. Farmer 34, mutant 29, one arm 16, stalker 12, nurse 11, premium 4, office worker 3, builder and teen 0.
+ - **"C4 seldom puts a zombie on the floor" is wrong.** With the old controllers 202 of 540 C4 trials included a fall, and 186 of those were back in pursuit within 14 s. wall.mjs is still the better test, because it adds corners and heaps.
+ - **p_wall: his conclusion holds, now with a proper control.** He compared a run 12M steps past a 20M checkpoint with an ordinary run at 60M. I trained two family runs from the d1 checkpoint, 10M steps each, identical except for p_wall (0 or 0.45).
+- Heaps at walls and in corners got worse: 608/720 to 574/720 (25 gained, 59 lost).
+- Shoved falls did not change: 504/572 against 536/610.
+- Real falls slipped from 358/359 to 350/360.
+- C1 rose from 328 to 342 of 360 and C4 from 334 to 344 of 360, mostly the farmer.
+ - **"Training noise hides it" is confirmed, also on e1.** Wall heaps in the trainer recover 91% with noise 0.15 and 75-76% without, for both the 03:20 and 04:30 family controllers.
+ - **The nonoise.py fault is confirmed.** The same controller scores 0.80 on first episodes and 0.975 on second ones (03:20 family); one arm scores 0.78 and 1.00. The project copy was already corrected at 04:24.
+ - **stirAfter 3 works on the served build.** Over two fresh seed sets and nine walkers, wall and corner falls recovered within 20 s went from 2365/2660 to 2503/2658. In the set run with the corrected patch, 90 were gained and 10 lost. Given 40 s, the zombies still stuck fell from 28 to 10 of 776.
+ - **The builder no longer needs to be left out.** The harm he found is real with the old controllers: my real falls went from 55/55 to 50/55 and corner heaps from 41 to 29 of 60. With e1 the twitch helps him: wall falls 299/361 to 325/359 (28 gained, 1 lost), open heaps 100/100 both ways, real falls 93/93 against 92/93.
+ - **The giant must stay at 0.** He had recommended that without testing it. With the twitch at 3 s the giant's open heaps fell from 12/40 to 2/40, wall heaps from 7/40 to 0/40, and real falls from 9/32 to 2/32.
+ - **Side effects of stirAfter 3 on the walkers:**
+- Ordinary rises are unchanged: open heaps 358/360 to 359/360, real falls 358/359 to 359/359.
+- Walking rhythm, chest sway and stopping are identical (farmer and builder checked), and so are the crawler's results.
+- Peak power on real falls moved by 0.2 W/kg at most, and median time to rise did not change (d1 controllers).
+- The visible cost is more twitching while down. As a share of time on the floor: builder 15 to 26%, teen 8 to 21%, premium 11 to 25%, farmer 11 to 16%.
+ - **robust.patch no longer applies.** zenv.c changed at 04:24 and 2 of 13 hunks fail. His apply_robust.py still works on it. The result compiles, passes check_env on four bodies, and with both settings at 0 is byte-identical to the live library on five controllers, including giant and crawler, and with stoop on.
+ - **p_wall starts are clean on the nine bodies I checked.** Worst wall overlap was 13 mm, there was no player overlap over 3 cm in 2,700 starts, and no blow-ups in 800,000 random steps.
+ - **His optional patch has a small bug in both halves.** The low-head counter is not cleared on reset, so in score.py a trial that follows a failed one starts twitching at once. The page is not affected, because it always restarts standing.
+ - **Not checked:**
+- His deleted trial controllers and p_bump: I did not retrain them.
+- p_wall in a long run.
+- How the twitch looks: I viewed no frames and did not open the page. All trials ran on the page's physics in node.
+## fixed
+ - **Corrected twitch patch:** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/stir_after_fixed.patch
+- Clears the counter on reset in sim.ts and core.py.
+- Adds the missing per-zombie setting `stir` (seconds), read by traits.ts, score.py and clip.py, and accepted by web/tests/characters.mjs, which would otherwise fail on an unknown key.
+- Works only with controllers trained with the knock-out rules (bundle field `tone`), so older bundles are unaffected.
+- Fitted the live files when last tried, at about 04:55. In a scratch copy the type check, characters.mjs, parity_v2 and all 18 parity_trainer runs pass, and score.py runs.
+ - **Script for the values:** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/add_stir_to_characters.py writes "stir": 3 for the nine walkers into characters.json and leaves the giant and the crawler without it.
+ - **Trainer patch remade for the 04:24 zenv.c:** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/robust_for_live_0424.patch. It is for reference only; I advise against merging it.
+ - **Wall test:** /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/wall.mjs is his test plus REC=40, which sets how many seconds a zombie gets. This separates slow from stuck.
+ - **Results:** all tables are in /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/results/all.txt. No project file was changed, and my own processes have ended. While my tests ran they slowed the family training run; for a minute or two it had under half its usual processor share.
+## advice
+ - **Do not use p_wall or p_bump.** Leave zenv.c as it is.
+
+**Use the twitch, with these settings:**
+- `stir` 3 (seconds) for office_worker, nurse, builder, farmer, hoodie_teen, hoodie_premium, one_arm, mutant_arm and lanky_stalker.
+- No `stir` (0) for bloated_giant and legless.
+- Keep the twitch strength at 0.3.
+- Only with controllers trained with the knock-out rules (d1 or later). Never with the 03:20 set or older.
+
+**To apply**, from the project root:
+1. `patch -p1 < /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/stir_after_fixed.patch`
+2. `python3 /private/tmp/claude-501/s/389638243586/scratchpad/crit/robust_check/patches/add_stir_to_characters.py model/characters.json`
+3. Copy `wall.mjs` from the same folder to web/tests/.
+4. Run npm test and parity_trainer.py, then build.
+
+Use stir_after_fixed.patch instead of the author's stir_after_optional.patch, not on top of it.
+
+**Before shipping, look at one clip** of the builder and one of the premium hoodie getting up. They now twitch for about a quarter of their time on the floor, and whether that reads as struggling or as jitter is a matter for Tom's eye.
+
+**Expect an improvement, not a cure.** About 94% of wall and corner falls recover within 20 s, up from 89%. The farmer stays the weakest: 132/154 with the twitch, 115/154 without.
+
+**Next problems to work on:**
+- **Walking bumps in the served build:** farmer 34 falls in 200 and mutant 29. The d1 mutant fell 14 times in 200, so the e1 step cost him some balance. Run C1 with 200 trials on every new generation, because 20 or 40 trials hide this.
+- **C4 at walls:** the 14 s limit now mostly measures slowness, since the knock-out alone takes up to 2.8 s. Allow 30 s, or report slow and stuck separately.
+- **NIGHT_LOG 04:36 entry:** it says falls beside walls recover 92-97% and that later controllers cured most of it. That describes the old controllers; the served build without the twitch is at about 89% (heaps in a corner 86%).

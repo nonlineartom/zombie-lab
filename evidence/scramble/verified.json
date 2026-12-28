@@ -1,0 +1,518 @@
+[
+  {
+    "name": "step60",
+    "enabled": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "low",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.002314129523584566,
+      "weightN": 303.08976,
+      "loads": {
+        "2 lanky_stalker": {
+          "first": 1.879999999999982,
+          "last": 3.2249999999999535,
+          "maxZ": 0.32967718064796586,
+          "peakBW": 1.8039124762853622,
+          "impulseNs": 187.1137578581081,
+          "dtOver10Pct": 0.8600000000000007
+        },
+        "3 lanky_stalker": {
+          "first": 2.4149999999999707,
+          "last": 3.724999999999943,
+          "maxZ": 0.40243807170768076,
+          "peakBW": 1.9402631428567976,
+          "impulseNs": 265.9633041831384,
+          "dtOver10Pct": 0.9250000000000007
+        },
+        "deck": {
+          "first": 3.7399999999999425,
+          "last": 9.000000000000007,
+          "maxZ": 0.5999977468518451,
+          "peakBW": 4.838250367519766,
+          "impulseNs": 1573.4144150748325,
+          "dtOver10Pct": 5.134999999999913
+        }
+      },
+      "chains": {
+        "foot > 2 > 1": {
+          "first": 1.879999999999982,
+          "last": 3.2249999999999535,
+          "dtOver10Pct": 0.8550000000000006
+        },
+        "foot > 3 > 1": {
+          "first": 2.4149999999999707,
+          "last": 3.724999999999943,
+          "dtOver10Pct": 0.9250000000000007
+        }
+      },
+      "firstUprightOverDeck": 4.029999999999936,
+      "loadedOnTopSeconds": 4.854999999999919,
+      "doubleSupportSeconds": 2.7049999999999645,
+      "longestLoadedSeconds": 3.8249999999999407,
+      "firstPostureDip": 2.88,
+      "firstLow": null,
+      "firstStrike": {
+        "i": 0,
+        "t": 6.034999999999894,
+        "part": "head",
+        "x": 1.3156832920373729,
+        "y": 0.17143713952841097,
+        "z": 2.299818632071259,
+        "force": 147.9628031926722,
+        "lift": 0.5919674702194926
+      },
+      "finalPelvis": [
+        1.2448079207922411,
+        0.3917946977981574,
+        1.914946384156291
+      ],
+      "standing": true,
+      "maxUprightX": 1.4719125339680503,
+      "deckSamples50Hz": 258,
+      "bodyIndices50Hz": [
+        3,
+        2
+      ],
+      "peakWPerKg": 17.42939670932465,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0.017851232725992077,
+      "warnings": 0
+    },
+    "disabled": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "low",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.002314129523584566,
+      "weightN": 303.08976,
+      "loads": {
+        "2 lanky_stalker": {
+          "first": 1.879999999999982,
+          "last": 3.9649999999999377,
+          "maxZ": 0.36551019121701067,
+          "peakBW": 3.687338342611331,
+          "impulseNs": 233.08006094052408,
+          "dtOver10Pct": 0.9850000000000008
+        },
+        "3 lanky_stalker": {
+          "first": 2.4149999999999707,
+          "last": 9.000000000000007,
+          "maxZ": 0.40243807170768076,
+          "peakBW": 1.9402631428567976,
+          "impulseNs": 325.34395256470515,
+          "dtOver10Pct": 1.6949999999999859
+        },
+        "deck": {
+          "first": 3.7299999999999427,
+          "last": 3.7299999999999427,
+          "maxZ": 0.5996209191952786,
+          "peakBW": 0.30032435915961636,
+          "impulseNs": 0.45512618969920965,
+          "dtOver10Pct": 0.005
+        },
+        "1 nurse": {
+          "first": 4.074999999999935,
+          "last": 4.149999999999934,
+          "maxZ": 0.19882024709381763,
+          "peakBW": 1.7217606067449038,
+          "impulseNs": 10.329182846373154,
+          "dtOver10Pct": 0.049999999999999996
+        }
+      },
+      "chains": {
+        "foot > 2 > 1": {
+          "first": 1.879999999999982,
+          "last": 3.9649999999999377,
+          "dtOver10Pct": 0.9800000000000008
+        },
+        "foot > 3 > 1": {
+          "first": 2.4149999999999707,
+          "last": 9.000000000000007,
+          "dtOver10Pct": 1.6949999999999859
+        }
+      },
+      "firstUprightOverDeck": null,
+      "loadedOnTopSeconds": 0,
+      "doubleSupportSeconds": 0,
+      "longestLoadedSeconds": 0,
+      "firstPostureDip": 2.88,
+      "firstLow": 4.9,
+      "firstStrike": {
+        "i": 0,
+        "t": 4.2549999999999315,
+        "part": "head",
+        "x": 0.8953456382825135,
+        "y": 0.11918934630387791,
+        "z": 1.8183463784598008,
+        "force": 1715.5605375151881,
+        "lift": -0.1826091632343274
+      },
+      "finalPelvis": [
+        0.2004956599997556,
+        0.8766461234754198,
+        0.7220082836244764
+      ],
+      "standing": false,
+      "maxUprightX": 0.5015180107183363,
+      "deckSamples50Hz": 0,
+      "bodyIndices50Hz": [
+        3,
+        2,
+        1
+      ],
+      "peakWPerKg": 18.31276702854036,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0.01882616604055554,
+      "warnings": 0
+    },
+    "bare": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "empty",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.00010000000000009654,
+      "weightN": 303.08976,
+      "loads": {},
+      "chains": {},
+      "firstUprightOverDeck": null,
+      "loadedOnTopSeconds": 0,
+      "doubleSupportSeconds": 0,
+      "longestLoadedSeconds": 0,
+      "firstPostureDip": 3.98,
+      "firstLow": 4.14,
+      "firstStrike": {
+        "i": 0,
+        "t": 4.194999999999933,
+        "part": "r_upper_arm",
+        "x": 0.8937973681520467,
+        "y": 0.08678541866913347,
+        "z": 0.8242628756287548,
+        "force": 147.14873213368517,
+        "lift": -0.35495679144229275
+      },
+      "finalPelvis": [
+        -0.37457365423471395,
+        -0.18653183842131824,
+        0.3084613030337455
+      ],
+      "standing": false,
+      "maxUprightX": 0.2452504781775568,
+      "deckSamples50Hz": 0,
+      "bodyIndices50Hz": [],
+      "peakWPerKg": 17.217881047045147,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0,
+      "warnings": 0
+    }
+  },
+  {
+    "name": "grip60",
+    "enabled": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "low",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.002314129523584566,
+      "weightN": 303.08976,
+      "loads": {
+        "2 lanky_stalker": {
+          "first": 1.879999999999982,
+          "last": 3.2249999999999535,
+          "maxZ": 0.32967718064796586,
+          "peakBW": 1.8039124762853622,
+          "impulseNs": 187.1137578581081,
+          "dtOver10Pct": 0.8600000000000007
+        },
+        "3 lanky_stalker": {
+          "first": 2.4149999999999707,
+          "last": 3.7299999999999427,
+          "maxZ": 0.40243807170768076,
+          "peakBW": 1.9402631428567976,
+          "impulseNs": 266.6608639994029,
+          "dtOver10Pct": 0.9600000000000007
+        },
+        "deck": {
+          "first": 3.7399999999999425,
+          "last": 9.000000000000007,
+          "maxZ": 0.599999942309039,
+          "peakBW": 5.920359810935021,
+          "impulseNs": 1588.7759478340847,
+          "dtOver10Pct": 5.069999999999914
+        }
+      },
+      "chains": {
+        "foot > 2 > 1": {
+          "first": 1.879999999999982,
+          "last": 3.2249999999999535,
+          "dtOver10Pct": 0.8550000000000006
+        },
+        "foot > 3 > 1": {
+          "first": 2.4149999999999707,
+          "last": 3.7299999999999427,
+          "dtOver10Pct": 0.9600000000000007
+        }
+      },
+      "firstUprightOverDeck": 4.024999999999936,
+      "loadedOnTopSeconds": 4.79499999999992,
+      "doubleSupportSeconds": 2.6699999999999653,
+      "longestLoadedSeconds": 3.7899999999999414,
+      "firstPostureDip": 2.88,
+      "firstLow": null,
+      "firstStrike": {
+        "i": 0,
+        "t": 5.879999999999897,
+        "part": "r_hand",
+        "x": 1.2561842641412895,
+        "y": 0.2568330512464405,
+        "z": 1.556016235267551,
+        "force": 145.40531047246984,
+        "lift": 0.508731640798062
+      },
+      "finalPelvis": [
+        1.2685610652110297,
+        0.31602386073124933,
+        1.9077033961792966
+      ],
+      "standing": true,
+      "maxUprightX": 1.5097380353908427,
+      "deckSamples50Hz": 252,
+      "bodyIndices50Hz": [
+        3,
+        2
+      ],
+      "peakWPerKg": 17.42939670932465,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0.017414906762381187,
+      "warnings": 0
+    },
+    "disabled": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "low",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.002314129523584566,
+      "weightN": 303.08976,
+      "loads": {
+        "2 lanky_stalker": {
+          "first": 1.879999999999982,
+          "last": 3.9649999999999377,
+          "maxZ": 0.36551019121701067,
+          "peakBW": 3.687338342611331,
+          "impulseNs": 233.08006094052408,
+          "dtOver10Pct": 0.9850000000000008
+        },
+        "3 lanky_stalker": {
+          "first": 2.4149999999999707,
+          "last": 9.000000000000007,
+          "maxZ": 0.40243807170768076,
+          "peakBW": 1.9402631428567976,
+          "impulseNs": 325.34395256470515,
+          "dtOver10Pct": 1.6949999999999859
+        },
+        "deck": {
+          "first": 3.7299999999999427,
+          "last": 3.7299999999999427,
+          "maxZ": 0.5996209191952786,
+          "peakBW": 0.30032435915961636,
+          "impulseNs": 0.45512618969920965,
+          "dtOver10Pct": 0.005
+        },
+        "1 nurse": {
+          "first": 4.074999999999935,
+          "last": 4.149999999999934,
+          "maxZ": 0.19882024709381763,
+          "peakBW": 1.7217606067449038,
+          "impulseNs": 10.329182846373154,
+          "dtOver10Pct": 0.049999999999999996
+        }
+      },
+      "chains": {
+        "foot > 2 > 1": {
+          "first": 1.879999999999982,
+          "last": 3.9649999999999377,
+          "dtOver10Pct": 0.9800000000000008
+        },
+        "foot > 3 > 1": {
+          "first": 2.4149999999999707,
+          "last": 9.000000000000007,
+          "dtOver10Pct": 1.6949999999999859
+        }
+      },
+      "firstUprightOverDeck": null,
+      "loadedOnTopSeconds": 0,
+      "doubleSupportSeconds": 0,
+      "longestLoadedSeconds": 0,
+      "firstPostureDip": 2.88,
+      "firstLow": 4.9,
+      "firstStrike": {
+        "i": 0,
+        "t": 4.2549999999999315,
+        "part": "head",
+        "x": 0.8953456382825135,
+        "y": 0.11918934630387791,
+        "z": 1.8183463784598008,
+        "force": 1715.5605375151881,
+        "lift": -0.1826091632343274
+      },
+      "finalPelvis": [
+        0.2004956599997556,
+        0.8766461234754198,
+        0.7220082836244764
+      ],
+      "standing": false,
+      "maxUprightX": 0.5015180107183363,
+      "deckSamples50Hz": 0,
+      "bodyIndices50Hz": [
+        3,
+        2,
+        1
+      ],
+      "peakWPerKg": 18.31276702854036,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0.01882616604055554,
+      "warnings": 0
+    },
+    "bare": {
+      "cfg": {
+        "height": 0.6,
+        "layout": "empty",
+        "active": 8,
+        "playerX": 1.11,
+        "settle": 1.6,
+        "damp": 1,
+        "friction": 1,
+        "seed": 2563786481,
+        "x": -3.4092782057252715,
+        "y": 0.3292482285671867,
+        "yaw": -0.13703395059659146,
+        "policy": "footing",
+        "speed": 1.294834433682277,
+        "ground": true,
+        "playerY": 0.09337208460643887,
+        "groundAlpha": 0.55
+      },
+      "seconds": 9,
+      "initialGap": -0.00010000000000009654,
+      "weightN": 303.08976,
+      "loads": {},
+      "chains": {},
+      "firstUprightOverDeck": null,
+      "loadedOnTopSeconds": 0,
+      "doubleSupportSeconds": 0,
+      "longestLoadedSeconds": 0,
+      "firstPostureDip": 3.98,
+      "firstLow": 4.14,
+      "firstStrike": {
+        "i": 0,
+        "t": 4.194999999999933,
+        "part": "r_upper_arm",
+        "x": 0.8937973681520467,
+        "y": 0.08678541866913347,
+        "z": 0.8242628756287548,
+        "force": 147.14873213368517,
+        "lift": -0.35495679144229275
+      },
+      "finalPelvis": [
+        -0.37457365423471395,
+        -0.18653183842131824,
+        0.3084613030337455
+      ],
+      "standing": false,
+      "maxUprightX": 0.2452504781775568,
+      "deckSamples50Hz": 0,
+      "bodyIndices50Hz": [],
+      "peakWPerKg": 17.217881047045147,
+      "maxPassiveMotorNm": 0,
+      "maxExcessNm": 0,
+      "externalForce": 0,
+      "maxPassivePelvisTravel": 0,
+      "warnings": 0
+    }
+  }
+]

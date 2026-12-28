@@ -1,0 +1,32 @@
+{
+  "id": "cleave",
+  "frames": 102,
+  "start": 1.08,
+  "source": "node&platform&siege&surge&rigs=23&field&pace&style=tuck&strain=cell42&seed=31213645",
+  "extra": "",
+  "lens": {
+    "target": "5",
+    "at": [
+      0.41,
+      0,
+      0.06
+    ],
+    "from": [
+      -1.13,
+      -1.84,
+      4.51
+    ],
+    "to": [
+      -3.48,
+      -1.33,
+      2.59
+    ],
+    "fov": 42,
+    "iris": 2.4,
+    "lag": 0.126,
+    "roll": 2.7,
+    "endRoll": -3,
+    "jitter": 0.47,
+    "ev": 1.09
+  }
+}

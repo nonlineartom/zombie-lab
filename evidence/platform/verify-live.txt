@@ -1,0 +1,39 @@
+Verified all 601 archived poses against the independently rerun live solver.
+{
+  first: {
+    time: 9.375000000000066,
+    part: 'r_hand_p8',
+    force: 159.53061570606954,
+    z: 3.049888980093695
+  },
+  samples: 9,
+  impulse: 49.35751361210758,
+  from: {
+    time: 9.135000000000028,
+    up: 1215.1412787947138,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  until: {
+    time: 9.240000000000045,
+    up: 34.8582589184392,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  lastFloor: 8.394999999999913
+}
+Positive motor power, W/kg per 20 ms. Column 5 is the number of intervals above 20 W/kg.
+office_worker 3.66 15.03 11.44 0
+hoodie_premium 2.66 9.69 9.20 0
+nurse 5.06 14.35 11.74 0
+farmer 2.23 7.74 5.18 0
+legless 0.65 13.10 0.20 0
+hoodie_teen 3.39 17.16 11.18 0
+one_arm 3.97 13.67 8.70 0
+mutant_arm 3.13 13.18 7.54 0
+lanky_stalker 2.98 13.16 9.90 0
+builder 2.64 7.80 11.66 0
+bloated_giant 4.40 18.55 9.18 0
+No contact 22133 original 1.011 m gap
+No contact 7 trained 0.714 m gap
+A hit, two controls and a hit again. Reset isolation verified.

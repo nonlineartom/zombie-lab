@@ -1,0 +1,133 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.0.0",
+  "identical": true,
+  "rows": [
+    {
+      "total": 1000,
+      "seconds": 16,
+      "seed": 7,
+      "near": 11,
+      "mode": "reversals",
+      "steps": 480,
+      "cameraCuts": 3,
+      "turns": 6,
+      "pilotTravelM": 23.45085,
+      "handoffs": 2,
+      "contacts": 16,
+      "physical": "ef01c21003d0a4a68102f1f29a03e4b9f51aadbdab43ad414409dbdbd93446f8",
+      "crowd": "5e310ac03745dfda763f667923d615128f7061fbe323125a45dab46068aee2a3",
+      "events": [
+        {
+          "slot": 5,
+          "proxy": 929,
+          "at": 2.6,
+          "inId": 940,
+          "outId": 5,
+          "approaching": 4.359570007068572,
+          "receding": 7.025282335982592,
+          "margin": 2.895431003222527,
+          "floor": -0.001233581061058038,
+          "inX": 4.926682880880452,
+          "inY": 4.738463697878546,
+          "outX": -0.41116552463108086,
+          "outY": -3.3150429746678864
+        },
+        {
+          "slot": 3,
+          "proxy": 443,
+          "at": 4,
+          "inId": 454,
+          "outId": 3,
+          "approaching": 4.094306853442689,
+          "receding": 10.41084394890887,
+          "margin": 3.3939090346604956,
+          "floor": -0.0007900795426798307,
+          "inX": 6.717045464588984,
+          "inY": -2.847743883331087,
+          "outX": -1.6338635792117369,
+          "outY": 1.3362157724084973
+        }
+      ]
+    },
+    {
+      "total": 6000,
+      "seconds": 16,
+      "seed": 7,
+      "near": 11,
+      "mode": "reversals",
+      "steps": 480,
+      "cameraCuts": 3,
+      "turns": 5,
+      "pilotTravelM": 25.87708,
+      "handoffs": 2,
+      "contacts": 11,
+      "physical": "2d22bdc11a2d422bc7f75997681bc0d1db9590ffe276deeccff0bcad38818dea",
+      "crowd": "435321ea3f915f80d760feddb38abf9108af990bc281d3fbdc867e4b7db7f47b",
+      "events": [
+        {
+          "slot": 5,
+          "proxy": 1094,
+          "at": 2.2,
+          "inId": 1105,
+          "outId": 5,
+          "approaching": 3.7226085127989923,
+          "receding": 6.241196962871905,
+          "margin": 2.079657823799555,
+          "floor": -0.0012335810610587979,
+          "inX": 4.527498142546398,
+          "inY": 4.065085636885526,
+          "outX": -0.42735363106985474,
+          "outY": -3.3282681504737495
+        },
+        {
+          "slot": 0,
+          "proxy": 1815,
+          "at": 3.2,
+          "inId": 1826,
+          "outId": 0,
+          "approaching": 3.181541370277346,
+          "receding": 5.787060541386795,
+          "margin": 2.0367277729363025,
+          "floor": -0.0013701780073630924,
+          "inX": 6.356956356711138,
+          "inY": 3.67356241337507,
+          "outX": 1.9274333466172946,
+          "outY": 3.472335920499007
+        }
+      ]
+    },
+    {
+      "total": 1000,
+      "seconds": 22,
+      "seed": 7,
+      "near": 11,
+      "mode": "autopilot",
+      "steps": 660,
+      "cameraCuts": 36,
+      "turns": 0,
+      "pilotTravelM": 18.25267,
+      "handoffs": 0,
+      "contacts": 8,
+      "physical": "0665e41c943bb730336a9b702402e497e3b43fff2b309fc6ddbbb36b1e37e448",
+      "crowd": "c81fc957d9740677bb00e95733f14ac83f8ffef420997047799dd58aaf183fcb",
+      "events": []
+    },
+    {
+      "total": 6000,
+      "seconds": 22,
+      "seed": 7,
+      "near": 11,
+      "mode": "autopilot",
+      "steps": 660,
+      "cameraCuts": 36,
+      "turns": 1,
+      "pilotTravelM": 14.00824,
+      "handoffs": 0,
+      "contacts": 12,
+      "physical": "6743878009a1978fef45ac87cee43272c363e7eb8230edb4104c042df89cdec5",
+      "crowd": "81cb25dac285c265a8a03204e539bfd2a7fd2234fa9abce90e778037b14dc819",
+      "events": []
+    }
+  ]
+}

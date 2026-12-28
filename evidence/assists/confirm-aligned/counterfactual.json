@@ -1,0 +1,239 @@
+{
+  "scene": {
+    "ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "stage": "field",
+    "seed": 32389902,
+    "base": "launch",
+    "seconds": 8
+  },
+  "firstLoad": [
+    {
+      "i": 8,
+      "id": "lanky_stalker",
+      "t": 2.9,
+      "bodyWeights": [
+        0,
+        0.574145854
+      ]
+    },
+    {
+      "i": 4,
+      "id": "legless",
+      "t": 3.02,
+      "bodyWeights": [
+        0.658503539,
+        0.658503539
+      ]
+    },
+    {
+      "i": 2,
+      "id": "nurse",
+      "t": 3.72,
+      "bodyWeights": [
+        1.001203489,
+        0
+      ]
+    },
+    {
+      "i": 7,
+      "id": "mutant_arm",
+      "t": 4.4,
+      "bodyWeights": [
+        0.174933368,
+        0.174933368
+      ]
+    },
+    {
+      "i": 9,
+      "id": "builder",
+      "t": 4.88,
+      "bodyWeights": [
+        0.124061277,
+        0
+      ]
+    },
+    {
+      "i": 5,
+      "id": "hoodie_teen",
+      "t": 4.94,
+      "bodyWeights": [
+        0,
+        0.06272876
+      ]
+    },
+    {
+      "i": 1,
+      "id": "hoodie_premium",
+      "t": 6.76,
+      "bodyWeights": [
+        0.061043401,
+        0
+      ]
+    },
+    {
+      "i": 0,
+      "id": "office_worker",
+      "t": 6.92,
+      "bodyWeights": [
+        0,
+        0.233910727
+      ]
+    },
+    {
+      "i": 6,
+      "id": "one_arm",
+      "t": 7.6,
+      "bodyWeights": [
+        0.009014945,
+        0.302261468
+      ]
+    }
+  ],
+  "firstResponse": [
+    {
+      "i": 8,
+      "id": "lanky_stalker",
+      "t": 2.9,
+      "delta": 0.692533007,
+      "pressureObserved": true
+    },
+    {
+      "i": 1,
+      "id": "hoodie_premium",
+      "t": 2.92,
+      "delta": 9.66e-7,
+      "pressureObserved": false
+    },
+    {
+      "i": 2,
+      "id": "nurse",
+      "t": 2.92,
+      "delta": 0.000092018,
+      "pressureObserved": false
+    },
+    {
+      "i": 3,
+      "id": "farmer",
+      "t": 2.92,
+      "delta": 0.000002453,
+      "pressureObserved": false
+    },
+    {
+      "i": 4,
+      "id": "legless",
+      "t": 2.92,
+      "delta": 0.000020428,
+      "pressureObserved": false
+    },
+    {
+      "i": 7,
+      "id": "mutant_arm",
+      "t": 2.92,
+      "delta": 0.000061548,
+      "pressureObserved": false
+    },
+    {
+      "i": 9,
+      "id": "builder",
+      "t": 2.92,
+      "delta": 0.000086146,
+      "pressureObserved": false
+    },
+    {
+      "i": 10,
+      "id": "bloated_giant",
+      "t": 2.92,
+      "delta": 0.003787966,
+      "pressureObserved": false
+    },
+    {
+      "i": 0,
+      "id": "office_worker",
+      "t": 2.94,
+      "delta": 5e-8,
+      "pressureObserved": false
+    },
+    {
+      "i": 5,
+      "id": "hoodie_teen",
+      "t": 2.96,
+      "delta": 3.2e-8,
+      "pressureObserved": false
+    },
+    {
+      "i": 6,
+      "id": "one_arm",
+      "t": 2.96,
+      "delta": 7.2e-8,
+      "pressureObserved": false
+    }
+  ],
+  "firstDifference": {
+    "from": 2.9,
+    "to": 2.92,
+    "maximum": 0.02429296
+  },
+  "identicalSteps": 145,
+  "upperResponse": {
+    "lift": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "supported": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "strike": null
+  },
+  "bothResponses": {
+    "lift": {
+      "i": 8,
+      "t": 3.56,
+      "gap": 1.622104635,
+      "height": 2.222885632,
+      "lift": 0.161372822,
+      "load": 0.318940813,
+      "on": 4,
+      "link": 0.159221273,
+      "feet": 0.21449035
+    },
+    "supported": {
+      "i": 8,
+      "t": 3.92,
+      "gap": 1.418190415,
+      "height": 2.13384269,
+      "lift": 0.086155378,
+      "load": 1.118474947,
+      "on": 2,
+      "link": 0.167563725,
+      "feet": 1.33582398
+    },
+    "strike": null
+  }
+}

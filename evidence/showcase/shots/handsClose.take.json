@@ -1,0 +1,40 @@
+{
+  "id": "handsClose",
+  "frames": 71,
+  "start": 8.73,
+  "source": "node&platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&replant",
+  "extra": "slow",
+  "lens": {
+    "target": "5.l_hand",
+    "from": [
+      -0.76,
+      1.45,
+      0.95
+    ],
+    "to": [
+      -0.62,
+      1.21,
+      0.59
+    ],
+    "at": [
+      -0.06,
+      -0.17,
+      0.021
+    ],
+    "endAt": [
+      -0.041,
+      -0.2,
+      -0.055
+    ],
+    "fov": 36,
+    "lag": 0.12,
+    "iris": 5.7,
+    "jitter": 0.31,
+    "ev": 1.15,
+    "sun": [
+      -14,
+      -8,
+      19
+    ]
+  }
+}

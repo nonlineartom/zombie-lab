@@ -1,0 +1,5 @@
+Six eligible, five specialists on their own policies. Distance hysteresis, contact, terrain, stun, turning, absent/corrupt model fallbacks passed.
+{"mode":"teacher","controlMs":0.5043749999999818,"fullTickMs":2.173416999999972,"seconds":7,"falls":1,"dist":[3.94,6.2,4.61,3.64,1.3,7.18,5.8,4.26,5.45,4.19,2.82],"active":0,"eligible":6,"decisions":0,"compact":0,"switches":0,"failed":false}
+{"mode":"hybrid","controlMs":0.336084000000028,"fullTickMs":1.928000000000111,"seconds":7,"falls":1,"dist":[4.29,6.24,4.69,3.71,1.3,7.08,5.8,4.26,5.45,3.85,2.82],"active":6,"eligible":6,"decisions":3850,"compact":2100,"switches":6,"failed":false}
+{"mode":"hybrid","controlMs":0.33495799999991505,"fullTickMs":1.9110000000000582,"seconds":7,"falls":1,"dist":[4.29,6.24,4.69,3.71,1.3,7.08,5.8,4.26,5.45,3.85,2.82],"active":6,"eligible":6,"decisions":3850,"compact":2100,"switches":6,"failed":false}
+{"mode":"teacher","controlMs":0.4793329999997695,"fullTickMs":2.1452079999999114,"seconds":7,"falls":1,"dist":[3.94,6.2,4.61,3.64,1.3,7.18,5.8,4.26,5.45,4.19,2.82],"active":0,"eligible":6,"decisions":0,"compact":0,"switches":0,"failed":false}

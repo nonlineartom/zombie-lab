@@ -1,0 +1,39 @@
+{
+  "id": "swarmLow",
+  "frames": 99,
+  "start": 20,
+  "source": "crowd=6000&seed=81&near=23&fight&defend&attention&footing&travel&specialists&swarm&waves&strain=draw&view=track",
+  "extra": "",
+  "lens": {
+    "target": "p",
+    "from": [
+      -5.53,
+      6.23,
+      3.6
+    ],
+    "to": [
+      0.34,
+      6.72,
+      1.95
+    ],
+    "at": [
+      0.28,
+      0.04,
+      0.83
+    ],
+    "endAt": [
+      0.06,
+      -0.1,
+      1.13
+    ],
+    "fov": 31,
+    "lag": 0.28,
+    "iris": 4,
+    "haze": 0.82,
+    "sun": [
+      -8,
+      -17,
+      17
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+[
+  {
+    "id": "office_worker",
+    "frames": 225,
+    "maxOff": 174.21888,
+    "inCone": 8,
+    "withinOneDegree": 8,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.99958
+  },
+  {
+    "id": "hoodie_premium",
+    "frames": 225,
+    "maxOff": 70.33143,
+    "inCone": 40,
+    "withinOneDegree": 40,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 50.43156
+  },
+  {
+    "id": "nurse",
+    "frames": 225,
+    "maxOff": 77.52148,
+    "inCone": 17,
+    "withinOneDegree": 17,
+    "maxAlignmentError": 0,
+    "maxSocket": 39.50393
+  },
+  {
+    "id": "farmer",
+    "frames": 225,
+    "maxOff": 71.29245,
+    "inCone": 7,
+    "withinOneDegree": 7,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 36.30806
+  },
+  {
+    "id": "legless",
+    "frames": 225,
+    "maxOff": 75.24444,
+    "inCone": 31,
+    "withinOneDegree": 31,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.96796
+  },
+  {
+    "id": "hoodie_teen",
+    "frames": 225,
+    "maxOff": 123.64768,
+    "inCone": 7,
+    "withinOneDegree": 7,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 37.4526
+  },
+  {
+    "id": "one_arm",
+    "frames": 225,
+    "maxOff": 62.94428,
+    "inCone": 41,
+    "withinOneDegree": 41,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.26721
+  },
+  {
+    "id": "mutant_arm",
+    "frames": 225,
+    "maxOff": 172.17348,
+    "inCone": 11,
+    "withinOneDegree": 11,
+    "maxAlignmentError": 0,
+    "maxSocket": 41.99998
+  },
+  {
+    "id": "lanky_stalker",
+    "frames": 225,
+    "maxOff": 71.72801,
+    "inCone": 11,
+    "withinOneDegree": 11,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.9827
+  },
+  {
+    "id": "builder",
+    "frames": 225,
+    "maxOff": 57.79004,
+    "inCone": 12,
+    "withinOneDegree": 12,
+    "maxAlignmentError": 0,
+    "maxSocket": 36.30805
+  },
+  {
+    "id": "bloated_giant",
+    "frames": 225,
+    "maxOff": 0,
+    "inCone": 225,
+    "withinOneDegree": 225,
+    "maxAlignmentError": 0,
+    "maxSocket": 36.712
+  }
+]

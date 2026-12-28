@@ -1,0 +1,36 @@
+{
+  "id": "massive",
+  "frames": 55,
+  "start": 0.14,
+  "source": "node&fight&attention&footing&variety&seed=81",
+  "extra": "slow",
+  "lens": {
+    "target": "10.head",
+    "from": [
+      1,
+      -1.52,
+      -0.18
+    ],
+    "to": [
+      1.25,
+      -0.73,
+      -0.1
+    ],
+    "at": [
+      0.1,
+      0.004,
+      0.118
+    ],
+    "endAt": [
+      0.06,
+      0.05,
+      0.14
+    ],
+    "fov": 25.4,
+    "lag": 0.081,
+    "iris": 11,
+    "roll": -2,
+    "ev": 1.12,
+    "sky": 1.48
+  }
+}

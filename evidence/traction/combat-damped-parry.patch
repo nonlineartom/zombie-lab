@@ -1,0 +1,15 @@
+--- a/web/src/interaction.ts
++++ b/web/src/interaction.ts
+@@ -394,7 +394,11 @@
+     this.brace(t);
+     if(shove&&!this.press){
+         const c=shove;
+-        const limit=Math.min(this.push>t?590:225,Number(this.pack.model.body_mass[c.b])*82);
++        const mass=Number(this.pack.model.body_mass[c.b]);
++        // A yielding guard absorbs the approach. Once the limb starts
++        // separating, another outward kick can cause a second strike.
++        // Match the incoming speed over a short (~67 ms) yielding stroke.
++        const limit=Math.min(this.push>t?590:Math.min(225,15*mass*Math.max(0,c.closing)),mass*82);
+         this.reaction(c.b,c.x,c.y,c.z,c.nx*limit,c.ny*limit,0);
+     }
+     if(this.hands)for(const pair of this.arms)for(const a of pair)if(a.grip)this.anchor(a,t);

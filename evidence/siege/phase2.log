@@ -1,0 +1,2103 @@
+
+> zombie-lab-web@0.1.0 test:phase2
+> tsc --noEmit && node tests/phase2.mjs
+
+
+$ node --no-wasm-tier-up tests/fastPolicyParity.mjs
+compact 1713 bit-identical actions on 13 exported policies plus tanh and ReLU.
+portable 1713 bit-identical actions on 13 exported policies plus tanh and ReLU.
+no-wasm 1713 bit-identical actions on 13 exported policies plus tanh and ReLU.
+
+$ node --no-wasm-tier-up tests/studentSelector.mjs
+Six eligible, five specialists on their own policies. Distance hysteresis, contact, terrain, stun, turning, absent/corrupt model fallbacks passed.
+{"mode":"teacher","controlMs":0.22199999999998,"fullTickMs":1.1173749999999245,"seconds":7,"falls":1,"dist":[3.94,6.2,4.61,3.64,1.3,7.18,5.8,4.26,5.45,4.19,2.82],"active":0,"mask":0,"eligible":6,"decisions":0,"compact":0,"switches":0,"failed":false}
+{"mode":"hybrid","controlMs":0.15612499999997453,"fullTickMs":1.0190840000000208,"seconds":7,"falls":1,"dist":[3.98,6.05,4.64,3.57,1.3,7.18,5.8,4.26,5.45,4.11,2.82],"active":6,"mask":559,"eligible":6,"decisions":3850,"compact":2100,"switches":6,"failed":false}
+{"mode":"hybrid","controlMs":0.15058399999998073,"fullTickMs":1.0084580000000187,"seconds":7,"falls":1,"dist":[3.98,6.05,4.64,3.57,1.3,7.18,5.8,4.26,5.45,4.11,2.82],"active":6,"mask":559,"eligible":6,"decisions":3850,"compact":2100,"switches":6,"failed":false}
+{"mode":"teacher","controlMs":0.20187499999997272,"fullTickMs":1.060083000000077,"seconds":7,"falls":1,"dist":[3.94,6.2,4.61,3.64,1.3,7.18,5.8,4.26,5.45,4.19,2.82],"active":0,"mask":0,"eligible":6,"decisions":0,"compact":0,"switches":0,"failed":false}
+
+$ node --no-wasm-tier-up tests/specialists.mjs
+Specialist routing, independent fallback and measured simulation parity passed. {
+  active: 12,
+  mask: 6257153,
+  eligible: 22,
+  decisions: 4600,
+  compact: 3663,
+  switches: 32,
+  failed: false
+}
+
+$ node --no-wasm-tier-up tests/gaze.mjs
+OK: all 22 eye nodes on the actual GLBs, ten paired surfaces, shader direction, moving target and sudden head turns.
+CPU time for 11 gaze updates per frame, excluding rendering. Median 0.017 ms, p95 0.021 ms.
+
+$ node --no-wasm-tier-up tests/attention.mjs
+OK: 11 rigs, neck-only action residual, unchanged strength, no external forces or altered poses, inert when disabled or knocked out.
+CPU time for 11 neck controllers per tick, excluding physics. Median 0.007 ms, p95 0.008 ms.
+
+$ node --no-wasm-tier-up tests/anatomy.mjs
+Office worker Left max change from first frame, degrees (physics, rig, shoe, error) [ '31.0326', '31.0326', '27.6672', '0.0003' ]
+Office worker Right max change from first frame, degrees (physics, rig, shoe, error) [ '36.6403', '36.6403', '36.2002', '0.0065' ]
+solverElbows 12600 min, median, p95, p99, max -8.731 3.655 126.236 137.667 139.815
+renderedElbows 12600 min, median, p95, p99, max -0.000 3.642 126.169 137.631 139.815
+solverWrists 12600 min, median, p95, p99, max 0.000 4.319 52.918 73.615 85.726
+renderedWrists 12600 min, median, p95, p99, max 0.000 4.319 46.100 63.693 70.000
+headDrift 6600 min, median, p95, p99, max 0.000 0.017 3.600 3.600 3.600
+palmDrift 12600 min, median, p95, p99, max 0.004 0.263 1.070 2.047 3.292
+contact 1776 min, median, p95, p99, max 0.000 0.161 0.895 1.217 1.590
+
+$ node --no-wasm-tier-up tests/individual.mjs
+office_worker speed m/s 0.39 0.81 stronger arm min % of original 70 leg 89
+hoodie_premium speed m/s 0.63 1.27 stronger arm min % of original 76 leg 92
+nurse speed m/s 0.39 0.81 stronger arm min % of original 64 leg 88
+farmer speed m/s 0.35 0.61 stronger arm min % of original 86 leg 95
+legless speed m/s 0.11 0.21 stronger arm min % of original 80 leg -
+hoodie_teen speed m/s 0.77 1.28 stronger arm min % of original 86 leg 95
+one_arm speed m/s 0.59 1.21 stronger arm min % of original 64 leg 88
+mutant_arm speed m/s 0.43 0.88 stronger arm min % of original 79 leg 93
+lanky_stalker speed m/s 0.62 1.28 stronger arm min % of original 76 leg 92
+builder speed m/s 0.35 0.67 stronger arm min % of original 73 leg 91
+bloated_giant speed m/s 0.34 0.54 stronger arm min % of original 82 leg 95
+Passed 11,264 seeded profiles. No amplified torque, invalid trait, state override, or lost asymmetry.
+Horde integration passed. Repeated yard and contact seeds matched after reset. Platform and capacity modes stayed unchanged.
+
+$ node --no-wasm-tier-up tests/footing.mjs
+Footing: clear lanes unchanged, 11 bodies, no extra forces, motor bounds and deterministic replay passed.
+Footing: supported torso crossing, loaded floor landing and continued travel passed.
+
+$ node --no-wasm-tier-up tests/interaction.mjs
+Contact checks passed across 20 paired starts. {
+  hands: 38,
+  mouths: 7,
+  holds: 12,
+  parries: 14,
+  shoves: 20,
+  blocked: 33,
+  space: 5.41111168251398,
+  matched: 20
+}
+
+$ node --no-wasm-tier-up tests/defense.mjs
+Defense regression { damage: 93, plain: 419, q: 35, e: 36, misses: 8 }
+
+$ node --no-wasm-tier-up tests/defense-horde.mjs
+Manual override, release edge and automation parity passed [ [ 7.0600000000000005, 'E' ], [ 9.78, 'E' ] ]
+
+$ node --no-wasm-tier-up tests/combined.mjs
+{
+  seed: 972,
+  events: 9,
+  actions: [
+    [ 8.620000000000001, 'E' ],
+    [ 13.040000000000001, 'E' ],
+    [ 13.82, 'Q' ],
+    [ 14.540000000000001, 'E' ],
+    [ 15.36, 'Q' ]
+  ],
+  damage: 19,
+  reached: 5,
+  compact: 1593,
+  switches: 23
+}
+{
+  seed: 7,
+  events: 1,
+  actions: [ [ 7.8, 'E' ] ],
+  damage: 0,
+  reached: 1,
+  compact: 1925,
+  switches: 32
+}
+{
+  seed: 972,
+  events: 9,
+  actions: [
+    [ 8.620000000000001, 'E' ],
+    [ 13.040000000000001, 'E' ],
+    [ 13.82, 'Q' ],
+    [ 14.540000000000001, 'E' ],
+    [ 15.36, 'Q' ]
+  ],
+  damage: 19,
+  reached: 5,
+  compact: 1593,
+  switches: 23
+}
+
+$ node --no-wasm-tier-up tests/platform.mjs
+Verified all 601 archived poses against the independently rerun live solver.
+{
+  first: {
+    time: 9.375000000000066,
+    part: 'r_hand_p8',
+    force: 159.53061570606954,
+    z: 3.049888980093695
+  },
+  samples: 9,
+  impulse: 49.35751361210758,
+  from: {
+    time: 9.135000000000028,
+    up: 1215.1412787947138,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  until: {
+    time: 9.240000000000045,
+    up: 34.8582589184392,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  lastFloor: 8.394999999999913
+}
+Positive motor power, W/kg per 20 ms. Column 5 is the number of intervals above 20 W/kg.
+office_worker 3.66 15.03 11.44 0
+hoodie_premium 2.66 9.69 9.20 0
+nurse 5.06 14.35 11.74 0
+farmer 2.23 7.74 5.18 0
+legless 0.65 13.10 0.20 0
+hoodie_teen 3.39 17.16 11.18 0
+one_arm 3.97 13.67 8.70 0
+mutant_arm 3.13 13.18 7.54 0
+lanky_stalker 2.98 13.16 9.90 0
+builder 2.64 7.80 11.66 0
+bloated_giant 4.40 18.55 9.18 0
+No contact 22133 original 1.011 m gap
+No contact 7 trained 0.714 m gap
+A hit, two controls and a hit again. Reset isolation verified.
+
+$ node --no-wasm-tier-up tests/platform.mjs lift
+Concurrent loaded contacts 9 {
+  time: 9.440000000000076,
+  up: 388.70791101446844,
+  part: 'r_thigh_p8',
+  other: 'head_p5'
+} {
+  x: -0.6433970985378766,
+  y: -0.7275166589024491,
+  z: 1.5993642930951582,
+  up: 153.4241921497278,
+  normal: 18.650185606281365
+}
+Verified all 601 archived poses against the independently rerun live solver.
+{
+  first: {
+    time: 9.440000000000076,
+    part: 'r_hand_p8',
+    force: 67.36317231106312,
+    z: 3.050194980532548
+  },
+  samples: 9,
+  impulse: 36.148766921098705,
+  from: {
+    time: 9.120000000000026,
+    up: 534.1519580247607,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  until: {
+    time: 9.21500000000004,
+    up: 13.514576611358597,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  lastFloor: 8.394999999999913
+}
+Positive motor power, W/kg per 20 ms. Column 5 is the number of intervals above 20 W/kg.
+office_worker 3.72 11.91 10.84 0
+hoodie_premium 2.57 9.75 9.16 0
+nurse 4.56 11.22 4.48 0
+farmer 2.20 7.74 5.18 0
+legless 0.66 13.10 0.20 0
+hoodie_teen 3.34 15.23 3.40 0
+one_arm 3.89 12.29 5.38 0
+mutant_arm 3.14 13.18 7.54 0
+lanky_stalker 3.06 14.97 10.06 0
+builder 2.93 8.80 11.94 0
+bloated_giant 4.47 21.96 9.18 1
+No contact 22133 original 1.011 m gap
+No contact 7 trained 0.714 m gap
+A hit, two controls and a hit again. Reset isolation verified.
+
+$ node --no-wasm-tier-up tests/siege-graph.mjs
+47-body load graph, competing chains, persistence and two-foot measurements passed
+
+$ node --no-wasm-tier-up tests/siege-load.mjs
+{"tag":"Stampede","seed":4471590,"start":687929893,"peak":{"i":-1,"t":0,"gap":20,"height":0,"lift":0,"load":0,"on":-1,"link":0,"feet":0},"teenFoot":0,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":10.319108,"maxChain":5,"chain":{"time":8.4,"ids":[19,22,3,14,6],"z":[0.851504,0.458091,0.361893,0.255835]},"highest":null,"duration":0,"pulses":0,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Tangle","seed":20197917,"start":2244618747,"peak":{"i":-1,"t":0,"gap":20,"height":0,"lift":0,"load":0,"on":-1,"link":0,"feet":0},"teenFoot":0.076011,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.19115,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":7.995,"z":0.0761,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.243139,"share":0.817328},"duration":0.485,"pulses":251,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Step","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.38,"gap":1.208113,"height":2.153669,"lift":0.312842,"load":0.762508,"on":15,"link":0.131785,"feet":0.317073},"teenFoot":0.312842,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.19115,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.38,"z":0.312842,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.317073,"share":0.762508},"duration":0.975,"pulses":330,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Reach","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.56,"gap":0.86589,"height":2.230095,"lift":0.329675,"load":0.437614,"on":15,"link":0.139624,"feet":0.318657},"teenFoot":0.329675,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.402958,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.555,"z":0.329799,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.319118,"share":0.804311},"duration":1.22,"pulses":375,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Transfer","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.52,"gap":0.951251,"height":2.144001,"lift":0.333565,"load":0.689623,"on":15,"link":0.139842,"feet":0.319399},"teenFoot":0.333565,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.19115,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.525,"z":0.333743,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.319322,"share":0.693117},"duration":1.16,"pulses":614,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Group","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.5,"gap":0.943117,"height":2.182373,"lift":0.341698,"load":0.604431,"on":15,"link":0.146522,"feet":0.322038},"teenFoot":0.341698,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.32746,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.5,"z":0.341698,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.322038,"share":0.604431},"duration":1.285,"pulses":442,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Catch","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.48,"gap":0.894183,"height":2.216737,"lift":0.332679,"load":0.465606,"on":15,"link":0.137231,"feet":0.320883},"teenFoot":0.332679,"steps":2400,"handTime":0.745,"handLongest":0.55,"armImpulse":178.29679,"peakPower":12.332935,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.485,"z":0.332681,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.320951,"share":0.560855},"duration":1.19,"pulses":540,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Replant","seed":20197917,"start":2244618747,"peak":{"i":5,"t":8.48,"gap":0.894183,"height":2.216737,"lift":0.332679,"load":0.465606,"on":15,"link":0.137231,"feet":0.320883},"teenFoot":0.332679,"steps":2600,"handTime":0.82,"handLongest":0.49,"armImpulse":178.404177,"peakPower":12.332935,"maxChain":4,"chain":{"time":4.42,"ids":[15,0,6,17],"z":[0.351918,0.266541,0.182553]},"highest":{"t":8.485,"z":0.332681,"on":15,"part":"l_foot","other":"r_shin","contactZ":0.320951,"share":0.560855},"duration":1.21,"pulses":832,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Jam","seed":4420697,"start":811499929,"peak":{"i":-1,"t":0,"gap":20,"height":0,"lift":0,"load":0,"on":-1,"link":0,"feet":0},"teenFoot":0,"steps":3000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.953554,"maxChain":5,"chain":{"time":11.96,"ids":[6,15,9,22,21],"z":[0.912172,0.525062,0.343865,0.165262]},"highest":null,"duration":0,"pulses":0,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Roam","seed":4420697,"start":811499929,"peak":{"i":-1,"t":0,"gap":20,"height":0,"lift":0,"load":0,"on":-1,"link":0,"feet":0},"teenFoot":0,"steps":3000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":9.532426,"maxChain":3,"chain":{"time":11.14,"ids":[1,2,21],"z":[0.26686,0.151407]},"highest":null,"duration":0,"pulses":0,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"FortySeven","seed":4013553,"start":3572911065,"peak":{"i":-1,"t":0,"gap":20,"height":0,"lift":0,"load":0,"on":-1,"link":0,"feet":0},"teenFoot":0,"steps":2200,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":11.245836,"maxChain":5,"chain":{"time":9.34,"ids":[44,5,0,31,45],"z":[0.730079,0.486756,0.40056,0.155217]},"highest":null,"duration":0,"pulses":0,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":null}
+{"tag":"Fever","seed":72476317,"start":939983811,"peak":{"i":8,"t":6.84,"gap":1.878369,"height":2.260768,"lift":0.218718,"load":0.576104,"on":18,"link":0.129381,"feet":0.223421},"teenFoot":0,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":13.010777,"maxChain":3,"chain":{"time":6.56,"ids":[5,0,19],"z":[0.414876,0.174827]},"highest":null,"duration":0,"pulses":0,"firstTouch":null,"touchCount":0,"simultaneous":0,"travel":{"x":-2.440563,"y":-0.191507,"bx":-2.442888,"by":-0.038936,"t":6.32,"advance":1.176181,"drift":0.12246,"loaded":1.22}}
+{"tag":"Reference","seed":22133,"start":855973733,"peak":{"i":8,"t":9.46,"gap":-0.004324,"height":3.063929,"lift":0.592583,"load":0.506201,"on":5,"link":0.035774,"feet":1.599364},"teenFoot":0,"steps":2000,"handTime":0,"handLongest":0,"armImpulse":0,"peakPower":10.563453,"maxChain":2,"chain":{"time":4.52,"ids":[8,6],"z":[1.605771]},"highest":null,"duration":0,"pulses":0,"firstTouch":{"i":8,"t":9.44,"part":"r_hand","normal":67.363172,"z":3.050195},"touchCount":9,"simultaneous":9,"travel":null}
+
+$ node --no-wasm-tier-up tests/teen-surge.mjs
+{"seed":9296743,"start":3602574935,"on":{"peak":2.141273,"air":0.02,"longest":0.01,"moved":8.071265,"first":2.295,"count":9,"endY":-1.952235,"finish":false,"passed":8,"scatter":4,"falls":1,"down":true,"downAt":6.3,"up":5.3,"upright":5,"low":18,"hit":null,"stack":3,"climb":{"peak":0,"who":-1,"on":-1,"at":0,"foot":0,"bases":[18],"steps":2}},"off":{"peak":1.275403,"air":0,"longest":0,"moved":3.811664,"first":6.36,"count":2,"endY":1.113183,"finish":false,"passed":0,"scatter":0,"falls":0,"down":true,"downAt":7.22,"up":6.9,"upright":0,"low":17,"hit":null,"stack":3,"climb":{"peak":0,"who":-1,"on":-1,"at":0,"foot":0,"bases":[],"steps":1}},"observed":[{"on":true,"end":false,"low":true,"flight":0.01,"fast":2.141406,"advance":8.071265,"samples":955},{"on":false,"end":false,"low":true,"flight":0,"fast":1.275403,"advance":3.811664,"samples":603}]}
+{"seed":31137960,"start":3273007522,"on":{"peak":2.209125,"air":0.08,"longest":0.065,"moved":8.841327,"first":2.025,"count":6,"endY":-1.050792,"finish":true,"passed":5,"scatter":3,"falls":1,"down":false,"downAt":0,"up":7.84,"upright":4,"low":13,"hit":null,"stack":3,"climb":{"peak":0,"who":-1,"on":-1,"at":0,"foot":0,"bases":[],"steps":0}},"off":{"peak":1.336714,"air":0,"longest":0,"moved":3.789563,"first":3.38,"count":2,"endY":-0.780019,"finish":false,"passed":1,"scatter":0,"falls":0,"down":true,"downAt":4.9,"up":4.1,"upright":1,"low":13,"hit":null,"stack":3,"climb":{"peak":0,"who":-1,"on":-1,"at":0,"foot":0,"bases":[],"steps":1}},"observed":[{"on":true,"end":true,"low":false,"flight":0.065,"fast":2.209125,"advance":8.841327,"samples":966},{"on":false,"end":false,"low":true,"flight":0,"fast":1.338822,"advance":3.789563,"samples":601}]}
+
+$ node --no-wasm-tier-up tests/pack-launch.mjs
+Mid-pack sprint controls and restart passed 1296453150
+tuck 31213645 passed 8 sideways 4 out of 10
+flow 31032001 passed 4 sideways 3 out of 8
+steer 31274193 passed 5 sideways 2 out of 5
+
+$ node --no-wasm-tier-up tests/pressure.mjs
+original 32389902 0 cm no lift
+original 85318111 0 cm no lift
+pressure 32389902 0 cm no lift
+pressure 85318111 17 cm legless
+pressure 38235177 12 cm builder
+brace 32389902 16 cm legless → nurse
+brace 32389902 16 cm legless → nurse
+
+$ node --no-wasm-tier-up tests/bodyRamp.mjs
+wide pile { loaded: 2, steps: 231, fall: 0, longest: 4.225, hit: 4.495 }
+wide bare { loaded: 0, steps: 0, fall: 4, longest: 0, hit: 4.025 }
+low pile { loaded: 2, steps: 221, fall: 0, longest: 4.065, hit: 4.695 }
+low bare { loaded: 0, steps: 0, fall: 3.94, longest: 0, hit: 3.925 }
+high pile { loaded: 3, steps: 0, fall: 2.88, longest: 0, hit: 4.255 }
+high bare { loaded: 0, steps: 0, fall: 3.98, longest: 0, hit: 4.195 }
+climb pile { loaded: 2, steps: 252, fall: 2.88, longest: 3.79, hit: 5.88 }
+climb bare { loaded: 0, steps: 0, fall: 3.98, longest: 0, hit: 4.195 }
+
+$ node --no-wasm-tier-up tests/teen-hands.mjs
+trained pile {
+  loaded: 3,
+  steps: 191,
+  box: 0.48,
+  z: 0.25860462737866585,
+  fall: 3.92,
+  standing: true,
+  longest: 3.81
+} hand load 0.8300000000000006 player contact 7.60999999999986
+reference pile {
+  loaded: 3,
+  steps: 0,
+  box: 0.48,
+  z: 0.25860471024424336,
+  fall: 3.9,
+  standing: false,
+  longest: 0
+} hand load undefined player contact 5.364999999999908
+trained bare {
+  loaded: 0,
+  steps: 0,
+  box: 0.48,
+  z: 0,
+  fall: 4.36,
+  standing: false,
+  longest: 0
+} hand load 0.2150000000000001 player contact undefined
+trained pile {
+  loaded: 3,
+  steps: 198,
+  box: 0.55,
+  z: 0.2599455289661032,
+  fall: 3.9,
+  standing: true,
+  longest: 3.955
+} hand load 0.5600000000000004 player contact 7.12999999999987
+reference pile {
+  loaded: 3,
+  steps: 0,
+  box: 0.55,
+  z: 0.2599889593359654,
+  fall: 3.88,
+  standing: false,
+  longest: 0
+} hand load undefined player contact undefined
+trained bare {
+  loaded: 0,
+  steps: 0,
+  box: 0.55,
+  z: 0,
+  fall: 4.4,
+  standing: false,
+  longest: 0
+} hand load 0.30500000000000016 player contact undefined
+trained pile {
+  loaded: 3,
+  steps: 150,
+  box: 0.51,
+  z: 0.4459090649514558,
+  fall: 4.84,
+  standing: true,
+  longest: 3
+} hand load 0.5050000000000003 player contact 5.084999999999914
+reference pile {
+  loaded: 3,
+  steps: 0,
+  box: 0.51,
+  z: 0.3319043748430791,
+  fall: 4.66,
+  standing: false,
+  longest: 0
+} hand load undefined player contact 5.059999999999914
+trained bare {
+  loaded: 0,
+  steps: 0,
+  box: 0.51,
+  z: 0,
+  fall: 4.44,
+  standing: false,
+  longest: 0
+} hand load 0.12500000000000003 player contact undefined
+
+$ node --no-wasm-tier-up tests/teen-boost.mjs
+Teenager 13 loaded substeps, 4.399 N.s, 0.050 s continuous
+Verified six controls and 96 fresh paired trials, 77 used both supports, no additional hits.
+
+$ node --no-wasm-tier-up tests/active-climb.mjs
+Trained 3600 matched solver steps, 11 active rigs, 1.230 s continuous foot loading.
+Original 3600 matched solver steps, 11 active rigs, 0.060 s continuous foot loading.
+Teenager balance replay matched all 2,400 solver steps.
+
+$ node --no-wasm-tier-up tests/teen-results.mjs
+{"take":"first-teen","cm":48,"held":{"trained":3.81,"original":0,"armsOff":0,"palmsOff":0,"bare":0},"variations":96,"heldByAmplitude":[3,1,2,0],"heldAndReached":6}
+{"take":"mount51","cm":51,"held":{"trained":3,"original":0,"armsOff":3.42,"palmsOff":0,"bare":0},"variations":96,"heldByAmplitude":[0,0,0,0],"heldAndReached":0}
+{"take":"grasp55","cm":55.00000000000001,"held":{"trained":3.955,"original":0,"armsOff":0,"palmsOff":3.89,"bare":0},"variations":96,"heldByAmplitude":[0,1,0,0],"heldAndReached":1}
+{"take":"high57","cm":56.99999999999999,"held":{"trained":3.325,"original":0,"armsOff":0,"palmsOff":2.695,"bare":0},"variations":96,"heldByAmplitude":[0,0,0,0],"heldAndReached":0}
+
+$ node --no-wasm-tier-up tests/incline.mjs
+incline trained arms 2200 solver steps, 9 plants, 2.595 s upright on deck
+incline original arms 2200 solver steps, 3 plants, 0 s upright on deck
+advance trained arms 1800 solver steps, 10 plants, 4.17 s upright on deck
+advance original arms 1800 solver steps, 2 plants, 0 s upright on deck
+five trained arms 2200 solver steps, 5 plants, 3.1 s upright on deck
+five original arms 2200 solver steps, 8 plants, 0 s upright on deck
+
+$ node --no-wasm-tier-up tests/incline-transfer.mjs
+transfer learned 5 runs including repeat, 9000 solver steps, 5 upright completions
+transfer original arms 5 runs including repeat, 9000 solver steps, 5 upright completions
+transfer-rise learned 5 runs including repeat, 9000 solver steps, 2 upright completions
+transfer-rise original arms 5 runs including repeat, 9000 solver steps, 0 upright completions
+transfer-load learned 5 runs including repeat, 9000 solver steps, 5 upright completions
+transfer-load original arms 5 runs including repeat, 9000 solver steps, 5 upright completions
+transfer-brace learned 5 runs including repeat, 9000 solver steps, 3 upright completions
+transfer-brace original arms 5 runs including repeat, 9000 solver steps, 0 upright completions
+
+$ node --no-wasm-tier-up tests/incline-banks.mjs
+steady 2346457700 matched 4,800 live steps and five 12 s outcomes
+catch 2955210149 matched 4,800 live steps and five 12 s outcomes
+
+$ node --no-wasm-tier-up tests/skin-stone.mjs
+[
+  {
+    "key": "steady",
+    "hz": 24,
+    "before": {
+      "n": 18,
+      "upward": 18,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 40.4161,
+        "median": 39.0257,
+        "p95": 53.2837,
+        "max": 53.7304
+      },
+      "vertexMM": {
+        "mean": 38.853,
+        "median": 37.5312,
+        "p95": 53.0603,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 120.0574,
+        "median": 128.4634,
+        "p95": 130.145,
+        "max": 130.3022
+      },
+      "contactToMeshMM": {
+        "mean": 16.7704,
+        "median": 17.78,
+        "p95": 28.446,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.0207,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 14.1832,
+          "median": 11.6788,
+          "p95": 34.3042,
+          "max": 50.1146
+        }
+      }
+    },
+    "after": {
+      "n": 18,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0707,
+        "median": 4.9532,
+        "p95": 7.2152,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.418,
+        "median": 3.8779,
+        "p95": 7.0249,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.0481,
+        "median": 54.3298,
+        "p95": 76.5576,
+        "max": 80.7025
+      },
+      "contactToMeshMM": {
+        "mean": 17.8322,
+        "median": 17.4671,
+        "p95": 21.7964,
+        "max": 22.3112
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.0207,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 12.5608,
+          "median": 11.6788,
+          "p95": 24.9676,
+          "max": 32.4606
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 30,
+    "before": {
+      "n": 24,
+      "upward": 24,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.9458,
+        "median": 37.3208,
+        "p95": 53.2837,
+        "max": 53.8982
+      },
+      "vertexMM": {
+        "mean": 38.1976,
+        "median": 36.6372,
+        "p95": 51.9912,
+        "max": 52.8579
+      },
+      "tiltDeg": {
+        "mean": 120.0617,
+        "median": 128.1093,
+        "p95": 130.005,
+        "max": 130.4684
+      },
+      "contactToMeshMM": {
+        "mean": 16.3468,
+        "median": 17.2595,
+        "p95": 30.7668,
+        "max": 30.7707
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.2084,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 59,
+        "depthMM": {
+          "mean": 13.7857,
+          "median": 12.8473,
+          "p95": 32.5772,
+          "max": 49.0903
+        }
+      }
+    },
+    "after": {
+      "n": 24,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 4.9577,
+        "median": 4.9836,
+        "p95": 7.4784,
+        "max": 7.7713
+      },
+      "vertexMM": {
+        "mean": 4.3957,
+        "median": 3.4539,
+        "p95": 7.2675,
+        "max": 7.6134
+      },
+      "tiltDeg": {
+        "mean": 60.8407,
+        "median": 53.9604,
+        "p95": 77.6696,
+        "max": 81.8912
+      },
+      "contactToMeshMM": {
+        "mean": 17.9042,
+        "median": 17.4671,
+        "p95": 21.7964,
+        "max": 22.5249
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.2084,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 59,
+        "depthMM": {
+          "mean": 12.7651,
+          "median": 13.3168,
+          "p95": 23.4975,
+          "max": 29.5176
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 50,
+    "before": {
+      "n": 45,
+      "upward": 44,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.154,
+        "median": 36.6568,
+        "p95": 53.8982,
+        "max": 54.229
+      },
+      "vertexMM": {
+        "mean": 37.3555,
+        "median": 35.3326,
+        "p95": 51.9355,
+        "max": 53.615
+      },
+      "tiltDeg": {
+        "mean": 120.0443,
+        "median": 125.5864,
+        "p95": 130.4124,
+        "max": 132.0194
+      },
+      "contactToMeshMM": {
+        "mean": 15.7953,
+        "median": 15.8565,
+        "p95": 30.0315,
+        "max": 31.9893
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.4207,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 96,
+        "depthMM": {
+          "mean": 12.55,
+          "median": 11.5558,
+          "p95": 28.1456,
+          "max": 49.8746
+        }
+      }
+    },
+    "after": {
+      "n": 45,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 4.9001,
+        "median": 4.8494,
+        "p95": 7.4224,
+        "max": 8.7546
+      },
+      "vertexMM": {
+        "mean": 4.3661,
+        "median": 3.3234,
+        "p95": 7.2675,
+        "max": 8.5973
+      },
+      "tiltDeg": {
+        "mean": 60.5611,
+        "median": 54.0126,
+        "p95": 79.0124,
+        "max": 86.3646
+      },
+      "contactToMeshMM": {
+        "mean": 17.8313,
+        "median": 17.4433,
+        "p95": 21.7964,
+        "max": 22.6779
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.4207,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 96,
+        "depthMM": {
+          "mean": 13.0408,
+          "median": 14.9863,
+          "p95": 23.9337,
+          "max": 33.6469
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 60,
+    "before": {
+      "n": 47,
+      "upward": 47,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.8014,
+        "median": 37.1849,
+        "p95": 53.7304,
+        "max": 54.1628
+      },
+      "vertexMM": {
+        "mean": 38.0991,
+        "median": 36.1021,
+        "p95": 52.4127,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 119.5907,
+        "median": 126.4666,
+        "p95": 130.3022,
+        "max": 130.4684
+      },
+      "contactToMeshMM": {
+        "mean": 16.3311,
+        "median": 17.096,
+        "p95": 30.7668,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3229,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 121,
+        "depthMM": {
+          "mean": 13.9564,
+          "median": 12.5659,
+          "p95": 34.4457,
+          "max": 51.223
+        }
+      }
+    },
+    "after": {
+      "n": 47,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0497,
+        "median": 4.9114,
+        "p95": 7.4784,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.4421,
+        "median": 3.4786,
+        "p95": 7.3792,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.3863,
+        "median": 53.9874,
+        "p95": 79.4985,
+        "max": 85.5994
+      },
+      "contactToMeshMM": {
+        "mean": 18.0551,
+        "median": 17.4937,
+        "p95": 21.7964,
+        "max": 22.5331
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3229,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 121,
+        "depthMM": {
+          "mean": 12.6949,
+          "median": 13.1834,
+          "p95": 25.2778,
+          "max": 32.2568
+        }
+      }
+    }
+  },
+  {
+    "key": "steady",
+    "hz": 120,
+    "before": {
+      "n": 93,
+      "upward": 93,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 39.6586,
+        "median": 37.1849,
+        "p95": 53.5627,
+        "max": 54.1628
+      },
+      "vertexMM": {
+        "mean": 37.9629,
+        "median": 36.0616,
+        "p95": 52.4127,
+        "max": 53.6061
+      },
+      "tiltDeg": {
+        "mean": 119.7141,
+        "median": 126.4666,
+        "p95": 130.1883,
+        "max": 130.5464
+      },
+      "contactToMeshMM": {
+        "mean": 16.192,
+        "median": 17.096,
+        "p95": 28.6104,
+        "max": 31.8179
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3238,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 244,
+        "depthMM": {
+          "mean": 14.0604,
+          "median": 12.4489,
+          "p95": 34.5839,
+          "max": 52.218
+        }
+      }
+    },
+    "after": {
+      "n": 93,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 5.0119,
+        "median": 4.9531,
+        "p95": 7.3792,
+        "max": 8.5698
+      },
+      "vertexMM": {
+        "mean": 4.3872,
+        "median": 3.4539,
+        "p95": 7.3426,
+        "max": 8.4125
+      },
+      "tiltDeg": {
+        "mean": 61.187,
+        "median": 53.9936,
+        "p95": 78.5107,
+        "max": 85.5994
+      },
+      "contactToMeshMM": {
+        "mean": 17.9761,
+        "median": 17.4937,
+        "p95": 21.7964,
+        "max": 22.6185
+      },
+      "limits": {
+        "maxBend": 70,
+        "minElbow": 0,
+        "maxElbow": 127.3238,
+        "maxTwist": 31.32,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 244,
+        "depthMM": {
+          "mean": 12.5902,
+          "median": 13.1834,
+          "p95": 25.2775,
+          "max": 32.94
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 24,
+    "before": {
+      "n": 12,
+      "upward": 12,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.0256,
+        "median": 15.2785,
+        "p95": 19.1511,
+        "max": 20.6929
+      },
+      "vertexMM": {
+        "mean": 12.5185,
+        "median": 14.0524,
+        "p95": 18.1506,
+        "max": 20.6434
+      },
+      "tiltDeg": {
+        "mean": 131.3637,
+        "median": 134.75,
+        "p95": 136.4354,
+        "max": 136.5113
+      },
+      "contactToMeshMM": {
+        "mean": 17.7518,
+        "median": 19.3901,
+        "p95": 20.4873,
+        "max": 20.5615
+      },
+      "limits": {
+        "maxBend": 61.4735,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 20,
+        "depthMM": {
+          "mean": 13.8966,
+          "median": 5.8367,
+          "p95": 38.4257,
+          "max": 47.0613
+        }
+      }
+    },
+    "after": {
+      "n": 12,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.7971,
+        "median": 4.3847,
+        "p95": 4.9923,
+        "max": 5.2044
+      },
+      "vertexMM": {
+        "mean": 1.7851,
+        "median": 2.0508,
+        "p95": 4.1975,
+        "max": 4.2965
+      },
+      "tiltDeg": {
+        "mean": 41.421,
+        "median": 40.6067,
+        "p95": 44.9094,
+        "max": 59.9932
+      },
+      "contactToMeshMM": {
+        "mean": 10.228,
+        "median": 8.2914,
+        "p95": 15.5839,
+        "max": 20.9295
+      },
+      "limits": {
+        "maxBend": 66.5569,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 31,
+        "depthMM": {
+          "mean": 9.6817,
+          "median": 5.9083,
+          "p95": 35.5709,
+          "max": 40.1032
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 30,
+    "before": {
+      "n": 16,
+      "upward": 16,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3639,
+        "median": 15.2785,
+        "p95": 20.1137,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.6789,
+        "median": 14.0524,
+        "p95": 20.1137,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.6381,
+        "median": 134.75,
+        "p95": 136.4904,
+        "max": 136.6164
+      },
+      "contactToMeshMM": {
+        "mean": 17.8298,
+        "median": 19.4049,
+        "p95": 20.4151,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.4735,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 24,
+        "depthMM": {
+          "mean": 13.7244,
+          "median": 7.1239,
+          "p95": 43.5724,
+          "max": 45.4807
+        }
+      }
+    },
+    "after": {
+      "n": 16,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.9131,
+        "median": 4.3847,
+        "p95": 5.0547,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7935,
+        "median": 1.8954,
+        "p95": 4.1975,
+        "max": 4.2479
+      },
+      "tiltDeg": {
+        "mean": 40.9743,
+        "median": 40.3432,
+        "p95": 44.9094,
+        "max": 59.9932
+      },
+      "contactToMeshMM": {
+        "mean": 10.15,
+        "median": 7.603,
+        "p95": 16.2268,
+        "max": 20.9295
+      },
+      "limits": {
+        "maxBend": 66.5569,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 37,
+        "depthMM": {
+          "mean": 10.5894,
+          "median": 7.1239,
+          "p95": 35.7313,
+          "max": 36.1528
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 50,
+    "before": {
+      "n": 28,
+      "upward": 28,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3922,
+        "median": 15.2785,
+        "p95": 20.4245,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.8119,
+        "median": 14.0524,
+        "p95": 20.2409,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.2915,
+        "median": 133.8769,
+        "p95": 136.5241,
+        "max": 136.6636
+      },
+      "contactToMeshMM": {
+        "mean": 17.7887,
+        "median": 19.4049,
+        "p95": 20.6331,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5846,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 41,
+        "depthMM": {
+          "mean": 12.9966,
+          "median": 4.9554,
+          "p95": 43.5724,
+          "max": 48.0495
+        }
+      }
+    },
+    "after": {
+      "n": 28,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 3.0947,
+        "median": 4.3637,
+        "p95": 5.7012,
+        "max": 8.2051
+      },
+      "vertexMM": {
+        "mean": 2.0956,
+        "median": 2.004,
+        "p95": 4.3668,
+        "max": 8.2051
+      },
+      "tiltDeg": {
+        "mean": 41.4072,
+        "median": 40.5468,
+        "p95": 59.9932,
+        "max": 65.9093
+      },
+      "contactToMeshMM": {
+        "mean": 10.2694,
+        "median": 6.7398,
+        "p95": 20.9295,
+        "max": 24.8682
+      },
+      "limits": {
+        "maxBend": 66.5853,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 57,
+        "depthMM": {
+          "mean": 10.7204,
+          "median": 6.9064,
+          "p95": 34.6799,
+          "max": 35.2873
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 60,
+    "before": {
+      "n": 31,
+      "upward": 31,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.3247,
+        "median": 14.836,
+        "p95": 20.5025,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.662,
+        "median": 13.4528,
+        "p95": 20.2547,
+        "max": 20.6155
+      },
+      "tiltDeg": {
+        "mean": 131.4995,
+        "median": 134.0262,
+        "p95": 136.5113,
+        "max": 136.6164
+      },
+      "contactToMeshMM": {
+        "mean": 17.8802,
+        "median": 19.3022,
+        "p95": 20.6506,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5661,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 49,
+        "depthMM": {
+          "mean": 13.7042,
+          "median": 5.6923,
+          "p95": 43.5724,
+          "max": 47.3245
+        }
+      }
+    },
+    "after": {
+      "n": 31,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.8628,
+        "median": 4.0837,
+        "p95": 5.4592,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7897,
+        "median": 1.5408,
+        "p95": 4.2935,
+        "max": 4.3115
+      },
+      "tiltDeg": {
+        "mean": 41.182,
+        "median": 39.8217,
+        "p95": 59.9932,
+        "max": 64.9243
+      },
+      "contactToMeshMM": {
+        "mean": 10.2183,
+        "median": 6.6968,
+        "p95": 20.9295,
+        "max": 24.3576
+      },
+      "limits": {
+        "maxBend": 66.5806,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 74,
+        "depthMM": {
+          "mean": 10.0944,
+          "median": 6.4833,
+          "p95": 34.7057,
+          "max": 35.8537
+        }
+      }
+    }
+  },
+  {
+    "key": "catch",
+    "hz": 120,
+    "before": {
+      "n": 60,
+      "upward": 60,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 14.5382,
+        "median": 15.0514,
+        "p95": 20.4787,
+        "max": 20.8134
+      },
+      "vertexMM": {
+        "mean": 12.8495,
+        "median": 13.7468,
+        "p95": 20.2547,
+        "max": 20.6434
+      },
+      "tiltDeg": {
+        "mean": 131.7726,
+        "median": 134.3929,
+        "p95": 136.5113,
+        "max": 136.6177
+      },
+      "contactToMeshMM": {
+        "mean": 18.0572,
+        "median": 19.3901,
+        "p95": 20.5908,
+        "max": 20.6873
+      },
+      "limits": {
+        "maxBend": 61.5661,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 25,
+        "maxExtension": 0,
+        "rollRate": 0,
+        "fingerRate": 0
+      },
+      "other": {
+        "n": 99,
+        "depthMM": {
+          "mean": 13.7322,
+          "median": 5.9918,
+          "p95": 43.5724,
+          "max": 47.3245
+        }
+      }
+    },
+    "after": {
+      "n": 60,
+      "upward": 0,
+      "bindErrorMM": 0,
+      "depthMM": {
+        "mean": 2.8342,
+        "median": 4.3682,
+        "p95": 5.2044,
+        "max": 6.0236
+      },
+      "vertexMM": {
+        "mean": 1.7552,
+        "median": 1.5408,
+        "p95": 4.2935,
+        "max": 4.3964
+      },
+      "tiltDeg": {
+        "mean": 40.8549,
+        "median": 39.8217,
+        "p95": 44.9719,
+        "max": 64.9243
+      },
+      "contactToMeshMM": {
+        "mean": 10.0007,
+        "median": 6.7141,
+        "p95": 16.2268,
+        "max": 24.3576
+      },
+      "limits": {
+        "maxBend": 66.5806,
+        "minElbow": 0,
+        "maxElbow": 63.8897,
+        "maxTwist": 29.4,
+        "maxExtension": 35,
+        "rollRate": 10.5,
+        "fingerRate": 7
+      },
+      "other": {
+        "n": 148,
+        "depthMM": {
+          "mean": 10.0382,
+          "median": 6.5454,
+          "p95": 35.0086,
+          "max": 35.8537
+        }
+      }
+    }
+  }
+]
+
+$ node --no-wasm-tier-up tests/solver-guards.mjs
+TouchSchedule guards and flag restoration passed
+
+$ node --no-wasm-tier-up tests/solver-parity.mjs quick
+{"near":11,"seed":42,"mode":"static","seconds":3,"steps":600,"slots":2910950,"sensors":15450,"positiveContacts":19115,"bodyContacts":0,"playerContacts":0,"fell":0,"recovered":0,"peakMomentum":364.976,"warnings":0,"walkMetres":{"mean":2.11361,"p50":2.01942,"p95":3.13572,"p99":3.13572,"max":3.13572},"speed":{"mean":0.704537,"p50":0.658723,"p95":1.35121,"p99":1.53621,"max":1.73472},"upright":{"mean":1,"p50":1,"p95":1,"p99":1,"max":1},"penetration":null,"allPenetration":{"mean":0.000756206,"p50":0.000655409,"p95":0.00162769,"p99":0.00397448,"max":0.0121332},"impulse":null,"reached":0,"loads":0,"climbs":0}
+
+$ node --no-wasm-tier-up tests/pursuit-flow.mjs
+{
+  open: {
+    x: 1.9811815389638336,
+    y: 0.31378832923009026,
+    vx: 0.47380408066366786,
+    vy: 0.07504319413939649,
+    aim: { x: 2.2225498634221417, y: 0.3451683218210062, speed: 1.15 }
+  },
+  tangent: {
+    x: 0.1877270467606221,
+    y: -2.7152158337523304,
+    vx: 0.00027698046888987725,
+    vy: -0.7749836058028441,
+    aim: { x: 0.23381083048900342, y: -3.063592013891774, speed: 1.15 }
+  }
+}
+District legacy parity, flank route, contact isolation and 10 Hz sensing passed.
+
+$ node --no-wasm-tier-up tests/travel-wall.mjs
+24 paired wall tests passed
+
+$ node --no-wasm-tier-up tests/swarm-routes.mjs
+1201 arrivals, 426 obstructed starts, 292524 route queries, no wall incursions
+
+$ node --no-wasm-tier-up tests/swarm-flock.mjs
+Occlusion, finite relay, noisy tracking, local steering, body handoff and repeatability passed.
+Local and distant side agreement, then heading similarity [
+  0.8573545757688033,
+  0.5073101269471573,
+  0.6804681843984531,
+  0.004418971216059467
+]
+[{"time":0,"direct":438,"aware":438},{"time":0.5,"direct":434,"aware":1471},{"time":1,"direct":438,"aware":2280},{"time":2,"direct":429,"aware":4289},{"time":3,"direct":439,"aware":5770},{"time":4,"direct":436,"aware":5872}]
+
+$ node --no-wasm-tier-up tests/shove-chain.mjs
+Directional impacts, chain timing, exchange and reset passed
+
+$ node --no-wasm-tier-up tests/swarm-hot.mjs
+Forward and reverse same-pass contact wakes match all full sweeps.
+Regional rebuilds match full searches across the reach bound.
+
+$ node --no-wasm-tier-up tests/swarm-packs.mjs
+Six repeatable wildcard runs and 19 evolved variants. Neutral controls matched. Draw replay, occlusion, bounded influence, handoff and hearing passed.
+
+$ node --no-wasm-tier-up tests/swarm-world.mjs
+{"arm":"swarm","seed":7,"count":1000,"seconds":8,"travel":8.05659,"furthest":5.25093,"entered":17,"stepMax":1,"drift":0,"falls":1,"fight":{"hp":92,"damage":8,"hands":1,"mouths":0,"latches":0,"grips":0,"parries":0,"shoves":3,"guard":0,"push":0,"ready":0.49,"event":{"kind":"shove","i":15,"t":7.745,"x":-2.36539,"y":-4.27408,"z":1.29136,"damage":0},"press":null,"target":-1,"pad":null},"run":[{"t":0,"x":0,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":0,"past":0,"searching":977,"load":0,"falls":0,"down":0},{"t":0.04,"x":-0.00018,"y":-0.00009,"hp":100,"hands":0,"mouths":0,"fresh":250,"past":0,"searching":727,"load":0,"falls":0,"down":0},{"t":0.5,"x":-0.06548,"y":-0.03336,"hp":100,"hands":0,"mouths":0,"fresh":315,"past":407,"searching":255,"load":0,"falls":0,"down":0},{"t":1,"x":-0.23666,"y":-0.12058,"hp":100,"hands":0,"mouths":0,"fresh":402,"past":552,"searching":23,"load":0,"falls":0,"down":0},{"t":2,"x":-0.65888,"y":-0.31563,"hp":100,"hands":0,"mouths":0,"fresh":445,"past":531,"searching":1,"load":0,"falls":0,"down":0},{"t":3,"x":-1.15518,"y":-0.56277,"hp":100,"hands":0,"mouths":0,"fresh":467,"past":509,"searching":1,"load":0,"falls":0,"down":0},{"t":4,"x":-1.92667,"y":-1.58829,"hp":100,"hands":0,"mouths":0,"fresh":506,"past":470,"searching":1,"load":0,"falls":0,"down":0},{"t":5,"x":-0.63852,"y":-3.0972,"hp":100,"hands":0,"mouths":0,"fresh":535,"past":441,"searching":1,"load":0,"falls":0,"down":0},{"t":6,"x":-1.41408,"y":-4.29943,"hp":100,"hands":0,"mouths":0,"fresh":563,"past":413,"searching":1,"load":0,"falls":0,"down":0},{"t":7,"x":-2.05842,"y":-4.5052,"hp":100,"hands":0,"mouths":0,"fresh":579,"past":397,"searching":1,"load":0,"falls":0,"down":0},{"t":8,"x":-2.67128,"y":-4.52068,"hp":92,"hands":1,"mouths":0,"fresh":598,"past":377,"searching":1,"load":0,"falls":1,"down":1}]}
+
+$ node --no-wasm-tier-up tests/swarm-world.mjs packs 7 6 6000
+{"arm":"packs","seed":7,"count":6000,"seconds":6,"travel":4.28316,"furthest":2.79551,"entered":1,"stepMax":0,"drift":0,"falls":0,"fight":{"hp":91,"damage":9,"hands":2,"mouths":0,"latches":1,"grips":0,"parries":0,"shoves":2,"guard":0,"push":0,"ready":0,"event":{"kind":"grip","i":13,"t":5.44,"x":-1.8824,"y":0.37161,"z":0.75318,"damage":0},"press":null,"target":-1,"pad":null},"run":[{"t":0,"x":0,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":0,"past":0,"searching":5977,"load":0,"falls":0,"down":0},{"t":0.04,"x":-0.00022,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":157,"past":0,"searching":5820,"load":0,"falls":0,"down":0},{"t":0.5,"x":-0.07987,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":195,"past":321,"searching":5461,"load":0,"falls":0,"down":0},{"t":1,"x":-0.28903,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":257,"past":375,"searching":5345,"load":0,"falls":0,"down":0},{"t":2,"x":-0.47925,"y":0.35053,"hp":100,"hands":0,"mouths":0,"fresh":275,"past":437,"searching":5265,"load":0,"falls":0,"down":0},{"t":3,"x":-0.52498,"y":0.93027,"hp":100,"hands":0,"mouths":0,"fresh":278,"past":444,"searching":5255,"load":0,"falls":0,"down":0},{"t":4,"x":-0.87871,"y":1.31096,"hp":100,"hands":0,"mouths":0,"fresh":273,"past":558,"searching":5146,"load":0,"falls":0,"down":0},{"t":5,"x":-1.5355,"y":0.97827,"hp":100,"hands":0,"mouths":0,"fresh":276,"past":671,"searching":5030,"load":0,"falls":0,"down":0},{"t":6,"x":-2.7953,"y":-0.03466,"hp":91,"hands":2,"mouths":0,"fresh":267,"past":894,"searching":4816,"load":0,"falls":0,"down":0}]}
+
+$ node --no-wasm-tier-up tests/swarm-world.mjs fever 81 6 1000
+{"arm":"fever","seed":81,"count":1000,"seconds":6,"travel":6.9931,"furthest":5.56286,"entered":0,"stepMax":0,"drift":0,"falls":0,"fight":{"hp":90,"damage":10,"hands":1,"mouths":0,"latches":1,"grips":0,"parries":0,"shoves":1,"guard":0,"push":0,"ready":0,"event":{"kind":"grip","i":11,"t":3.095,"x":1.39698,"y":-0.59897,"z":1.21036,"damage":0},"press":null,"target":-1,"pad":null},"run":[{"t":0,"x":0,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":0,"past":0,"searching":977,"load":0,"falls":0,"down":0},{"t":0.04,"x":0.00023,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":75,"past":0,"searching":902,"load":0,"falls":0,"down":0},{"t":0.5,"x":0.08069,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":83,"past":99,"searching":795,"load":0,"falls":0,"down":0},{"t":1,"x":0.29053,"y":-0.01039,"hp":100,"hands":0,"mouths":0,"fresh":99,"past":126,"searching":752,"load":0,"falls":0,"down":0},{"t":2,"x":0.79444,"y":-0.07117,"hp":100,"hands":0,"mouths":0,"fresh":109,"past":202,"searching":666,"load":0,"falls":0,"down":0},{"t":3,"x":1.32678,"y":-0.31774,"hp":100,"hands":0,"mouths":0,"fresh":108,"past":271,"searching":598,"load":0,"falls":0,"down":0},{"t":4,"x":2.62114,"y":-0.02094,"hp":90,"hands":1,"mouths":0,"fresh":119,"past":385,"searching":473,"load":0,"falls":0,"down":0},{"t":5,"x":4.26435,"y":1.59459,"hp":90,"hands":1,"mouths":0,"fresh":131,"past":428,"searching":418,"load":0,"falls":0,"down":0},{"t":6,"x":4.65911,"y":3.03943,"hp":90,"hands":1,"mouths":0,"fresh":151,"past":450,"searching":376,"load":0,"falls":0,"down":0}]}
+
+$ node --no-wasm-tier-up tests/swarm-world.mjs draw 19 6 1000
+{"arm":"draw","seed":19,"count":1000,"seconds":6,"travel":5.07469,"furthest":4.09331,"entered":0,"stepMax":1,"drift":0,"falls":2,"fight":{"hp":81,"damage":19,"hands":3,"mouths":0,"latches":0,"grips":0,"parries":3,"shoves":0,"guard":0,"push":0,"ready":0,"event":{"kind":"hand","i":12,"t":5.425,"x":1.09744,"y":2.53058,"z":0.70063,"damage":5},"press":null,"target":-1,"pad":null},"run":[{"t":0,"x":0,"y":0,"hp":100,"hands":0,"mouths":0,"fresh":0,"past":0,"searching":977,"load":0,"falls":0,"down":0},{"t":0.04,"x":0.00016,"y":-0.00016,"hp":100,"hands":0,"mouths":0,"fresh":113,"past":0,"searching":864,"load":0,"falls":0,"down":0},{"t":0.5,"x":0.05612,"y":-0.05612,"hp":100,"hands":0,"mouths":0,"fresh":136,"past":105,"searching":736,"load":0,"falls":0,"down":0},{"t":1,"x":0.20265,"y":-0.20265,"hp":100,"hands":0,"mouths":0,"fresh":160,"past":96,"searching":721,"load":0,"falls":0,"down":0},{"t":2,"x":0.55446,"y":-0.40164,"hp":100,"hands":0,"mouths":0,"fresh":176,"past":170,"searching":629,"load":0,"falls":2,"down":2},{"t":3,"x":0.73071,"y":0.1291,"hp":100,"hands":0,"mouths":0,"fresh":184,"past":200,"searching":591,"load":1,"falls":2,"down":2},{"t":4,"x":0.90798,"y":0.73669,"hp":100,"hands":0,"mouths":0,"fresh":183,"past":215,"searching":577,"load":1,"falls":2,"down":2},{"t":5,"x":1.15183,"y":1.63837,"hp":86,"hands":2,"mouths":0,"fresh":184,"past":261,"searching":530,"load":0,"falls":2,"down":2},{"t":6,"x":1.4672,"y":3.82133,"hp":81,"hands":3,"mouths":0,"fresh":186,"past":295,"searching":495,"load":0,"falls":2,"down":1}]}
+
+$ node --no-wasm-tier-up tests/swarm-behaviour.mjs swarm 1000 6 2051
+{"seed":2051,"count":1000,"mode":"swarm","seconds":6,"movement":{"frames":2539,"movers":2433,"straightPct":44.30744,"awayPct":0,"sidePct":23.87998,"stillPct":4.17487,"progressMps":0.52279,"lateralMps":0.18596,"turnDeg":12.99957,"reversalsPct":0.05804},"late":{"movers":1811,"straightPct":45.05798,"within18Movers":910,"within18StraightPct":50.43956,"within18ProgressMps":0.52429,"within18Pairs":2479,"within18FlankPct":4.3566},"flock":{"pairs":6048,"cosine":0.88001,"sameFlankPct":5.85317,"groupedPct":5.83642,"largest":13,"avgPeakPer25m2":21,"neighboursPer25m2":11.09336},"paths":{"blocked":288,"detours":46,"detourPct":15.97222,"hiddenProgressMps":0.44867,"hiddenStillPct":4.30009},"pressure":{"inside35":0,"inside16":0,"coveragePct":0,"entrants":6,"aheadEntrants":5,"leadMps":0.0506,"opportunities":483},"physics":{"falls":0,"prone":0,"attempts":0,"cross":0,"groundDriftMm":0,"wallMm":0,"pairMm":0,"playerMm":0,"ownerMm":0,"over1mm":0,"maxRestOverlapMm":0,"restOver40mm":0},"ms":{"avg":0.6808,"p50":0.64371,"p95":1.08267,"p99":1.16425,"worst":1.19567}}
+
+$ node --no-wasm-tier-up tests/crowdFlow.mjs 1000,6000 18
+Bidirectional wall detour and deterministic restart passed.
+Apple M5 Pro v26.0.0 30 Hz, 11 near proxies, 6 obstacles, 540 measured ticks after warm-up
+{
+  count: 1000,
+  meanMs: 0.737,
+  p50: 0.705,
+  p95: 1.163,
+  max: 2.056,
+  radialGain: 6.29,
+  maxDiskOverlapCm: 0
+}
+{
+  count: 6000,
+  meanMs: 4.893,
+  p50: 4.476,
+  p95: 7.535,
+  max: 12.856,
+  radialGain: 6.08,
+  maxDiskOverlapCm: 0
+}
+
+$ node --no-wasm-tier-up tests/flow-clock.mjs
+Buffered timing passed at 30, 50, 60, 90 and 120 Hz.
+
+$ node --no-wasm-tier-up tests/crowd-packet.mjs
+Passed packet validation, foot and stack interpolation, cuts, queue underruns and step camera
+
+$ node --no-wasm-tier-up tests/stepover-culling.mjs
+{
+  tests: 638635,
+  filtered: 136532,
+  fullQueries: 795641,
+  remainingQueries: 615039,
+  lifted: 50183,
+  peak: 0.7099999785423279
+}
+
+$ node --no-wasm-tier-up tests/crowd-stepover.mjs
+{"crossing":{"x":1.4038925170898438,"y":-0.06668657809495926,"best":1,"min":0.10860100113453142,"before":0.9801090136170387,"across":0.7827079950309381,"n":41,"left":0.32204124331474304,"right":0.4061325192451477},"blocked":{"x":-0.9382144808769226,"y":0.29996415972709656,"best":0,"min":0.9849999433378378,"before":0.0923570990562439,"across":0,"n":0,"left":0,"right":0},"crawler":{"x":-0.7963717579841614,"y":0.14795957505702972,"best":0,"min":0.8099999642792409,"before":0.19637718796730042,"across":0,"n":0,"left":0,"right":0},"clearTicks":21,"full":{"x":1.9477380514144897,"min":0.13419883766666668,"calls":1830,"left":0.27767428755760193,"right":0.2828431725502014,"contacts":66,"load":1},"capsule":{"x":1.9477380514144897,"min":0.13419883766666668,"calls":0,"left":0.4025779962539673,"right":0.3859800696372986,"contacts":66,"load":1},"tall":{"x":1.017977237701416,"min":0.7579999615696288,"calls":0,"left":0,"right":0,"contacts":0,"load":0},"layered":{"loaded":65,"peakLift":0.28065189719200134,"peakHeight":0.6406518816947937,"baseClear":true},"shortExit":{"rig":5,"top":0.446,"continued":9,"peak":0.07461682594985229},"highExit":{"rig":6,"top":0.511,"continued":8,"peak":0.07960137815616039},"lastExit":{"rig":7,"top":0.578,"continued":10,"peak":0.0851864070350542},"straddlePeak":0.07325363602601748}
+
+$ node --no-wasm-tier-up tests/crowd-contact-relief.mjs
+{"wall":{"cases":8,"slideMm":40.493011474609375,"ownerGapMm":16.04738092398794},"order0":{"stepMm":66.99220748073573},"order1":{"stepMm":66.99220748073573},"landingMm":443.2748854160309,"newBaseGapMm":1.065825490810135,"stack":{"loadedMm":472.2099304199219,"unloadedMm":490.12282490730286},"dismount":{"ticks":33,"maxStepMm":25.33334493637085},"landingGapMm":0.2802557215202395,"rootGapMm":0.01004338264465332,"fallingRadiusMm":162.54334151744843}
+
+$ node --no-wasm-tier-up tests/crowd-physical-fall.mjs
+{
+  minimumGapMm: 2.5052291298728324,
+  peakLiftMm: 422.14781045913696,
+  maxStepMm: 0
+}
+
+$ node --no-wasm-tier-up tests/sprint-render.mjs
+{
+  "deployed": true,
+  "results": [
+    {
+      "rig": "hoodie_premium",
+      "speed": 1.9267701573657008,
+      "offset": 0.7763157894736842,
+      "error": 0.3385361644490905,
+      "seam": 0.04623743094602118,
+      "floor": 0.0032958984375,
+      "wrap": 0.024855943509325476,
+      "slip": 0.003644169795982051,
+      "extra": 4864704
+    },
+    {
+      "rig": "hoodie_teen",
+      "speed": 2.0312011380194166,
+      "offset": 0.11875,
+      "error": 0.2965007758051951,
+      "seam": 0.06859712988676456,
+      "floor": -0.0029296875,
+      "wrap": 0.019389523966344836,
+      "slip": 0.005029672183123351,
+      "extra": 3028752
+    }
+  ],
+  "tableBytes": 23722736
+}
+Mean low-sole drift per sample (mm), atlas vs grounded {
+  forward: [ 1.29, 0.36 ],
+  lateral: [ 8.47, 1.36 ],
+  retreat: [ 14.07, 1.07 ],
+  turn: [ 6.94, 3.39 ],
+  shove: [ 5.97, 1.7 ],
+  stop: [ 0.26, 0.09 ],
+  sprint: [ 4.23, 1.27 ]
+}
+
+$ node --no-wasm-tier-up tests/crowd-traction.mjs 8 16 500 packs check
+{"seed":8,"count":500,"seconds":16,"mode":"packs","ticks":480,"travel":15.69605,"falls":0,"drift":0,"crossings":1,"peak":0.074735,"over":0,"all":{"ticks":208320,"windows":20832,"walk":1378.871629,"travel":1359.390722,"slow":11526,"shoved":0,"backward":0,"sideways":11,"press":3,"missed":0,"frozen":0,"over16":83,"over25":0,"coast":2.222855,"maxCoast":0.003937},"near":{"ticks":1130,"windows":113,"walk":36.299764,"travel":35.207959,"slow":8,"shoved":0,"backward":0,"sideways":8,"press":0,"missed":0,"frozen":0,"over16":7,"over25":0,"coast":0,"maxCoast":0},"crowded":{"ticks":10520,"windows":1052,"walk":26.873052,"travel":26.425285,"slow":809,"shoved":0,"backward":0,"sideways":0,"press":0,"missed":0,"frozen":0,"over16":0,"over25":0,"coast":0.251457,"maxCoast":0.003937},"touch":{"ticks":30,"windows":3,"walk":0.562696,"travel":0.496491,"slow":1,"shoved":0,"backward":0,"sideways":0,"press":3,"missed":0,"frozen":0,"over16":0,"over25":0,"coast":0,"maxCoast":0},"clear":{"ticks":197770,"windows":19777,"walk":1351.435881,"travel":1332.468947,"slow":10716,"shoved":0,"backward":0,"sideways":11,"press":0,"missed":0,"frozen":0,"over16":83,"over25":0,"coast":1.971397,"maxCoast":0.003898},"furthest":[],"jumps":[]}
+
+$ node --no-wasm-tier-up tests/crowd-live-contacts.mjs 7 14 1000 23 strain=stampede strict
+{"seed":7,"seconds":14,"count":1000,"near":23,"waves":true,"strain":"stampede","steps":420,"layers":0,"peakZ":0,"edge":0,"drift":0,"stepOffTicks":0,"stepOffMaxTicks":0,"stepOffTopMm":0,"peakStepMm":66.953,"shuffles":0,"swaps":3,"shifts":{"hits":0,"maxMm":0,"at":null},"walls":{"hits":0,"maxMm":0,"at":null},"players":{"hits":0,"maxMm":0,"at":null},"owners":{"hits":0,"maxMm":0,"at":null},"pairs":{"hits":0,"maxMm":0,"at":null}}
+
+$ node --no-wasm-tier-up tests/crush.mjs 1000 22
+{"n":1000,"mode":"still","seed":7,"max":0,"at":0,"total":0,"unique":0,"byRig":[0,0,0,0,0,0,0,0,0,0,0],"dirs":{},"extreme":0.7709764242172241,"big":0.0013208339223638177,"over20":0,"stats":[[3,0,0],[6,0,0],[9,0,0],[12,0,0],[15,0,0],[18,0,0],[21,0,0]],"mean":0.6331599878787895,"p95":1.013582999999926,"maxJump":0.051175308346506874}
+{"n":1000,"mode":"sprint","seed":7,"max":15,"at":17.866666666666667,"total":33,"unique":30,"byRig":[3,3,1,5,0,4,5,4,4,1,3],"dirs":{"2":33},"extreme":4.292904376983643,"big":0.12076990306377411,"over20":318,"stats":[[3,4,4],[6,7,7],[9,7,10],[12,5,12],[15,10,19],[18,15,28],[21,12,30]],"mean":0.746127334848481,"p95":1.3978329999999914,"maxJump":0.1256514637054791}
+
+$ node --no-wasm-tier-up tests/crowd-constraints.mjs 1000 600
+{"count":1000,"seed":2051,"ticks":600,"initialGapMm":{"pair":90.147,"wall":100.824,"player":6780.888,"owner":1893.093},"ms50":0.625,"ms95":1.571,"ms99":2.212,"peakStepMm":89.08,"fast":0,"jumps":0,"hardShifts":0,"contacts":3971,"pairMm":0,"wallMm":0,"playerMm":0,"ownerMm":0,"hits":0,"hard":0,"detail":[],"down":6,"falls":7,"prone":621,"held":458,"crossings":375,"open":174,"driftMm":0,"tolerance":{"compressed":19,"largestCutMm":24.585,"minWalkingMm":287.415,"minFallingMm":null,"restHits":11,"restPairMm":15.984,"restOwners":20,"restOwnerMm":10.885,"restPlayers":0,"restPlayerMm":0},"layers":{"stacks":0,"loaded":0,"highestMm":0,"layerPairs":0,"layerDepthMm":0,"edgePairs":0,"edgeDepthMm":0,"edgeLiftMm":0}}
+
+$ node --no-wasm-tier-up tests/crowd-crossings.mjs 7 20
+{"seed":7,"n":1000,"seconds":20,"downs":9,"peakDown":9,"peakWalking":17,"entered":9,"rising":0,"low":9,"maxStay":8.66,"mm":0,"upDrift":0,"cross":1,"attempts":22,"hybrid":{"accepted":7,"peak":7,"rejected":48,"skipped":0,"under":385,"nearCross":0,"feet":[{"actor":7,"base":336,"start":11.94,"max":0.7001,"z":0.2236,"samples":25,"end":19.88},{"actor":17,"base":336,"start":13.08,"max":0.641,"z":0.1582,"samples":8,"end":14.08},{"actor":16,"base":366,"start":14.6,"max":1.312,"z":0.1351,"samples":41,"end":17.08},{"actor":21,"base":805,"start":16.46,"max":0.3064,"z":0.33,"samples":8,"end":16.68},{"actor":18,"base":336,"start":17.2,"max":0.6886,"z":0.2814,"samples":15,"end":19.26},{"actor":15,"base":336,"start":19.84,"max":0.4682,"z":0.2201,"samples":8,"end":19.98}]},"layers":[],"observations":[[3,0,0,0],[6,0,0,0],[9,0,0,0],[12,2,3,1],[15,6,2,4],[18,9,12,9]],"crossed":[{"actor":211,"rig":1,"j":313,"base":336,"baseRig":5,"t":11.34,"x":-2.3708,"y":-4.7254,"bx":-2.6259,"by":-5.3737,"dist":1.2174,"closest":0.1459,"walk":1.54,"L":0.4601,"R":0.54,"H":0.29,"d":0.9977,"crossed":12.28,"yaw":-1.7388,"end":12.9}],"all":[{"actor":211,"rig":1,"j":313,"base":336,"baseRig":5,"t":11.34,"x":-2.3708,"y":-4.7254,"bx":-2.6259,"by":-5.3737,"dist":1.2174,"closest":0.1459,"walk":1.54,"L":0.4601,"R":0.54,"H":0.29,"d":0.9977,"crossed":12.28,"yaw":-1.7388,"end":12.9},{"actor":700,"rig":6,"j":313,"base":336,"baseRig":5,"t":11.34,"x":-2.0031,"y":-5.3218,"bx":-2.6259,"by":-5.3737,"dist":0.296,"closest":0.6129,"walk":0.7,"L":0.198,"R":0.2051,"H":0.1605,"d":1.2983,"end":12.08},{"actor":579,"rig":6,"j":782,"base":805,"baseRig":1,"t":12.9,"x":0.624,"y":-0.833,"bx":0.1031,"by":-1.3301,"dist":0.462,"closest":0.3211,"walk":1.04,"L":0,"R":0.3896,"H":0,"d":6.4112,"end":13.98},{"actor":282,"rig":6,"j":343,"base":366,"baseRig":2,"t":12.98,"x":-3.4953,"y":-6.6324,"bx":-3.0902,"by":-7.1464,"dist":0.3834,"closest":0.53,"walk":2.72,"L":0.147,"R":0.3741,"H":0.1007,"d":1.615,"end":15.74},{"actor":600,"rig":5,"j":343,"base":366,"baseRig":2,"t":12.98,"x":-3.3619,"y":-7.7384,"bx":-3.0902,"by":-7.1464,"dist":0,"closest":0.6514,"walk":0,"L":0,"R":0.1386,"H":0,"d":1.7359,"end":13},{"actor":930,"rig":5,"j":343,"base":366,"baseRig":2,"t":12.98,"x":-2.5848,"y":-7.6316,"bx":-3.0902,"by":-7.1464,"dist":0.2292,"closest":0.6852,"walk":1.46,"L":0.2559,"R":0,"H":0,"d":1.732,"end":14.48},{"actor":600,"rig":5,"j":343,"base":366,"baseRig":2,"t":13.08,"x":-3.3545,"y":-7.7379,"bx":-3.0902,"by":-7.1464,"dist":0,"closest":0.6479,"walk":0,"L":0,"R":0.1119,"H":0,"d":1.6774,"end":13.1},{"actor":700,"rig":6,"j":188,"base":211,"baseRig":1,"t":13.74,"x":-1.7402,"y":-6.2522,"bx":-2.3313,"by":-6.5595,"dist":0.2313,"closest":0.4151,"walk":1.14,"L":0,"R":0,"H":0,"d":1.3359,"end":14.9},{"actor":140,"rig":7,"j":761,"base":784,"baseRig":2,"t":15.88,"x":-0.7643,"y":-9.2995,"bx":-1.448,"by":-9.0079,"dist":0.1891,"closest":0.5769,"walk":4.12,"L":0.278,"R":0,"H":0,"d":2.3484},{"actor":215,"rig":5,"j":761,"base":784,"baseRig":2,"t":15.88,"x":-2.0882,"y":-9.0393,"bx":-1.448,"by":-9.0079,"dist":0.1578,"closest":0.4042,"walk":4.12,"L":0.0633,"R":0.3282,"H":0.0538,"d":1.7175},{"actor":600,"rig":5,"j":343,"base":366,"baseRig":2,"t":15.88,"x":-3.2621,"y":-7.6611,"bx":-3.0902,"by":-7.1464,"dist":0.0139,"closest":0.5426,"walk":0.16,"L":0.0847,"R":0,"H":0,"d":1.3198,"end":16.08},{"actor":897,"rig":5,"j":761,"base":784,"baseRig":2,"t":15.88,"x":-2.4805,"y":-8.5016,"bx":-1.448,"by":-9.0079,"dist":0.7761,"closest":0.9101,"walk":4.12,"L":0.1402,"R":0.2023,"H":0.1064,"d":1.2996},{"actor":337,"rig":6,"j":313,"base":336,"baseRig":5,"t":16.04,"x":-1.4738,"y":-5.0526,"bx":-2.6259,"by":-5.3737,"dist":0.0027,"closest":0.9987,"walk":1.06,"L":0,"R":0.2356,"H":0,"d":2.3676,"end":17.14},{"actor":272,"rig":7,"j":765,"base":788,"baseRig":6,"t":17,"x":-0.9264,"y":-7.3616,"bx":-1.0783,"by":-6.3749,"dist":0.1449,"closest":0.9955,"walk":1.14,"L":0,"R":0,"H":0,"d":0.8329,"end":18.18},{"actor":674,"rig":2,"j":765,"base":788,"baseRig":6,"t":17,"x":-1.1638,"y":-5.755,"bx":-1.0783,"by":-6.3749,"dist":0.0664,"closest":0.5471,"walk":0.64,"L":0.213,"R":0.1361,"H":0.0843,"d":1.8161,"end":17.68},{"actor":700,"rig":6,"j":765,"base":788,"baseRig":6,"t":17,"x":-1.6331,"y":-6.7104,"bx":-1.0783,"by":-6.3749,"dist":0.1059,"closest":0.5053,"walk":1.28,"L":0.5457,"R":0.4148,"H":0.29,"d":0.7292,"end":18.3},{"actor":749,"rig":0,"j":765,"base":788,"baseRig":6,"t":17,"x":-0.4531,"y":-5.9899,"bx":-1.0783,"by":-6.3749,"dist":0.8441,"closest":0.2454,"walk":3,"L":0.287,"R":0.3635,"H":0.2439,"d":1.9203},{"actor":470,"rig":7,"j":448,"base":471,"baseRig":8,"t":17.08,"x":0.5266,"y":-5.0999,"bx":-0.2201,"by":-5.2768,"dist":0,"closest":0.7673,"walk":0,"L":0,"R":0,"H":0,"d":3.2317,"end":17.1},{"actor":815,"rig":0,"j":448,"base":471,"baseRig":8,"t":17.08,"x":-0.0344,"y":-4.5798,"bx":-0.2201,"by":-5.2768,"dist":0.3466,"closest":0.4105,"walk":2.92,"L":0.304,"R":0.2841,"H":0.1492,"d":3.3091},{"actor":167,"rig":1,"j":448,"base":471,"baseRig":8,"t":17.1,"x":-0.8035,"y":-5.2231,"bx":-0.2201,"by":-5.2768,"dist":0.5046,"closest":0.1657,"walk":2.9,"L":0.2918,"R":0.3654,"H":0.2253,"d":2.4078},{"actor":674,"rig":2,"j":765,"base":788,"baseRig":6,"t":19.08,"x":-1.0835,"y":-5.6821,"bx":-1.0783,"by":-6.3749,"dist":0.4494,"closest":0.2977,"walk":0.92,"L":0.2669,"R":0.188,"H":0.1521,"d":1.8333},{"actor":79,"rig":1,"j":313,"base":336,"baseRig":5,"t":19.84,"x":-3.0652,"y":-5.5715,"bx":-2.6259,"by":-5.3737,"dist":0.336,"closest":0.3629,"walk":0.16,"L":0.3133,"R":0.4081,"H":0.2652,"d":2.4874}]}
+
+$ node --no-wasm-tier-up tests/crowd-pose-overlap.mjs 1000 30 5
+{"legacy":true,"count":1000,"seed":2051,"seconds":30,"samples":150,"actors":989,"falls":0,"core":10413,"armCore":19472,"arms":8746,"coreUpright":10413,"armUpright":19472,"coreOver100":3926,"worst":0.3617,"top":{"5/10":860,"8/10":832,"1/10":815,"2/10":610,"2/9":551,"6/10":435,"5/8":412,"0/10":373},"byArm":{"0":742,"1":1646,"2":727,"3":764,"4":10,"5":2235,"6":826,"7":576,"8":3529,"9":2130,"10":6287}}
+{"legacy":true,"count":1000,"seed":3204,"seconds":30,"samples":150,"actors":989,"falls":0,"core":10633,"armCore":21077,"arms":9328,"coreUpright":10633,"armUpright":21077,"coreOver100":3428,"worst":0.313,"top":{"5/10":739,"0/10":623,"9/10":552,"2/10":457,"5/6":455,"6/10":436,"1/10":416,"1/6":403},"byArm":{"0":1081,"1":1495,"2":717,"3":960,"4":9,"5":2827,"6":948,"7":552,"8":3724,"9":2299,"10":6465}}
+{"legacy":true,"count":1000,"seed":4417,"seconds":30,"samples":150,"actors":989,"falls":0,"core":10827,"armCore":20999,"arms":8974,"coreUpright":10827,"armUpright":20999,"coreOver100":3871,"worst":0.3527,"top":{"8/10":821,"5/10":762,"1/10":737,"6/10":606,"0/10":515,"5/6":447,"5/8":414,"7/10":407},"byArm":{"0":914,"1":1631,"2":700,"3":856,"4":12,"5":2286,"6":953,"7":636,"8":3777,"9":2050,"10":7184}}
+{"legacy":false,"count":1000,"seed":2051,"seconds":30,"samples":150,"actors":989,"falls":17,"core":39,"armCore":434,"arms":562,"coreUpright":18,"armUpright":406,"coreOver100":5,"worst":0.1276,"top":{"down 6/8":19,"8/8":16,"2/8":2,"down 3/5":1,"down 1/6":1},"byArm":{"1":1,"3":1,"6":4,"8":69,"9":40,"10":319}}
+{"legacy":false,"count":1000,"seed":3204,"seconds":30,"samples":150,"actors":989,"falls":21,"core":28,"armCore":447,"arms":591,"coreUpright":9,"armUpright":370,"coreOver100":21,"worst":0.1849,"top":{"down 3/8":17,"6/8":5,"0/6":4,"down 8/10":1,"down 8/9":1},"byArm":{"0":15,"1":1,"2":22,"3":2,"5":6,"6":1,"7":7,"8":97,"9":6,"10":290}}
+{"legacy":false,"count":1000,"seed":4417,"seconds":30,"samples":150,"actors":989,"falls":17,"core":21,"armCore":337,"arms":611,"coreUpright":19,"armUpright":331,"coreOver100":0,"worst":0.0644,"top":{"2/8":9,"8/9":3,"0/6":3,"down 0/1":1,"down 0/5":1,"8/10":1,"5/8":1,"8/8":1},"byArm":{"0":2,"1":1,"3":1,"4":1,"6":1,"8":57,"9":12,"10":262}}
+
+$ node --no-wasm-tier-up tests/promotion-guards.mjs
+{
+  "checked": [
+    "following this rig",
+    "visible leaving body",
+    "visible entering disk",
+    "touching player",
+    "standing on another body",
+    "fallen",
+    "stunned",
+    "recovering",
+    "cooldown",
+    "disk in crowd",
+    "rig mismatch",
+    "falling",
+    "crossing a grounded body",
+    "crossing a physical body",
+    "unsettled foot placement",
+    "moving away",
+    "lunge signal",
+    "active grip",
+    "last-step contact",
+    "recent hand impact",
+    "recent mouth impact",
+    "grip recovery",
+    "hand cooldown",
+    "mouth cooldown",
+    "defense cooldown",
+    "parry target",
+    "shove target",
+    "loaded palm",
+    "hit being shown",
+    "climb response",
+    "remembered foot load",
+    "unrelated active grip and defense preserved",
+    "player cylinder",
+    "container"
+  ],
+  "deterministic": true,
+  "staleBankRejected": true,
+  "classicModesBlocked": true,
+  "event": {
+    "slot": 0,
+    "proxy": 814,
+    "at": 6.6000000000000005,
+    "inId": 825,
+    "outId": 0,
+    "approaching": 3.5503396614167904,
+    "receding": 5.850715046666109,
+    "margin": 2.593884746174746,
+    "floor": -0.0032752297827642017,
+    "inX": -5.8772706164102075,
+    "inY": 1.6749418294818967,
+    "outX": -0.4527245601276573,
+    "outY": 1.4939428029632638
+  }
+}
+
+$ node --no-wasm-tier-up tests/promotion-combat.mjs
+8 outclose no defense 5 transfers 36 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'grip', 5.84, 0 ],
+  [ 366, 'hand', 6.91, 10 ]
+]
+8 outclose parry 5 transfers 36 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'parry', 5.76, 0 ],
+  [ 366, 'hand', 6.905, 10 ],
+  [ 366, 'parry', 6.92, 0 ]
+]
+8 outclose shove 5 transfers 26 damage [
+  [ 874, 'hand', 5.76, 10 ],
+  [ 874, 'shove', 5.76, 0 ],
+  [ 366, 'shove', 6.96, 0 ]
+]
+16 outclose no defense 4 transfers 25 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 245, 'hand', 6.055, 9 ],
+  [ 841, 'hand', 6.275, 5 ],
+  [ 841, 'grip', 6.355, 0 ]
+]
+16 outclose parry 4 transfers 19 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 841, 'parry', 5.46, 0 ],
+  [ 245, 'parry', 6.13, 0 ],
+  [ 841, 'hand', 6.27, 4 ],
+  [ 245, 'hand', 6.52, 4 ]
+]
+16 outclose shove 4 transfers 27 damage [
+  [ 841, 'hand', 5.46, 6 ],
+  [ 841, 'shove', 5.46, 0 ],
+  [ 245, 'hand', 6.01, 10 ],
+  [ 841, 'hand', 6.08, 6 ],
+  [ 245, 'shove', 6.24, 0 ]
+]
+24 outclose no defense 1 transfers 47 damage [
+  [ 355, 'hand', 5.085, 10 ],
+  [ 355, 'mouth', 5.125, 23 ],
+  [ 355, 'hand', 5.925, 4 ]
+]
+24 outclose parry 1 transfers 10 damage [ [ 355, 'parry', 5.085, 0 ], [ 355, 'parry', 6.12, 0 ] ]
+24 outclose shove 3 transfers 13 damage [
+  [ 355, 'shove', 5.04, 0 ],
+  [ 355, 'hand', 5.3, 3 ],
+  [ 355, 'shove', 5.82, 0 ]
+]
+32 outclose no defense 4 transfers 50 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'mouth', 5.17, 14 ],
+  [ 808, 'hand', 5.655, 2 ],
+  [ 808, 'hand', 6.01, 2 ]
+]
+32 outclose parry 4 transfers 55 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'parry', 4.78, 0 ],
+  [ 808, 'mouth', 5.18, 15 ],
+  [ 808, 'hand', 5.63, 4 ],
+  [ 808, 'hand', 6, 4 ],
+  [ 808, 'parry', 6, 0 ]
+]
+32 outclose shove 4 transfers 43 damage [
+  [ 808, 'hand', 4.78, 7 ],
+  [ 808, 'shove', 4.78, 0 ],
+  [ 808, 'hand', 5.98, 6 ],
+  [ 808, 'shove', 5.98, 0 ],
+  [ 419, 'hand', 7.795, 5 ],
+  [ 419, 'shove', 7.8, 0 ]
+]
+Paired damage { plain: 158, parry: 120, shove: 109 }
+42 forward no defense 1 transfers 8 damage []
+42 none no defense 0 transfers 4 damage []
+29 forward no defense 1 transfers 16 damage [
+  [ 746, 'hand', 11.65, 5 ],
+  [ 746, 'grip', 11.72, 0 ],
+  [ 746, 'hand', 12.605, 4 ]
+]
+29 none no defense 0 transfers 7 damage []
+
+$ node --no-wasm-tier-up tests/promotion.mjs 1000 20 7 forward 2 3
+{
+  "crowd": 1000,
+  "physical": 23,
+  "seed": 7,
+  "seconds": 20,
+  "view": "forward",
+  "delay": 2,
+  "batch": 3,
+  "events": [
+    {
+      "slot": 11,
+      "proxy": 814,
+      "at": 4.8,
+      "inId": 837,
+      "outId": 11,
+      "approaching": 4.959380744511352,
+      "receding": 7.8607539604364485,
+      "margin": 3.624971952632955,
+      "floor": -0.000985820652487767,
+      "inX": -5.779257670931495,
+      "inY": -3.5971548653890544,
+      "outX": -0.5478380874694143,
+      "outY": 5.31950996165299,
+      "inError": 0,
+      "outError": 5.788845049198713e-8,
+      "clearance": 0.01781292258938849,
+      "since": 50,
+      "visibleIn": null,
+      "upAtOneSecond": true,
+      "firstStep": 0.018641577453490286
+    },
+    {
+      "slot": 22,
+      "proxy": 801,
+      "at": 5.8,
+      "inId": 824,
+      "outId": 22,
+      "approaching": 5.345627540817282,
+      "receding": 7.561512560600967,
+      "margin": 2.6490094221278877,
+      "floor": -0.0010196289775009984,
+      "inX": -5.918249182913654,
+      "inY": -4.184724246713461,
+      "outX": 1.0316122943164228,
+      "outY": 4.1175062425669555,
+      "inError": 0,
+      "outError": 2.1171761436196123e-8,
+      "clearance": 0.3044902295289832,
+      "since": 50,
+      "visibleIn": null,
+      "upAtOneSecond": true,
+      "firstStep": 0.010425327606231754
+    },
+    {
+      "slot": 21,
+      "proxy": 489,
+      "at": 6.4,
+      "inId": 512,
+      "outId": 21,
+      "approaching": 3.667010379040853,
+      "receding": 6.987081593872249,
+      "margin": 2.9683192335346087,
+      "floor": -0.007364756410079117,
+      "inX": -3.2956982667107937,
+      "inY": -1.486080505609719,
+      "outX": 1.9961823105193428,
+      "outY": 2.1976387457733204,
+      "inError": 0,
+      "outError": 9.781343268109719e-8,
+      "clearance": 0.1123191250870359,
+      "since": 50,
+      "visibleIn": null,
+      "upAtOneSecond": true,
+      "firstStep": 0.014823262374158975
+    }
+  ],
+  "position": {
+    "x": 0.40712878264495256,
+    "y": -8.49376268976339,
+    "vx": 0.5643762356821147,
+    "vy": 0.12586066383017763
+  },
+  "contacts": 8,
+  "combat": {
+    "defense": "none",
+    "afterSwap": false,
+    "hits": [
+      {
+        "kind": "shove",
+        "i": 5,
+        "t": 3.2199999999999536,
+        "x": -1.25974579312326,
+        "y": -0.8444443045152568,
+        "z": 1.1358782249192254,
+        "damage": 0,
+        "id": 5
+      },
+      {
+        "kind": "hand",
+        "i": 3,
+        "t": 3.429999999999949,
+        "x": -1.4748512872628816,
+        "y": -0.3980994193210875,
+        "z": 1.1605149199703995,
+        "damage": 7,
+        "id": 3
+      },
+      {
+        "kind": "shove",
+        "i": 16,
+        "t": 5.139999999999913,
+        "x": -0.7350482509575434,
+        "y": -2.9705634179907676,
+        "z": 1.1616387520611724,
+        "damage": 0,
+        "id": 16
+      },
+      {
+        "kind": "hand",
+        "i": 7,
+        "t": 5.419999999999907,
+        "x": -0.33821632849282557,
+        "y": -2.971824964451467,
+        "z": 0.7631185844701744,
+        "damage": 4,
+        "id": 7
+      },
+      {
+        "kind": "hand",
+        "i": 16,
+        "t": 5.424999999999907,
+        "x": -0.7263387417377241,
+        "y": -3.03903486335082,
+        "z": 1.1098138722563984,
+        "damage": 5,
+        "id": 16
+      },
+      {
+        "kind": "parry",
+        "i": 16,
+        "t": 5.899999999999896,
+        "x": -0.9094022925303611,
+        "y": -3.422555700077085,
+        "z": 1.071988642010464,
+        "damage": 0,
+        "id": 16
+      },
+      {
+        "kind": "hand",
+        "i": 17,
+        "t": 6.324999999999887,
+        "x": -0.8456130104246966,
+        "y": -4.307440151451276,
+        "z": 1.4388973814717625,
+        "damage": 8,
+        "id": 17
+      },
+      {
+        "kind": "parry",
+        "i": 17,
+        "t": 6.564999999999882,
+        "x": -0.8353355892888548,
+        "y": -4.5543912075553825,
+        "z": 1.3393560267531701,
+        "damage": 0,
+        "id": 17
+      },
+      {
+        "kind": "hand",
+        "i": 17,
+        "t": 6.894999999999875,
+        "x": -0.997885668283513,
+        "y": -4.694763881189955,
+        "z": 0.879547766710035,
+        "damage": 4,
+        "id": 17
+      },
+      {
+        "kind": "parry",
+        "i": 17,
+        "t": 6.979999999999873,
+        "x": -1.0390689267864697,
+        "y": -4.727868425099771,
+        "z": 0.9053867232259794,
+        "damage": 0,
+        "id": 17
+      },
+      {
+        "kind": "shove",
+        "i": 16,
+        "t": 7.899999999999854,
+        "x": -1.2974163065099344,
+        "y": -4.866132009531778,
+        "z": 1.5140770106095438,
+        "damage": 0,
+        "id": 16
+      },
+      {
+        "kind": "shove",
+        "i": 16,
+        "t": 9.21000000000004,
+        "x": -1.731498448386658,
+        "y": -5.231725580170236,
+        "z": 1.1728525981083684,
+        "damage": 0,
+        "id": 16
+      },
+      {
+        "kind": "shove",
+        "i": 22,
+        "t": 15.710000000001056,
+        "x": -2.1060254298965395,
+        "y": -7.582057029953618,
+        "z": 1.4405254881074852,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 16.480000000001006,
+        "x": -1.734550872906801,
+        "y": -7.847553936257466,
+        "z": 1.4752068756143504,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 17.0200000000009,
+        "x": -1.5015077938928403,
+        "y": -8.054668608511172,
+        "z": 1.425056901772615,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "hand",
+        "i": 22,
+        "t": 17.41000000000082,
+        "x": -1.344357171886002,
+        "y": -8.156912720896411,
+        "z": 1.1506136391065627,
+        "damage": 5,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 17.56000000000079,
+        "x": -1.2910917812880602,
+        "y": -8.20538256386289,
+        "z": 1.2449569885946234,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "hand",
+        "i": 22,
+        "t": 18.0150000000007,
+        "x": -1.059972712865931,
+        "y": -8.417939469098195,
+        "z": 1.2551346542838453,
+        "damage": 7,
+        "id": 824
+      },
+      {
+        "kind": "hand",
+        "i": 22,
+        "t": 18.32500000000064,
+        "x": -0.8401215597558573,
+        "y": -8.479683643286695,
+        "z": 1.0609723475089246,
+        "damage": 4,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 18.660000000000572,
+        "x": -0.6079343795855217,
+        "y": -8.410974247624416,
+        "z": 1.087206530603322,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "hand",
+        "i": 22,
+        "t": 19.045000000000496,
+        "x": -0.2866352535968463,
+        "y": -8.337409112330361,
+        "z": 1.104369333509763,
+        "damage": 5,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 19.22000000000046,
+        "x": -0.2849268025421574,
+        "y": -8.567415653959232,
+        "z": 1.5281591091363533,
+        "damage": 0,
+        "id": 824
+      },
+      {
+        "kind": "parry",
+        "i": 22,
+        "t": 19.78000000000035,
+        "x": 0.08556358199930392,
+        "y": -8.635155175852578,
+        "z": 1.5778515379181017,
+        "damage": 0,
+        "id": 824
+      }
+    ],
+    "stats": {
+      "hp": 51,
+      "damage": 49,
+      "hands": 9,
+      "mouths": 0,
+      "latches": 0,
+      "grips": 0,
+      "parries": 9,
+      "shoves": 5,
+      "guard": 4.263256414560601e-14,
+      "push": 0,
+      "ready": 0.30000000000004334,
+      "event": {
+        "kind": "parry",
+        "i": 22,
+        "t": 19.78000000000035,
+        "x": 0.08556358199930392,
+        "y": -8.635155175852578,
+        "z": 1.5778515379181017,
+        "damage": 0
+      },
+      "press": null,
+      "target": 22,
+      "pad": null
+    },
+    "totals": {
+      "damage": 49,
+      "hands": 9,
+      "mouths": 0,
+      "latches": 0,
+      "parries": 9,
+      "shoves": 5,
+      "held": 0.10500000000000002,
+      "maxHold": 0.019999999999999574,
+      "gripPull": 0.8914225090881543,
+      "handContacts": 28,
+      "mouthContacts": 0,
+      "maxForce": 650.0000000000001,
+      "hitImpulse": 8.284702430923202
+    }
+  },
+  "within6m": 19.272,
+  "nearest": 1.1537913901163757,
+  "warnings": 0,
+  "steps": 600,
+  "transferBytes": 16252,
+  "scratch": {
+    "arena": 4194304,
+    "peak": 561144,
+    "model": 1262851,
+    "data": 1013711,
+    "warnings": 0
+  },
+  "per20ms": {
+    "horde": {
+      "mean": 4.491100782105241,
+      "p95": 5.8920420000004015,
+      "max": 7.1519170000001395
+    },
+    "flowAndHandoffs": {
+      "mean": 0.6086080315789592,
+      "p95": 1.6395419999998921,
+      "max": 3.626166000000012
+    },
+    "packBoth": {
+      "mean": 0.030535025263146196,
+      "p95": 0.05970800000022791,
+      "max": 0.2695000000003347
+    },
+    "copyDisplay": {
+      "mean": 0.011167958947379295,
+      "p95": 0.02400000000034197,
+      "max": 0.11370799999986048
+    },
+    "swapFrames": {
+      "mean": 2.8846386666666604,
+      "p95": 3.626166000000012,
+      "max": 3.626166000000012
+    }
+  },
+  "initMs": 60.16224999999997,
+  "elapsed": 5202.373042,
+  "student": {
+    "active": 3,
+    "mask": 1048609,
+    "eligible": 18,
+    "decisions": 23000,
+    "compact": 8401,
+    "switches": 89,
+    "failed": false
+  }
+}
+
+$ node --no-wasm-tier-up tests/promotion-specialists.mjs guards
+49 specialist controls passed.
+All 60 Phase 2 checks passed.

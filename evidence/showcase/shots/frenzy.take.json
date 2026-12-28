@@ -1,0 +1,39 @@
+{
+  "id": "frenzy",
+  "frames": 85,
+  "start": 19,
+  "source": "crowd=6000&seed=81&near=23&fight&defend&attention&footing&travel&specialists&swarm&waves&strain=fever&view=track",
+  "extra": "",
+  "lens": {
+    "target": "p",
+    "from": [
+      -2.9,
+      -4.76,
+      2.95
+    ],
+    "to": [
+      3.45,
+      -4.19,
+      1.65
+    ],
+    "at": [
+      -0.22,
+      -0.13,
+      0.87
+    ],
+    "endAt": [
+      0.27,
+      -0.09,
+      1.02
+    ],
+    "fov": 36,
+    "lag": 0.127,
+    "iris": 3.9,
+    "haze": 0.91,
+    "sun": [
+      -8,
+      13,
+      21
+    ]
+  }
+}

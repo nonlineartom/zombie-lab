@@ -1,0 +1,93 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+.claude/
+.codex/
+.DS_Store
+*.pem
+*.key
+*.pid
+*.orig
+*.bak
+*.swp
+*.tmp
+
+# Rebuildable code, environments and working copies
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+*.dylib
+*.so
+*.o
+.pytest_cache/
+.ruff_cache/
+MUJOCO_LOG.TXT
+/web/dist/
+/web/public/lab/
+/web/.vite/
+/archive/
+/renders/
+/scratch/
+/tools/pose3d/weights/
+/tools/pose3d/footage/
+/tools/pose3d/test/
+
+# Keep original and fitted render rigs. Leave source downloads, provider
+# state, test generations, FBX and static meshes in the local asset library.
+/assets/zombies/**
+!/assets/zombies/README.md
+!/assets/zombies/*/
+!/assets/zombies/*/*_rigged.glb
+/assets/zombies/_quality_test/
+
+# Runtime exports and their eight PPO starting points live in bundles/.
+# Keep the named training paths too so that the documented starts work.
+/train/runs/*
+!/train/runs/keep/
+/train/runs/keep/*
+!/train/runs/keep/final2_40M.pt
+!/train/runs/keep/family_0610.pt
+!/train/runs/keep/hands_first_50M.pt
+!/train/runs/keep/one_arm_0650.pt
+!/train/runs/keep/mutant_arm_0610.pt
+!/train/runs/keep/lanky_stalker_0650.pt
+!/train/runs/keep/legless_0430.pt
+!/train/runs/keep/giant_g7.pt
+# Inputs used by the two historical scripts in train/recipes.
+!/train/runs/keep/giant_g4.pt
+!/train/runs/keep/m2_latest.pt
+!/train/runs/keep/hands_u3b.pt
+/bundles/*/*.zip
+/bundles/*/*.pkl
+
+# Keep experiment inputs, metrics and reports. The rest of the footage
+# library, intermediate encodes and model-search scratch stay on disk.
+/evidence/**/*.mp4
+/evidence/**/*.mov
+/evidence/**/*.webm
+/evidence/**/*.gif
+/evidence/**/*.png
+/evidence/**/*.jpg
+/evidence/**/*.wav
+/evidence/**/*.tgz
+/evidence/**/*.tar.gz
+/evidence/**/*.orig
+/evidence/**/*.log
+/evidence/**/*.err
+/evidence/**/node_modules/
+/evidence/clips/
+/evidence/showcase/preview/
+/evidence/showcase/sound/local/
+/evidence/showcase/sound/mix.wav
+/evidence/platform/*/touches.jsonl
+!/evidence/traction/before.tgz
+!/evidence/gaze/ankles.log
+!/evidence/swarm/*.log
+!/evidence/siege/phase2.log
+!/evidence/siege/horde.log
+!/evidence/siege/smoke.log
+!/evidence/showcase/sound/music-*.wav
+!/evidence/mobile/Zombie-Lab-Aftershock.mp4
+!/evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4

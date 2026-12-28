@@ -1,0 +1,15 @@
+
+> zombie-lab-web@0.1.0 test:horde
+> tsc --noEmit && node tests/pursuit.mjs && node tests/pack.mjs && node tests/horde.mjs 17 7,8,27,81 --check
+
+office_worker 100 of 100 clearance probes arrived
+bloated_giant 100 of 100 clearance probes arrived
+confirmed passage changed subsequent steering on 13 of 20 paired trials
+ok: seeded pilot, ramp exploration, escape, no score for stationary support or repeat discoveries
+11 bodies matched solo pose, touch, observation, torque limits, stiffness and action channels.
+12.00 simulated seconds in 1.96 s, 11 advanced, 23 distinct zombie pairs touched, 8 touched player, no solver warnings.
+Initial sensor values reproduced after reset. The player climbed a 0.30 m ramp under gravity.
+{"seed":7,"seconds":17,"wall":2.48,"travel":14.3,"zones":9,"height":0.3,"ramp":2,"contacts":2,"reached":["nurse","lanky_stalker"],"pairs":18,"falls":11,"stood":7,"loads":11,"novelty":14,"climbs":[[8.66,"lanky_stalker","legless",1.39]]}
+{"seed":8,"seconds":17,"wall":2.46,"travel":15.7,"zones":10,"height":0.3,"ramp":1,"contacts":4,"reached":["nurse","mutant_arm"],"pairs":21,"falls":13,"stood":6,"loads":12,"novelty":11,"climbs":[[4.38,"hoodie_teen","legless",0.43]]}
+{"seed":27,"seconds":17,"wall":2.42,"travel":12.4,"zones":6,"height":0.32,"ramp":4,"contacts":4,"reached":["one_arm","hoodie_premium","nurse","office_worker"],"pairs":13,"falls":9,"stood":3,"loads":6,"novelty":6,"climbs":[]}
+{"seed":81,"seconds":17,"wall":2.33,"travel":12.3,"zones":10,"height":0.3,"ramp":3,"contacts":1,"reached":["nurse"],"pairs":16,"falls":8,"stood":3,"loads":10,"novelty":14,"climbs":[[10.72,"farmer","lanky_stalker",0.84]]}

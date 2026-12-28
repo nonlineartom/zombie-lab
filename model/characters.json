@@ -1,0 +1,46 @@
+{
+  "office_worker": {
+    "note": "Shuffles in with a slump to the left, head hung on his chest and bobbing at every step. The bare left foot comes down late.",
+    "l_arm": 0.8, "r_arm": 0.7, "l_leg": 0.7, "r_leg": 1.0, "neck": 0.40, "lean": 0.27, "reach": 0.55, "vigour": 0.3, "speed": 0.6, "spine": 0.3, "side": 0.09, "slack": 1, "stir": 3, "lurch": 0.6
+  },
+  "nurse": {
+    "note": "Stops and sways as if she has forgotten why she came, head swinging, then sets off again with both bloody hands ready.",
+    "l_arm": 0.9, "r_arm": 0.9, "l_leg": 0.95, "r_leg": 0.95, "neck": 0.35, "lean": 0.30, "reach": 0.9, "vigour": 0.4, "speed": 0.6, "spine": 0.35, "side": -0.06, "slack": 1, "stir": 3, "lurch": 0.8
+  },
+  "builder": {
+    "note": "Bull neck, the steadiest head of the lot. Arms low, a bad right knee, no hurry, a halt now and then: he just keeps coming.",
+    "l_arm": 1.0, "r_arm": 1.0, "l_leg": 0.9, "r_leg": 0.6, "neck": 0.75, "lean": 0.36, "reach": 0.4, "vigour": 0.05, "speed": 0.5, "spine": 0.6, "side": 0.05, "slack": 1, "stir": 3, "lurch": 0.6
+  },
+  "hoodie_teen": {
+    "note": "The quick one. Hardly ever stops, pitches forward and grabs with the left arm; the right one flaps along behind.",
+    "l_arm": 1.0, "r_arm": 0.1, "l_leg": 1.0, "r_leg": 1.0, "neck": 0.45, "lean": 0.46, "reach": 1.0, "vigour": 0.9, "speed": 1.15, "spine": 0.5, "side": -0.1, "slack": 1, "stir": 3, "lurch": 0.8
+  },
+  "farmer": {
+    "note": "Old, and dead down the left side: that arm hangs, that leg comes along stiffly. Chin on his chest, right hand out for you.",
+    "l_arm": 0.1, "r_arm": 1.0, "l_leg": 0.6, "r_leg": 1.0, "neck": 0.33, "lean": 0.32, "reach": 0.8, "vigour": 0.2, "speed": 0.45, "spine": 0.4, "side": 0.12, "slack": 1, "stir": 3, "lurch": 0.5
+  },
+  "hoodie_premium": {
+    "note": "The head tips and rolls as he walks, but the eyes stay on you.",
+    "l_arm": 0.4, "r_arm": 0.9, "l_leg": 0.95, "r_leg": 0.65, "neck": 0.6, "lean": 0.37, "reach": 0.75, "vigour": 0.6, "speed": 0.95, "spine": 0.5, "side": 0.07, "slack": 1, "stir": 3, "lurch": 0.7
+  },
+  "one_arm": {
+    "note": "Has one arm left and means to use it: comes on fast, right hand up early, head lolling.",
+    "l_arm": 1.0, "r_arm": 1.0, "l_leg": 1.0, "r_leg": 0.85, "neck": 0.3, "lean": 0.38, "reach": 1.0, "vigour": 0.65, "speed": 0.9, "spine": 0.45, "side": -0.11, "slack": 1, "stir": 3, "lurch": 0.45
+  },
+  "legless": {
+    "note": "Hauls itself along on its belly, the right arm pulling hardest, the head low and loose.",
+    "l_arm": 0.7, "r_arm": 1.0, "l_leg": 1.0, "r_leg": 1.0, "neck": 0.28, "lean": 0.3, "reach": 0.7, "vigour": 0.3, "speed": 0.17, "spine": 1, "side": 0, "slack": 0, "lurch": 0.3
+  },
+  "lanky_stalker": {
+    "note": "Stands tall and still, head tipped like a broken lamp, then comes at you in long bursts.",
+    "l_arm": 0.65, "r_arm": 0.85, "l_leg": 0.9, "r_leg": 1.0, "neck": 0.2, "lean": 0.30, "reach": 0.6, "vigour": 0.6, "speed": 0.95, "spine": 0.35, "side": -0.08, "slack": 1, "stir": 3, "lurch": 0.8
+  },
+  "mutant_arm": {
+    "note": "Stoops under the great right arm, which hangs and swings. The withered left one does the reaching.",
+    "l_arm": 0.3, "r_arm": 1.0, "l_leg": 1.0, "r_leg": 0.8, "neck": 0.5, "lean": 0.36, "reach": 0.5, "vigour": 0.4, "speed": 0.65, "spine": 0.5, "side": -0.14, "slack": 0.93, "stir": 3, "lurch": 0.45
+  },
+  "bloated_giant": {
+    "note": "Half a tonne of patience. The head is sunk in fat, the belly goes first and the right leg is failing.",
+    "l_arm": 0.8, "r_arm": 0.6, "l_leg": 1.0, "r_leg": 0.9, "neck": 0.6, "lean": 0.1, "reach": 0.35, "vigour": 0.05, "speed": 0.4, "spine": 0.8, "side": 0.04, "slack": 1, "lurch": 0.35
+  }
+}

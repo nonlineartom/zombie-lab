@@ -1,0 +1,188 @@
+[
+  {
+    "shot": "openGaze",
+    "at": 0.0,
+    "source": 0,
+    "n": 65
+  },
+  {
+    "shot": "sister",
+    "at": 2.6,
+    "source": 1,
+    "n": 43
+  },
+  {
+    "shot": "tall",
+    "at": 4.32,
+    "source": 4,
+    "n": 43
+  },
+  {
+    "shot": "awaken",
+    "at": 6.04,
+    "source": 8,
+    "n": 49
+  },
+  {
+    "shot": "rolling",
+    "at": 8.0,
+    "source": 0,
+    "n": 50
+  },
+  {
+    "shot": "crowd",
+    "at": 10.0,
+    "source": 2,
+    "n": 63
+  },
+  {
+    "shot": "chase",
+    "at": 12.52,
+    "source": 0,
+    "n": 74
+  },
+  {
+    "shot": "claw",
+    "at": 15.48,
+    "source": 21,
+    "n": 51
+  },
+  {
+    "shot": "mound",
+    "at": 17.52,
+    "source": 13,
+    "n": 43
+  },
+  {
+    "shot": "reach",
+    "at": 19.24,
+    "source": 29,
+    "n": 35
+  },
+  {
+    "shot": "heel",
+    "at": 20.64,
+    "source": 20,
+    "n": 34
+  },
+  {
+    "shot": "rush",
+    "at": 22.0,
+    "source": 1,
+    "n": 62
+  },
+  {
+    "shot": "splitHigh",
+    "at": 24.48,
+    "source": 0,
+    "n": 50
+  },
+  {
+    "shot": "threat",
+    "at": 26.48,
+    "source": 17,
+    "n": 44
+  },
+  {
+    "shot": "parry",
+    "at": 28.24,
+    "source": 5,
+    "n": 47
+  },
+  {
+    "shot": "catching",
+    "at": 30.12,
+    "source": 5,
+    "n": 54
+  },
+  {
+    "shot": "clamber",
+    "at": 32.28,
+    "source": 21,
+    "n": 64
+  },
+  {
+    "shot": "boost",
+    "at": 34.84,
+    "source": 1,
+    "n": 55
+  },
+  {
+    "shot": "ankle",
+    "at": 37.04,
+    "source": 21,
+    "n": 39
+  },
+  {
+    "shot": "ceiling",
+    "at": 38.6,
+    "source": 4,
+    "n": 35
+  },
+  {
+    "shot": "pull",
+    "at": 40.0,
+    "source": 5,
+    "n": 75
+  },
+  {
+    "shot": "jam",
+    "at": 43.0,
+    "source": 8,
+    "n": 36
+  },
+  {
+    "shot": "tower",
+    "at": 44.44,
+    "source": 16,
+    "n": 47
+  },
+  {
+    "shot": "handsClose",
+    "at": 46.32,
+    "source": 18,
+    "n": 42
+  },
+  {
+    "shot": "frenzy",
+    "at": 48.0,
+    "source": 3,
+    "n": 34
+  },
+  {
+    "shot": "swarmLow",
+    "at": 49.36,
+    "source": 5,
+    "n": 28
+  },
+  {
+    "shot": "swarmHigh",
+    "at": 50.48,
+    "source": 5,
+    "n": 38
+  },
+  {
+    "shot": "rise",
+    "at": 52.0,
+    "source": 5,
+    "n": 102
+  },
+  {
+    "shot": "black",
+    "at": 56.08,
+    "source": 0,
+    "n": 21
+  },
+  {
+    "shot": "swipe",
+    "at": 56.92,
+    "source": 23,
+    "n": 60
+  },
+  {
+    "shot": "black",
+    "at": 59.32,
+    "source": 0,
+    "n": 17
+  }
+]

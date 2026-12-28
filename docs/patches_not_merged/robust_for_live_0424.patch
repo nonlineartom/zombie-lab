@@ -1,0 +1,157 @@
+--- a/train/zfast/zenv.c
++++ b/train/zfast/zenv.c
+@@ -52,6 +52,8 @@
+   X(lean_avg, 0) \
+   /* the spine has set bent forward: share of the zombie's own lean; also turns on its side bend */ \
+   X(stoop, 0) X(term_fall, 0) \
++  /* share of starts beside a wall, a third of them in a corner: a fallen one lies heaped against it, a standing one has it at its back and the player in front. Share of charges that are a walk into it, leaning on for 0.3-0.9 s */ \
++  X(p_wall, 0) X(p_bump, 0) \
+   X(push, 0) X(push_scale, 1) X(charge, 0) \
+   X(assist, 0) X(assist_force, 0.8) X(assist_right, 0.3) X(assist_dn, 0.06) X(assist_up, 0.03) X(assist_test, 0.15) \
+   X(strength, 1) X(fric_lo, 0.7) X(fric_hi, 1.2) \
+@@ -174,6 +176,7 @@
+   int t, max_t, start_fallen, was_up, falls, last_td;
+   double vbar, air[2], kpk[2], contact_t[2], kema[2];  // kema: running swing-knee score of each leg, 0..1
+   double up_tail, down_since, tuck, crowd;
++  double edge, p_bump; int bump;                   // how far from the middle the scripted player goes; share of charges at a walk, and whether this is one
+   int t_td;                                        // when a foot last landed after a swing
+   int bad;
+   double limp_flex;
+@@ -445,13 +448,14 @@
+       } else if (e->phase == PH_RUN && e->timer <= 0) { e->phase = PH_IDLE; e->vx = e->vy = 0; e->timer = rr(e, 0, 3); }
+       break;
+     case M_CHARGE:
+-      if (e->phase == PH_IDLE && e->timer <= 0) { e->phase = PH_ATTACK; e->run = ru(e) < 0.7; e->offset = rr(e, -0.35, 0.35); e->timer = 6; }
++      if (e->phase == PH_IDLE && e->timer <= 0) { e->phase = PH_ATTACK; e->run = ru(e) < 0.7; e->offset = rr(e, -0.35, 0.35); e->timer = 6;
++        if ((e->bump = e->p_bump > 0 && ru(e) < e->p_bump)) e->run = 0; }
+       else if (e->phase == PH_ATTACK) {
+         double sp = e->run ? RUN_V : WALK_V, k = e->offset / fmax(dist, 1.0);
+         e->cap = e->run ? RUN_F : WALK_F;
+         double ax = tx / dist - k * ty / dist, ay = ty / dist + k * tx / dist, n = hypot(ax, ay);
+         e->vx = sp * ax / n; e->vy = sp * ay / n;
+-        if (touching || e->timer <= 0) { e->phase = PH_PRESS; e->timer = rr(e, 0.05, 0.5); }
++        if (touching || e->timer <= 0) { e->phase = PH_PRESS; e->timer = e->bump ? rr(e, 0.3, 0.9) : rr(e, 0.05, 0.5); }
+       } else if (e->phase == PH_PRESS && e->timer <= 0 && ru(e) < e->crowd) { e->phase = PH_CROWD; e->timer = rr(e, 2, 7); e->vx = e->vy = 0;
+       } else if ((e->phase == PH_PRESS || e->phase == PH_CROWD) && e->timer <= 0) {
+         e->phase = PH_RETREAT; e->timer = rr(e, 0.8, 1.6);
+@@ -460,7 +464,7 @@
+       } else if (e->phase == PH_RETREAT && e->timer <= 0) { e->phase = PH_IDLE; e->timer = rr(e, 2, 8); e->vx = e->vy = 0; }
+       break;
+   }
+-  if (fabs(px) > 9.5 || fabs(py) > 9.5) {
++  if (fabs(px) > e->edge || fabs(py) > e->edge) {
+     double n = hypot(px, py), s = fmax(hypot(e->vx, e->vy), 1.0);
+     e->vx = -px / n * s; e->vy = -py / n * s;
+   }
+@@ -469,6 +473,30 @@
+ // ---------------------------------------------------------------- reset
+ static double lowest_of(Env* e, int b1, int b2);
+ static double lowest_geom(Env* e) { return lowest_of(e, -1, -1); }
++#define WALL 12.0  // inner face of the four walls, m from the middle (every body file)
++// How far the zombie reaches in a level direction, from the middle of the room.
++static double reach_to(const Env* e, double nx, double ny) {
++  const mjModel* m = e->m;
++  double hi = -1e9;
++  for (int g = 0; g < m->ngeom; g++) {
++    if (m->body_rootid[m->geom_bodyid[g]] != e->b->pelvis) continue;
++    const mjtNum *x = e->d->geom_xpos + 3 * g, *R = e->d->geom_xmat + 9 * g, *s = m->geom_size + 3 * g;
++    double v = x[0] * nx + x[1] * ny;
++    if (m->geom_type[g] == mjGEOM_CAPSULE) v += fabs(R[2] * nx + R[5] * ny) * s[1] + s[0];
++    else if (m->geom_type[g] == mjGEOM_SPHERE) v += s[0];
++    else if (m->geom_type[g] == mjGEOM_BOX) v += fabs(R[0] * nx + R[3] * ny) * s[0] + fabs(R[1] * nx + R[4] * ny) * s[1] + fabs(R[2] * nx + R[5] * ny) * s[2];
++    hi = fmax(hi, v);
++  }
++  return hi;
++}
++// Slide the posed body along one direction until its foremost part is `gap` short of the wall; with only_in, only when it is nearer than that.
++static void to_wall(Env* e, double nx, double ny, double gap, int only_in) {
++  mjtNum* q = e->d->qpos + e->b->rq;
++  double t = WALL - gap - reach_to(e, nx, ny);
++  if (only_in && t > 0) return;
++  q[0] += t * nx; q[1] += t * ny;
++  mj_kinematics(e->m, e->d);
++}
+ static double lowest_of(Env* e, int b1, int b2) {  // of the whole zombie, or of one or two of its bodies
+   Body* b = e->b;
+   const mjModel* m = e->m;
+@@ -503,7 +531,8 @@
+     if (gap < 0.03) break;
+     at = t;
+   }
+-  q[b->pxq] = clampd(cx + at * cos(ang), -11, 11); q[b->pyq] = clampd(cy + at * sin(ang), -11, 11);
++  double lim = WALL - r - 0.02;
++  q[b->pxq] = clampd(cx + at * cos(ang), -lim, lim); q[b->pyq] = clampd(cy + at * sin(ang), -lim, lim);
+ }
+ 
+ static void sample_traits(Env* e, const double* P) {
+@@ -557,6 +586,17 @@
+   double zx = rr(e, -5, 5), zy = rr(e, -5, 5), yaw = rr(e, -M_PI, M_PI), u = ru(e);
+   int fallen = u < P[P_p_fallen], crouch = !fallen && u < P[P_p_fallen] + P[P_p_crouch] && b->nleg == 2;
+   int bear = !fallen && !crouch && u < P[P_p_fallen] + P[P_p_crouch] + P[P_p_bear] && b->nleg == 2 && b->narm;
++  // beside a wall: n points at it, k along it to the other wall of a corner
++  int wall = P[P_p_wall] > 0 && ru(e) < P[P_p_wall], corner = wall && ru(e) < 0.35;
++  double nx = 0, ny = 0, kx = 0, ky = 0;
++  if (wall) {
++    int side = (int)(4 * ru(e)); double t = ru(e) < 0.5 ? -1 : 1, stand = fallen ? 0.6 : rr(e, 0.5, 1.6);
++    nx = side == 0 ? 1 : side == 1 ? -1 : 0; ny = side == 2 ? 1 : side == 3 ? -1 : 0; kx = ny * t; ky = nx * t;
++    double al = corner ? WALL - (fallen ? 0.6 : rr(e, 0.5, 1.6)) : rr(e, -9, 9);
++    zx = nx * (WALL - stand) + kx * al; zy = ny * (WALL - stand) + ky * al;
++    yaw = atan2(-ny - (corner ? ky : 0), -nx - (corner ? kx : 0)) + rr(e, -0.9, 0.9);  // its back to the wall
++  }
++  e->edge = wall ? WALL - 0.4 : 9.5; e->p_bump = P[P_p_bump]; e->bump = 0;
+   // body constants, traits, style, friction
+   e->ctx[8] = b->pel_rest; e->ctx[9] = b->head_rest; e->ctx[10] = log(b->mass / 70.0);
+   sample_traits(e, P);
+@@ -580,6 +620,10 @@
+   double ang = rr(e, 0, 2 * M_PI), dist = rr(e, 2, 8);
+   q[b->pxq] = clampd(zx + dist * cos(ang), -9, 9); q[b->pyq] = clampd(zy + dist * sin(ang), -9, 9);
+   if (hypot(q[b->pxq] - zx, q[b->pyq] - zy) < 1.5) { q[b->pxq] = zx > 0 ? zx - 3 : zx + 3; }
++  if (wall && !fallen) {  // in front of it, on the room side
++    double a = yaw + rr(e, -0.4, 0.4), far = rr(e, 1.8, 3.5);
++    q[b->pxq] = clampd(zx + far * cos(a), -11, 11); q[b->pyq] = clampd(zy + far * sin(a), -11, 11);
++  }
+   memset(e->prev, 0, sizeof e->prev); memset(e->raw, 0, sizeof e->raw);
+   if (fallen) {
+     double qt[4]; for (int k = 0; k < 4; k++) qt[k] = rn(e);
+@@ -589,6 +633,11 @@
+     mj_kinematics(m, d);
+     q[b->rq + 2] += rr(e, 0.02, 0.35) - lowest_geom(e);
+     for (int k = 0; k < 6; k++) d->qvel[b->rv + k] = rn(e);
++    if (wall) {  // thrown at it
++      double v1 = rr(e, 0, 2.5), v2 = corner ? rr(e, 0, 2.5) : 0;
++      to_wall(e, nx, ny, rr(e, 0.02, 0.25), 0); if (corner) to_wall(e, kx, ky, rr(e, 0.02, 0.25), 0); else to_wall(e, kx, ky, 0.02, 1);
++      d->qvel[b->rv] += nx * v1 + kx * v2; d->qvel[b->rv + 1] += ny * v1 + ky * v2;
++    }
+   } else if (crouch) {  // upright on its feet with bent knees: a waypoint every rise has to pass through
+     double kn = rr(e, 0.4, 2.0), lean = rr(e, 0.0, P[P_crouch_lean]), hip = clampd(kn * rr(e, 0.45, 0.75) + lean, 0, 1.9);
+     double yq[4] = {cos(yaw / 2), 0, 0, sin(yaw / 2)}, lq[4] = {cos(lean / 2), 0, sin(lean / 2), 0};
+@@ -647,6 +696,7 @@
+     q[b->rq + 2] = b->pel_rest;
+     d->qvel[b->rv] = rn(e) * 0.3; d->qvel[b->rv + 1] = rn(e) * 0.3;
+   }
++  if (wall && !fallen) { mj_kinematics(m, d); to_wall(e, nx, ny, 0.03, 1); to_wall(e, kx, ky, 0.03, 1); to_wall(e, -kx, -ky, 0.03, 1); }
+   memset(d->xfrc_applied, 0, sizeof(mjtNum) * 6 * m->nbody);
+   e->wscale = 1 - P[P_vig_muscle] * (1 - e->ctx[7]); e->limp_flex = P[P_limp_flex];
+   mj_forward(m, d);
+@@ -655,13 +705,20 @@
+     apply_strength(e, 0.12);
+     for (int i = 0; i < b->nact; i++) e->prev[i] = rr(e, -0.3, 0.3);
+     set_ctrl(e);
++    if (wall) {  // and leaning on it while it goes limp
++      double f = rr(e, 0, 3) * b->mass;
++      int at[2] = {b->chest, b->pelvis};
++      for (int k = 0; k < 2; k++) { d->xfrc_applied[6 * at[k]] = f * (nx + (corner ? kx : 0)); d->xfrc_applied[6 * at[k] + 1] = f * (ny + (corner ? ky : 0)); }
++    }
+     phys(e, SUB * (int)rr(e, 15, 60), 0, 0, 0);
++    if (wall) memset(d->xfrc_applied, 0, sizeof(mjtNum) * 6 * m->nbody);
+     for (int i = 0; i < b->nact; i++) e->prev[i] = e->raw[i] = clampd(d->qpos[b->jq[i]] / b->scale[i], -1, 1);
+   }
+   apply_strength(e, e->strength_ep);
+   bot_reset(e, P[P_charge] > 0 && (P[P_charge] >= 1 || ru(e) < P[P_charge]));
++  if (wall && !fallen && P[P_charge] > 0 && ru(e) < 0.7) { e->mode = M_CHARGE; e->phase = PH_IDLE; e->timer = rr(e, 0, 2); }
+   e->crowd = P[P_p_crowd]; e->t_td = -1000; e->tall = 0; e->stun = 0; e->strong = 1; e->bent = P[P_stoop] > 0; e->lean_m = e->ctx[5]; e->side_m = e->side_t; e->held = 0; e->pk[0] = e->pk[1] = -9; e->pk_t[0] = e->pk_t[1] = 9;
+-  if (fallen && P[P_p_crowd] > 0 && ru(e) < P[P_p_crowd]) { crowd_in(e, rr(e, 0, 2 * M_PI)); e->mode = M_CROWD; mj_forward(m, d); }
++  if (fallen && P[P_p_crowd] > 0 && ru(e) < P[P_p_crowd]) { crowd_in(e, wall ? yaw : rr(e, 0, 2 * M_PI)); e->mode = M_CROWD; mj_forward(m, d); }
+   double sc = sqrt(b->crawler ? 0.35 : b->pel_rest / 1.0);
+   e->base_speed = e->speed_cmd = rr(e, P[P_speed_lo], P[P_speed_hi]) * sc;
+   e->lurch = ru(e) < P[P_lurch] ? rr(e, 0.2, 1) : 0; e->going = 1; e->lurch_t = rr(e, 1.0, 4.0);

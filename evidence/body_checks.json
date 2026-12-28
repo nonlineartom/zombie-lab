@@ -1,0 +1,15 @@
+{
+ "bloated_giant": {
+  "mass": 475.6,
+  "motors": 26,
+  "rest_head": 1.85,
+  "head_after_1s": 1.84,
+  "pelvis_drift": 0.02,
+  "init_penetration": -0.0,
+  "warnings": 0,
+  "drop_speed_end": 0.002,
+  "drop_warnings": 0,
+  "crawler": false,
+  "pass": true
+ }
+}

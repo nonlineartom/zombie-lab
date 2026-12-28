@@ -1,0 +1,51 @@
+Concurrent loaded contacts 4 {
+  time: 9.445000000000077,
+  up: 263.06857513451206,
+  part: 'r_thigh_p8',
+  other: 'head_p5'
+} {
+  x: -0.6512441546871272,
+  y: -0.7257817189293607,
+  z: 1.6003037474515716,
+  up: 181.132683346602,
+  normal: 66.95415027339324
+}
+Verified all 601 archived poses against the independently rerun live solver.
+{
+  first: {
+    time: 9.445000000000077,
+    part: 'r_hand_p8',
+    force: 83.26151267323402,
+    z: 3.050205110273982
+  },
+  samples: 4,
+  impulse: 36.23344239866345,
+  from: {
+    time: 9.120000000000026,
+    up: 534.1519580247607,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  until: {
+    time: 9.21500000000004,
+    up: 13.849487593626058,
+    part: 'r_foot_p8',
+    other: 'r_shin_p6'
+  },
+  lastFloor: 8.394999999999913
+}
+Positive motor power, W/kg per 20 ms. Column 5 is the number of intervals above 20 W/kg.
+office_worker 3.78 16.33 11.12 0
+hoodie_premium 2.65 9.75 9.16 0
+nurse 4.69 11.22 4.48 0
+farmer 2.39 10.01 11.80 0
+legless 0.66 13.10 0.20 0
+hoodie_teen 3.29 15.23 3.40 0
+one_arm 3.88 12.29 5.38 0
+mutant_arm 3.17 13.18 7.54 0
+lanky_stalker 2.89 12.56 8.00 0
+builder 2.97 13.98 11.84 0
+bloated_giant 4.46 21.96 9.18 1
+No contact 22133 original 1.011 m gap
+No contact 7 trained 0.714 m gap
+A hit, two controls and a hit again. Reset isolation verified.

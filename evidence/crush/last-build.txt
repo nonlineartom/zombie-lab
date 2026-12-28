@@ -1,0 +1,20 @@
+vite v8.4.6 building client environment for production...
+transforming...
+✓ 91 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/__vite-browser-external-Bt5xEaF2.js      0.11 kB
+dist/horde.html                                      3.55 kB │ gzip:     1.53 kB
+dist/index.html                                      5.40 kB │ gzip:     2.06 kB
+dist/assets/horde.worker-78S5EKCk.js             1,060.48 kB
+dist/assets/mujoco-Bb32uRju.wasm                 6,143.41 kB │ gzip: 1,779.46 kB
+dist/assets/horde-C820NR-H.css                      10.96 kB │ gzip:     3.11 kB
+dist/assets/__vite-browser-external-mTxMYT31.js      0.08 kB │ gzip:     0.10 kB
+dist/assets/inspection-BMKGmAcT.js                   0.83 kB │ gzip:     0.51 kB
+dist/assets/sim-Dsc3atYV.js                         14.87 kB │ gzip:     5.55 kB
+dist/assets/horde-DK2AQ5H2.js                      156.52 kB │ gzip:    72.28 kB
+dist/assets/index-DhKRi4GX.js                      193.77 kB │ gzip:    69.88 kB
+dist/assets/feel-CiB0nDiO.js                       664.22 kB │ gzip:   169.82 kB
+dist/assets/distant-C8xAYMSm.js                    800.85 kB │ gzip:   475.58 kB
+
+✓ built in 1.95s

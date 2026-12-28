@@ -1,0 +1,29 @@
+{
+  "id": "crowd",
+  "frames": 92,
+  "start": 7.6,
+  "source": "crowd=1000&seed=81&near=23&fight&defend&attention&footing&travel&specialists&swarm&waves&strain=fever&view=track",
+  "extra": "",
+  "lens": {
+    "target": "p",
+    "from": [
+      4.6,
+      -8.4,
+      5.6
+    ],
+    "to": [
+      -4,
+      -6.43,
+      2.82
+    ],
+    "at": [
+      -0.32,
+      0.46,
+      0.94
+    ],
+    "fov": 41,
+    "iris": 3.34,
+    "haze": 0.74,
+    "lag": 0.235
+  }
+}

@@ -1,0 +1,462 @@
+{
+ "version": 2,
+ "date": "2026-12-27",
+ "purpose": "Comparison targets for the legless zombie's belly crawl. Not motion to copy, and not a source of poses.",
+ "study": "docs/FILM_ZOMBIE_MOTION_STUDY.md, section 'Measured from footage'",
+ "sample": {
+  "size": "3 people, 12 s, 7 pulls (2 of them may be cut short: they were already under way when the stretch began)",
+  "warning": "Very small. Trained soldiers with working legs, crawling under wire. The ranges are what three people did once, not a population.",
+  "stretches": {
+   "A": "19.9-22.6 s, bald soldier, 45 degrees, belly down",
+   "B": "24.0-28.2 s, dark cap, 45 degrees, hips lifted on the knees for about half of it",
+   "C": "0-5.3 s, head-on; reach is measured in depth, so less exactly"
+  }
+ },
+ "basis_codes": {
+  "MP": "measured from video with SAM 3D Body (tools/pose3d); error on our own renders of crawling bodies: reach 0.04 arm lengths median, 0.12 at the 90th percentile; elbow 9 / 18 deg; trunk 5 / 7 deg",
+  "M": "read by eye from frames",
+  "R": "reported in a cited source",
+  "J": "judgement",
+  "calc": "arithmetic from the other values"
+ },
+ "contaminated_by_legs": {
+  "what": [
+   "forward speed",
+   "hips lifted off the ground",
+   "part of the trunk swing"
+  ],
+  "why": "they gained about 0.6 arm lengths a pull but swept only 0.26, so their legs probably supplied about half",
+  "still_holds": [
+   "arms alternate",
+   "stroke length",
+   "planted forearm with a bent elbow",
+   "flat trunk",
+   "low head",
+   "slight roll onto the planted arm"
+  ]
+ },
+ "reference_body": {
+  "measured_arm_m": 0.61,
+  "legless_arm_m": 0.44,
+  "scaling": "arm length = shoulder to elbow to wrist to knuckles for people, shoulder to hand site for the simulator. Lengths in arm lengths carry over; speed x arm / 0.61; head height does not scale"
+ },
+ "styles": {
+  "legless_crawler": "no legs, on its belly, pulled along by the arms"
+ },
+ "scoring": {
+  "rule": "as in docs/film_motion_targets.json",
+  "warning": "every row is reported by train/zlab/metrics.py since version 2; an arm set to less than 0.3 of its strength is left out of the per-arm rows",
+  "arm_length": "the speed range is for an arm of 0.44 m; metrics.py scales it with the body's own arm"
+ },
+ "metrics": [
+  {
+   "id": "pulls_per_min",
+   "label": "Pulls a minute, each arm",
+   "unit": "1/min",
+   "weight": 3,
+   "how": "60 / time between one furthest reach of a hand and its next",
+   "metrics_py": "crawl.pulls_per_min ([left, right])",
+   "seen": {
+    "A": 31,
+    "B": 32,
+    "C": [
+     19,
+     20
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     18,
+     32
+    ]
+   },
+   "basis": "MP (4 whole cycles, 3 people), range = what was seen",
+   "note": "",
+   "tolerance": null
+  },
+  {
+   "id": "alternating_fraction",
+   "label": "Arms take turns",
+   "unit": "fraction",
+   "weight": 3,
+   "how": "share of neighbouring pulls that change hands without pulling together",
+   "metrics_py": "crawl.alternating_fraction",
+   "seen": {
+    "A": 1,
+    "B": 1,
+    "C": 1
+   },
+   "targets": {
+    "legless_crawler": [
+     0.8,
+     1.0
+    ]
+   },
+   "basis": "MP: all three alternate, half a cycle apart (0.47 to 0.57 of a cycle); lower edge J",
+   "note": "crawl.pull_pattern should read 'hands alternate'",
+   "tolerance": null
+  },
+  {
+   "id": "stroke_over_arm",
+   "label": "How far the hand sweeps back in one pull",
+   "unit": "arm lengths",
+   "weight": 3,
+   "how": "hand ahead of the shoulder at the start of a pull minus at the end, along the ground in the direction of the trunk",
+   "metrics_py": "crawl.stroke_over_arm",
+   "seen": {
+    "all_pulls": [
+     0.13,
+     0.15,
+     0.22,
+     0.26,
+     0.3,
+     0.4,
+     0.45
+    ],
+    "median": 0.26,
+    "range": [
+     0.13,
+     0.45
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     0.25,
+     0.45
+    ]
+   },
+   "basis": "MP for the upper edge and the median; lower edge J, set at the median because a body with no legs has nothing else to move it",
+   "note": "0.42 is where the hand STARTS, not the length of the pull",
+   "tolerance": null
+  },
+  {
+   "id": "hand_start_ahead",
+   "label": "Hand ahead of the shoulder when the pull starts",
+   "unit": "arm lengths",
+   "weight": 2,
+   "how": "same measure at the start of the pull",
+   "metrics_py": "crawl.hand_start_ahead ([left, right])",
+   "seen": {
+    "median": 0.42,
+    "range": [
+     0.2,
+     0.52
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     0.35,
+     0.52
+    ]
+   },
+   "basis": "MP, lower edge trimmed J",
+   "note": "ahead[p] in crawl(), median over pulls; ahead = toward the player",
+   "tolerance": null
+  },
+  {
+   "id": "hand_end_ahead",
+   "label": "Hand ahead of the shoulder when it lets go",
+   "unit": "arm lengths",
+   "weight": 2,
+   "how": "same measure at the end of the pull",
+   "metrics_py": "crawl.hand_end_ahead ([left, right])",
+   "seen": {
+    "median": 0.19,
+    "range": [
+     -0.07,
+     0.25
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     -0.05,
+     0.25
+    ]
+   },
+   "basis": "MP",
+   "note": "people let go before the hand passes the shoulder; it trailed behind in 1 pull. ahead[q] in crawl()",
+   "tolerance": null
+  },
+  {
+   "id": "elbow",
+   "label": "Elbow bend while crawling",
+   "unit": "deg",
+   "weight": 3,
+   "how": "0 = straight arm, 5th to 95th percentile over the stretch",
+   "metrics_py": "crawl.elbow_deg ([5th, 95th percentile] of each arm)",
+   "seen": {
+    "A": [
+     123,
+     139
+    ],
+    "B": [
+     104,
+     131
+    ],
+    "C": [
+     111,
+     136
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     100,
+     140
+    ]
+   },
+   "basis": "MP",
+   "note": "the forearm lies planted and carries the pull; nobody pulled on a straight arm. Both ends of both arms have to be in the range",
+   "tolerance": null
+  },
+  {
+   "id": "forearm_down",
+   "label": "A forearm or hand on the ground",
+   "unit": "fraction",
+   "weight": 2,
+   "how": "share of the time at least one forearm or hand is within 6 cm of the ground line",
+   "metrics_py": "crawl.arm_down_fraction",
+   "seen": {
+    "A": "each arm 69 to 88%",
+    "B": "each arm 73 to 89%",
+    "C": "each arm 88 to 94%"
+   },
+   "targets": {
+    "legless_crawler": [
+     0.9,
+     1.0
+    ]
+   },
+   "basis": "MP for each arm; at least one is J from the overlap",
+   "note": "from video this was height above the ground; ours is contact: a hand or forearm carrying more than 2% of body weight, which is the stricter test",
+   "tolerance": null
+  },
+  {
+   "id": "reach_time",
+   "label": "Time to bring a hand forward",
+   "unit": "s",
+   "weight": 2,
+   "how": "furthest back to furthest forward",
+   "metrics_py": "crawl.reach_time_s ([left, right])",
+   "seen": {
+    "A": [
+     0.4,
+     0.73
+    ],
+    "B": [
+     0.4,
+     0.67
+    ],
+    "C": [
+     1.0,
+     2.0
+    ]
+   },
+   "targets": {
+    "legless_crawler": [
+     0.4,
+     1.5
+    ]
+   },
+   "basis": "MP",
+   "note": "quick reach, slow pull",
+   "tolerance": null
+  },
+  {
+   "id": "pull_share",
+   "label": "Share of each arm's cycle spent pulling",
+   "unit": "fraction",
+   "weight": 1,
+   "how": "time from furthest forward to furthest back / cycle time, one arm at a time",
+   "metrics_py": "crawl.pull_share ([left, right])",
+   "seen": {
+    "values": [
+     0.36,
+     0.54,
+     0.65,
+     0.66,
+     0.69,
+     0.79
+    ],
+    "typical": 0.65
+   },
+   "targets": {
+    "legless_crawler": [
+     0.5,
+     0.8
+    ]
+   },
+   "basis": "MP, lower edge J",
+   "note": "NOT crawl.pulling_fraction, which counts frames with either arm pulling: that was about 0.9 to 1 here",
+   "tolerance": null
+  },
+  {
+   "id": "trunk_pitch_deg",
+   "label": "Trunk pitch above level",
+   "unit": "deg",
+   "weight": 3,
+   "how": "pelvis-to-neck line above horizontal, mean",
+   "metrics_py": "crawl.trunk_pitch_deg.mean",
+   "seen": {
+    "A": 4,
+    "B": -1,
+    "C": -3
+   },
+   "targets": {
+    "legless_crawler": [
+     -5,
+     10
+    ]
+   },
+   "basis": "MP, plus or minus 4 for the estimated camera angle; upper edge J",
+   "note": "swings about 6 either side of the mean",
+   "tolerance": null
+  },
+  {
+   "id": "roll",
+   "label": "Side roll in each cycle",
+   "unit": "deg, half range",
+   "weight": 2,
+   "how": "half the 5th-95th percentile range of the shoulder line against level",
+   "metrics_py": "crawl.roll_deg",
+   "seen": {
+    "A": 3,
+    "B": 11,
+    "C": 4
+   },
+   "targets": {
+    "legless_crawler": [
+     3,
+     12
+    ]
+   },
+   "basis": "MP",
+   "note": "in B the shoulder of the reaching arm goes up, so the weight rocks onto the planted forearm. Ours: the chest's sideways axis against level",
+   "tolerance": null
+  },
+  {
+   "id": "trunk_swing",
+   "label": "Trunk swings left and right",
+   "unit": "deg, half range",
+   "weight": 1,
+   "how": "half the 5th-95th percentile range of the trunk heading",
+   "metrics_py": "crawl.trunk_swing_deg",
+   "seen": {
+    "A": 21,
+    "B": 26,
+    "C": 18
+   },
+   "targets": {
+    "legless_crawler": [
+     5,
+     20
+    ]
+   },
+   "basis": "J: seen 18 to 26, lowered because the soldiers' knees cause part of it",
+   "note": "ours: heading of the pelvis-to-neck line against the direction to the player",
+   "tolerance": null
+  },
+  {
+   "id": "head_height_m",
+   "label": "Head centre above the ground",
+   "unit": "m",
+   "weight": 2,
+   "how": "midpoint of the ears above the ground line, mean",
+   "metrics_py": "crawl.head_height_m.mean",
+   "seen": {
+    "A": 0.21,
+    "B": 0.23,
+    "C": 0.12
+   },
+   "targets": {
+    "legless_crawler": [
+     0.12,
+     0.25
+    ]
+   },
+   "basis": "MP, about 3 cm uncertain",
+   "note": "heads kept low under wire; a zombie may hold its head higher to look at the player (J)",
+   "tolerance": null
+  },
+  {
+   "id": "belly_down_fraction",
+   "label": "Belly down",
+   "unit": "fraction",
+   "weight": 3,
+   "how": "by eye from frames",
+   "metrics_py": "crawl.belly_down_fraction, crawl.belly_loaded_fraction",
+   "seen": {
+    "A": "all of it",
+    "B": "about half: hips lifted on the knees",
+    "C": "cannot be seen"
+   },
+   "targets": {
+    "legless_crawler": [
+     0.9,
+     1.0
+    ]
+   },
+   "basis": "Tom's note, and M for A",
+   "note": "B is not a model for this: only legs can lift the hips like that",
+   "tolerance": null
+  },
+  {
+   "id": "speed_toward_player_mps",
+   "label": "Forward speed",
+   "unit": "m/s",
+   "weight": 2,
+   "how": "mean",
+   "metrics_py": "crawl.speed_toward_player_mps",
+   "seen": {
+    "A": 0.38,
+    "B": 0.39,
+    "C": null,
+    "warning": "about 0.4 with legs pushing; 30 to 40% uncertain; do not use"
+   },
+   "targets": {
+    "legless_crawler": [
+     0.07,
+     0.21
+    ]
+   },
+   "basis": "calc: both arms' pulls a minute (36 to 64) x stroke (0.25 to 0.45) x the legless arm (0.44 m) / 60",
+   "note": "0.3 m/s would need strokes of 0.64 arm lengths at the fastest rate seen, longer than any pull measured",
+   "tolerance": null
+  },
+  {
+   "id": "head_pitch",
+   "label": "Head tilted back against the trunk",
+   "unit": "deg",
+   "weight": 1,
+   "how": "head pitch minus trunk pitch, negative = chin up, after removing a fixed 11 deg offset",
+   "metrics_py": "crawl.head_pitch_deg",
+   "seen": {
+    "A": -15,
+    "B": -22,
+    "C": 0
+   },
+   "targets": {
+    "legless_crawler": [
+     -45,
+     -10
+    ]
+   },
+   "basis": "MP for the seen values; range J",
+   "note": "the soldiers look at the ground; a zombie looking at the player needs more. Ours: head against chest, no offset to remove",
+   "tolerance": null
+  }
+ ],
+ "clips_viewed": [
+  {
+   "title": "Soldiers low crawl under barbed wire B-roll",
+   "url": "https://www.dvidshub.net/video/843936/soldiers-low-crawl-under-barbed-wire-b-roll",
+   "licence": "marked public domain, US Army",
+   "used": "A, B, C"
+  },
+  {
+   "title": "Nightfall Dominance",
+   "url": "https://www.dvidshub.net/video/965105/nightfall-dominance",
+   "licence": "marked public domain, US Army",
+   "used": "nothing: a distant crowd, then a helmet close-up"
+  }
+ ]
+}

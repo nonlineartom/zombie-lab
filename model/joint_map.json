@@ -1,0 +1,22 @@
+{
+  "note": "Simulation body -> render bone for the Meshy 24-joint rigs (assets/zombies/<name>/<name>_rigged.glb). The executable copy is JOINT_MAP in web/src/skin.ts; keep the two in step.",
+  "frames": {
+    "physics": "X forward, Y left, Z up, quaternion (w,x,y,z)",
+    "render": "three.js: X right, Y up, Z toward viewer, quaternion (x,y,z,w)",
+    "physics_to_render": "position (x,y,z) -> (x, z, -y); quaternion (w,x,y,z) -> (x, z, -y, w). Implemented as one root group rotated -90 deg about X.",
+    "rig_bind": "T-pose, Y up, faces +Z, feet at Y=0; rotated +90 deg about Y so it faces physics +X, then scaled so hip height = 0.92 m"
+  },
+  "bodies": {
+    "pelvis": "Hips", "chest": "Spine02", "head": "neck",
+    "l_upper_arm": "LeftArm", "l_forearm": "LeftForeArm", "r_upper_arm": "RightArm", "r_forearm": "RightForeArm",
+    "l_thigh": "LeftUpLeg", "l_shin": "LeftLeg", "l_foot": "LeftFoot",
+    "r_thigh": "RightUpLeg", "r_shin": "RightLeg", "r_foot": "RightFoot"
+  },
+  "unmapped_bones_keep_bind_local": ["Spine01", "Spine", "Head", "head_end", "headfront", "LeftShoulder", "RightShoulder", "LeftHand", "RightHand", "LeftToeBase", "RightToeBase"],
+  "known_limits": [
+    "All lumbar bend lands on Spine02; Spine01 and Spine stay rigid.",
+    "Rigs are scaled to the mannequin's leg length, not the other way round. Segment proportions differ by a few cm, so a deeply bent limb can float or sink slightly.",
+    "No wrist, finger or toe motion.",
+    "Skin weights have not been checked in prone or deep-crouch poses."
+  ]
+}

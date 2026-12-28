@@ -1,0 +1,115 @@
+{
+  "rigs": [
+    {
+      "i": 0,
+      "id": "office_worker",
+      "pace": 0.6,
+      "top": 1.3128712808192584,
+      "lurch": 0.6,
+      "fallen": 0
+    },
+    {
+      "i": 1,
+      "id": "hoodie_premium",
+      "pace": 0.95,
+      "top": 1.2690157603434247,
+      "lurch": 0.7,
+      "fallen": 0
+    },
+    {
+      "i": 2,
+      "id": "nurse",
+      "pace": 0.6,
+      "top": 1.2554258241728182,
+      "lurch": 0.8,
+      "fallen": 0
+    },
+    {
+      "i": 3,
+      "id": "farmer",
+      "pace": 0.45,
+      "top": 1.3051896413931579,
+      "lurch": 0.5,
+      "fallen": 0
+    },
+    {
+      "i": 4,
+      "id": "legless",
+      "pace": 0.17,
+      "top": 0.21297887219158618,
+      "lurch": 0.3,
+      "fallen": 0
+    },
+    {
+      "i": 5,
+      "id": "hoodie_teen",
+      "pace": 1.15,
+      "top": 1.278171741199124,
+      "lurch": 0.8,
+      "fallen": 0
+    },
+    {
+      "i": 6,
+      "id": "one_arm",
+      "pace": 0.9,
+      "top": 1.303181107904807,
+      "lurch": 0.45,
+      "fallen": 3
+    },
+    {
+      "i": 7,
+      "id": "mutant_arm",
+      "pace": 0.65,
+      "top": 1.1985407794480754,
+      "lurch": 0.45,
+      "fallen": 0
+    },
+    {
+      "i": 8,
+      "id": "lanky_stalker",
+      "pace": 0.95,
+      "top": 1.4966946916455608,
+      "lurch": 0.8,
+      "fallen": 54
+    },
+    {
+      "i": 9,
+      "id": "builder",
+      "pace": 0.5,
+      "top": 1.3043477297101413,
+      "lurch": 0.6,
+      "fallen": 0
+    },
+    {
+      "i": 10,
+      "id": "bloated_giant",
+      "pace": 0.4,
+      "top": 1.2457636212379941,
+      "lurch": 0.35,
+      "fallen": 1
+    }
+  ],
+  "n": 160,
+  "horizon": 80,
+  "dim": 8,
+  "dt": 0.1,
+  "labels": [
+    "steady",
+    "curve",
+    "surge",
+    "turn",
+    "restart"
+  ],
+  "train": [
+    0,
+    100
+  ],
+  "validation": [
+    100,
+    120
+  ],
+  "test": [
+    120,
+    160
+  ]
+}

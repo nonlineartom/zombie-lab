@@ -1,0 +1,174 @@
+{
+ "summary": {
+  "checkpoint": "runs/walk_a/latest",
+  "train_steps": 8028160,
+  "trials": 20,
+  "reached": 20,
+  "fell": 0,
+  "median_reach_s": 8.01,
+  "mean_progress_m": 5.188999999999999,
+  "mean_speed_mps": 0.655138580264826
+ },
+ "rows": [
+  {
+   "trial": 0,
+   "facing_offset_deg": -33.476849933051426,
+   "reached_s": 8.14,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.22
+  },
+  {
+   "trial": 1,
+   "facing_offset_deg": -30.7210284143523,
+   "reached_s": 8.08,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.51
+  },
+  {
+   "trial": 2,
+   "facing_offset_deg": -138.66153515044908,
+   "reached_s": 8.5,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.27
+  },
+  {
+   "trial": 3,
+   "facing_offset_deg": 17.986467191188815,
+   "reached_s": 8.28,
+   "fell": false,
+   "min_head": 1.38,
+   "progress_m": 5.44
+  },
+  {
+   "trial": 4,
+   "facing_offset_deg": 166.54100572914805,
+   "reached_s": 8.0,
+   "fell": false,
+   "min_head": 1.39,
+   "progress_m": 5.44
+  },
+  {
+   "trial": 5,
+   "facing_offset_deg": 42.14143650511916,
+   "reached_s": 7.9,
+   "fell": false,
+   "min_head": 1.39,
+   "progress_m": 5.16
+  },
+  {
+   "trial": 6,
+   "facing_offset_deg": -152.38374108395556,
+   "reached_s": 8.58,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.0
+  },
+  {
+   "trial": 7,
+   "facing_offset_deg": 82.33013401021847,
+   "reached_s": 7.92,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 4.9
+  },
+  {
+   "trial": 8,
+   "facing_offset_deg": -44.83642517353203,
+   "reached_s": 7.98,
+   "fell": false,
+   "min_head": 1.41,
+   "progress_m": 4.93
+  },
+  {
+   "trial": 9,
+   "facing_offset_deg": 13.984072086926508,
+   "reached_s": 8.2,
+   "fell": false,
+   "min_head": 1.37,
+   "progress_m": 5.05
+  },
+  {
+   "trial": 10,
+   "facing_offset_deg": -30.397436500153834,
+   "reached_s": 7.5200000000000005,
+   "fell": false,
+   "min_head": 1.38,
+   "progress_m": 5.49
+  },
+  {
+   "trial": 11,
+   "facing_offset_deg": 132.29069320316268,
+   "reached_s": 7.88,
+   "fell": false,
+   "min_head": 1.41,
+   "progress_m": 5.49
+  },
+  {
+   "trial": 12,
+   "facing_offset_deg": 38.86011936652001,
+   "reached_s": 7.9,
+   "fell": false,
+   "min_head": 1.39,
+   "progress_m": 5.12
+  },
+  {
+   "trial": 13,
+   "facing_offset_deg": 44.71451054264971,
+   "reached_s": 7.68,
+   "fell": false,
+   "min_head": 1.39,
+   "progress_m": 5.24
+  },
+  {
+   "trial": 14,
+   "facing_offset_deg": -92.24235989548986,
+   "reached_s": 8.120000000000001,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.03
+  },
+  {
+   "trial": 15,
+   "facing_offset_deg": -62.867979754205905,
+   "reached_s": 8.02,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 5.04
+  },
+  {
+   "trial": 16,
+   "facing_offset_deg": 101.77504906370271,
+   "reached_s": 7.6000000000000005,
+   "fell": false,
+   "min_head": 1.4,
+   "progress_m": 4.97
+  },
+  {
+   "trial": 17,
+   "facing_offset_deg": -116.28897395192732,
+   "reached_s": 8.2,
+   "fell": false,
+   "min_head": 1.41,
+   "progress_m": 4.93
+  },
+  {
+   "trial": 18,
+   "facing_offset_deg": -45.69721221310622,
+   "reached_s": 8.120000000000001,
+   "fell": false,
+   "min_head": 1.42,
+   "progress_m": 5.2
+  },
+  {
+   "trial": 19,
+   "facing_offset_deg": -51.98299633104593,
+   "reached_s": 7.82,
+   "fell": false,
+   "min_head": 1.41,
+   "progress_m": 5.35
+  }
+ ]
+}

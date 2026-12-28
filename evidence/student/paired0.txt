@@ -1,0 +1,61 @@
+teacher 150554 coefficients. JS export max abs error: 2.384185791015625e-7
+student 46778 coefficients. JS export max abs error: 5.960464477539062e-7
+teacher 28.07 µs per body per control decision, 95th percentile 58.26
+student 8.89 µs per body per control decision, 95th percentile 16.51
+Median SIMD speedup 3.159
+office_worker walk teacher 4/4 ok 0.482m/s 0 fell 15.2 W/kg
+office_worker walk student 4/4 ok 0.465m/s 0 fell 13.6 W/kg
+office_worker P1 teacher 4/4 ok 11.53s 0 fell 15.4 W/kg
+office_worker P1 student 4/4 ok 11.42s 0 fell 15.4 W/kg
+office_worker C1 teacher 4/4 ok 4.76s 0 fell 20.8 W/kg
+office_worker C1 student 3/4 ok 4.80s 1 fell 24.3 W/kg
+office_worker rise teacher 4/4 ok 4.95s  23.8 W/kg
+office_worker rise student 4/4 ok 4.82s  23.2 W/kg
+nurse walk teacher 4/4 ok 0.481m/s 0 fell 13.8 W/kg
+nurse walk student 4/4 ok 0.480m/s 0 fell 13.3 W/kg
+nurse P1 teacher 4/4 ok 12.27s 0 fell 15.5 W/kg
+nurse P1 student 4/4 ok 12.50s 0 fell 14.5 W/kg
+nurse C1 teacher 4/4 ok 4.27s 0 fell 18.4 W/kg
+nurse C1 student 3/4 ok 3.36s 1 fell 19.6 W/kg
+nurse rise teacher 4/4 ok 4.40s  22.0 W/kg
+nurse rise student 4/4 ok 4.57s  23.5 W/kg
+builder walk teacher 4/4 ok 0.480m/s 0 fell 12.6 W/kg
+builder walk student 4/4 ok 0.466m/s 0 fell 12.5 W/kg
+builder P1 teacher 4/4 ok 12.25s 0 fell 12.7 W/kg
+builder P1 student 4/4 ok 12.25s 0 fell 12.3 W/kg
+builder C1 teacher 4/4 ok 3.06s 0 fell 14.6 W/kg
+builder C1 student 3/4 ok 4.77s 1 fell 15.1 W/kg
+builder rise teacher 4/4 ok 7.95s  22.0 W/kg
+builder rise student 4/4 ok 8.92s  20.8 W/kg
+hoodie_teen walk teacher 4/4 ok 0.779m/s 0 fell 19.4 W/kg
+hoodie_teen walk student 4/4 ok 0.768m/s 0 fell 18.2 W/kg
+hoodie_teen P1 teacher 4/4 ok 8.28s 0 fell 18.9 W/kg
+hoodie_teen P1 student 3/4 ok 6.25s 0 fell 20.0 W/kg
+hoodie_teen C1 teacher 4/4 ok 3.49s 0 fell 22.0 W/kg
+hoodie_teen C1 student 4/4 ok 3.31s 0 fell 20.7 W/kg
+hoodie_teen rise teacher 4/4 ok 6.50s  31.6 W/kg
+hoodie_teen rise student 4/4 ok 4.07s  30.3 W/kg
+farmer walk teacher 4/4 ok 0.415m/s 0 fell 13.8 W/kg
+farmer walk student 4/4 ok 0.420m/s 0 fell 11.8 W/kg
+farmer P1 teacher 4/4 ok 12.96s 0 fell 13.8 W/kg
+farmer P1 student 4/4 ok 12.88s 0 fell 13.9 W/kg
+farmer C1 teacher 4/4 ok 4.41s 0 fell 16.7 W/kg
+farmer C1 student 4/4 ok 4.08s 0 fell 13.8 W/kg
+farmer rise teacher 4/4 ok 7.57s  22.5 W/kg
+farmer rise student 4/4 ok 5.84s  25.0 W/kg
+hoodie_premium walk teacher 4/4 ok 0.698m/s 0 fell 15.1 W/kg
+hoodie_premium walk student 4/4 ok 0.692m/s 0 fell 15.7 W/kg
+hoodie_premium P1 teacher 4/4 ok 9.27s 0 fell 15.0 W/kg
+hoodie_premium P1 student 4/4 ok 9.27s 0 fell 14.2 W/kg
+hoodie_premium C1 teacher 4/4 ok 3.28s 0 fell 17.3 W/kg
+hoodie_premium C1 student 3/4 ok 3.04s 1 fell 15.7 W/kg
+hoodie_premium rise teacher 4/4 ok 6.25s  24.5 W/kg
+hoodie_premium rise student 4/4 ok 6.02s  25.4 W/kg
+All walk teacher 24/24 ok 0.556m/s 0 fell 14.3 W/kg
+All walk student 24/24 ok 0.549m/s 0 fell 13.6 W/kg
+All P1 teacher 24/24 ok 10.62s 0 fell 14.1 W/kg
+All P1 student 23/24 ok 10.60s 0 fell 14.2 W/kg
+All C1 teacher 24/24 ok 3.54s 0 fell 17.3 W/kg
+All C1 student 20/24 ok 3.89s 4 fell 16.5 W/kg
+All rise teacher 24/24 ok 5.82s  23.2 W/kg
+All rise student 24/24 ok 5.28s  24.0 W/kg

@@ -1,0 +1,1112 @@
+[
+  {
+    "near": 11,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite",
+      "student_reduced_mutant_arm",
+      "student_reduced_legless",
+      "student_reduced_bloated_giant"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      35,
+      42,
+      48,
+      7,
+      9
+    ],
+    "pairs": 8,
+    "before": {
+      "total": 7,
+      "specialists": 0,
+      "within6": 10.209375,
+      "specialWithin6": 4.40425,
+      "upright": 9.313875,
+      "nearest": 1.2871667488779774,
+      "stepMean": 0.5077675492623765,
+      "ranges": {
+        "firstStep": [
+          0.011178286502234873,
+          0.01675970989567102
+        ],
+        "margin": [
+          2.1049509121743646,
+          3.8457604319333765
+        ],
+        "floor": [
+          -0.0013701780073628357,
+          -0.0008117096271322566
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          5.27710291608579e-9,
+          8.095146071600831e-8
+        ],
+        "visibleAfter": 0.3200000000000003,
+        "balancedFullSecond": 7,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 9,
+      "specialists": 3,
+      "within6": 10.387749999999999,
+      "specialWithin6": 4.594374999999999,
+      "upright": 9.349499999999999,
+      "nearest": 1.2716705959226817,
+      "stepMean": 0.5361196751844158,
+      "ranges": {
+        "firstStep": [
+          0.005454495996736514,
+          0.018158915566013584
+        ],
+        "margin": [
+          1.9141386901373623,
+          4.867103059886046
+        ],
+        "floor": [
+          -0.0014187837018992122,
+          -0.0008117096271322392
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          9.199994336024333e-10,
+          6.198718035988724e-8
+        ],
+        "visibleAfter": 0.3200000000000003,
+        "balancedFullSecond": 9,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.005454495996736514,
+          0.014615407216602124
+        ],
+        "margin": [
+          1.9141386901373623,
+          4.867103059886046
+        ],
+        "floor": [
+          -0.0014187837018992122,
+          -0.001297816013511057
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          9.199994336024333e-10,
+          6.198718035988724e-8
+        ],
+        "visibleAfter": null,
+        "balancedFullSecond": 3,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 10,
+          "rig": "bloated_giant",
+          "id": 252,
+          "at": 10.200000000000001,
+          "range": 4.481107234335042,
+          "was": 6.609834744267244,
+          "contacts": []
+        },
+        {
+          "seed": 48,
+          "rig": "legless",
+          "id": 158,
+          "at": 12.6,
+          "range": 5.187472524065041,
+          "was": 8.473557112424428,
+          "contacts": []
+        },
+        {
+          "seed": 7,
+          "rig": "bloated_giant",
+          "id": 406,
+          "at": 7,
+          "range": 2.78181818401986,
+          "was": 7.805765627610213,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  {
+    "near": 11,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      35,
+      42,
+      48,
+      7,
+      9
+    ],
+    "pairs": 8,
+    "before": {
+      "total": 5,
+      "specialists": 0,
+      "within6": 10.199375,
+      "specialWithin6": 4.405,
+      "upright": 8.915625,
+      "nearest": 1.3101465845486158,
+      "stepMean": 0.4674539889356949,
+      "ranges": {
+        "firstStep": [
+          0.004731433563901615,
+          0.023243094920516197
+        ],
+        "margin": [
+          2.2088014823527007,
+          4.355020031616657
+        ],
+        "floor": [
+          -0.003275229782764656,
+          -0.0008117096271322115
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          1.4757161515006356e-8,
+          6.262811006270302e-8
+        ],
+        "visibleAfter": 0.4800000000000004,
+        "balancedFullSecond": 5,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 6,
+      "specialists": 1,
+      "within6": 10.263625,
+      "specialWithin6": 4.496625000000001,
+      "upright": 8.721875,
+      "nearest": 1.3152109628291981,
+      "stepMean": 0.4799410158061067,
+      "ranges": {
+        "firstStep": [
+          0.004700236624305448,
+          0.023243094920516197
+        ],
+        "margin": [
+          1.8956181103348837,
+          4.355020031616657
+        ],
+        "floor": [
+          -0.004410330191436541,
+          -0.0008117096271322115
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          1.4544650269961958e-8,
+          5.936953740223464e-8
+        ],
+        "visibleAfter": 0.4800000000000004,
+        "balancedFullSecond": 6,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.013899179103427448,
+          0.013899179103427448
+        ],
+        "margin": [
+          2.345333907323611,
+          2.345333907323611
+        ],
+        "floor": [
+          -0.0012978160135105957,
+          -0.0012978160135105957
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          5.936953740223464e-8,
+          5.936953740223464e-8
+        ],
+        "visibleAfter": 0.5,
+        "balancedFullSecond": 1,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 42,
+          "rig": "bloated_giant",
+          "id": 989,
+          "at": 5,
+          "range": 4.307738834297656,
+          "was": 6.609048682137419,
+          "contacts": [
+            [
+              9.860000000000142,
+              "shove",
+              0
+            ],
+            [
+              13.640000000000732,
+              "shove",
+              0
+            ],
+            [
+              15.29000000000099,
+              "parry",
+              0
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "near": 11,
+    "crowd": 6000,
+    "compactModels": [
+      "student_lite",
+      "student_reduced_mutant_arm",
+      "student_reduced_legless",
+      "student_reduced_bloated_giant"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 0,
+      "specialists": 0,
+      "within6": 10.816,
+      "specialWithin6": 4.86925,
+      "upright": 8.1265,
+      "nearest": 1.3398374965267599,
+      "stepMean": 3.106282520284469,
+      "ranges": null,
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 0,
+      "specialists": 0,
+      "within6": 10.816,
+      "specialWithin6": 4.86925,
+      "upright": 8.1265,
+      "nearest": 1.3398374965267599,
+      "stepMean": 2.9570353590621528,
+      "ranges": null,
+      "specialistRanges": null,
+      "entries": []
+    }
+  },
+  {
+    "near": 11,
+    "crowd": 6000,
+    "compactModels": [
+      "student_lite"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 0,
+      "specialists": 0,
+      "within6": 10.31775,
+      "specialWithin6": 4.44325,
+      "upright": 9.28475,
+      "nearest": 1.2485077807253147,
+      "stepMean": 2.625268540832491,
+      "ranges": null,
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 0,
+      "specialists": 0,
+      "within6": 10.31775,
+      "specialWithin6": 4.44325,
+      "upright": 9.28475,
+      "nearest": 1.2485077807253147,
+      "stepMean": 2.552676276343588,
+      "ranges": null,
+      "specialistRanges": null,
+      "entries": []
+    }
+  },
+  {
+    "near": 17,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite",
+      "student_reduced_mutant_arm",
+      "student_reduced_legless",
+      "student_reduced_bloated_giant"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 8,
+      "specialists": 0,
+      "within6": 15.3145,
+      "specialWithin6": 4.33625,
+      "upright": 12.469750000000001,
+      "nearest": 1.275041406818752,
+      "stepMean": 0.5497562634351763,
+      "ranges": {
+        "firstStep": [
+          0.01164627944920536,
+          0.019797737974997467
+        ],
+        "margin": [
+          1.910639477598738,
+          3.5105847541737525
+        ],
+        "floor": [
+          -0.001370178007362971,
+          -0.0005499178064468958
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          2.668690340069202e-8,
+          1.0222197283286336e-7
+        ],
+        "visibleAfter": 0.020000000000000462,
+        "balancedFullSecond": 8,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 9,
+      "specialists": 1,
+      "within6": 15.34575,
+      "specialWithin6": 4.3675,
+      "upright": 12.6545,
+      "nearest": 1.266503850307897,
+      "stepMean": 0.5899563732876796,
+      "ranges": {
+        "firstStep": [
+          0.008355045902765151,
+          0.019797737974997467
+        ],
+        "margin": [
+          1.910639477598738,
+          3.5105847541737525
+        ],
+        "floor": [
+          -0.001370178007362971,
+          -0.0005499178064468958
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          2.668690340069202e-8,
+          1.0222197283286336e-7
+        ],
+        "visibleAfter": 0.020000000000000462,
+        "balancedFullSecond": 9,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.008355045902765151,
+          0.008355045902765151
+        ],
+        "margin": [
+          2.8772179826190043,
+          2.8772179826190043
+        ],
+        "floor": [
+          -0.0011372343038007077,
+          -0.0011372343038007077
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          3.911606413922119e-8,
+          3.911606413922119e-8
+        ],
+        "visibleAfter": null,
+        "balancedFullSecond": 1,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 1,
+          "rig": "mutant_arm",
+          "id": 57,
+          "at": 11,
+          "range": 3.6005299042178773,
+          "was": 5.727351205979303,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  {
+    "near": 17,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 7,
+      "specialists": 0,
+      "within6": 14.835749999999999,
+      "specialWithin6": 4.3635,
+      "upright": 13.0805,
+      "nearest": 1.2728171105052657,
+      "stepMean": 0.49311635405690185,
+      "ranges": {
+        "firstStep": [
+          0.01128205346972702,
+          0.017826937617453627
+        ],
+        "margin": [
+          2.264463193952084,
+          4.220845655911701
+        ],
+        "floor": [
+          -0.0033238688365207145,
+          -0.0008084821990535333
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          6.446828131614268e-9,
+          9.623868449724166e-8
+        ],
+        "visibleAfter": 0.39999999999999947,
+        "balancedFullSecond": 7,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 11,
+      "specialists": 3,
+      "within6": 15.06775,
+      "specialWithin6": 4.5585,
+      "upright": 13.2695,
+      "nearest": 1.2100301973017809,
+      "stepMean": 0.48737700737618816,
+      "ranges": {
+        "firstStep": [
+          0.004158365541354995,
+          0.01991963336759999
+        ],
+        "margin": [
+          2.2297545678039072,
+          4.220845655911701
+        ],
+        "floor": [
+          -0.0033238688365207145,
+          -0.0008084821990537554
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          6.446828131614268e-9,
+          9.623868449724166e-8
+        ],
+        "visibleAfter": 0.39999999999999947,
+        "balancedFullSecond": 10,
+        "shortened": 1,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.004158365541354995,
+          0.013843347587701709
+        ],
+        "margin": [
+          2.2297545678039072,
+          3.718560751586274
+        ],
+        "floor": [
+          -0.0019678250668441893,
+          -0.0008820516940061425
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          1.6990339107900666e-8,
+          2.7457955921221505e-8
+        ],
+        "visibleAfter": null,
+        "balancedFullSecond": 3,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 1,
+          "rig": "mutant_arm",
+          "id": 57,
+          "at": 11.200000000000001,
+          "range": 3.5828502187791633,
+          "was": 5.7464873946015675,
+          "contacts": []
+        },
+        {
+          "seed": 10,
+          "rig": "legless",
+          "id": 384,
+          "at": 16.2,
+          "range": 5.6237404631161265,
+          "was": 8.742478855708535,
+          "contacts": []
+        },
+        {
+          "seed": 7,
+          "rig": "bloated_giant",
+          "id": 775,
+          "at": 6.8,
+          "range": 4.435359308137255,
+          "was": 6.6494496519168855,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  {
+    "near": 23,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite",
+      "student_reduced_mutant_arm",
+      "student_reduced_legless",
+      "student_reduced_bloated_giant"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 13,
+      "specialists": 0,
+      "within6": 18.435000000000002,
+      "specialWithin6": 3.76175,
+      "upright": 18.524,
+      "nearest": 1.1695252537739749,
+      "stepMean": 0.676633827186518,
+      "ranges": {
+        "firstStep": [
+          0.008434425995321652,
+          0.020002539451600795
+        ],
+        "margin": [
+          1.8415913527933314,
+          4.75496785514062
+        ],
+        "floor": [
+          -0.007364756410079384,
+          -0.0007035223624597686
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          5.2224308100037134e-9,
+          2.3089219572701785e-7
+        ],
+        "visibleAfter": 0.08000000000000007,
+        "balancedFullSecond": 13,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 15,
+      "specialists": 2,
+      "within6": 18.2955,
+      "specialWithin6": 3.8512500000000003,
+      "upright": 18.6255,
+      "nearest": 1.1208947346034455,
+      "stepMean": 0.642247686248699,
+      "ranges": {
+        "firstStep": [
+          0.004795541468969725,
+          0.01939980289607676
+        ],
+        "margin": [
+          1.8415913527933314,
+          4.75496785514062
+        ],
+        "floor": [
+          -0.007364756410079384,
+          -0.0007035223624597686
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          5.2224308100037134e-9,
+          2.3089219572701785e-7
+        ],
+        "visibleAfter": 0.08000000000000007,
+        "balancedFullSecond": 15,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.004795541468969725,
+          0.009142273447254547
+        ],
+        "margin": [
+          2.183208689260673,
+          2.7648791094344056
+        ],
+        "floor": [
+          -0.0038359434182326443,
+          -0.0011187826443243287
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          3.55375795352726e-8,
+          7.511776804369332e-8
+        ],
+        "visibleAfter": null,
+        "balancedFullSecond": 2,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 1,
+          "rig": "legless",
+          "id": 896,
+          "at": 11.8,
+          "range": 5.757030457943619,
+          "was": 8.752032728950589,
+          "contacts": []
+        },
+        {
+          "seed": 7,
+          "rig": "bloated_giant",
+          "id": 330,
+          "at": 8.2,
+          "range": 5.3414352095295765,
+          "was": 7.502046209228411,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  {
+    "near": 23,
+    "crowd": 1000,
+    "compactModels": [
+      "student_lite"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 12,
+      "specialists": 0,
+      "within6": 17.073,
+      "specialWithin6": 3.5542499999999997,
+      "upright": 18.682000000000002,
+      "nearest": 1.1536401037996127,
+      "stepMean": 0.6154474538988233,
+      "ranges": {
+        "firstStep": [
+          0.00841442797934111,
+          0.028705295268708148
+        ],
+        "margin": [
+          1.9016008025256812,
+          5.368730747571086
+        ],
+        "floor": [
+          -0.0011091732961655242,
+          -0.0005765409753256921
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          7.2422784036680016e-9,
+          2.1348524060638745e-7
+        ],
+        "visibleAfter": 0.1200000000000001,
+        "balancedFullSecond": 12,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 17,
+      "specialists": 5,
+      "within6": 17.386249999999997,
+      "specialWithin6": 3.8235,
+      "upright": 18.685250000000003,
+      "nearest": 1.1568662905401983,
+      "stepMean": 0.5839635727081299,
+      "ranges": {
+        "firstStep": [
+          0.004514798703059574,
+          0.028705295268708148
+        ],
+        "margin": [
+          1.8988267633141045,
+          4.892892672796683
+        ],
+        "floor": [
+          -0.0038359434182327554,
+          -0.0005499178064470485
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          1.3926100151614031e-8,
+          2.1348524060638745e-7
+        ],
+        "visibleAfter": 0.1200000000000001,
+        "balancedFullSecond": 17,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": {
+        "firstStep": [
+          0.004514798703059574,
+          0.009785129672184659
+        ],
+        "margin": [
+          1.8988267633141045,
+          4.892892672796683
+        ],
+        "floor": [
+          -0.0038359434182327554,
+          -0.001203060331879044
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          1.3926100151614031e-8,
+          1.1926762738290604e-7
+        ],
+        "visibleAfter": null,
+        "balancedFullSecond": 5,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "entries": [
+        {
+          "seed": 1,
+          "rig": "legless",
+          "id": 896,
+          "at": 11.8,
+          "range": 5.799619954411998,
+          "was": 8.835249350839522,
+          "contacts": []
+        },
+        {
+          "seed": 10,
+          "rig": "bloated_giant",
+          "id": 880,
+          "at": 16.2,
+          "range": 5.0708731848534665,
+          "was": 7.295958051205088,
+          "contacts": []
+        },
+        {
+          "seed": 27,
+          "rig": "bloated_giant",
+          "id": 451,
+          "at": 13,
+          "range": 4.453871173257472,
+          "was": 6.5902148931997475,
+          "contacts": []
+        },
+        {
+          "seed": 27,
+          "rig": "legless",
+          "id": 126,
+          "at": 14,
+          "range": 5.48906362295654,
+          "was": 7.7557322073172665,
+          "contacts": []
+        },
+        {
+          "seed": 7,
+          "rig": "bloated_giant",
+          "id": 506,
+          "at": 18.2,
+          "range": 5.552915230762426,
+          "was": 10.1595112926634,
+          "contacts": []
+        }
+      ]
+    }
+  },
+  {
+    "near": 23,
+    "crowd": 6000,
+    "compactModels": [
+      "student_lite",
+      "student_reduced_mutant_arm",
+      "student_reduced_legless",
+      "student_reduced_bloated_giant"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 7,
+      "specialists": 0,
+      "within6": 18.07725,
+      "specialWithin6": 3.98775,
+      "upright": 18.1375,
+      "nearest": 1.1360161843626342,
+      "stepMean": 3.672915377239162,
+      "ranges": {
+        "firstStep": [
+          0.008489065497354394,
+          0.018776129601221513
+        ],
+        "margin": [
+          1.8184142653720778,
+          4.472652606735478
+        ],
+        "floor": [
+          -0.0033238688365210475,
+          -0.000790079542679286
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          2.6330118671466902e-8,
+          1.2801057232711412e-7
+        ],
+        "visibleAfter": 0.23999999999999932,
+        "balancedFullSecond": 7,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 7,
+      "specialists": 0,
+      "within6": 18.07725,
+      "specialWithin6": 3.98775,
+      "upright": 18.1375,
+      "nearest": 1.1360161843626342,
+      "stepMean": 3.7324459654901254,
+      "ranges": {
+        "firstStep": [
+          0.008489065497354394,
+          0.018776129601221513
+        ],
+        "margin": [
+          1.8184142653720778,
+          4.472652606735478
+        ],
+        "floor": [
+          -0.0033238688365210475,
+          -0.000790079542679286
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          2.6330118671466902e-8,
+          1.2801057232711412e-7
+        ],
+        "visibleAfter": 0.23999999999999932,
+        "balancedFullSecond": 7,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    }
+  },
+  {
+    "near": 23,
+    "crowd": 6000,
+    "compactModels": [
+      "student_lite"
+    ],
+    "seeds": [
+      1,
+      10,
+      27,
+      7
+    ],
+    "pairs": 4,
+    "before": {
+      "total": 6,
+      "specialists": 0,
+      "within6": 18.53225,
+      "specialWithin6": 4.15425,
+      "upright": 18.983249999999998,
+      "nearest": 1.1069025143028035,
+      "stepMean": 3.212351260010519,
+      "ranges": {
+        "firstStep": [
+          0.008208724081225457,
+          0.01945247796464512
+        ],
+        "margin": [
+          1.812524026905237,
+          4.470755157832761
+        ],
+        "floor": [
+          -0.0033238688365210753,
+          -0.000721472192012098
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          4.312347042471986e-8,
+          1.884466541894107e-7
+        ],
+        "visibleAfter": 0.27999999999999936,
+        "balancedFullSecond": 6,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    },
+    "after": {
+      "total": 6,
+      "specialists": 0,
+      "within6": 18.53225,
+      "specialWithin6": 4.15425,
+      "upright": 18.983249999999998,
+      "nearest": 1.1069025143028035,
+      "stepMean": 3.1710888988408756,
+      "ranges": {
+        "firstStep": [
+          0.008208724081225457,
+          0.01945247796464512
+        ],
+        "margin": [
+          1.812524026905237,
+          4.470755157832761
+        ],
+        "floor": [
+          -0.0033238688365210753,
+          -0.000721472192012098
+        ],
+        "errorIn": [
+          0,
+          0
+        ],
+        "errorOut": [
+          4.312347042471986e-8,
+          1.884466541894107e-7
+        ],
+        "visibleAfter": 0.27999999999999936,
+        "balancedFullSecond": 6,
+        "shortened": 0,
+        "unbalanced": 0
+      },
+      "specialistRanges": null,
+      "entries": []
+    }
+  }
+]

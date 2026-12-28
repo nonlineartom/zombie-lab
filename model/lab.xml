@@ -1,0 +1,213 @@
+<!--
+  Zombie Lab physics world, v1.  Single source of truth for native MuJoCo training and the browser.
+
+  Units: metres, kilograms, seconds, radians.  Frame: +X forward, +Y left, +Z up.  Quaternions are (w, x, y, z).
+
+  Contents: floor + four walls, one finite-mass player body, one 25-axis mannequin ("zombie").
+  The mannequin is a stand-in for Tom's rig; see model/joint_map.json for the sim-joint to render-bone mapping.
+
+  Collision bits:  1 = world (floor, walls)   2 = zombie   4 = player
+    world : contype 1 conaffinity 0
+    zombie: contype 2 conaffinity 7  (world, itself, player)
+    player: contype 4 conaffinity 3  (world, zombie)
+
+  Joint sign convention: positive = flexion / abduction / outward rotation on BOTH sides
+  (right-side X and Z axes are mirrored), so a left/right swap of the action vector mirrors the motion.
+-->
+<mujoco model="zombie_lab_v1">
+  <compiler angle="radian" autolimits="true" inertiafromgeom="true"/>
+  <option timestep="0.005" integrator="implicitfast" iterations="50" ls_iterations="20"/>
+  <size memory="20M"/>
+
+  <default>
+    <geom contype="0" conaffinity="0" condim="3" friction="1.0 0.02 0.01" solref="0.01 1" solimp="0.9 0.97 0.002"/>
+    <site group="4" rgba="1 0.3 0.3 0.4"/>
+    <default class="world">
+      <geom contype="1" conaffinity="0"/>
+    </default>
+    <default class="z">
+      <geom contype="2" conaffinity="7" rgba="0.62 0.70 0.58 1"/>
+      <joint type="hinge" limited="true" damping="1.5" armature="0.02" stiffness="0"
+             solreflimit="0.02 1" solimplimit="0.9 0.95 0.005"/>
+      <position ctrllimited="true" inheritrange="1"/>
+      <default class="z_hip"><joint damping="3" armature="0.04"/></default>
+      <default class="z_knee"><joint damping="3" armature="0.04"/></default>
+      <default class="z_ankle"><joint damping="1" armature="0.02"/></default>
+      <default class="z_spine"><joint damping="4" armature="0.04"/></default>
+      <default class="z_neck"><joint damping="0.5" armature="0.01"/></default>
+      <default class="z_arm"><joint damping="0.8" armature="0.015"/></default>
+    </default>
+    <default class="player">
+      <geom contype="4" conaffinity="3" rgba="0.25 0.45 0.85 1" friction="0.6 0.02 0.01"/>
+    </default>
+  </default>
+
+  <worldbody>
+    <geom name="floor" class="world" type="plane" size="12 12 0.1" pos="0 0 0"/>
+    <geom name="wall_px" class="world" type="box" size="0.25 12 0.75" pos="12.25 0 0.75"/>
+    <geom name="wall_nx" class="world" type="box" size="0.25 12 0.75" pos="-12.25 0 0.75"/>
+    <geom name="wall_py" class="world" type="box" size="12.5 0.25 0.75" pos="0 12.25 0.75"/>
+    <geom name="wall_ny" class="world" type="box" size="12.5 0.25 0.75" pos="0 -12.25 0.75"/>
+
+    <!-- Player: 75 kg upright cylinder on two planar slides (no vertical travel, so it shoves a fallen body
+         along the floor instead of riding over it). Driven only by the two capped motors below. -->
+    <body name="player" pos="0 0 0">
+      <joint name="player_x" type="slide" axis="1 0 0" damping="0" limited="false"/>
+      <joint name="player_y" type="slide" axis="0 1 0" damping="0" limited="false"/>
+      <geom name="player_body" class="player" type="cylinder" fromto="0 0 0.03 0 0 1.7" size="0.22" mass="75"/>
+      <site name="player_eye" pos="0 0 1.62" size="0.02"/>
+      <site name="player_ref" pos="0 0 0.9" size="0.02"/>
+    </body>
+
+    <!-- Zombie mannequin: 13 rigid parts, free pelvis, 25 powered axes, ~70 kg, ~1.74 m. -->
+    <body name="pelvis" pos="0 0 1.0" childclass="z">
+      <freejoint name="root"/>
+      <geom name="pelvis" type="capsule" fromto="0 -0.075 -0.03 0 0.075 -0.03" size="0.1" mass="10"/>
+      <site name="pelvis_imu" pos="0 0 0" size="0.02"/>
+      <site name="pelvis_touch" type="sphere" pos="0 0 -0.03" size="0.19"/>
+
+      <body name="chest" pos="0 0 0.06">
+        <joint name="lumbar_z" class="z_spine" axis="0 0 1" range="-0.6 0.6"/>
+        <joint name="lumbar_y" class="z_spine" axis="0 1 0" range="-0.5 1.0"/>
+        <joint name="lumbar_x" class="z_spine" axis="1 0 0" range="-0.5 0.5"/>
+        <geom name="abdomen" type="capsule" fromto="0 -0.055 0.1 0 0.055 0.1" size="0.095" mass="8"/>
+        <geom name="chest" type="capsule" fromto="0 -0.09 0.27 0 0.09 0.27" size="0.11" mass="14"/>
+        <site name="chest_touch" type="box" pos="0 0 0.19" size="0.14 0.22 0.22"/>
+        <site name="chest_ref" pos="0 0 0.27" size="0.02"/>
+
+        <body name="head" pos="0 0 0.43">
+          <joint name="neck_z" class="z_neck" axis="0 0 1" range="-1.0 1.0"/>
+          <joint name="neck_y" class="z_neck" axis="0 1 0" range="-0.6 0.8"/>
+          <geom name="neck" type="capsule" fromto="0 0 -0.02 0 0 0.05" size="0.045" mass="0.6"/>
+          <geom name="head" type="sphere" pos="0.01 0 0.135" size="0.1" mass="4.4"/>
+          <geom name="face" type="box" pos="0.085 0 0.12" size="0.03 0.05 0.03" mass="0.05" rgba="0.45 0.5 0.42 1"/>
+          <site name="head_ref" pos="0 0 0.135" size="0.02"/>
+        </body>
+
+        <body name="l_upper_arm" pos="0 0.215 0.35">
+          <joint name="l_shoulder_y" class="z_arm" axis="0 -1 0" range="-1.0 2.8"/>
+          <joint name="l_shoulder_x" class="z_arm" axis="1 0 0" range="-0.3 2.4"/>
+          <joint name="l_shoulder_z" class="z_arm" axis="0 0 1" range="-1.2 1.2"/>
+          <geom name="l_upper_arm" type="capsule" fromto="0 0 0 0 0 -0.28" size="0.045" mass="2.0"/>
+          <body name="l_forearm" pos="0 0 -0.29">
+            <joint name="l_elbow" class="z_arm" axis="0 -1 0" range="0 2.4"/>
+            <geom name="l_forearm" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.038" mass="1.2"/>
+            <geom name="l_hand" type="capsule" fromto="0 0 -0.27 0 0 -0.33" size="0.042" mass="0.45" friction="1.3 0.02 0.01"/>
+            <site name="l_hand_touch" type="sphere" pos="0 0 -0.3" size="0.085"/>
+          </body>
+        </body>
+
+        <body name="r_upper_arm" pos="0 -0.215 0.35">
+          <joint name="r_shoulder_y" class="z_arm" axis="0 -1 0" range="-1.0 2.8"/>
+          <joint name="r_shoulder_x" class="z_arm" axis="-1 0 0" range="-0.3 2.4"/>
+          <joint name="r_shoulder_z" class="z_arm" axis="0 0 -1" range="-1.2 1.2"/>
+          <geom name="r_upper_arm" type="capsule" fromto="0 0 0 0 0 -0.28" size="0.045" mass="2.0"/>
+          <body name="r_forearm" pos="0 0 -0.29">
+            <joint name="r_elbow" class="z_arm" axis="0 -1 0" range="0 2.4"/>
+            <geom name="r_forearm" type="capsule" fromto="0 0 0 0 0 -0.24" size="0.038" mass="1.2"/>
+            <geom name="r_hand" type="capsule" fromto="0 0 -0.27 0 0 -0.33" size="0.042" mass="0.45" friction="1.3 0.02 0.01"/>
+            <site name="r_hand_touch" type="sphere" pos="0 0 -0.3" size="0.085"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="l_thigh" pos="0 0.09 -0.08">
+        <joint name="l_hip_x" class="z_hip" axis="1 0 0" range="-0.4 0.9"/>
+        <joint name="l_hip_z" class="z_hip" axis="0 0 1" range="-0.6 0.6"/>
+        <joint name="l_hip_y" class="z_hip" axis="0 -1 0" range="-0.5 2.0"/>
+        <geom name="l_thigh" type="capsule" fromto="0 0 -0.02 0 0 -0.4" size="0.07" mass="8.5"/>
+        <body name="l_shin" pos="0 0 -0.42">
+          <joint name="l_knee" class="z_knee" axis="0 1 0" range="0 2.4"/>
+          <geom name="l_shin" type="capsule" fromto="0 0 0 0 0 -0.39" size="0.05" mass="3.5"/>
+          <site name="l_knee_touch" type="sphere" pos="0 0 0" size="0.09"/>
+          <body name="l_foot" pos="0 0 -0.42">
+            <joint name="l_ankle_y" class="z_ankle" axis="0 -1 0" range="-0.8 0.6"/>
+            <joint name="l_ankle_x" class="z_ankle" axis="1 0 0" range="-0.4 0.4"/>
+            <geom name="l_foot_in" type="capsule" fromto="-0.06 -0.028 -0.05 0.15 -0.028 -0.05" size="0.03" mass="0.55"/>
+            <geom name="l_foot_out" type="capsule" fromto="-0.06 0.028 -0.05 0.15 0.028 -0.05" size="0.03" mass="0.55"/>
+            <site name="l_heel_touch" type="box" pos="-0.045 0 -0.05" size="0.05 0.065 0.04"/>
+            <site name="l_toe_touch" type="box" pos="0.115 0 -0.05" size="0.07 0.065 0.04"/>
+          </body>
+        </body>
+      </body>
+
+      <body name="r_thigh" pos="0 -0.09 -0.08">
+        <joint name="r_hip_x" class="z_hip" axis="-1 0 0" range="-0.4 0.9"/>
+        <joint name="r_hip_z" class="z_hip" axis="0 0 -1" range="-0.6 0.6"/>
+        <joint name="r_hip_y" class="z_hip" axis="0 -1 0" range="-0.5 2.0"/>
+        <geom name="r_thigh" type="capsule" fromto="0 0 -0.02 0 0 -0.4" size="0.07" mass="8.5"/>
+        <body name="r_shin" pos="0 0 -0.42">
+          <joint name="r_knee" class="z_knee" axis="0 1 0" range="0 2.4"/>
+          <geom name="r_shin" type="capsule" fromto="0 0 0 0 0 -0.39" size="0.05" mass="3.5"/>
+          <site name="r_knee_touch" type="sphere" pos="0 0 0" size="0.09"/>
+          <body name="r_foot" pos="0 0 -0.42">
+            <joint name="r_ankle_y" class="z_ankle" axis="0 -1 0" range="-0.8 0.6"/>
+            <joint name="r_ankle_x" class="z_ankle" axis="-1 0 0" range="-0.4 0.4"/>
+            <geom name="r_foot_in" type="capsule" fromto="-0.06 0.028 -0.05 0.15 0.028 -0.05" size="0.03" mass="0.55"/>
+            <geom name="r_foot_out" type="capsule" fromto="-0.06 -0.028 -0.05 0.15 -0.028 -0.05" size="0.03" mass="0.55"/>
+            <site name="r_heel_touch" type="box" pos="-0.045 0 -0.05" size="0.05 0.065 0.04"/>
+            <site name="r_toe_touch" type="box" pos="0.115 0 -0.05" size="0.07 0.065 0.04"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <!-- Geometrically adjacent pairs that are not parent/child. -->
+    <exclude body1="pelvis" body2="l_upper_arm"/>
+    <exclude body1="pelvis" body2="r_upper_arm"/>
+    <exclude body1="l_thigh" body2="r_thigh"/>
+    <exclude body1="chest" body2="l_thigh"/>
+    <exclude body1="chest" body2="r_thigh"/>
+  </contact>
+
+  <!--
+    Actuator order is the controller's action order. Do not reorder without bumping the spec version.
+    Zombie motors: position targets through torque-limited spring-dampers (kp, kv, forcerange in N m).
+    Player motors: plain force along the slides; the drive law lives in spec/controller_spec.json.
+  -->
+  <actuator>
+    <position name="a_lumbar_z" class="z" joint="lumbar_z" kp="250" kv="25" forcerange="-90 90"/>
+    <position name="a_lumbar_y" class="z" joint="lumbar_y" kp="350" kv="35" forcerange="-160 160"/>
+    <position name="a_lumbar_x" class="z" joint="lumbar_x" kp="300" kv="30" forcerange="-120 120"/>
+    <position name="a_neck_z" class="z" joint="neck_z" kp="25" kv="2.5" forcerange="-15 15"/>
+    <position name="a_neck_y" class="z" joint="neck_y" kp="30" kv="3" forcerange="-18 18"/>
+    <position name="a_l_shoulder_y" class="z" joint="l_shoulder_y" kp="80" kv="6" forcerange="-55 55"/>
+    <position name="a_l_shoulder_x" class="z" joint="l_shoulder_x" kp="80" kv="6" forcerange="-55 55"/>
+    <position name="a_l_shoulder_z" class="z" joint="l_shoulder_z" kp="40" kv="3" forcerange="-30 30"/>
+    <position name="a_l_elbow" class="z" joint="l_elbow" kp="70" kv="5" forcerange="-45 45"/>
+    <position name="a_r_shoulder_y" class="z" joint="r_shoulder_y" kp="80" kv="6" forcerange="-55 55"/>
+    <position name="a_r_shoulder_x" class="z" joint="r_shoulder_x" kp="80" kv="6" forcerange="-55 55"/>
+    <position name="a_r_shoulder_z" class="z" joint="r_shoulder_z" kp="40" kv="3" forcerange="-30 30"/>
+    <position name="a_r_elbow" class="z" joint="r_elbow" kp="70" kv="5" forcerange="-45 45"/>
+    <position name="a_l_hip_x" class="z" joint="l_hip_x" kp="300" kv="30" forcerange="-120 120"/>
+    <position name="a_l_hip_z" class="z" joint="l_hip_z" kp="200" kv="20" forcerange="-80 80"/>
+    <position name="a_l_hip_y" class="z" joint="l_hip_y" kp="350" kv="35" forcerange="-190 190"/>
+    <position name="a_l_knee" class="z" joint="l_knee" kp="350" kv="35" forcerange="-200 200"/>
+    <position name="a_l_ankle_y" class="z" joint="l_ankle_y" kp="150" kv="12" forcerange="-100 100"/>
+    <position name="a_l_ankle_x" class="z" joint="l_ankle_x" kp="80" kv="6" forcerange="-45 45"/>
+    <position name="a_r_hip_x" class="z" joint="r_hip_x" kp="300" kv="30" forcerange="-120 120"/>
+    <position name="a_r_hip_z" class="z" joint="r_hip_z" kp="200" kv="20" forcerange="-80 80"/>
+    <position name="a_r_hip_y" class="z" joint="r_hip_y" kp="350" kv="35" forcerange="-190 190"/>
+    <position name="a_r_knee" class="z" joint="r_knee" kp="350" kv="35" forcerange="-200 200"/>
+    <position name="a_r_ankle_y" class="z" joint="r_ankle_y" kp="150" kv="12" forcerange="-100 100"/>
+    <position name="a_r_ankle_x" class="z" joint="r_ankle_x" kp="80" kv="6" forcerange="-45 45"/>
+    <motor name="a_player_x" joint="player_x" gear="1" ctrllimited="true" ctrlrange="-700 700"/>
+    <motor name="a_player_y" joint="player_y" gear="1" ctrllimited="true" ctrlrange="-700 700"/>
+  </actuator>
+
+  <!-- Sensor order is part of the observation spec. -->
+  <sensor>
+    <touch name="s_l_heel" site="l_heel_touch"/>
+    <touch name="s_l_toe" site="l_toe_touch"/>
+    <touch name="s_r_heel" site="r_heel_touch"/>
+    <touch name="s_r_toe" site="r_toe_touch"/>
+    <touch name="s_l_hand" site="l_hand_touch"/>
+    <touch name="s_r_hand" site="r_hand_touch"/>
+    <touch name="s_l_knee" site="l_knee_touch"/>
+    <touch name="s_r_knee" site="r_knee_touch"/>
+    <touch name="s_pelvis" site="pelvis_touch"/>
+    <touch name="s_chest" site="chest_touch"/>
+  </sensor>
+</mujoco>

@@ -1,0 +1,95 @@
+{
+  "scene": {
+    "ids": [
+      8,
+      4
+    ],
+    "stage": "wide",
+    "seed": 74042973,
+    "base": "launch",
+    "seconds": 4.4
+  },
+  "firstLoad": [
+    {
+      "i": 1,
+      "id": "legless",
+      "t": 2.44,
+      "bodyWeights": [
+        0.632896655,
+        0.632896655
+      ]
+    }
+  ],
+  "firstResponse": [
+    {
+      "i": 1,
+      "id": "legless",
+      "t": 2.44,
+      "delta": 0.682543859,
+      "pressureObserved": true
+    },
+    {
+      "i": 0,
+      "id": "lanky_stalker",
+      "t": 2.46,
+      "delta": 0.526718518,
+      "pressureObserved": false
+    }
+  ],
+  "firstDifference": {
+    "from": 2.44,
+    "to": 2.46,
+    "maximum": 0.088486059
+  },
+  "identicalSteps": 122,
+  "upperResponse": {
+    "lift": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "supported": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "strike": null
+  },
+  "bothResponses": {
+    "lift": {
+      "i": 0,
+      "t": 3.44,
+      "gap": 0.609182924,
+      "height": 2.681053702,
+      "lift": 0.156665775,
+      "load": 0.917980158,
+      "on": 1,
+      "link": 0.198440738,
+      "feet": 0.15566226
+    },
+    "supported": {
+      "i": 0,
+      "t": 3.04,
+      "gap": 0.558472756,
+      "height": 2.719613977,
+      "lift": 0.151717845,
+      "load": 0.573581117,
+      "on": 1,
+      "link": 0.154056684,
+      "feet": 0.157487535
+    },
+    "strike": null
+  }
+}

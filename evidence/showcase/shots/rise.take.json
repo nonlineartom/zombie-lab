@@ -1,0 +1,36 @@
+{
+  "id": "rise",
+  "frames": 112,
+  "start": 21.48,
+  "source": "crowd=6000&seed=81&near=23&fight&defend&attention&footing&travel&specialists&swarm&waves&strain=draw&view=track",
+  "extra": "",
+  "lens": {
+    "target": "p",
+    "from": [
+      -12,
+      -19,
+      12.3
+    ],
+    "to": [
+      1.2,
+      -8,
+      91
+    ],
+    "at": [
+      0,
+      1,
+      0.78
+    ],
+    "endAt": [
+      0,
+      0,
+      0
+    ],
+    "lag": 0.8,
+    "iris": 1.2,
+    "ease": 0.53,
+    "fov": 38.4,
+    "haze": 2.32,
+    "sky": 1.41
+  }
+}

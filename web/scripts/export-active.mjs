@@ -1,0 +1,25 @@
+// Only weights and a reproducible group seed go to the live UI.
+import {readFile,writeFile} from 'node:fs/promises';
+import {handWeights} from '../src/handSupport.ts';
+import assert from 'node:assert/strict';
+const balance=process.argv.includes('--balance');
+const source=process.argv.find(x=>x.startsWith('--source='))?.slice(9)??(balance?'balance-3':'traverse-5');
+const read=async f=>JSON.parse(await readFile(new URL('../../evidence/reach/'+f+'.json',import.meta.url)));
+const {cfg,weights}=await read(source);
+const [learned,prior]=await read(source+'-check');
+assert.equal(learned.teen,5);assert.equal(learned.total,11);
+assert.equal(learned.mode,'learned');assert.equal(prior.mode,'original');
+assert.equal(learned.seed,cfg.seed);assert.ok(learned.excess<1e-6);
+assert.ok(learned.result.span>.45&&learned.result.loaded>.11&&learned.result.strict>.4);
+assert.ok(learned.result.strict>prior.result.strict);
+assert.ok(learned.result.cross?.best?.progress>.5);
+assert.ok(!cfg.cast&&['pressure','brace'].includes(cfg.base));
+const {base,height,dense,seed,gate,range,sensor}=cfg;
+const layers=[...cfg.pre,{weights,gate,range,sensor}];
+for(const layer of layers)assert.ok(layer.weights.length===handWeights&&layer.weights.every(Number.isFinite));
+if(balance)assert.ok(learned.result.span>2.3&&learned.result.strict>3.3&&learned.result.down<.5);
+const data=JSON.stringify({base,height,dense,seed,seconds:balance?12:8,layers})+'\n';
+const dest=new URL('../public/'+(balance?'active-balance':'active-climb')+'.json',import.meta.url);
+if(process.argv.includes('--check'))assert.equal(data,await readFile(dest,'utf8'));
+else await writeFile(dest,data);
+console.log(source,learned.result.loaded,learned.result.span,learned.result.cross.best.progress);

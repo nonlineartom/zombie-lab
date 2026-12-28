@@ -1,0 +1,24 @@
+OK: all 22 eye nodes on the actual GLBs, ten paired surfaces, shader direction, moving target and sudden head turns.
+CPU time for 11 gaze updates per frame, excluding rendering. Median 0.025 ms, p95 0.035 ms.
+OK: 11 rigs, neck-only action residual, unchanged strength, no external forces or altered poses, inert when disabled or knocked out.
+CPU time for 11 neck controllers per tick, excluding physics. Median 0.010 ms, p95 0.014 ms.
+ok   head upright                  eye off the player   0.0 deg, turned   2 deg in its socket
+ok   head rolled 45                eye off the player   0.0 deg, turned   2 deg in its socket
+ok   head chin down 30             eye off the player   0.0 deg, turned  29 deg in its socket
+ok   head chin down 25, rolled 40  eye off the player   0.0 deg, turned  24 deg in its socket
+ok   head turned 35                eye off the player   0.0 deg, turned  37 deg in its socket
+ok   head head back 30             eye off the player   0.0 deg, turned  33 deg in its socket
+ok   head turned 90                eye off the player  50.2 deg, turned  42 deg in its socket (out of reach: should hold at the edge)
+ok   head chin down 70             eye off the player  40.6 deg, turned  31 deg in its socket (out of reach: should hold at the edge)
+ok   head wobbling at 2 Hz: eyes never more than 0.0 deg off the player
+ok   bloated_giant  skull within 1.8 cm and 3.6 degrees of the physics head, size within 0.4%; 2 hands within 0.3 cm of their capsules
+ok   builder        skull within 1.9 cm and 3.6 degrees of the physics head, size within 0.3%; 2 hands within 0.4 cm of their capsules
+ok   farmer         skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.2%; 2 hands within 0.2 cm of their capsules
+ok   hoodie_premium skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.2 cm of their capsules
+ok   hoodie_teen    skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.1%; 2 hands within 0.2 cm of their capsules
+ok   lanky_stalker  skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.0 cm of their capsules
+ok   legless        skull within 1.4 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.6 cm of their capsules; stump 3.4 cm into the floor with the hips 38 degrees down
+ok   mutant_arm     skull within 1.1 cm and 3.6 degrees of the physics head, size within 2.2%; 2 hands within 1.2 cm of their capsules
+ok   nurse          skull within 1.5 cm and 3.6 degrees of the physics head, size within 0.1%; 2 hands within 0.0 cm of their capsules
+ok   office_worker  skull within 1.6 cm and 3.6 degrees of the physics head, size within 0.0%; 2 hands within 0.2 cm of their capsules
+ok   one_arm        skull within 1.5 cm and 3.6 degrees of the physics head, size within 0.0%; 1 hands within 0.2 cm of their capsules

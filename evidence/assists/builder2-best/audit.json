@@ -1,0 +1,262 @@
+{
+  "run": "builder2-best",
+  "name": "joint1/center",
+  "scene": {
+    "seed": 38235177,
+    "stage": "field",
+    "ids": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "base": "builder2/best",
+    "seconds": 10
+  },
+  "actor": "lanky_stalker",
+  "idx": 8,
+  "mass": 30.896,
+  "dt": 0.005,
+  "initial": [
+    [
+      -1.689641,
+      2.157422
+    ],
+    [
+      -3.091061,
+      -0.623556
+    ],
+    [
+      -1.889315,
+      -1.154948
+    ],
+    [
+      -2.916858,
+      1.144772
+    ],
+    [
+      -5.001494,
+      -0.046695
+    ],
+    [
+      -3.967796,
+      1.59408
+    ],
+    [
+      -1.114558,
+      -2.388259
+    ],
+    [
+      -3.172535,
+      2.217918
+    ],
+    [
+      -1.387799,
+      0.288432
+    ],
+    [
+      -0.946145,
+      -1.435669
+    ],
+    [
+      -3.794016,
+      -2.369449
+    ]
+  ],
+  "maxLift": 0.207963,
+  "peakPositive": 18.894346,
+  "peakBraking": 15.364215,
+  "positive": 3.526215,
+  "braking": 2.146439,
+  "peakPower": 26.991047,
+  "peakForce": 693.875021,
+  "bearingImpulse": 159.779696,
+  "bearingSeconds": 1.035,
+  "holdingSeconds": 0.91,
+  "offFloorSeconds": 0.9,
+  "largestOffFloor": 0.375,
+  "pairs": {
+    "pelvis_p8 on l_upper_arm_p1": {
+      "other": "hoodie_premium",
+      "from": 6.825,
+      "impulse": 5.740958,
+      "peak": 145.33384,
+      "to": 6.93
+    },
+    "l_foot_p8 on r_upper_arm_p0": {
+      "other": "office_worker",
+      "from": 7.345,
+      "impulse": 103.368321,
+      "peak": 249.681619,
+      "to": 8.38
+    },
+    "l_shin_p8 on r_shin_p5": {
+      "other": "hoodie_teen",
+      "from": 7.44,
+      "impulse": 30.018585,
+      "peak": 455.855957,
+      "to": 7.615
+    },
+    "l_foot_p8 on r_shin_p5": {
+      "other": "hoodie_teen",
+      "from": 9,
+      "impulse": 11.871865,
+      "peak": 693.875021,
+      "to": 9.04
+    },
+    "pelvis_p8 on pelvis_p10": {
+      "other": "bloated_giant",
+      "from": 9.905,
+      "impulse": 8.779967,
+      "peak": 582.720416,
+      "to": 9.955
+    }
+  },
+  "measuredHits": [],
+  "solverWarnings": 0,
+  "longestSameSupport": 0.375,
+  "bySupport": {
+    "office_worker": {
+      "samples": 146,
+      "first": 7.345,
+      "longest": 0.375,
+      "last": 8.38
+    },
+    "hoodie_teen": {
+      "samples": 37,
+      "first": 7.44,
+      "longest": 0.04,
+      "last": 9.04
+    }
+  },
+  "concurrent": {
+    "samples": 3,
+    "seconds": 0.015,
+    "longest": 0.01,
+    "interval": {
+      "supporters": [
+        "office_worker",
+        "hoodie_teen"
+      ],
+      "from": 7.6,
+      "to": 7.605,
+      "samples": 2
+    }
+  },
+  "workRate": {
+    "peak": 14.735631,
+    "peakAt": 9.995,
+    "peak100ms": 10.876088,
+    "mean": 3.258602,
+    "peakLoaded": 10.801353
+  },
+  "continuous": {
+    "other": "office_worker",
+    "samples": 75,
+    "from": 7.79,
+    "to": 8.16
+  },
+  "supportReach": {
+    "side": "l",
+    "time": 8.29,
+    "lift": 0.207147,
+    "span": 0.9325,
+    "distance": 1.227016,
+    "bound": 0.294516
+  },
+  "pushOffReach": {
+    "side": "l",
+    "time": 8.29,
+    "lift": 0.207147,
+    "span": 0.9325,
+    "distance": 1.227016,
+    "bound": 0.294516
+  },
+  "trial": {
+    "best": {
+      "i": 8,
+      "t": 8.26,
+      "gap": 0.347167,
+      "height": 2.718953,
+      "lift": 0.206436,
+      "load": 0.367933,
+      "on": 0,
+      "link": 0.082964,
+      "feet": 0.240929
+    },
+    "attempt": {
+      "i": 8,
+      "t": 8.34,
+      "gap": 0.359147,
+      "height": 2.706796,
+      "lift": 0.207371,
+      "load": 0.408078,
+      "on": 0,
+      "link": 0.042978,
+      "feet": 0.244941
+    },
+    "progress": 1.203933,
+    "hand": {
+      "i": 8,
+      "t": 8.26,
+      "gap": 0.347167,
+      "height": 2.718953,
+      "lift": 0.206436,
+      "load": 0.367933,
+      "on": 0,
+      "link": 0.082964,
+      "feet": 0.240929
+    },
+    "bestLift": {
+      "i": 8,
+      "t": 8.3,
+      "gap": 0.349551,
+      "height": 2.716982,
+      "lift": 0.207561,
+      "load": 0.326047,
+      "on": 0,
+      "link": 0.063343,
+      "feet": 0.242825
+    },
+    "supported": {
+      "i": 8,
+      "t": 8.26,
+      "gap": 0.347167,
+      "height": 2.718953,
+      "lift": 0.206436,
+      "load": 0.367933,
+      "on": 0,
+      "link": 0.082964,
+      "feet": 0.240929
+    },
+    "contact": null,
+    "assisted": null,
+    "strike": null,
+    "pushOff": null,
+    "supportPoint": null,
+    "bearing": null,
+    "weightPairs": 2,
+    "longest": 0.48,
+    "novelty": 4,
+    "supports": 2,
+    "last": {
+      "i": 8,
+      "t": 7.7,
+      "gap": 0.413513,
+      "height": 2.711088,
+      "lift": 0.128987,
+      "load": 0.382164,
+      "on": 0,
+      "link": 0.037047,
+      "feet": 0.159126
+    },
+    "maxZ": 2.718953
+  }
+}

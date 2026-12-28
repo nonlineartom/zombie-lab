@@ -1,0 +1,23 @@
+{
+  "yard": {
+    "total": {
+      "fixed": {
+        "n": 32,
+        "up": 0.84873,
+        "power": 5.36116,
+        "reached": 1.4375,
+        "contacts": 1.625,
+        "collided": 14.5625
+      },
+      "varied": {
+        "n": 32,
+        "up": 0.82547,
+        "power": 5.32016,
+        "reached": 1.46875,
+        "contacts": 1.71875,
+        "collided": 15.21875
+      }
+    },
+    "each": {}
+  }
+}

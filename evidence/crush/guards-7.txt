@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 1
+
+    at run (file:///Users/tom/CLAUDE/zombies/web/tests/promotion-guards.mjs:133:10)
+    at file:///Users/tom/CLAUDE/zombies/web/tests/promotion-guards.mjs:136:25 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 1,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v26.0.0

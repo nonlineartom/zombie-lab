@@ -1,0 +1,56 @@
+# Zombie Lab status
+
+**28 December 2026, 09:30. The page was built at 09:17.** Eleven zombies chase you, take a hit, fall and get up again, all by physics and learned control. Ten stand and one crawls. Open http://localhost:4173 (`README.md` has the keys).
+
+No person has played this build yet, and nobody has listened to the sound. Everything below was measured by programs pressing real keys, or on the page's own physics.
+
+## What works, on the page as it is served
+
+Twenty tries each. "Up in 12 s" is back on its feet and chasing within 12 seconds of a real knock-down.
+
+| Zombie | Real falls it got up from | Up in 12 s | Usual time to rise | Leans (film 6 to 18 deg) | Steps a minute (film 60 to 95) |
+| --- | --- | --- | --- | --- | --- |
+| Office worker | 20 of 20 | 19 | 5.0 s | 18 | 104 |
+| Nurse | 20 of 20 | 20 | 4.6 s | 20 | 125 |
+| Builder | 20 of 20 | 19 | 6.4 s | 19 | 123 |
+| Farmer | 20 of 20 | 20 | 5.7 s | 18 | 115 |
+| Teenager in a hoodie | 20 of 20 | 17 | 7.8 s | 20 | 129 |
+| Man in a hoodie | 20 of 20 | 20 | 5.4 s | 16 | 120 |
+| One-armed man | 20 of 20 | 20 | 3.9 s | 12 | 119 |
+| Mutant | 20 of 20 | 20 | 3.8 s | 15 | 128 |
+| Stalker | 20 of 20 | 20 | 4.2 s | 16 | 135 |
+| Giant | 3 of 3 (the other 17 tries did not floor him) | 3 | 7.6 s | 1 | 104 |
+
+- **Started on the floor** (key F): all ten stand up 12 times out of 12, the giant included.
+- **Reaching you:** 197 of 200 when you stand still, 198 of 200 when you circle. 87 of the second kind come later than the protocol's clock, because they now stop and sway on the way. The stalker is worst: 10 of 20 in time, twice not at all, because he falls over.
+- **Pushed against a wall, bumped, turned round while down:** 17 to 20 of 20 everywhere. Lowest: the stalker at a wall and turned round, the farmer turned round.
+- **Crawler:** hauls itself on its belly with alternating arms, reaches you 20 of 20 times, and its face is within 45 degrees of your eyes the whole way.
+- **Falls to a mere walking bump, in 200:** man in a hoodie 10, office worker 9, nurse 9, farmer 6, teenager 6, builder 2. The mutant fell 2 times in 20, the others in 20 not at all.
+- **Recordings** (key V): sound within a few milliseconds of the picture, exactly 60 pictures a second. Tested on a simulated 120 Hz screen like yours, not yet on the real one.
+- **Page:** 60 pictures a second; no code moves a body during play (every solver step was watched on the 01:50 and 06:25 builds; only starting again, R or F, places it).
+
+## What a hard film critic said, three times through the night
+
+1. 03:40: "Close up, these are zombies. From five metres most of them are living people out for a walk."
+2. 05:20: "Up close these are now zombies most of the time." It could name 8 of 10 from their silhouettes.
+3. 06:50: "Up close this is now a zombie film. From five metres they are better but not there." The deeper stoop it asked for went in afterwards.
+
+## Not solved, in order of what a viewer would gain
+
+1. **Hands getting up.** Film zombies push with their hands for 25 to 45% of the work. The six standard ones now do 8 to 11% (the earlier set 6 to 11%), the stalker 19%. They lean on them harder than before: about half their body weight at the peak, was two fifths.
+2. **They get up with borrowed strength.** The six standard zombies have legs and back 1.5 times stronger while their hips are near the floor; without it only 67 of 120 falls end standing. Slow muscles keep the power to 15 to 18 W/kg at the peak (a person getting up: 3 to 6, a person's best jump: 50 to 60). **The teenager reaches 22 and is the one that may still look springy.** The "Earlier set" under Lab needs no extra strength (10 to 16 W/kg), but stoops less and kneels up straighter. Tom chose to keep the new set, extra strength included (28 December 2026).
+3. **The grab does not pull.** Hands arrive, faces come up, then the hands only rest on you. A reflex built into the muscles would fix it in an hour, but that is scripted movement: your decision.
+4. **They step too quickly**, 104 to 135 a minute.
+5. **They straighten a little when they set off.** Most of the stoop is in the stops.
+6. **The giant** hardly leans, and one man floors him about one time in seven.
+7. **Sound** needs your ears: is the skull knock too loud or woody? Do the farmer, one-armed man and man in a hoodie sound too alike?
+8. **Corners** (measured on an earlier build). Shoved into a corner, the farmer gets out about two times in three.
+
+## Where things are
+
+- **`docs/PHASE_2_RECIPE_BOOK.md`: findings, recipes and gotchas for the next agent. Start there.** `HANDOVER_3.md`: the short version. `NIGHT_LOG.md`: everything, newest first.
+- `docs/ACCEPTANCE_RESULTS.md`: the full tables. `docs/FILM_ZOMBIE_MOTION_STUDY.md`: the film measurements.
+- `evidence/film/zombie_lab_film_1080p.mp4` (and `_phone`): the one-minute film, all from the 09:17 page.
+- `evidence/clips/`: `lab3_*` and `lab2_*`, filmed in the page on earlier builds; `lab4_*` show the version that was too strong for about twenty minutes; `critic_pick_1` to `3` are the critic's choice.
+- `train/runs/keep/`: every controller that was shipped or worth keeping, by time.
+- Disk: about 11 GB free on the laptop.

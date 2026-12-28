@@ -1,0 +1,19 @@
+[
+ {"take": null, "len": 2.5, "text": "Nobody animated this.", "text_in": 0.4, "text_out": 2.1, "big": true},
+ {"take": "farmer", "in": 0.3, "len": 8.0, "zoom": 1.8, "high": 0.62, "fade_in": 0.5, "text": "No animation. No motion capture.", "text_in": 1.2, "text_out": 6.0},
+ {"take": "farmer", "in": 14.0, "len": 4.4, "zoom": 1.0, "text": "A body, muscles, gravity, and a brain that learned.", "text_in": 0.3, "text_out": 3.9},
+ {"take": "nurse", "in": 2.4, "len": 4.6, "zoom": 1.25, "high": 0.8, "text": "It taught itself to walk by trial and error.", "text_in": 0.4, "text_out": 4.0},
+ {"take": "hit", "in": 5.3, "len": 2.8, "zoom": 1.0, "hit": true},
+ {"take": "hit", "in": 8.1, "len": 4.7, "zoom": 2.4, "high": 0.57, "text": "Run into it and it really falls.", "text_in": 0.2, "text_out": 4.0},
+ {"take": "hit", "in": 17.0, "len": 3.2, "zoom": 1.0, "text": "Then it comes back.", "text_in": 0.3, "text_out": 2.7},
+ {"take": "crawler", "in": 1.2, "len": 5.0, "zoom": 1.6, "high": 1.0, "hit": true, "text": "No legs? It drags itself.", "text_in": 0.5, "text_out": 4.3},
+ {"take": "giant", "in": 1.7, "len": 4.6, "zoom": 1.5, "high": 0.6, "hit": true, "text": "Too heavy to jump up. He has to heave.", "text_in": 0.4, "text_out": 4.0},
+ {"take": "giant", "in": 11.6, "len": 3.0, "zoom": 1.0},
+ {"take": "builder", "in": 9.0, "len": 2.1, "zoom": 1.0, "hit": true, "text": "Eleven of them.", "text_in": 0.2, "text_out": 1.7},
+ {"take": "teen", "in": 6.5, "len": 2.1, "zoom": 1.0},
+ {"take": "mutant", "in": 6.4, "len": 2.1, "zoom": 1.0},
+ {"take": "worker", "in": 9.7, "len": 2.2, "zoom": 1.0},
+ {"take": "stalker", "in": 8.7, "len": 2.4, "zoom": 1.0},
+ {"take": "eyes", "in": 7.7, "len": 2.3, "zoom": 1.0, "text": "All of them want you.", "text_in": 0.2, "text_out": 1.8, "fade_out": 0.25},
+ {"take": null, "len": 4.0, "text": "ZOMBIE LAB\nSimulated physics. Learned movement. Live in a browser.", "text_in": 0.2, "text_out": 3.4, "big": true, "hit": true}
+]

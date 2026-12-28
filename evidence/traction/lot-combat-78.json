@@ -1,0 +1,129 @@
+{
+  "crowd": 1000,
+  "physical": 11,
+  "seed": 78,
+  "seconds": 24,
+  "view": "forward",
+  "delay": 2,
+  "batch": 3,
+  "events": [],
+  "position": {
+    "x": -6.260413076261868,
+    "y": 2.3008454002571916,
+    "vx": -0.11724801424121052,
+    "vy": -0.4217036252262982
+  },
+  "contacts": 1,
+  "combat": {
+    "defense": "",
+    "afterSwap": true,
+    "hits": [
+      {
+        "kind": "hand",
+        "i": 5,
+        "t": 3.909999999999939,
+        "x": -0.22693579881774145,
+        "y": -0.6525817337206294,
+        "z": 1.031448506383318,
+        "damage": 6,
+        "id": 5
+      },
+      {
+        "kind": "grip",
+        "i": 5,
+        "t": 3.989999999999937,
+        "x": -0.25032411231293616,
+        "y": -0.6032655774419147,
+        "z": 1.0584702782295066,
+        "damage": 0,
+        "id": 5
+      }
+    ],
+    "stats": {
+      "hp": 94,
+      "damage": 6,
+      "hands": 1,
+      "mouths": 0,
+      "latches": 1,
+      "grips": 0,
+      "parries": 0,
+      "shoves": 0,
+      "guard": 0,
+      "push": 0,
+      "ready": 0,
+      "event": {
+        "kind": "grip",
+        "i": 5,
+        "t": 3.989999999999937,
+        "x": -0.25032411231293616,
+        "y": -0.6032655774419147,
+        "z": 1.0584702782295066,
+        "damage": 0
+      },
+      "press": null,
+      "target": -1,
+      "pad": null
+    },
+    "totals": {
+      "damage": 6,
+      "hands": 1,
+      "mouths": 0,
+      "latches": 1,
+      "parries": 0,
+      "shoves": 0,
+      "held": 0.085,
+      "maxHold": 0.08499999999999819,
+      "gripPull": 1.5722806599455958,
+      "handContacts": 1,
+      "mouthContacts": 0,
+      "maxForce": 23.421261041334887,
+      "hitImpulse": 0.47612775074973
+    }
+  },
+  "within6m": 10.735,
+  "nearest": 1.8724204660799655,
+  "warnings": 0,
+  "steps": 720,
+  "transferBytes": 16768,
+  "scratch": {
+    "arena": 4194304,
+    "peak": 166424,
+    "model": 617027,
+    "data": 490959,
+    "warnings": 0
+  },
+  "per20ms": {
+    "horde": {
+      "mean": 2.583063333913049,
+      "p95": 3.3217500000000655,
+      "max": 3.988166000000092
+    },
+    "flowAndHandoffs": {
+      "mean": 0.5373575130434884,
+      "p95": 1.3001249999997526,
+      "max": 2.7796250000001237
+    },
+    "packBoth": {
+      "mean": 0.027776966956515558,
+      "p95": 0.04929200000003675,
+      "max": 0.441834000000199
+    },
+    "copyDisplay": {
+      "mean": 0.010247531304341029,
+      "p95": 0.020249999999577994,
+      "max": 0.06829199999992852
+    },
+    "swapFrames": null
+  },
+  "initMs": 36.687208,
+  "elapsed": 3906.6620409999996,
+  "student": {
+    "active": 0,
+    "mask": 0,
+    "eligible": 6,
+    "decisions": 13200,
+    "compact": 2337,
+    "switches": 28,
+    "failed": false
+  }
+}

@@ -1,0 +1,34 @@
+# 2026-12-28T11:51:03.863Z | Apple M5 Pro | arm64 | darwin | Node v26.0.0 | MuJoCo 4.2.0 | one thread | seeds 42,713
+# Reproduce in web/ with node tests/crowd-cost.mjs 1,11,16,22,28,33,40,44 42,713 --fast
+# 50 Hz control and 200 Hz physics. One tick = 4 solver steps, budget 20 ms.
+# office_worker alone, then repeated sets of 11 fitted zombies. Spawn on concentric rings, 2.95 m inner radius, 1.78 m radial pitch.
+# Each pursues the same initially central player with zero requested velocity on a flat floor. Player can be physically pushed.
+# Excludes scene, pathfinding, telemetry, messaging, initialization, and 2 s warmup per size. Timers include OS stalls and GC.
+# Approach = first 2 s. Jam = final 5 s. All = entire 15 s per seed. ncon includes all contacts incl. ground. Warnings are per size across seeds.
+# Wall is accumulated timed CPU-loop wall time. Ratio = wall / simulated duration. Values >1 miss real time.
+# MLP = SIMD Policy.act alone. Physics = player drive + muscle limits + stepping + ncon. Rest = observation, urges, stir and actions.
+N	phase	ticks	sim_s	wall_s	ratio	ms_per_z	mean_ms	p50_ms	p95_ms	max_ms	MLP_ms	MLP_%	physics_ms	physics_%	rest_ms	ncon_mean	ncon_max	over_budget_ticks	warnings
+1	approach	200	4.000	0.051	0.013	0.257	0.257	0.166	0.617	2.120	0.028	10.8	0.207	80.4	0.023	3.5	6	0	0
+1	jam	500	10.000	0.113	0.011	0.225	0.225	0.196	0.379	1.476	0.026	11.4	0.186	82.7	0.013	5.9	10	0	0
+1	all	1500	30.000	0.330	0.011	0.220	0.220	0.183	0.409	2.120	0.025	11.1	0.180	82.0	0.015	5.1	11	0	0
+11	approach	200	4.000	0.404	0.101	0.184	2.022	2.005	2.445	3.027	0.265	13.1	1.632	80.7	0.125	37.2	50	0	0
+11	jam	500	10.000	1.753	0.175	0.319	3.506	3.428	4.694	5.533	0.260	7.4	3.112	88.8	0.133	57.8	86	0	0
+11	all	1500	30.000	4.564	0.152	0.277	3.043	3.067	4.327	5.533	0.264	8.7	2.648	87.0	0.131	52.1	86	0	0
+16	approach	200	4.000	0.538	0.134	0.168	2.689	2.655	3.208	3.738	0.351	13.1	2.183	81.2	0.155	49.8	66	0	0
+16	jam	500	10.000	2.786	0.279	0.348	5.572	5.463	6.987	7.989	0.365	6.6	5.044	90.5	0.162	82.8	112	0	0
+16	all	1500	30.000	6.603	0.220	0.275	4.402	4.429	6.405	7.989	0.356	8.1	3.892	88.4	0.154	73.2	112	0	0
+22	approach	200	4.000	0.774	0.193	0.176	3.869	3.869	4.543	4.886	0.510	13.2	3.151	81.4	0.208	71.6	97	0	0
+22	jam	500	10.000	3.975	0.398	0.361	7.951	7.521	10.865	16.737	0.530	6.7	7.190	90.4	0.230	115.1	153	0	0
+22	all	1500	30.000	9.363	0.312	0.284	6.242	6.244	10.038	16.737	0.515	8.3	5.509	88.3	0.218	102.7	153	0	0
+28	approach	200	4.000	1.014	0.254	0.181	5.072	5.043	5.866	6.614	0.646	12.7	4.162	82.1	0.264	86.8	124	0	0
+28	jam	500	10.000	6.960	0.696	0.497	13.920	13.039	20.875	24.357	0.643	4.6	12.980	93.2	0.297	155.4	218	39	0
+28	all	1500	30.000	14.734	0.491	0.351	9.822	9.401	18.441	24.357	0.645	6.6	8.896	90.6	0.281	133.0	218	39	0
+33	approach	200	4.000	1.129	0.282	0.171	5.645	5.588	6.439	7.163	0.732	13.0	4.632	82.1	0.281	104.8	136	0	0
+33	jam	500	10.000	8.069	0.807	0.489	16.139	15.939	20.823	24.559	0.746	4.6	15.067	93.4	0.326	184.9	223	48	0
+33	all	1500	30.000	16.421	0.547	0.332	10.947	10.320	19.246	24.559	0.742	6.8	9.898	90.4	0.307	155.2	223	48	0
+40	approach	200	4.000	1.295	0.324	0.162	6.475	6.492	7.121	7.742	0.853	13.2	5.300	81.8	0.322	123.0	164	0	0
+40	jam	500	10.000	10.476	1.048	0.524	20.953	20.356	27.934	33.091	0.853	4.1	19.741	94.2	0.359	226.7	271	274	0
+40	all	1500	30.000	20.084	0.669	0.335	13.390	11.244	25.409	33.091	0.861	6.4	12.182	91.0	0.346	187.4	271	275	0
+44	approach	200	4.000	1.439	0.360	0.163	7.193	7.201	7.844	8.287	0.947	13.2	5.895	82.0	0.351	138.7	174	0	0
+44	jam	500	10.000	12.139	1.214	0.552	24.279	21.539	38.208	52.381	0.954	3.9	22.952	94.5	0.374	254.6	319	324	0
+44	all	1500	30.000	22.728	0.758	0.344	15.152	13.205	32.999	52.381	0.956	6.3	13.837	91.3	0.359	208.7	319	328	0

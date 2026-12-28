@@ -1,0 +1,119 @@
+// Independent one-against-one trials, changing the assigned character,
+// angle, speed and velocity of an unarmed 75 kg physics player.
+import { Worker, parentPort, workerData } from 'node:worker_threads';
+import { readFile } from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import loadMujoco from '@mujoco/mujoco';
+import { Interaction } from '../src/interaction.ts';
+import { Pack } from '../src/pack.ts';
+import { loadCast } from '../src/hordeWorld.ts';
+import { createFastPolicy } from '../src/fastPolicy.ts';
+import { Traits, SpeedRequest } from '../src/traits.ts';
+export function random(seed){
+  let v=seed>>>0;
+  return ()=>{v=(v+0x6D2B79F5)|0;let a=Math.imul(v^(v>>>15),v|1);a^=a+Math.imul(a^(a>>>7),a|61);return ((a^(a>>>14))>>>0)/4294967296};
+}
+export async function experiment(){
+  const [mj,{cast,spec,manifest}]=await Promise.all([loadMujoco(),loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'))]);
+  const data=[];
+  function body(who){
+    if(data[who])return data[who];
+    const {id,xml,policy:p}=cast[who],pack=new Pack(mj,spec,[{xml,opts:p.simOptions}]);
+    const s=pack.sims[0],fight=new Interaction(pack);
+    const t=new Traits(p.bundle,new URLSearchParams(),manifest.characters);
+    t.fit(s,id);
+    return data[who]={id,pack,s,fight,t,brain:createFastPolicy(p)};
+  }
+  function run({who,seed,weights,defense,seconds=3.4,trace=false,stationary=false,close=false,far=false}){
+    const {id,pack,s,fight,t,brain}=body(who);
+    const rnd=random(seed),r=()=>rnd()*2-1;
+    const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7)+r()*(s.crawler?.26:.51);
+    const y=r()*(s.crawler?.2:.48);
+    pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
+    t.apply(s);fight.reset(seed,weights);
+    const ux=stationary?0:r()*.20-.06,uy=stationary?0:r()*.42;
+    const urge=new SpeedRequest(rnd);
+    let near=99,handGap=99,held=false,up=0,hitSpeed=0,maxClosing=0,power=0,
+      playerAccel=0,pull=0,gripIn=0,velocityAtReach=0,nearTime=NaN,meanPower=0,
+      front=0,contactTime=0,claw=0,blow=null,defended=false;
+    const frames=[],events=[];
+    const handIds=['l_hand','r_hand'].map(n=>mj.mj_name2id(pack.model,5,n+s.suffix)).filter(n=>n>=0);
+    const head=mj.mj_name2id(pack.model,5,'head'+s.suffix);
+    const d=pack.data,c=spec.player.walk_force_cap,ticks=Math.round(seconds*50);
+    const dir=(id,px,py)=>Math.hypot(d.geom_xpos[id*3]-px,d.geom_xpos[id*3+1]-py);
+    for(let tick=0;tick<ticks;tick++){
+      const x=fight.speed(0);
+      const speed=urge.next(Math.min(t.ranges.speed[1],t.values.speed*x),t.values.lurch,.02);
+      const raw=brain.act(s.observe(speed));
+      s.setAction(s.stir(fight.modulate(0,raw),rnd));
+      let input=null;
+      const p=s.playerXY(),q=s.pelvisPos();
+      const gap=Math.hypot(p[0]-q[0],p[1]-q[1]);
+      let handDist=99;
+      for(const k of handIds)handDist=Math.min(handDist,dir(k,...p)-pack.model.geom_size[3*k]-.22);
+      handGap=Math.min(handGap,handDist);
+      const closing=((p[0]-q[0])*d.qvel[s.rootV]+(p[1]-q[1])*d.qvel[s.rootV+1])/gap;
+      if(gap<1.45&&gap>.46&&s.posture().up){
+        if(!Number.isFinite(nearTime)){velocityAtReach=closing;nearTime=d.time}
+        maxClosing=Math.max(maxClosing,closing);
+      }
+      const face=dir(head,...p)-pack.model.geom_size[3*head]-.22;
+      near=Math.min(near,face);
+      if(defense&&!defended){
+        if(defense==='parry'&&Math.min(face,handDist)<.125){input={parry:true};defended=true}
+        else if(defense==='shove'&&fight.contacts.length>0){input={shove:true};defended=true}
+        else if(defense==='pry'&&fight.stats().grips){input={shove:true};defended=true}
+      }
+      for(let k=0;k<spec.substeps;k++){
+        fight.step(ux,uy,c,input);
+        const z=fight.stats();
+        if(z.event&&z.event!==blow){
+          if(!blow)hitSpeed=closing;
+          blow=z.event;
+          events.push(blow);
+        }
+        if(z.grips>0&&!held){held=true;gripIn=face}
+        else if(z.grips===0)held=false;
+        if(held){pull=Math.max(pull,gripIn-face);claw=Math.max(claw,Math.max(0,gripIn-face)*Math.min(1,fight.measure.held/.09))}
+        if(fight.contacts.length)contactTime+=spec.physics_dt;
+        if(d.xfrc_applied.some(x=>x!==0)||d.qfrc_applied.some(x=>x!==0))throw Error('Force leaked');
+      }
+      if(s.posture().up)up++;
+      const work=s.effort().power;
+      meanPower+=work;power=Math.max(power,work);
+      playerAccel=Math.max(playerAccel,Math.hypot(d.qvel[s.pxV]-ux,d.qvel[s.pyV]-uy));
+      front=Math.max(front,d.qpos[s.rootQ]+dist);
+      if(trace)frames.push([d.time,...s.pelvisPos(),...s.playerXY(),gap,face,handDist,
+        closing,work,...[0,1].map(j=>fight.arms[0][j].signal[8]),fight.stats().grips,fight.stats().damage]);
+    }
+    assert.equal(s.warningCount(),0);
+    assert.ok(d.qpos.every(Number.isFinite)&&d.qvel.every(Number.isFinite));
+    const out={who,id,seed,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
+      hitSpeed,maxClosing,delta:maxClosing-velocityAtReach,front,claw,pull,power,meanPower:meanPower/ticks,
+      gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{})};
+    return out;
+  }
+  return {run,close:()=>data.forEach(({fight,pack})=>{fight.dispose();pack.dispose()})};
+}
+if(workerData?.type==='interaction'){
+  const lab=await experiment();
+  parentPort.on('message',task=>{
+    if(!task){lab.close();parentPort.close();return}
+    parentPort.postMessage(task.map(lab.run));
+  });
+}
+export function pool(count=3){
+  const workers=Array.from({length:count},()=>new Worker(new URL(import.meta.url),{workerData:{type:'interaction'}}));
+  return {
+    async run(tasks){
+      const results=await Promise.all(workers.map((w,i)=>new Promise((resolve,reject)=>{
+        const onerror=err=>reject(err);
+        w.once('error',onerror);
+        w.once('message',r=>{w.off('error',onerror);resolve(r)});
+        w.postMessage(tasks.filter((_,j)=>j%workers.length===i));
+      })));
+      return tasks.map((_,i)=>results[i%count][Math.floor(i/count)]);
+    },
+    async close(){await Promise.all(workers.map(w=>new Promise(resolve=>{w.once('exit',resolve);w.postMessage(null)})))},
+  };
+}

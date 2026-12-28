@@ -1,0 +1,40 @@
+{
+  "id": "wall",
+  "frames": 92,
+  "start": 6.98,
+  "source": "node&platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&replant",
+  "extra": "slow",
+  "lens": {
+    "target": "5",
+    "at": [
+      0.01,
+      0.04,
+      -0.08
+    ],
+    "from": [
+      -1.98,
+      2.5,
+      1.62
+    ],
+    "to": [
+      -1.25,
+      2.19,
+      0.89
+    ],
+    "fov": 36.5,
+    "iris": 4.6,
+    "jitter": 0.29,
+    "lag": 0.14,
+    "sun": [
+      -13,
+      -16,
+      19
+    ],
+    "endAt": [
+      0.01,
+      -0.08,
+      -0.02
+    ],
+    "ev": 1.04
+  }
+}

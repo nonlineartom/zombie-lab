@@ -1,0 +1,40 @@
+{
+  "id": "upshot",
+  "frames": 94,
+  "start": 8.24,
+  "source": "node&platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&replant",
+  "extra": "slow",
+  "lens": {
+    "target": "5",
+    "at": [
+      0,
+      0.24,
+      -0.082
+    ],
+    "endAt": [
+      -0.081,
+      0.36,
+      -0.17
+    ],
+    "from": [
+      -1.53,
+      -2.26,
+      2.6
+    ],
+    "to": [
+      -0.88,
+      -1.08,
+      2.72
+    ],
+    "fov": 36,
+    "lag": 0.095,
+    "iris": 4.1,
+    "jitter": 0.31,
+    "ev": 1.1,
+    "sun": [
+      -14,
+      -8,
+      19
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "spec_version": 1,
+  "model_file": "lab.xml",
+  "model_name": "zombie_lab_v1",
+  "mujoco_version": "4.2.0",
+  "physics_dt": 0.005,
+  "substeps": 4,
+  "control_dt": 0.02,
+  "frame": "X forward, Y left, Z up; quaternions (w,x,y,z); metres, kilograms, seconds, radians",
+  "zombie": {
+    "root_body": "pelvis",
+    "n_act": 25,
+    "action": "a clipped to [-1,1]; ctrl_j = clip(q0_j + a_j * scale_j, range_j); scale_j = max(|lo_j - q0_j|, |hi_j - q0_j|); held for one control interval",
+    "q0": [0,0,0, 0,0, 0,0,0,0, 0,0,0,0, 0,0,0,0,0,0, 0,0,0,0,0,0],
+    "mirror_pairs": [[5,9],[6,10],[7,11],[8,12],[13,19],[14,20],[15,21],[16,22],[17,23],[18,24]],
+    "mirror_negate": [0, 2, 3]
+  },
+  "player": {
+    "body": "player",
+    "ref_site": "player_ref",
+    "eye_height": 1.62,
+    "drive": "each physics step: F = clamp(kv * (v_des - v), -cap, cap) on each slide axis jointly (vector clamp), written to the two motors",
+    "kv": 500.0,
+    "walk_speed": 1.6,
+    "walk_force_cap": 320.0,
+    "run_speed": 4.5,
+    "run_force_cap": 650.0
+  },
+  "observation": {
+    "dim": 103,
+    "layout": [
+      ["gravity_local", 3, "R^T (0,0,-1), R = pelvis rotation from qpos quaternion"],
+      ["pelvis_height", 1, "pelvis z"],
+      ["linvel_local", 3, "R^T * root linear velocity"],
+      ["angvel_local", 3, "root angular velocity (already local), times 0.25"],
+      ["joint_pos", 25, "q_j - q0_j"],
+      ["joint_vel", 25, "qd_j * 0.1"],
+      ["prev_action", 25, "last clipped action"],
+      ["touch", 10, "min(force / 700, 3); order = sensor order in the model"],
+      ["player_dir_local", 3, "unit vector pelvis -> player_ref in pelvis frame"],
+      ["player_range", 1, "clip(horizontal distance - 0.45, 0, 8) / 8"],
+      ["player_relvel_local", 3, "R^T (v_player - v_pelvis) * 0.3"],
+      ["speed_cmd", 1, "requested approach speed, m/s"]
+    ],
+    "clip": 10.0
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "id": "stumble",
+  "frames": 88,
+  "start": 2.4,
+  "source": "node&platform&siege&rigs=23&dense&mixed&brace&senseFeet&clutch&transfer&style=flow&burst&strain=draw&seed=4420697",
+  "extra": "",
+  "lens": {
+    "target": "5",
+    "at": [
+      0.31,
+      0,
+      0.02
+    ],
+    "from": [
+      -0.97,
+      -2.9,
+      2.14
+    ],
+    "to": [
+      -2.04,
+      -1.63,
+      1.24
+    ],
+    "fov": 44,
+    "iris": 2.59,
+    "ev": 1.09,
+    "jitter": 0.35
+  }
+}

@@ -1,0 +1,122 @@
+--- a/web/src/crowdContacts.ts
++++ b/web/src/crowdContacts.ts
+@@ -21,8 +21,11 @@
+ 
+ /** An upright walker can cross a prone surface when the visible pose is
+  * within reach of its step. Crawlers and other falling bodies cannot. */
++export function withinReach(rig:number,height:number) {
++  return height>0&&height<=STEP[rig]+EPS;
++}
+ export function canStepHeight(f:CrowdFlow,i:number,height:number) {
+-  return f.knockdown[i]<=0&&height>0&&height<=STEP[f.rig[i]]+EPS;
++  return f.knockdown[i]<=0&&withinReach(f.rig[i],height);
+ }
+ export function canStep(f:CrowdFlow,i:number,base:number) {
+   return f.recovering[base]!==2&&canStepHeight(f,i,f.floorHeight[base]);
+@@ -809,6 +812,7 @@
+     this.sweep(f,false,SKIN,true);
+     this.supports(f,true);
+     f.observer?.(f,dt);
++    this.relief.landing(f,this.wasLow);
+     for(let i=0;i<f.count;i++)if(this.wasLow[i]!==Number(f.floorHeight[i]>0)||
+       this.wasSolid[i]!==Number(f.recovering[i]===2)||this.wasWalking[i]!==Number(f.knockdown[i]<=0)){
+       this.build(f);break;
+--- a/web/src/crowdRelief.ts
++++ b/web/src/crowdRelief.ts
+@@ -2,7 +2,7 @@
+ // Recover the nearest usable space without moving the player, a MuJoCo
+ // actor, or a body already resting on the floor.
+ import type {CrowdFlow,Rect} from './crowdFlow.ts';
+-import {canStep,canStepHeight,canStepNear} from './crowdContacts.ts';
++import {canStep,canStepHeight,canStepNear,withinReach} from './crowdContacts.ts';
+ import {knockTiming,knockFrame} from './knockPose.ts';
+ import {coreRadii,coreStarts,coreEndpoints} from './contactCoreSamples.ts';
+ import {Shoe} from './shoe.ts';
+@@ -37,7 +37,7 @@
+ }
+ 
+ type Obstacle={a:number;b:number;r:number;id:number;extra:number;edge?:SkinTread};
+-type Load={base:number;x:number;y:number};
++type Load={base:number;x:number;y:number;upper:number;lower:number};
+ type Rows={a:Int32Array;b:Int32Array;count:number};
+ 
+ export class CrowdRelief {
+@@ -66,7 +66,21 @@
+       // A pelvis can clear its support several seconds before the
+       // soles do. Keep that support through the get-up. Reinstating
+       // both disks mid-rise would kick the upper body off the pile.
+-      if(f.supportBase[i]!==t.base||!f.floorHeight[t.base])this.release(f,i);
++      const j=t.base,age=f.knockdown[i],rig=f.rig[i];
++      if(f.supportBase[i]!==j||!f.floorHeight[j]){this.release(f,i);continue}
++      if(f.floorHeight[i]||withinReach(rig,f.floorHeight[j]))continue;
++      const {fall,rest,rise}=knockTiming(rig);
++      if(age<fall+rest)continue;
++      // A recovering torso is mobile only after it has left the floor.
++      // Work toward the near edge of a base too high to stand across.
++      // Use the ordinary movement and projection path, never a jump.
++      const dx=f.x[i]-f.x[j],dy=f.y[i]-f.y[j],d=Math.hypot(dx,dy);
++      const gap=f.radius[i]+f.radius[j]+.009-d;
++      if(gap<=0)continue;
++      const remaining=fall+rest+rise-.32-age,speed=Math.min(.76,gap/Math.max(dt,remaining));
++      f.pushX[i]=speed*(d>1e-6?dx/d:Math.cos(f.knockYaw[i]));
++      f.pushY[i]=speed*(d>1e-6?dy/d:Math.sin(f.knockYaw[i]));
++      if(remaining<dt)f.knockdown[i]=age-dt;
+     }
+   }
+ 
+@@ -92,6 +106,16 @@
+       }
+     }
+     return height;
++  }
++
++  // The first settled frame always causes the contact set to rebuild.
++  // Include the landing support in its clearance before projecting walkers.
++  landing(f:CrowdFlow,wasLow:Uint8Array){
++    for(const [i,t] of this.stack){
++      if(wasLow[i]||!f.floorHeight[i]||!f.floorHeight[t.base])continue;
++      const h=this.clearance(f,i,t.base);
++      if(h>f.z[i])f.floorHeight[i]=groundedHeight(f.rig[i],f.knockSide[i])+h;
++    }
+   }
+ 
+   finish(f:CrowdFlow,dt:number,lastX:Float32Array,lastY:Float32Array,wasLow:Uint8Array,
+@@ -127,10 +151,28 @@
+       if(!low[j]||age<0){this.release(f,i);continue}
+       const h=this.clearance(f,i,j);
+       if(!h&&Math.hypot(x[i]-x[j],y[i]-y[j])>r[i]+r[j]+.02){this.release(f,i);continue}
+-      f.z[i]=Math.max(f.z[i]-dt*2.25,h);
++      const z=Math.max(f.z[i]-dt*2.25,h);
++      // The resting loops can flex by several centimetres. If a shoe is
++      // already crossing, don't advance the two loaded poses through a
++      // step-height limit after the horizontal contacts were solved.
++      if(wasLow[i]&&low[i]&&z>f.z[i]&&f.recovering[i]!==2&&
++         this.loaded(f,i,Math.fround(groundedHeight(f.rig[i],f.knockSide[i])+z))){
++        f.knockdown[i]=t.upper;f.knockdown[j]=t.lower;
++        continue;
++      }
++      t.upper=age;t.lower=f.knockdown[j];
++      f.z[i]=z;
+       if(low[i])low[i]=groundedHeight(f.rig[i],f.knockSide[i])+f.z[i];
+     }
+   }
++  private loaded(f:CrowdFlow,i:number,height:number){
++    const {x,y,radius}=f;
++    for(let k=0;k<f.count;k++){
++      if(k===i||!canStep(f,k,i)||canStepHeight(f,k,height))continue;
++      if((x[k]-x[i])**2+(y[k]-y[i])**2<(radius[k]+radius[i])**2)return true;
++    }
++    return false;
++  }
+   private release(f:CrowdFlow,i:number){
+     f.z[i]=0;f.supportBase[i]=-1;this.stack.delete(i);
+   }
+@@ -242,7 +284,7 @@
+     if(bestR<rr+.0002)return;
+     x[i]=ox+bestX;y[i]=oy+bestY;r[i]=rr;
+     if(rr<size)this.squeezed.add(i);
+-    if(support>=0){this.stack.set(i,{base:support,x:x[i],y:y[i]});f.supportBase[i]=support}
++    if(support>=0){this.stack.set(i,{base:support,x:x[i],y:y[i],upper:age,lower:f.knockdown[support]});f.supportBase[i]=support}
+     for(const item of items)if(item.extra>0){
+       const v=Math.hypot(bestX-item.a,bestY-item.b)-rr;
+       if(item.id<0){

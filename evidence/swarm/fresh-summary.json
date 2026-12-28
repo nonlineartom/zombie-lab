@@ -1,0 +1,103 @@
+{
+  "cases": 12,
+  "paired": {
+    "moreRestarts42": 12,
+    "moreShove66": 12,
+    "moreArrivals66": 12,
+    "moreFalls66": 12
+  },
+  "smallestDraw": 19,
+  "stats": {
+    "cell42": {
+      "restart": 0.0543565,
+      "shove": 0.0007456,
+      "arrival": 0.0524246,
+      "fallen": 0.0049428,
+      "novel": 0.7337639,
+      "load": 0.0028069,
+      "hard": 0,
+      "stalled": 0.2475921,
+      "links": 1,
+      "cascades": 0,
+      "peak": 2
+    },
+    "cell66": {
+      "restart": 0.0256201,
+      "shove": 0.0044036,
+      "arrival": 0.1275794,
+      "fallen": 0.0207645,
+      "novel": 0.8219909,
+      "load": 0.0136359,
+      "hard": 0.0000019,
+      "stalled": 0.0632991,
+      "links": 12,
+      "cascades": 0,
+      "peak": 2
+    },
+    "cell75": {
+      "restart": 0.0270467,
+      "shove": 0.0033231,
+      "arrival": 0.1656406,
+      "fallen": 0.0187548,
+      "novel": 0.8097202,
+      "load": 0.0107748,
+      "hard": 0,
+      "stalled": 0.0696969,
+      "links": 20,
+      "cascades": 0,
+      "peak": 2
+    },
+    "stampede": {
+      "restart": 0.0234681,
+      "shove": 0.0047394,
+      "arrival": 0.1923921,
+      "fallen": 0.0103923,
+      "novel": 0.8070012,
+      "load": 0.013431,
+      "hard": 0,
+      "stalled": 0.0703709,
+      "links": 18,
+      "cascades": 0,
+      "peak": 2
+    },
+    "draw": {
+      "restart": 0.0183072,
+      "shove": 0.0023268,
+      "arrival": 0.0746675,
+      "fallen": 0.0214388,
+      "novel": 0.7047315,
+      "load": 0.0080696,
+      "hard": 0,
+      "stalled": 0.221023,
+      "links": 11,
+      "cascades": 0,
+      "peak": 2
+    },
+    "mix": {
+      "restart": 0.0310715,
+      "shove": 0.0020479,
+      "arrival": 0.1213921,
+      "fallen": 0.0156595,
+      "novel": 0.81083,
+      "load": 0.0077234,
+      "hard": 0,
+      "stalled": 0.0995942,
+      "links": 4,
+      "cascades": 0,
+      "peak": 2
+    },
+    "fever": {
+      "restart": 0.0288865,
+      "shove": 0.0020871,
+      "arrival": 0.1647437,
+      "fallen": 0.008975,
+      "novel": 0.8033586,
+      "load": 0.0068466,
+      "hard": 0,
+      "stalled": 0.0850048,
+      "links": 6,
+      "cascades": 0,
+      "peak": 2
+    }
+  }
+}

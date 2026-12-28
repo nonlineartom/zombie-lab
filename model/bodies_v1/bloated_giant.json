@@ -1,0 +1,77 @@
+{
+ "name": "bloated_giant",
+ "source": "../assets/zombies/bloated_giant/bloated_giant_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": true,
+ "mass_rule": {
+  "height_m": 2.02,
+  "reference_volume_m3": 0.1226,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.8777,
+ "mass_kg": 437.8,
+ "hip_height": 0.822,
+ "torque_scale": 5.55,
+ "arm_torque_scale": {
+  "l": 5.55,
+  "r": 6.09
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.206,
+  "abdomen_r": 0.466,
+  "chest_r": 0.365,
+  "half_width": 0.384
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.168,
+   "hip_z": -0.083,
+   "th": 0.363,
+   "sh": 0.336,
+   "rt": 0.163,
+   "rs": 0.135,
+   "ankle_h": 0.159,
+   "foot_len": 0.16,
+   "foot_r": 0.07
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.306,
+   "z": 0.59,
+   "ua": 0.263,
+   "fa": 0.269,
+   "ru": 0.118,
+   "rf": 0.105,
+   "hand_len": 0.24,
+   "rh": 0.11,
+   "rest_abduct": 0.283
+  },
+  "r_leg": {
+   "hip_y": -0.177,
+   "hip_z": -0.085,
+   "th": 0.376,
+   "sh": 0.327,
+   "rt": 0.169,
+   "rs": 0.131,
+   "ankle_h": 0.154,
+   "foot_len": 0.16,
+   "foot_r": 0.07
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.306,
+   "z": 0.59,
+   "ua": 0.273,
+   "fa": 0.277,
+   "ru": 0.123,
+   "rf": 0.108,
+   "hand_len": 0.227,
+   "rh": 0.114,
+   "rest_abduct": 0.275
+  }
+ }
+}

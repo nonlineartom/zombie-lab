@@ -1,0 +1,77 @@
+{
+ "name": "farmer",
+ "source": "../assets/zombies/farmer/farmer_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.7,
+  "reference_volume_m3": 0.0871,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0915,
+ "mass_kg": 71.7,
+ "hip_height": 0.906,
+ "torque_scale": 1.0,
+ "arm_torque_scale": {
+  "l": 1.26,
+  "r": 1.19
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.143,
+  "abdomen_r": 0.161,
+  "chest_r": 0.143,
+  "half_width": 0.15
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.111,
+   "hip_z": -0.09,
+   "th": 0.374,
+   "sh": 0.403,
+   "rt": 0.099,
+   "rs": 0.09,
+   "ankle_h": 0.152,
+   "foot_len": 0.183,
+   "foot_r": 0.05
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.182,
+   "z": 0.265,
+   "ua": 0.209,
+   "fa": 0.248,
+   "ru": 0.07,
+   "rf": 0.055,
+   "hand_len": 0.215,
+   "rh": 0.058,
+   "rest_abduct": 0.247
+  },
+  "r_leg": {
+   "hip_y": -0.115,
+   "hip_z": -0.093,
+   "th": 0.383,
+   "sh": 0.396,
+   "rt": 0.109,
+   "rs": 0.092,
+   "ankle_h": 0.148,
+   "foot_len": 0.183,
+   "foot_r": 0.052
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.19,
+   "z": 0.265,
+   "ua": 0.229,
+   "fa": 0.232,
+   "ru": 0.07,
+   "rf": 0.052,
+   "hand_len": 0.201,
+   "rh": 0.054,
+   "rest_abduct": 0.246
+  }
+ }
+}

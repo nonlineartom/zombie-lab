@@ -1,0 +1,39 @@
+{
+  "id": "sister",
+  "frames": 47,
+  "start": 0.04,
+  "source": "node&fight&attention&footing&variety&seed=81",
+  "extra": "slow",
+  "lens": {
+    "target": "2.head",
+    "from": [
+      -1.15,
+      0.18,
+      0.06
+    ],
+    "to": [
+      -0.79,
+      0.46,
+      -0.034
+    ],
+    "at": [
+      -0.11,
+      0.052,
+      0.106
+    ],
+    "endAt": [
+      -0.11,
+      0.068,
+      0.109
+    ],
+    "lag": 0.024,
+    "fov": 25.5,
+    "iris": 9,
+    "ev": 1.07,
+    "sun": [
+      14,
+      13,
+      22
+    ]
+  }
+}

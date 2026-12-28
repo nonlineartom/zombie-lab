@@ -1,0 +1,27 @@
+trained pile {
+  loaded: 3,
+  steps: 191,
+  box: 0.48,
+  z: 0.25860462737866585,
+  fall: 3.92,
+  standing: true,
+  longest: 3.81
+} hand load 0.8300000000000006 player contact 7.60999999999986
+reference pile {
+  loaded: 3,
+  steps: 0,
+  box: 0.48,
+  z: 0.25860471024424336,
+  fall: 3.9,
+  standing: false,
+  longest: 0
+} hand load undefined player contact 5.364999999999908
+trained bare {
+  loaded: 0,
+  steps: 0,
+  box: 0.48,
+  z: 0,
+  fall: 4.36,
+  standing: false,
+  longest: 0
+} hand load 0.2150000000000001 player contact undefined

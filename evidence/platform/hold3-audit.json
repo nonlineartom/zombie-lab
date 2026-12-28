@@ -1,0 +1,203 @@
+{
+  "seed": 22133,
+  "model": "../evidence/platform/hold3/best.json",
+  "body": "lanky_stalker",
+  "mass": 30.896,
+  "peakLift": 0.629535,
+  "dt": 0.005,
+  "contacts": 9,
+  "first": {
+    "time": 9.435,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.105013,
+      -0.219846,
+      3.050152
+    ],
+    "distance": -0.00008,
+    "normal": 68.835513,
+    "up": 9.802496,
+    "rise": 0.607907
+  },
+  "last": {
+    "time": 9.475,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.108073,
+      -0.223822,
+      3.050152
+    ],
+    "distance": -0.001167,
+    "normal": 23.351383,
+    "up": -22.708003,
+    "rise": 0.581455
+  },
+  "maxNormal": 68.835513,
+  "impulseOnPlayer": 1.018088,
+  "support": {
+    "first": {
+      "time": 9.12,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.558811,
+        -0.725159,
+        0.34227
+      ],
+      "distance": -0.002115,
+      "normal": 561.46854,
+      "up": 534.151958,
+      "rise": 0.339664
+    },
+    "last": {
+      "time": 9.205,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.583372,
+        -0.768084,
+        0.462416
+      ],
+      "distance": -0.000337,
+      "normal": 102.44552,
+      "up": 69.257695,
+      "rise": 0.459943
+    },
+    "seconds": 0.75,
+    "impulse": 165.831553,
+    "maxForce": 1719.241607,
+    "recentSeconds": 0.09,
+    "recentImpulse": 36.147671,
+    "gap": 0.23
+  },
+  "flight": [
+    "r_shin_p6",
+    "r_foot_in_p6",
+    "player_body",
+    "head_p5"
+  ],
+  "warnings": 0,
+  "forceOverrides": 0,
+  "trial": {
+    "best": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "attempt": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "progress": 2.482268,
+    "hand": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "bestLift": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "supported": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "contact": {
+      "i": 8,
+      "t": 9.435,
+      "gap": -0.00326,
+      "height": 3.075451,
+      "lift": 0.607907,
+      "load": 1.220531,
+      "on": 5,
+      "link": 0.024411,
+      "feet": 1.5941
+    },
+    "assisted": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "strike": {
+      "i": 8,
+      "t": 9.435,
+      "part": "r_hand",
+      "x": 0.105013,
+      "y": -0.219846,
+      "z": 3.050152,
+      "force": 68.835513,
+      "lift": 0.607907
+    },
+    "pushOff": null,
+    "supportPoint": {
+      "x": -0.644162,
+      "y": -0.728193,
+      "z": 1.59882,
+      "up": 175.070963,
+      "normal": 7.417294
+    },
+    "novelty": 6,
+    "supports": 2,
+    "last": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.003955,
+      "height": 3.069615,
+      "lift": 0.592907,
+      "load": 0.577621,
+      "on": 5,
+      "link": 0.035963,
+      "feet": 1.59882
+    },
+    "maxZ": 3.165497
+  }
+}

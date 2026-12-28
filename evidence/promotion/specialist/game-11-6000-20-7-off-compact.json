@@ -1,0 +1,74 @@
+{
+  "seed": 7,
+  "enabled": false,
+  "near": 11,
+  "crowd": 6000,
+  "seconds": 20,
+  "events": [],
+  "hits": [
+    {
+      "person": 6,
+      "kind": "shove",
+      "i": 6,
+      "t": 3.7899999999999414,
+      "x": -0.3026136175370927,
+      "y": -0.7550186830831536,
+      "z": 0.947416900403079,
+      "damage": 0
+    },
+    {
+      "person": 0,
+      "kind": "shove",
+      "i": 0,
+      "t": 17.56500000000079,
+      "x": -5.853115324035176,
+      "y": 1.2873334164952563,
+      "z": 1.2189411897716993,
+      "damage": 0
+    },
+    {
+      "person": 0,
+      "kind": "hand",
+      "i": 0,
+      "t": 17.71500000000076,
+      "x": -5.8713259382260965,
+      "y": 1.4256060392822012,
+      "z": 0.9043251654244158,
+      "damage": 7
+    },
+    {
+      "person": 1,
+      "kind": "shove",
+      "i": 1,
+      "t": 18.985000000000507,
+      "x": -6.450910637605112,
+      "y": 2.042710572335689,
+      "z": 1.2660222372126302,
+      "damage": 0
+    }
+  ],
+  "contacts": 3,
+  "student": {
+    "active": 2,
+    "mask": 1536,
+    "eligible": 9,
+    "decisions": 11000,
+    "compact": 3640,
+    "switches": 32,
+    "failed": false
+  },
+  "compactModels": [
+    "student_lite",
+    "student_reduced_mutant_arm",
+    "student_reduced_legless",
+    "student_reduced_bloated_giant"
+  ],
+  "within6": 11,
+  "specialWithin6": 5,
+  "nearest": 1.5316020620873554,
+  "upright": 8.134,
+  "warnings": 0,
+  "scratchWarnings": 0,
+  "stepMean": 3.104945715489979,
+  "step95": 6.57100000000014
+}

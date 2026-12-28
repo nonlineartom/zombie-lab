@@ -1,0 +1,182 @@
+{
+  "platform": "darwin",
+  "arch": "arm64",
+  "cpu": "Apple M5 Pro",
+  "node": "v26.0.0",
+  "seconds": 8,
+  "medians": [
+    {
+      "mode": "baseline",
+      "msPerTick": 2.8297906250000007,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0
+    },
+    {
+      "mode": "pressure",
+      "msPerTick": 3.1066416649999997,
+      "feedbackMsPerTick": 0.06502096499984418,
+      "shareOfTick": 0.024870711561073802,
+      "msPerSimulatedSecond": 3.251048249992209
+    },
+    {
+      "mode": "brace",
+      "msPerTick": 2.6231023974999994,
+      "feedbackMsPerTick": 0.1328408950000221,
+      "shareOfTick": 0.04819264509695102,
+      "msPerSimulatedSecond": 6.642044750001105
+    }
+  ],
+  "rows": [
+    {
+      "mode": "baseline",
+      "seed": 38235177,
+      "steps": 400,
+      "msPerTick": 2.936552292499999,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0,
+      "peakLift": 0
+    },
+    {
+      "mode": "pressure",
+      "seed": 38235177,
+      "steps": 400,
+      "msPerTick": 3.1066416649999997,
+      "feedbackMsPerTick": 0.08901909249996606,
+      "shareOfTick": 0.028654444927740347,
+      "msPerSimulatedSecond": 4.450954624998303,
+      "peakLift": 0.1161064308540023
+    },
+    {
+      "mode": "brace",
+      "seed": 38235177,
+      "steps": 400,
+      "msPerTick": 2.6231023974999994,
+      "feedbackMsPerTick": 0.1328408950000221,
+      "shareOfTick": 0.05064266462743841,
+      "msPerSimulatedSecond": 6.642044750001105,
+      "peakLift": 0
+    },
+    {
+      "mode": "pressure",
+      "seed": 85318111,
+      "steps": 400,
+      "msPerTick": 2.6143588550000003,
+      "feedbackMsPerTick": 0.06502096499984418,
+      "shareOfTick": 0.024870711561073802,
+      "msPerSimulatedSecond": 3.251048249992209,
+      "peakLift": 0.16671050455263736
+    },
+    {
+      "mode": "brace",
+      "seed": 85318111,
+      "steps": 400,
+      "msPerTick": 2.6102237500000003,
+      "feedbackMsPerTick": 0.11932032999999137,
+      "shareOfTick": 0.045712682677104356,
+      "msPerSimulatedSecond": 5.966016499999569,
+      "peakLift": 0.1786552071102192
+    },
+    {
+      "mode": "baseline",
+      "seed": 85318111,
+      "steps": 400,
+      "msPerTick": 2.52518323,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0,
+      "peakLift": 0
+    },
+    {
+      "mode": "brace",
+      "seed": 32389902,
+      "steps": 400,
+      "msPerTick": 2.2726502100000014,
+      "feedbackMsPerTick": 0.1095250250000413,
+      "shareOfTick": 0.04819264509695102,
+      "msPerSimulatedSecond": 5.476251250002065,
+      "peakLift": 0.1613728217994248
+    },
+    {
+      "mode": "baseline",
+      "seed": 32389902,
+      "steps": 400,
+      "msPerTick": 2.245346875,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0,
+      "peakLift": 0
+    },
+    {
+      "mode": "pressure",
+      "seed": 32389902,
+      "steps": 400,
+      "msPerTick": 2.1310393750000003,
+      "feedbackMsPerTick": 0.0538766799999803,
+      "shareOfTick": 0.025281879176906476,
+      "msPerSimulatedSecond": 2.693833999999015,
+      "peakLift": 0
+    },
+    {
+      "mode": "baseline",
+      "seed": 1018670,
+      "steps": 400,
+      "msPerTick": 2.8297906250000007,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0,
+      "peakLift": 0
+    },
+    {
+      "mode": "pressure",
+      "seed": 1018670,
+      "steps": 400,
+      "msPerTick": 3.382175000000002,
+      "feedbackMsPerTick": 0.0683319099998971,
+      "shareOfTick": 0.02020354062101963,
+      "msPerSimulatedSecond": 3.4165954999948553,
+      "peakLift": 0.08762918112794837
+    },
+    {
+      "mode": "brace",
+      "seed": 1018670,
+      "steps": 400,
+      "msPerTick": 3.114995104999998,
+      "feedbackMsPerTick": 0.15929522999991605,
+      "shareOfTick": 0.05113819592981869,
+      "msPerSimulatedSecond": 7.964761499995802,
+      "peakLift": 0
+    },
+    {
+      "mode": "pressure",
+      "seed": 89344232,
+      "steps": 400,
+      "msPerTick": 3.260831355,
+      "feedbackMsPerTick": 0.06360998749993542,
+      "shareOfTick": 0.01950729141585288,
+      "msPerSimulatedSecond": 3.1804993749967707,
+      "peakLift": 0
+    },
+    {
+      "mode": "brace",
+      "seed": 89344232,
+      "steps": 400,
+      "msPerTick": 3.5529413524999973,
+      "feedbackMsPerTick": 0.15703178249999838,
+      "shareOfTick": 0.04419768493772189,
+      "msPerSimulatedSecond": 7.851589124999919,
+      "peakLift": 0.14165526965110264
+    },
+    {
+      "mode": "baseline",
+      "seed": 89344232,
+      "steps": 400,
+      "msPerTick": 2.8303437500000017,
+      "feedbackMsPerTick": 0,
+      "shareOfTick": 0,
+      "msPerSimulatedSecond": 0,
+      "peakLift": 0
+    }
+  ]
+}

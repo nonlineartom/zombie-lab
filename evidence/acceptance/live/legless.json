@@ -1,0 +1,233 @@
+{
+ "zombie": "legless",
+ "controller": "legless_preview",
+ "build": "2026-12-28T01:35Z dda8f511",
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+ "made": "2026-12-28T01:46:57.778Z",
+ "input": "key, click and mouse events with pointer lock, headless Chrome",
+ "page": {
+  "realtime": 1,
+  "frame_p50_ms": 16.7,
+  "frame_p95_ms": 16.8,
+  "work_p95_ms": 1.1,
+  "controller_ms": 0.09,
+  "physics_ms_per_s": 23.39,
+  "dropped_s": 1.45,
+  "minutes": 10.91,
+  "falls": 0,
+  "rises": 0,
+  "writes_to_bodies": 0,
+  "added_forces": 0,
+  "warnings": 0
+ },
+ "attempts": {
+  "P1": [
+   {
+    "ok": false,
+    "seconds": 13.37,
+    "from": 1.77,
+    "behind": false,
+    "limit": 12.41
+   },
+   {
+    "ok": false,
+    "seconds": 48.67,
+    "from": 2.77,
+    "behind": true,
+    "limit": 21.29
+   },
+   {
+    "ok": true,
+    "seconds": 11.1,
+    "from": 1.76,
+    "behind": false,
+    "limit": 12.35
+   }
+  ],
+  "P2": [
+   {
+    "ok": false,
+    "seconds": 111.26,
+    "escaped": 5.71,
+    "limit": 55.12
+   },
+   {
+    "ok": false,
+    "seconds": 119.24,
+    "escaped": 5.61,
+    "limit": 53.32
+   },
+   {
+    "ok": false,
+    "seconds": 69.85,
+    "escaped": 5.65,
+    "limit": 54.82
+   }
+  ],
+  "C1": [
+   {
+    "ok": true,
+    "seconds": 5.18,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 4.85,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 10.76,
+    "fell": 0
+   }
+  ],
+  "C2": [
+   {
+    "ok": true,
+    "seconds": 13.64,
+    "speed": 4.4,
+    "back": 2.18,
+    "fell": false,
+    "impulse": 134.8,
+    "low": 0.1
+   },
+   {
+    "ok": true,
+    "seconds": 7.4,
+    "speed": 4.4,
+    "back": 1.83,
+    "fell": false,
+    "impulse": 153.14,
+    "low": 0.1
+   },
+   {
+    "ok": true,
+    "seconds": 12.03,
+    "speed": 4.42,
+    "back": 1.99,
+    "fell": false,
+    "impulse": 127.67,
+    "low": 0.1
+   }
+  ],
+  "C3": [
+   {
+    "ok": true,
+    "offset": 0.2,
+    "seconds": 12.91,
+    "back": 0.34,
+    "fell": false,
+    "impulse": 34.36,
+    "low": 0.1
+   },
+   {
+    "ok": true,
+    "offset": -0.2,
+    "seconds": 11.45,
+    "back": 0.15,
+    "fell": false,
+    "impulse": 2113.21,
+    "low": 0.1
+   },
+   {
+    "ok": true,
+    "near_miss": true,
+    "touched": false,
+    "fell": false,
+    "seconds": 7.83
+   }
+  ],
+  "C4": [
+   {
+    "ok": null,
+    "why": "not played: it would take minutes to reach a wall"
+   },
+   {
+    "ok": null,
+    "why": "not played: it would take minutes to reach a wall"
+   },
+   {
+    "ok": null,
+    "why": "not played: it would take minutes to reach a wall"
+   }
+  ],
+  "R1": [
+   {
+    "ok": true,
+    "seconds": 14,
+    "tries": 1,
+    "back": 1.61,
+    "fell": false,
+    "impulse": 136.28,
+    "low": 0.11
+   },
+   {
+    "ok": true,
+    "seconds": 14.36,
+    "tries": 1,
+    "back": 1.61,
+    "fell": false,
+    "impulse": 107.56,
+    "low": 0.1
+   },
+   {
+    "ok": true,
+    "seconds": 10.33,
+    "tries": 1,
+    "back": 1.77,
+    "fell": false,
+    "impulse": 110.74,
+    "low": 0.11
+   }
+  ],
+  "R2": [
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   },
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   },
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   }
+  ],
+  "R3": [
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   },
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   },
+   {
+    "ok": null,
+    "why": "it lives on the floor"
+   }
+  ],
+  "W1": [
+   {
+    "ok": true,
+    "seconds": 14.23,
+    "dropped": 0.48,
+    "physics": 1.83
+   },
+   {
+    "ok": true,
+    "seconds": 11.58,
+    "dropped": 0.48,
+    "physics": 1.85
+   },
+   {
+    "ok": true,
+    "seconds": 11.48,
+    "dropped": 0.48,
+    "physics": 1.83
+   }
+  ]
+ }
+}

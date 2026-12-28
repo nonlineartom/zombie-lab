@@ -1,0 +1,6 @@
+office_worker   peak 18 W/kg (worst 19), over 15 W/kg 5% of the rise, hands 0.11
+nurse           peak 17 W/kg (worst 20), over 15 W/kg 6% of the rise, hands 0.07
+farmer          peak 15 W/kg (worst 19), over 15 W/kg 1% of the rise, hands 0.07
+hoodie_premium  peak 18 W/kg (worst 21), over 15 W/kg 7% of the rise, hands 0.08
+builder         peak 15 W/kg (worst 17), over 15 W/kg 0% of the rise, hands 0.07
+hoodie_teen     peak 22 W/kg (worst 26), over 15 W/kg 20% of the rise, hands 0.11

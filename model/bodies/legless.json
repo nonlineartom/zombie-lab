@@ -1,0 +1,97 @@
+{
+ "name": "legless",
+ "source": "../assets/zombies_fit/legless/legless_rigged.glb",
+ "parts": {},
+ "missing": [
+  "l_leg",
+  "r_leg"
+ ],
+ "trunk": [
+  {
+   "n": 10952.0,
+   "r": 0.094,
+   "w": 0.127,
+   "x": 0.011,
+   "y": 0.014
+  },
+  {
+   "n": 6489.0,
+   "r": 0.106,
+   "w": 0.14,
+   "x": -0.002,
+   "y": 0.011
+  },
+  {
+   "n": 7388.0,
+   "r": 0.098,
+   "w": 0.15,
+   "x": -0.019,
+   "y": 0.009
+  }
+ ],
+ "mass_rule": {
+  "height_m": null,
+  "reference_volume_m3": 0.0326,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0326,
+ "spine_torque_scale": 0.25,
+ "neck_G_Nm": 3.29,
+ "mass_kg": 26.2,
+ "hip_height": 0.332,
+ "torque_scale": 0.25,
+ "arm_torque_scale": {
+  "l": 0.75,
+  "r": 0.75
+ },
+ "motors": 14,
+ "has_legs": false,
+ "torso": {
+  "pelvis_r": 0.094,
+  "abdomen_r": 0.106,
+  "chest_r": 0.098,
+  "half_width": 0.141
+ },
+ "limbs": {
+  "l_arm": {
+   "kind": "full",
+   "y": 0.155,
+   "z": 0.251,
+   "ua": 0.181,
+   "fa": 0.191,
+   "ru": 0.052,
+   "rf": 0.035,
+   "hand_len": 0.152,
+   "rh": 0.025,
+   "x": -0.013,
+   "rest_abduct": 0.183
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.141,
+   "z": 0.251,
+   "ua": 0.184,
+   "fa": 0.189,
+   "ru": 0.051,
+   "rf": 0.034,
+   "hand_len": 0.142,
+   "rh": 0.025,
+   "x": -0.024,
+   "rest_abduct": 0.218
+  }
+ },
+ "fit": "mesh",
+ "segment_mass_kg": {
+  "pelvis": 8.64,
+  "abdomen": 5.12,
+  "chest": 5.83,
+  "head": 2.4,
+  "l_upper_arm": 1.24,
+  "l_forearm": 0.57,
+  "l_hand": 0.35,
+  "r_upper_arm": 1.2,
+  "r_forearm": 0.53,
+  "r_hand": 0.35
+ }
+}

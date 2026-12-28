@@ -1,0 +1,202 @@
+{
+  "seed": 22133,
+  "model": "../evidence/platform/hold4/best.json",
+  "body": "lanky_stalker",
+  "mass": 30.896,
+  "peakLift": 0.644772,
+  "dt": 0.005,
+  "contacts": 12,
+  "first": {
+    "time": 9.43,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.099698,
+      -0.203083,
+      3.060229
+    ],
+    "distance": -0.004791,
+    "normal": 85.878465,
+    "up": -0.915715,
+    "rise": 0.628095
+  },
+  "last": {
+    "time": 9.485,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.101178,
+      -0.209674,
+      3.049889
+    ],
+    "distance": -0.000833,
+    "normal": 1.588769,
+    "up": -0.009529,
+    "rise": 0.591346
+  },
+  "maxNormal": 85.878465,
+  "impulseOnPlayer": 1.26215,
+  "support": {
+    "first": {
+      "time": 9.13,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.554144,
+        -0.737159,
+        0.351965
+      ],
+      "distance": -0.003598,
+      "normal": 826.867128,
+      "up": 584.467746,
+      "rise": 0.346771
+    },
+    "last": {
+      "time": 9.205,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.586121,
+        -0.763396,
+        0.474508
+      ],
+      "distance": -0.001068,
+      "normal": 99.09615,
+      "up": 48.272769,
+      "rise": 0.470281
+    },
+    "seconds": 0.77,
+    "impulse": 150.317099,
+    "maxForce": 724.029237,
+    "recentSeconds": 0.09,
+    "recentImpulse": 20.69451,
+    "gap": 0.225
+  },
+  "flight": [
+    "r_shin_p6",
+    "r_foot_out_p6",
+    "r_foot_in_p6"
+  ],
+  "warnings": 0,
+  "forceOverrides": 0,
+  "trial": {
+    "best": {
+      "i": 8,
+      "t": 9.44,
+      "gap": -0.009405,
+      "height": 3.08401,
+      "lift": 0.622916,
+      "load": 1.115546,
+      "on": 5,
+      "link": 0.022311,
+      "feet": 1.595251
+    },
+    "attempt": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.00735,
+      "height": 3.081932,
+      "lift": 0.61136,
+      "load": 0.670648,
+      "on": 5,
+      "link": 0.035724,
+      "feet": 1.600059
+    },
+    "progress": 2.5284,
+    "hand": {
+      "i": 8,
+      "t": 9.44,
+      "gap": -0.009405,
+      "height": 3.08401,
+      "lift": 0.622916,
+      "load": 1.115546,
+      "on": 5,
+      "link": 0.022311,
+      "feet": 1.595251
+    },
+    "bestLift": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.00735,
+      "height": 3.081932,
+      "lift": 0.61136,
+      "load": 0.670648,
+      "on": 5,
+      "link": 0.035724,
+      "feet": 1.600059
+    },
+    "supported": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.00735,
+      "height": 3.081932,
+      "lift": 0.61136,
+      "load": 0.670648,
+      "on": 5,
+      "link": 0.035724,
+      "feet": 1.600059
+    },
+    "contact": {
+      "i": 8,
+      "t": 9.43,
+      "gap": -0.009405,
+      "height": 3.08401,
+      "lift": 0.628095,
+      "load": 1.115546,
+      "on": 5,
+      "link": 0.022311,
+      "feet": 1.595251
+    },
+    "assisted": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.00735,
+      "height": 3.081932,
+      "lift": 0.61136,
+      "load": 0.670648,
+      "on": 5,
+      "link": 0.035724,
+      "feet": 1.600059
+    },
+    "strike": {
+      "i": 8,
+      "t": 9.43,
+      "part": "r_hand",
+      "x": 0.099698,
+      "y": -0.203083,
+      "z": 3.060229,
+      "force": 85.878465,
+      "lift": 0.628095
+    },
+    "pushOff": null,
+    "supportPoint": {
+      "x": -0.661777,
+      "y": -0.719989,
+      "z": 1.600059,
+      "up": 203.266673,
+      "normal": 3.63518
+    },
+    "novelty": 6,
+    "supports": 2,
+    "last": {
+      "i": 8,
+      "t": 9.46,
+      "gap": -0.00735,
+      "height": 3.081932,
+      "lift": 0.61136,
+      "load": 0.670648,
+      "on": 5,
+      "link": 0.035724,
+      "feet": 1.600059
+    },
+    "maxZ": 3.174118
+  }
+}

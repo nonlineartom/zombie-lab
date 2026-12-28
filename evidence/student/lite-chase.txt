@@ -1,0 +1,33 @@
+teacher 150554 coefficients. JS export max abs error: 2.384185791015625e-7
+student 46778 coefficients. JS export max abs error: 7.748603820800781e-7
+teacher 24.54 µs per body per control decision, 95th percentile 29.58
+student 6.98 µs per body per control decision, 95th percentile 8.72
+Median SIMD speedup 3.516
+office_worker P2 teacher 7/10 ok 6.15s 1 fell 16.1 W/kg
+office_worker P2 hybrid 6/10 ok 6.08s 2 fell 17.8 W/kg
+office_worker C2 teacher 10/10 ok 8.70s 8 fell 26.6 W/kg
+office_worker C2 hybrid 10/10 ok 8.93s 7 fell 27.6 W/kg
+nurse P2 teacher 7/10 ok 5.90s 0 fell 17.0 W/kg
+nurse P2 hybrid 7/10 ok 6.01s 0 fell 17.9 W/kg
+nurse C2 teacher 10/10 ok 7.38s 8 fell 31.8 W/kg
+nurse C2 hybrid 10/10 ok 7.15s 8 fell 27.2 W/kg
+builder P2 teacher 7/10 ok 6.45s 1 fell 14.3 W/kg
+builder P2 hybrid 8/10 ok 6.55s 0 fell 14.7 W/kg
+builder C2 teacher 9/10 ok 9.05s 7 fell 21.7 W/kg
+builder C2 hybrid 10/10 ok 9.38s 7 fell 22.6 W/kg
+hoodie_teen P2 teacher 7/10 ok 4.83s 2 fell 23.5 W/kg
+hoodie_teen P2 hybrid 7/10 ok 4.81s 0 fell 23.0 W/kg
+hoodie_teen C2 teacher 9/10 ok 6.89s 8 fell 35.0 W/kg
+hoodie_teen C2 hybrid 9/10 ok 8.28s 6 fell 33.4 W/kg
+farmer P2 teacher 6/10 ok 7.03s 3 fell 16.1 W/kg
+farmer P2 hybrid 7/10 ok 6.73s 1 fell 15.0 W/kg
+farmer C2 teacher 10/10 ok 9.54s 8 fell 26.6 W/kg
+farmer C2 hybrid 10/10 ok 11.90s 6 fell 26.6 W/kg
+hoodie_premium P2 teacher 5/10 ok 5.19s 2 fell 16.0 W/kg
+hoodie_premium P2 hybrid 5/10 ok 5.12s 3 fell 16.2 W/kg
+hoodie_premium C2 teacher 8/10 ok 6.64s 7 fell 35.2 W/kg
+hoodie_premium C2 hybrid 10/10 ok 6.78s 7 fell 35.1 W/kg
+All P2 teacher 39/60 ok 5.70s 9 fell 16.4 W/kg
+All P2 hybrid 40/60 ok 5.91s 6 fell 17.1 W/kg
+All C2 teacher 56/60 ok 8.68s 46 fell 29.2 W/kg
+All C2 hybrid 59/60 ok 8.45s 41 fell 27.2 W/kg

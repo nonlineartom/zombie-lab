@@ -1,0 +1,44 @@
+{
+  "id": "lastGlance",
+  "frames": 87,
+  "start": 7.84,
+  "source": "ramp=steady",
+  "extra": "slow&view=eyes",
+  "lens": {
+    "target": "p",
+    "from": [
+      -0.025,
+      0,
+      1.566
+    ],
+    "to": [
+      0,
+      0.035,
+      1.622
+    ],
+    "at": [
+      -0.951,
+      -0.28,
+      1.39
+    ],
+    "endAt": [
+      -0.563,
+      -0.26,
+      1.46
+    ],
+    "fov": 31.4,
+    "lag": 0.126,
+    "iris": 5.3,
+    "sun": [
+      -14,
+      11,
+      16
+    ],
+    "sky": 1.4,
+    "ev": 1.18,
+    "roll": 0.31,
+    "endRoll": -3.3,
+    "focus": 0.96,
+    "jitter": 0.18
+  }
+}

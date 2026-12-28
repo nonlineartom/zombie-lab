@@ -1,0 +1,251 @@
+{
+ "zombie": "builder",
+ "controller": "family_preview",
+ "build": "2026-12-28T01:35Z dda8f511",
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+ "made": "2026-12-28T01:46:05.293Z",
+ "input": "key, click and mouse events with pointer lock, headless Chrome",
+ "page": {
+  "realtime": 1,
+  "frame_p50_ms": 16.7,
+  "frame_p95_ms": 16.7,
+  "work_p95_ms": 0.9,
+  "controller_ms": 0.14,
+  "physics_ms_per_s": 30.11,
+  "dropped_s": 1.47,
+  "minutes": 8.39,
+  "falls": 1,
+  "rises": 1,
+  "writes_to_bodies": 0,
+  "added_forces": 0,
+  "warnings": 0
+ },
+ "attempts": {
+  "P1": [
+   {
+    "ok": true,
+    "seconds": 6.38,
+    "from": 3.97,
+    "behind": false,
+    "limit": 12.82
+   },
+   {
+    "ok": true,
+    "seconds": 12.15,
+    "from": 4.59,
+    "behind": true,
+    "limit": 14.66
+   },
+   {
+    "ok": true,
+    "seconds": 6.45,
+    "from": 3.97,
+    "behind": false,
+    "limit": 12.82
+   }
+  ],
+  "P2": [
+   {
+    "ok": true,
+    "seconds": 6.4,
+    "escaped": 5,
+    "limit": 15.57
+   },
+   {
+    "ok": true,
+    "seconds": 6.49,
+    "escaped": 5.05,
+    "limit": 15.72
+   },
+   {
+    "ok": true,
+    "seconds": 6.43,
+    "escaped": 5.06,
+    "limit": 15.61
+   }
+  ],
+  "C1": [
+   {
+    "ok": true,
+    "seconds": 3.47,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 3.6,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 3.55,
+    "fell": 0
+   }
+  ],
+  "C2": [
+   {
+    "ok": true,
+    "seconds": 5.22,
+    "speed": 4.48,
+    "back": 0.74,
+    "fell": false,
+    "impulse": 323.36,
+    "low": 0.89
+   },
+   {
+    "ok": true,
+    "seconds": 4.95,
+    "speed": 4.36,
+    "back": 0.58,
+    "fell": false,
+    "impulse": 309.31,
+    "low": 0.92
+   },
+   {
+    "ok": true,
+    "seconds": 5.25,
+    "speed": 4.49,
+    "back": 0.72,
+    "fell": false,
+    "impulse": 332.45,
+    "low": 0.91
+   }
+  ],
+  "C3": [
+   {
+    "ok": true,
+    "offset": 0.2,
+    "seconds": 5.56,
+    "back": 0.6,
+    "fell": false,
+    "impulse": 313.54,
+    "low": 0.85
+   },
+   {
+    "ok": true,
+    "offset": -0.2,
+    "seconds": 5.28,
+    "back": 0.42,
+    "fell": false,
+    "impulse": 292.62,
+    "low": 0.93
+   },
+   {
+    "ok": true,
+    "near_miss": true,
+    "touched": true,
+    "fell": false,
+    "seconds": 3.58
+   }
+  ],
+  "C4": [
+   {
+    "ok": true,
+    "seconds": 5.08,
+    "held": true,
+    "out": 0.24,
+    "nearest_wall": 0.83,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 5.1,
+    "held": true,
+    "out": 0.16,
+    "nearest_wall": 0.81,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 5.03,
+    "held": true,
+    "out": 0.15,
+    "nearest_wall": 0.81,
+    "fell": 0
+   }
+  ],
+  "R1": [
+   {
+    "ok": true,
+    "seconds": 5.15,
+    "tries": 1,
+    "back": 0.61,
+    "fell": false,
+    "impulse": 289.32,
+    "low": 0.88
+   },
+   {
+    "ok": true,
+    "seconds": 5.21,
+    "tries": 1,
+    "back": 0.72,
+    "fell": false,
+    "impulse": 281.92,
+    "low": 0.87
+   },
+   {
+    "ok": true,
+    "seconds": 5.21,
+    "tries": 1,
+    "back": 0.42,
+    "fell": false,
+    "impulse": 314.13,
+    "low": 0.91
+   }
+  ],
+  "R2": [
+   {
+    "ok": null,
+    "why": "would not fall"
+   },
+   {
+    "ok": null,
+    "why": "would not fall"
+   },
+   {
+    "ok": null,
+    "why": "would not fall"
+   }
+  ],
+  "R3": [
+   {
+    "ok": null,
+    "why": "would not fall"
+   },
+   {
+    "ok": true,
+    "seconds": 3.86,
+    "charges": 1,
+    "moved": 51.16,
+    "bumped": true,
+    "while_rising": false,
+    "down_to_pursuit": 7.83,
+    "falls": 1
+   },
+   {
+    "ok": null,
+    "why": "would not fall"
+   }
+  ],
+  "W1": [
+   {
+    "ok": true,
+    "seconds": 2.05,
+    "dropped": 0.5,
+    "physics": 1.82
+   },
+   {
+    "ok": true,
+    "seconds": 1.97,
+    "dropped": 0.48,
+    "physics": 1.81
+   },
+   {
+    "ok": true,
+    "seconds": 2.05,
+    "dropped": 0.48,
+    "physics": 1.83
+   }
+  ]
+ }
+}

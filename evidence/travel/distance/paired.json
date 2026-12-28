@@ -1,0 +1,285 @@
+{
+  "cpu": "Apple M5 Pro",
+  "node": "v26.0.0",
+  "steps": 900,
+  "hz": 30,
+  "warm": 90,
+  "near": 11,
+  "edgeChecks": 1248,
+  "runs": [
+    {
+      "total": 1000,
+      "kind": "autopilot",
+      "seed": 2051,
+      "frames": 900,
+      "hash": "10c7190efcd5314d26bb5b3c2635cf0b40cedb915d88981da429265f40409427",
+      "entered": 264,
+      "overlaps": 0,
+      "peakNearCm": 0.00002,
+      "minPlayerGapCm": 19.99997,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 0.66334,
+        "median": 0.60392,
+        "p95": 0.96283
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 0.47999,
+        "median": 0.4435,
+        "p95": 0.8005
+      }
+    },
+    {
+      "total": 1000,
+      "kind": "autopilot",
+      "seed": 3204,
+      "frames": 900,
+      "hash": "8e09441006a8557a6c6be5ae09ae9d11ebc20fac3b5071425ccf4c2ce7969d45",
+      "entered": 266,
+      "overlaps": 16,
+      "peakNearCm": 8.86236,
+      "minPlayerGapCm": 19.99997,
+      "maxWallCm": 0.00005,
+      "original": {
+        "samples": 810,
+        "mean": 0.58752,
+        "median": 0.54471,
+        "p95": 0.91863
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 0.45014,
+        "median": 0.41033,
+        "p95": 0.77754
+      }
+    },
+    {
+      "total": 1000,
+      "kind": "autopilot",
+      "seed": 4417,
+      "frames": 900,
+      "hash": "015bf700aeca631333cff573152b6aebd3e3623213323ab45d03345a0f3c0e86",
+      "entered": 254,
+      "overlaps": 0,
+      "peakNearCm": 0.00005,
+      "minPlayerGapCm": 23.99998,
+      "maxWallCm": 0.00008,
+      "original": {
+        "samples": 810,
+        "mean": 0.58594,
+        "median": 0.54654,
+        "p95": 0.93317
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 0.43856,
+        "median": 0.40346,
+        "p95": 0.77896
+      }
+    },
+    {
+      "total": 1000,
+      "kind": "reversal",
+      "seed": 714,
+      "frames": 450,
+      "hash": "cf9f4f2e5ad59dbf4dc182b00b6eb3ac56087c89b878dc251c0e858efbda5dd7",
+      "entered": 79,
+      "overlaps": 0,
+      "peakNearCm": 0.00002,
+      "minPlayerGapCm": 24,
+      "maxWallCm": 0.00005,
+      "original": {
+        "samples": 360,
+        "mean": 0.51036,
+        "median": 0.47596,
+        "p95": 0.83675
+      },
+      "fast": {
+        "samples": 360,
+        "mean": 0.36393,
+        "median": 0.32725,
+        "p95": 0.64687
+      }
+    },
+    {
+      "total": 1000,
+      "kind": "legacy",
+      "seed": 2051,
+      "frames": 900,
+      "hash": "540b66ff88adc8514ce07e859d34389467d938084bb2fc1cd18df2288365f5d9",
+      "entered": 257,
+      "overlaps": 1282,
+      "peakNearCm": 40.75222,
+      "minPlayerGapCm": 19.99997,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 0.54288,
+        "median": 0.51083,
+        "p95": 0.8525
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 0.39508,
+        "median": 0.36562,
+        "p95": 0.71658
+      }
+    },
+    {
+      "total": 6000,
+      "kind": "autopilot",
+      "seed": 2051,
+      "frames": 900,
+      "hash": "3d7dfcb21a2db659f7c239a310aff28adfe31cb3959a10228576ee8071c828c4",
+      "entered": 317,
+      "overlaps": 89,
+      "peakNearCm": 24.52938,
+      "minPlayerGapCm": 19.99998,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 4.4994,
+        "median": 4.44767,
+        "p95": 5.39929
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 3.27264,
+        "median": 3.19754,
+        "p95": 4.29162
+      }
+    },
+    {
+      "total": 6000,
+      "kind": "autopilot",
+      "seed": 3204,
+      "frames": 900,
+      "hash": "7b3519ef4e08519566bab6cb8d2de485bf12e3aca70b9b53bdbbbc756e353543",
+      "entered": 282,
+      "overlaps": 75,
+      "peakNearCm": 51.04658,
+      "minPlayerGapCm": 19.99999,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 4.48194,
+        "median": 4.41725,
+        "p95": 5.48396
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 3.24627,
+        "median": 3.17775,
+        "p95": 4.22912
+      }
+    },
+    {
+      "total": 6000,
+      "kind": "autopilot",
+      "seed": 4417,
+      "frames": 900,
+      "hash": "ec44008f1e8d7fdf1a6e457e30bad2d35bb65f5264817bc76910f25a8e2ffb36",
+      "entered": 286,
+      "overlaps": 0,
+      "peakNearCm": 0.41289,
+      "minPlayerGapCm": 19.99998,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 4.39402,
+        "median": 4.36329,
+        "p95": 5.50992
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 3.14282,
+        "median": 3.09254,
+        "p95": 4.13479
+      }
+    },
+    {
+      "total": 6000,
+      "kind": "reversal",
+      "seed": 714,
+      "frames": 450,
+      "hash": "1ca38dd6cba4641df1d6d17ee6d210194f3a172ce85b9b9b5c1815126c18e0c6",
+      "entered": 106,
+      "overlaps": 0,
+      "peakNearCm": 0.00002,
+      "minPlayerGapCm": 24,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 360,
+        "mean": 4.03836,
+        "median": 4.00021,
+        "p95": 4.98458
+      },
+      "fast": {
+        "samples": 360,
+        "mean": 2.7871,
+        "median": 2.78563,
+        "p95": 3.41913
+      }
+    },
+    {
+      "total": 6000,
+      "kind": "legacy",
+      "seed": 2051,
+      "frames": 900,
+      "hash": "659ef76741003d0e249b3f61b1198cc2a64b82829f84035d65fae126eff4c392",
+      "entered": 316,
+      "overlaps": 1987,
+      "peakNearCm": 49.17893,
+      "minPlayerGapCm": 19.99998,
+      "maxWallCm": 0.00009,
+      "original": {
+        "samples": 810,
+        "mean": 4.02699,
+        "median": 4.01787,
+        "p95": 5.0125
+      },
+      "fast": {
+        "samples": 810,
+        "mean": 2.78545,
+        "median": 2.75275,
+        "p95": 3.7035
+      }
+    }
+  ],
+  "combined": [
+    {
+      "total": 1000,
+      "original": {
+        "samples": 2430,
+        "mean": 0.61227,
+        "median": 0.56992,
+        "p95": 0.94162
+      },
+      "fast": {
+        "samples": 2430,
+        "mean": 0.45623,
+        "median": 0.41938,
+        "p95": 0.78479
+      },
+      "percentSaved": 25.48549
+    },
+    {
+      "total": 6000,
+      "original": {
+        "samples": 2430,
+        "mean": 4.45845,
+        "median": 4.40937,
+        "p95": 5.44579
+      },
+      "fast": {
+        "samples": 2430,
+        "mean": 3.22058,
+        "median": 3.15621,
+        "p95": 4.21667
+      },
+      "percentSaved": 27.76458
+    }
+  ]
+}

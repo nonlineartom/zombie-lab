@@ -1,0 +1,423 @@
+--- a/train/zfast/zenv.c
++++ b/train/zfast/zenv.c
+@@ -62,7 +62,9 @@
+   /* the face up close: height of the player's eyes, how sharply the face must meet them (rad), how much further the neck may tip back near him */ \
+   X(eye_z, 1.62) X(near_sig, 0.3) X(near_back, 0.2) \
+   /* limp: how much slower the weaker leg folds and swings once he is on his feet, by how much weaker it is than the other (hip and knee flexors only; it still pushes at full speed) */ \
+-  X(limp_flex, 0)
++  X(limp_flex, 0) \
++  /* a hard blow knocks the tone out of the muscles, see feel_blow; shock_excuse: posture costs are waived meanwhile */ \
++  X(shock, 0) X(shock_excuse, 1)
+ enum {
+ #define X(n, v) P_##n,
+   PARAMS(X)
+@@ -143,6 +145,7 @@
+   double hcred, pcred, comz, tpk[2];               // credited heights, last centre-of-mass height, peak thigh lift of the swing
+   double strength_ep, lim[MAXA];                   // lim: this moment's peak torque of each motor at rest
+   double pwr;                                      // running positive joint power, W per kg
++  double blow, shock;                              // how shaken it is right now, 0..1, and how much strength that costs (parameter shock)
+   // scripted player
+   int mode, phase, run;
+   double timer, vx, vy, cap, offset;
+@@ -330,14 +333,33 @@
+   // The stiff leg of a stroke: tone comes with standing on it. Down on the floor, below 0.7 of its rest height, the leg folds as before, so getting up is not touched.
+   double stiff = e->limp_flex * clampd((e->d->qpos[b->rq + 2] / b->pel_rest - 0.7) / 0.15, 0, 1);
+   for (int i = 0; i < b->nact; i++) {
++    double lim = e->lim[i] * (1 - e->shock * e->blow * (b->limb[i] < 0 ? 0.7 : b->limb[i] < 2 ? 1.0 : b->limb[i] < 4 ? 0.4 : 0.5));
+     double w = b->wmax[i] > 0 ? e->d->qvel[b->jv[i]] / (b->wmax[i] * (b->limb[i] == 4 ? 1 : e->wscale)) : 0;
+-    e->m->actuator_forcerange[2 * i] = -e->lim[i] * (w < 0 ? fmax(1 + w, 0) : 1);
++    e->m->actuator_forcerange[2 * i] = -lim * (w < 0 ? fmax(1 + w, 0) : 1);
+     // The weaker leg folds and swings slowly, but pushes at normal speed. Measured against the other leg (limbs 2 and 3): with two poor legs both stiff he could not walk at all.
+     if (w > 0 && b->flexor[i]) w /= fmax(1 - stiff * fmax(e->ctx[b->limb[i] ^ 1] - e->ctx[b->limb[i]], 0), 0.2);
+-    e->m->actuator_forcerange[2 * i + 1] = e->lim[i] * (w > 0 ? fmax(1 - w, 0) : 1);
++    e->m->actuator_forcerange[2 * i + 1] = lim * (w > 0 ? fmax(1 - w, 0) : 1);
+   }
+ }
+ 
++// A blow knocks the tone out of the muscles for about half a second (time constant 0.45 s): arms most, then trunk, neck, legs. Only force of the
++// player above 600 N counts, and 160 N s of it is a full shock: a run head on is all of it, a run that grazes him about three quarters, a walk into him a quarter. Runs after every physics step.
++// Twin of Lab.feel_blow (core.py) and Sim.feelBlow (sim.ts).
++static void feel_blow(Env* e) {
++  const Body* b = e->b;
++  const mjData* d = e->d;
++  double F[3] = {0, 0, 0}, f[6], dt = e->m->opt.timestep;
++  for (int c = 0; c < d->ncon; c++) {
++    int b1 = e->m->geom_bodyid[d->contact[c].geom1], b2 = e->m->geom_bodyid[d->contact[c].geom2];
++    int z1 = e->m->body_rootid[b1] == b->pelvis, z2 = e->m->body_rootid[b2] == b->pelvis;
++    if (!((b1 == b->player && z2) || (b2 == b->player && z1))) continue;
++    mj_contactForce(e->m, d, c, f);
++    const mjtNum* fr = d->contact[c].frame;
++    for (int k = 0; k < 3; k++) F[k] += (z2 ? 1 : -1) * (fr[k] * f[0] + fr[3 + k] * f[1] + fr[6 + k] * f[2]);
++  }
++  e->blow = fmin(e->blow * (1 - dt / 0.45) + fmax(mju_norm3(F) - 600.0, 0) * dt / 160.0, 1);
++}
++
+ static void set_ctrl(Env* e) {
+   Body* b = e->b;
+   for (int i = 0; i < b->nact; i++) e->d->ctrl[i] = clampd(e->prev[i] * b->scale[i], b->lo[i], b->hi[i]);
+@@ -351,6 +373,7 @@
+     e->d->ctrl[b->apx] = fx; e->d->ctrl[b->apy] = fy;
+     muscle_limits(e);
+     mj_step(e->m, e->d);
++    if (e->shock > 0) feel_blow(e);
+     for (int i = 0; i < b->nact; i++) e->wpos += fmax(e->d->actuator_force[i] * e->d->qvel[b->jv[i]], 0) * e->m->opt.timestep;
+   }
+ }
+@@ -544,6 +567,7 @@
+   }
+   memset(d->xfrc_applied, 0, sizeof(mjtNum) * 6 * m->nbody);
+   e->wscale = 1 - P[P_vig_muscle] * (1 - e->ctx[7]); e->limp_flex = P[P_limp_flex];
++  e->blow = 0; e->shock = P[P_shock];
+   mj_forward(m, d);
+   e->strength_ep = P[P_strength] * rr(e, 0.95, 1.05);
+   if (fallen) {  // land limp, so the start is a messy heap rather than a pose
+@@ -590,6 +614,7 @@
+   v[16] = cz[2]; v[17] = cz[5]; v[18] = d->subtree_com[3 * b->pelvis + 2] / b->head_rest; v[19] = e->strength_ep; v[20] = e->kema[0]; v[21] = e->kema[1];
+   if (b->crawler) { v[7] = e->hair[0] * 2; v[8] = e->hair[1] * 2; v[11] = e->last_hand; v[20] = e->hema[0]; v[21] = e->hema[1]; }
+   { const mjtNum* hR = d->xmat + 9 * b->head; v[26] = hR[8]; v[27] = d->cvel[6 * b->head] * 0.2; v[28] = d->cvel[6 * b->head + 1] * 0.2; v[29] = e->pwr * 0.1; }
++  v[30] = e->blow;
+   v[22] = e->hcred; v[23] = e->pcred; v[24] = e->lurch ? e->lurch_t : 0; v[25] = e->base_speed;
+   for (int i = 0; i < NPRIV; i++) o[i] = (float)clampd(v[i], -10, 10);
+ }
+@@ -624,6 +649,7 @@
+   const int na = b->nact;
+   const float* act = p->act + (size_t)idx * na;
+   double beta = P[P_act_filter], rate = 0;
++  e->shock = P[P_shock];
+   for (int i = 0; i < na; i++) {
+     double a = clampd(act[i], -1, 1);
+     rate += sq(a - e->raw[i]);
+@@ -695,6 +721,7 @@
+   double hr = e->hcred, pr = fmin(e->pcred, e->hcred + 0.35);  // hips up with the head on the floor is a dead end: the head has to follow
+   double comz = d->subtree_com[3 * b->pelvis + 2], comv = (comz - e->comz) / DT_CTRL;
+   e->comz = comz;
++  double calm = 1 - P[P_shock_excuse] * (e->shock > 0 ? e->blow : 0);  // what a blow does to its posture is not its fault
+   double gate = b->crawler ? 1.0 : clampd((hr * upp - 0.55) / 0.22, 0, 1), down = 1 - gate;
+   double gap = dist - b->body_r;                                     // trunk to trunk
+   double veff = e->speed_cmd * clampd((gap - 0.08) / 0.3, 0, 1);     // no polite braking: full speed until the arms meet the player
+@@ -774,7 +801,7 @@
+     double lean = atan2(cR[2] * chx + cR[5] * chy, fmax(cR[8], 1e-6)), side = atan2(-cR[2] * chy + cR[5] * chx, fmax(cR[8], 1e-6));
+     double el = fabs(lean - e->ctx[5]);
+     r_lean = P[P_w_lean] * gate * (0.6 * exp(-sq(el / 0.18)) + 0.4 * clampd(1 - el / 0.9, 0, 1));
+-    cost += P[P_c_side] * gate * fmin(sq(fmax(fabs(side) - 0.12, 0) / 0.15), 4);  // free to rock about 7 degrees to each side
++    cost += P[P_c_side] * calm * gate * fmin(sq(fmax(fabs(side) - 0.12, 0) / 0.15), 4);  // free to rock about 7 degrees to each side
+   }
+   // arms: forward extension of each working arm toward the player; more when close
+   {
+@@ -794,7 +821,7 @@
+         if (e->t == 0) e->extm[k] = ext;
+         e->extm[k] += (ext - e->extm[k]) * (DT_CTRL / 1.0);
+         for (int i = 0; i < na; i++) if (b->limb[i] == a->side && m->jnt_bodyid[m->actuator_trnid[2 * i]] == a->upper) whip += sq(fmax(fabs(v[b->jv[i]]) - 3.0, 0) / 4.0);
+-        cost += w * P[P_c_swing] * gate * (1 - near) * fmin(sq(fmax(fabs(ext - e->extm[k]) - P[P_swing_free], 0) / 0.15), 4) / b->narm;
++        cost += w * P[P_c_swing] * calm * gate * (1 - near) * fmin(sq(fmax(fabs(ext - e->extm[k]) - P[P_swing_free], 0) / 0.15), 4) / b->narm;
+         cost += w * P[P_c_fling] * down * (clampd((h[2] - u[2] - 0.05) / 0.25, 0, 1) + 0.25 * fmin(whip, 2));  // no throwing the arms up to be pulled off the floor by them
+       }
+       if (!b->crawler && a->hand_s >= 0) {
+@@ -970,7 +997,7 @@
+   }
+   cost += P[P_c_limit] * (0.2 + 0.8 * gate) * lim / na;  // joints parked on their stops
+   cost += P[P_c_slip] * gate * slip;
+-  cost += P[P_c_lat] * gate * fmin(vlat * vlat, 1);
++  cost += P[P_c_lat] * calm * gate * fmin(vlat * vlat, 1);
+   cost += P[P_c_vz] * fmin(sq(fmax(head_vz - (0.4 + 1.5 * rate_up), 0)), 4);  // heaving itself up, not springing up
+   if (down > 0) for (int k = 0; k < b->nleg; k++) cost += P[P_c_kick] * down * clampd(d->xpos[3 * b->leg[k].foot + 2] - fmax(q[b->rq + 2], 0.25) - 0.2, 0, 0.6);  // no cartwheels
+   if (b->nleg == 2) {
+@@ -1139,6 +1166,6 @@
+   memcpy(ctx, e->ctx, sizeof e->ctx); memcpy(prev, e->prev, sizeof(double) * e->b->nact);
+   memcpy(warm, e->d->qacc_warmstart, sizeof(double) * e->m->nv);
+   misc[0] = e->speed_cmd; misc[1] = e->vx; misc[2] = e->vy; misc[3] = e->cap; misc[4] = e->m->geom_friction[3 * e->b->floor]; misc[5] = e->strength_ep;
+-  misc[6] = e->level_ep; misc[7] = e->t;
++  misc[6] = e->level_ep; misc[7] = e->t; misc[8] = e->blow;
+ }
+ void zs_drive(Pool* p, int i, double* v3) { Env* e = &p->env[i]; v3[0] = e->vx; v3[1] = e->vy; v3[2] = e->cap; }
+--- a/train/zfast/env.py
++++ b/train/zfast/env.py
+@@ -124,7 +124,7 @@
+         lib().zs_set_levels(self.h, a.ctypes.data_as(C.POINTER(C.c_double)))
+ 
+     def peek(self, i: int, nq: int, nv: int) -> dict:
+-        out = dict(qpos=np.zeros(nq), qvel=np.zeros(nv), ctx=np.zeros(lib().zs_nctx()), prev=np.zeros(self.nact), warm=np.zeros(nv), misc=np.zeros(8))
++        out = dict(qpos=np.zeros(nq), qvel=np.zeros(nv), ctx=np.zeros(lib().zs_nctx()), prev=np.zeros(self.nact), warm=np.zeros(nv), misc=np.zeros(9))
+         lib().zs_peek(self.h, i, *[v.ctypes.data_as(C.POINTER(C.c_double)) for v in out.values()])
+         return out
+ 
+--- a/train/zfast/ppo.py
++++ b/train/zfast/ppo.py
+@@ -137,6 +137,11 @@
+         net.load_state_dict(ck["net"])
+         for r, k in ((rms, "rms"), (prms, "prms"), (ret_rms, "ret")):
+             r.__dict__.update(ck[k])
++        new = np.flatnonzero(prms.var < 1e-6)  # critic inputs that were always empty until now: start them silent and in natural units
++        if len(new):
++            prms.var[new] = 1.0; prms.mean[new] = 0.0
++            with torch.no_grad():
++                net.v[0].weight[:, env.nobs + torch.as_tensor(new)] = 0
+         env.set_levels(float(np.mean(ck["levels"])))
+         if args.resume:
+             opt.load_state_dict(ck["opt"]); steps = ck["steps"]
+--- a/train/zfast/export.py
++++ b/train/zfast/export.py
+@@ -42,7 +42,7 @@
+ speed = args.speed
+ bundle = dict(
+     bundle_version=2, obs_version=2, policy_id=args.id, body=bodies[0], bodies=bodies, label=args.label, spec_version=1,
+-    obs_dim=len(ck["rms"]["mean"]), act_dim=layers[-1][0].shape[0], activation="elu", action_filter=P["act_filter"], vig_muscle=P.get("vig_muscle", 0.0), limp_flex=P.get("limp_flex", 0.0),
++    obs_dim=len(ck["rms"]["mean"]), act_dim=layers[-1][0].shape[0], activation="elu", action_filter=P["act_filter"], vig_muscle=P.get("vig_muscle", 0.0), limp_flex=P.get("limp_flex", 0.0), shock=P.get("shock", 0.0),
+     obs_mean=ck["rms"]["mean"].astype(float).tolist(), obs_std=np.sqrt(ck["rms"]["var"] + 1e-8).astype(float).tolist(), obs_clip=10.0,
+     layers=[dict({"in": int(w.shape[1]), "out": int(w.shape[0])}, w_b64=b64(w), b_b64=b64(b)) for w, b in layers],
+     speed_cmd=speed,
+--- a/train/zfast/check_env.py
++++ b/train/zfast/check_env.py
+@@ -17,7 +17,7 @@
+         continue
+     worst_o = worst_q = 0.0
+     for seed in [5] if not stand else range(5, 9):
+-        e = BatchEnv([body], n, 4, seed=seed, params=dict(charge=0.6 * (1 - stand), p_fallen=0.5 * (1 - stand), p_crouch=0.1 * (1 - stand), trait_p=1.0 if stand else 0.5, trait_switch_s=1e9, assist=0, push=0, episode_s=60, vig_muscle=0.5, limp_flex=2.0))
++        e = BatchEnv([body], n, 4, seed=seed, params=dict(charge=0.6 * (1 - stand), p_fallen=0.5 * (1 - stand), p_crouch=0.1 * (1 - stand), trait_p=1.0 if stand else 0.5, trait_switch_s=1e9, assist=0, push=0, episode_s=60, vig_muscle=0.5, shock=0.85, limp_flex=2.0))
+         e.reset()
+         lab = Lab(body_path(body), obs_version=2)
+         m, d = lab.model, lab.data
+@@ -39,7 +39,7 @@
+             lab.ctx = s["ctx"].copy()
+             lab.set_strengths(s["ctx"][:5], s["misc"][5], ff0)
+             lab.prev_action = s["prev"].copy()
+-            lab.action_filter = e.params["act_filter"]; lab.vig_muscle = e.params["vig_muscle"]; lab.limp_flex = e.params["limp_flex"]
++            lab.action_filter = e.params["act_filter"]; lab.vig_muscle = e.params["vig_muscle"]; lab.limp_flex = e.params["limp_flex"]; lab.shock = e.params["shock"]; lab.blow = float(s["misc"][8])
+             for k in range(60):
+                 act = np.zeros((n, e.nact), np.float32); act[i] = seq[k]
+                 e.step(act)
+--- a/train/zlab/core.py
++++ b/train/zlab/core.py
+@@ -94,6 +94,9 @@
+         self.pel_rest = float(m.qpos0[self.root_q + 2])
+         self.flexor = np.array(["_hip_y" in m.actuator(i).name or "_knee" in m.actuator(i).name for i in range(self.n_act)])  # positive angle folds the leg
+         self.weaker = np.zeros(self.n_act)  # leg motors: how much weaker this leg is than the other, as last set; 0 for the rest
++        self.shock = 0.0  # share of its strength an arm loses to a hard blow; trunk 0.7, neck 0.5, legs 0.4 of that
++        self.blow = 0.0  # state: how shaken it is right now, 0..1. Set it to 0 when the world is reset
++        self._soft = np.where(self.limb < 0, 0.7, np.where(self.limb < 2, 1.0, np.where(self.limb < 4, 0.4, 0.5)))
+         self.vig_muscle = 0.0  # how much low vigour slows the muscles (not the neck): top speed x (1 - vig_muscle (1 - vigour))
+         self.lying, self.head_rest, self.head_site = None, None, m.site("head_ref").id  # for stir
+         if obs_version == 2:
+@@ -130,15 +133,16 @@
+         """Force-speed law of muscle: full torque when still or lengthening, falling to none at wmax while shortening."""
+         if not self.wmax.any():
+             return
++        limit = self.limit * (1 - self.shock * self.blow * self._soft)
+         slow = 1 - self.vig_muscle * (1 - self.ctx[7]) if self.obs_version == 2 else 1.0
+         wmax = np.where(self.limb == 4, self.wmax, self.wmax * slow)
+         w = np.where(self.wmax > 0, self.data.qvel[self.jv] / np.maximum(wmax, 1e-9), 0.0)
+         fr = self.model.actuator_forcerange
+-        fr[: self.n_act, 0] = -self.limit * np.where(w < 0, np.maximum(1 + w, 0), 1.0)
++        fr[: self.n_act, 0] = -limit * np.where(w < 0, np.maximum(1 + w, 0), 1.0)
+         # The weaker leg folds and swings slowly but pushes at normal speed. The stiffness comes with standing: down on the floor it folds as before.
+         stiff = self.limp_flex * np.clip((self.data.qpos[self.root_q + 2] / self.pel_rest - 0.7) / 0.15, 0, 1)
+         up = np.where(self.flexor & (w > 0), w / np.maximum(1 - stiff * self.weaker, 0.2), w)
+-        fr[: self.n_act, 1] = self.limit * np.where(up > 0, np.maximum(1 - up, 0), 1.0)
++        fr[: self.n_act, 1] = limit * np.where(up > 0, np.maximum(1 - up, 0), 1.0)
+ 
+     # --- controller interface ------------------------------------------------
+     def observe(self, speed_cmd: float) -> np.ndarray:
+@@ -211,11 +215,23 @@
+         self.data.ctrl[self.act_player] = f
+         return f
+ 
++    def feel_blow(self) -> None:
++        """After every physics step. A blow knocks the tone out of the muscles for about half a second (time constant 0.45 s): only force of the
++        player above 600 N counts, 160 N s of it is a full shock. Twin of feel_blow (zenv.c) and Sim.feelBlow (sim.ts)."""
++        if self.shock > 0:
++            dt = self.model.opt.timestep
++            self.blow = min(self.blow * (1 - dt / 0.45) + max(float(np.linalg.norm(self.pair_force_on_zombie())) - 600.0, 0.0) * dt / 160.0, 1.0)
++
++    def step(self, v_des=(0.0, 0.0), cap: float = 0.0) -> None:
++        """One physics step."""
++        self.drive_player(v_des, cap)
++        mujoco.mj_step(self.model, self.data)
++        self.feel_blow()
++
+     def step_control(self, v_des=(0.0, 0.0), cap: float = 0.0) -> None:
+         """Advance one control interval: substeps physics steps with held targets."""
+         for _ in range(self.substeps):
+-            self.drive_player(v_des, cap)
+-            mujoco.mj_step(self.model, self.data)
++            self.step(v_des, cap)
+ 
+     # --- measurement ---------------------------------------------------------
+     def zombie_com(self) -> np.ndarray:
+--- a/train/zlab/bundle.py
++++ b/train/zlab/bundle.py
+@@ -45,6 +45,7 @@
+         lab.action_filter = float(self.b.get("action_filter", 0.0))
+         lab.vig_muscle = float(self.b.get("vig_muscle", 0.0))
+         lab.limp_flex = float(self.b.get("limp_flex", 0.0))
++        lab.shock = float(self.b.get("shock", 0.0))
+         if lab.obs_dim != self.b["obs_dim"]:
+             raise ValueError(f"{self.id} does not fit body {body}")
+         return lab
+--- a/train/score.py
++++ b/train/score.py
+@@ -140,7 +140,7 @@
+         self.file, self.note = trained_body(b, body)
+         self.lab = Lab(self.file, obs_version=self.actor.obs_version)
+         self.lab.action_filter = float(b.get("action_filter", 0.0))
+-        self.lab.vig_muscle, self.lab.limp_flex = float(b.get("vig_muscle", 0.0)), float(b.get("limp_flex", 0.0))
++        self.lab.vig_muscle, self.lab.limp_flex, self.lab.shock = float(b.get("vig_muscle", 0.0)), float(b.get("limp_flex", 0.0)), float(b.get("shock", 0.0))
+         if self.lab.obs_dim != b["obs_dim"]:
+             raise ValueError(f"{self.actor.id} expects {b['obs_dim']} observations; {self.file.name} with today's zlab/core.py gives {self.lab.obs_dim}")
+         self.info = BodyInfo(self.lab, rules)
+@@ -195,6 +195,7 @@
+         mujoco.mj_resetData(lab.model, d)
+         lab.prev_action[:] = 0
+         lab.lying, self.twitch = None, np.random.default_rng([self.seed, 11])  # as in the browser: a controller frozen on the floor gets a twitch (Lab.stir)
++        lab.blow = 0.0
+         if self.start is not None:
+             d.qpos[:] = self.start
+             lab.prev_action[:] = np.clip(d.qpos[lab.jq] / lab.scale, -1, 1)
+@@ -242,8 +243,7 @@
+         lab.set_action(a)
+         cap = self.P["run_force_cap"] if run else self.P["walk_force_cap"]
+         for _ in range(lab.substeps):
+-            lab.drive_player(v, cap)
+-            mujoco.mj_step(lab.model, d)
++            lab.step(v, cap)
+             f = self.rec.sub()
+             if self.watch and np.any(f):
+                 self.watch, self.first_com = False, d.subtree_com[self.info.pelvis][:2].copy()
+--- a/web/src/sim.ts
++++ b/web/src/sim.ts
+@@ -33,6 +33,8 @@
+   vigMuscle?: number;
+   /** How much slower the weaker leg folds and swings once he is on his feet (hip and knee flexors only): top speed x max(1 - limpFlex x how much weaker it is than the other leg, 0.2). It still pushes at normal speed. */
+   limpFlex?: number;
++  /** Share of its strength an arm loses to a hard blow; trunk 0.7, neck 0.5, legs 0.4 of that. */
++  shock?: number;
+ }
+ /** Order of the four limb strengths everywhere: context vector, setContext, UI. */
+ export const LIMBS = ['l_arm', 'r_arm', 'l_leg', 'r_leg'] as const;
+@@ -96,6 +98,10 @@
+   actionFilter: number;
+   vigMuscle: number;
+   limpFlex: number;
++  shock: number;
++  /** How shaken it is by a blow right now, 0 to 1. */
++  blow = 0;
++  private push = new Float64Array(3);
+   totalMass: number;
+   /** limb of each motor: -1 trunk, 0 left arm, 1 right arm, 2 left leg, 3 right leg, 4 neck */
+   limb: Int8Array;
+@@ -120,6 +126,7 @@
+     this.actionFilter = opts.actionFilter ?? 0;
+     this.vigMuscle = opts.vigMuscle ?? 0;
+     this.limpFlex = opts.limpFlex ?? 0;
++    this.shock = opts.shock ?? 0;
+     if (this.obsVersion !== 1 && this.obsVersion !== 2) throw new Error(`observation version ${this.obsVersion} is not supported`);
+     this.ctxLayout = this.obsVersion === 2 ? opts.contextLayout ?? CONTEXT_LAYOUT : [];
+     const strange = this.ctxLayout.filter((k) => !CONTEXT_LAYOUT.includes(k));
+@@ -235,10 +242,22 @@
+     const stiff = this.limpFlex * Math.min(Math.max(((this.data.qpos as Float64Array)[this.rootQ + 2] / this.restPelvis - 0.7) / 0.15, 0), 1);
+     for (let i = 0; i < this.nAct; i++) {
+       let w = this.wmax[i] > 0 ? v[this.jv[i]] / (this.wmax[i] * (this.limb[i] === 4 ? 1 : slow)) : 0;
+-      range[2 * i] = -this.limit[i] * (w < 0 ? Math.max(1 + w, 0) : 1);
++      const l = this.limb[i], lim = this.limit[i] * (1 - this.shock * this.blow * (l < 0 ? 0.7 : l < 2 ? 1 : l < 4 ? 0.4 : 0.5));
++      range[2 * i] = -lim * (w < 0 ? Math.max(1 + w, 0) : 1);
+       if (w > 0 && this.flexor[i]) w /= Math.max(1 - stiff * this.weaker[this.limb[i]], 0.2); // the weaker leg folds and swings slowly, but pushes at normal speed
+-      range[2 * i + 1] = this.limit[i] * (w > 0 ? Math.max(1 - w, 0) : 1);
++      range[2 * i + 1] = lim * (w > 0 ? Math.max(1 - w, 0) : 1);
+     }
++  }
++
++  /**
++   * A blow knocks the tone out of the muscles for about half a second (time constant 0.45 s): only force of the player above 600 N counts,
++   * 160 N s of it is a full shock. Twin of Lab.feel_blow (core.py) and feel_blow (zenv.c). Runs after every physics step.
++   */
++  private feelBlow() {
++    if (this.shock <= 0) return;
++    const F = this.push;
++    this.pairForceOnZombie(F);
++    this.blow = Math.min(this.blow * (1 - this.dt / 0.45) + Math.max(Math.hypot(F[0], F[1], F[2]) - 600, 0) * this.dt / 160, 1);
+   }
+ 
+   /** Writes named context values; names this controller has no input for are left out. */
+@@ -267,7 +286,7 @@
+     q[this.pxQ] = playerX; q[this.pyQ] = playerY;
+     // As in training (env_reset in train/zfast/zenv.c): the controller is told it was already asking for the pose it starts in.
+     for (let i = 0; i < this.nAct; i++) this.prevAction[i] = key >= 0 ? Math.min(Math.max((q[this.jq[i]] - this.q0[i]) / this.scale[i], -1), 1) : 0;
+-    this.driveForce = [0, 0];
++    this.driveForce = [0, 0]; this.blow = 0;
+     this.still = this.moving = 0; this.stirring = false;
+     this.mj.mj_forward(this.model, this.data);
+   }
+@@ -378,6 +397,7 @@
+     this.driveForce = [fx, fy];
+     this.muscleLimits();
+     this.mj.mj_step(this.model, d);
++    this.feelBlow();
+   }
+ 
+   playerXY(): [number, number] {
+--- a/web/src/policy.ts
++++ b/web/src/policy.ts
+@@ -19,6 +19,8 @@
+   vig_muscle?: number;
+   /** How much slower a weak leg folds and swings (v2). */
+   limp_flex?: number;
++  /** Share of its strength an arm loses to a hard blow (v2). */
++  shock?: number;
+   body?: string | null; // null: the v1 mannequin, model/lab.xml
+   bodies?: string[]; // v2: every body this one controller drives; all have the same motors
+   context?: BundleContext; // v2
+@@ -97,7 +99,7 @@
+   }
+ 
+   get simOptions() {
+-    return { obsVersion: this.bundle.obs_version ?? 1, actionFilter: this.bundle.action_filter ?? 0, vigMuscle: this.bundle.vig_muscle ?? 0, limpFlex: this.bundle.limp_flex ?? 0, contextLayout: this.bundle.context?.layout };
++    return { obsVersion: this.bundle.obs_version ?? 1, actionFilter: this.bundle.action_filter ?? 0, vigMuscle: this.bundle.vig_muscle ?? 0, limpFlex: this.bundle.limp_flex ?? 0, shock: this.bundle.shock ?? 0, contextLayout: this.bundle.context?.layout };
+   }
+ 
+   /** Largest absolute error against the Python outputs stored in the bundle. */
+--- a/web/tests/parity_trainer.py
++++ b/web/tests/parity_trainer.py
+@@ -23,13 +23,13 @@
+ ap = argparse.ArgumentParser()
+ ap.add_argument("bodies", nargs="*", default=["mutant_arm", "bloated_giant", "legless", "lanky_stalker", "office_worker", "one_arm"])
+ ap.add_argument("--bundle")
+-ap.add_argument("--ticks", type=int, default=150)
++ap.add_argument("--ticks", type=int, default=420)  # long enough for the player to run into them: the blow law needs contact
+ args = ap.parse_args()
+ actor = BundleActor(args.bundle) if args.bundle else None
+ cases = []
+ for body, net in [(b, None) for b in args.bodies] + [(b, actor) for b in (actor.bodies if actor else [])]:
+     n, watch = 8, [0, 3, 5]
+-    e = BatchEnv([body], n, 2, seed=11, params=dict(charge=0.8, p_fallen=0.4, trait_p=1.0, trait_switch_s=1e9, assist=0, push=0, episode_s=1e4, strength=0.9, lurch=1.0, vig_muscle=0.5, limp_flex=2.0))
++    e = BatchEnv([body], n, 2, seed=11, params=dict(charge=0.8, p_fallen=0.4, trait_p=1.0, trait_switch_s=1e9, assist=0, push=0, episode_s=1e4, strength=0.9, lurch=1.0, vig_muscle=0.5, limp_flex=2.0, shock=0.85))
+     e.reset()
+     m = mujoco.MjModel.from_xml_path(str(body_path(body)))
+     rng = np.random.default_rng(3)
+@@ -42,7 +42,7 @@
+         assert not done[watch].any(), f"{body}: an episode ended during the recording"
+         for i in watch:
+             runs[i]["ticks"].append(dict(act=act[i].astype(float).tolist(), obs=obs[i].astype(float).tolist(), **peek(i)))
+-    cases += [dict(body=body, net=bool(net), act_filter=e.params["act_filter"], vig_muscle=e.params["vig_muscle"], limp_flex=e.params["limp_flex"], speed=[e.params["speed_lo"], e.params["speed_hi"]], xml=str(body_path(body)), **runs[i]) for i in watch]
++    cases += [dict(body=body, net=bool(net), act_filter=e.params["act_filter"], vig_muscle=e.params["vig_muscle"], limp_flex=e.params["limp_flex"], shock=e.params["shock"], speed=[e.params["speed_lo"], e.params["speed_hi"]], xml=str(body_path(body)), **runs[i]) for i in watch]
+     e.close()
+ with tempfile.TemporaryDirectory() as td:
+     f = Path(td) / "trainer.json"
+--- a/web/tests/parity_trainer.mjs
++++ b/web/tests/parity_trainer.mjs
+@@ -12,7 +12,7 @@
+ const sci = (x) => x.toExponential(1);
+ let failed = 0;
+ for (const c of fx.cases) {
+-  const sim = new Sim(mj, readFileSync(c.xml, 'utf8'), spec, { obsVersion: 2, actionFilter: c.act_filter, vigMuscle: c.vig_muscle ?? 0, limpFlex: c.limp_flex ?? 0 });
++  const sim = new Sim(mj, readFileSync(c.xml, 'utf8'), spec, { obsVersion: 2, actionFilter: c.act_filter, vigMuscle: c.vig_muscle ?? 0, limpFlex: c.limp_flex ?? 0, shock: c.shock ?? 0 });
+   const ctx = c.start.ctx, [speed, , , , friction, overall] = c.start.misc, problems = [], f = new Float64Array(3);
+   // browser: body constants are its own, the individual comes through setContext as from the sliders
+   sim.setContext(ctx.slice(0, 4), ctx[5], ctx[6], ctx[7], ctx[4]); // limbs, neck, lean, reach, vigour in the trainer's order
+@@ -25,7 +25,7 @@
+     const fr = sim.model.geom_friction, fl = sim.mj.mj_name2id(sim.model, 5, 'floor'), k = friction / fr[3 * fl];
+     for (let g = 0; g < sim.model.ngeom; g++) if (g === fl || sim.bodyRoot[sim.geomBody[g]] === sim.pelvis) fr[3 * g] *= k;
+   }
+-  const load = (s) => { const d = sim.data; d.qpos.set(s.qpos); d.qvel.set(s.qvel); d.qacc_warmstart.set(s.warm); sim.prevAction.set(s.prev); };
++  const load = (s) => { const d = sim.data; d.qpos.set(s.qpos); d.qvel.set(s.qvel); d.qacc_warmstart.set(s.warm); sim.prevAction.set(s.prev); sim.blow = s.misc[8]; };
+   const drive = (k, extra) => { for (let s = 0; s < sim.substeps; s++) { sim.step(k.misc[1], k.misc[2], k.misc[3]); if (extra) { sim.pairForceOnZombie(f); mj.mj_kinematics(sim.model, sim.data); } } }; // main.ts reads both after every step
+   let eObs = 0, eState = 0, ePrev = 0, before = c.start;
+   sim.reset(3, 0);

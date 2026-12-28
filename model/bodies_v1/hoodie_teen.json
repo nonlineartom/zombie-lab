@@ -1,0 +1,77 @@
+{
+ "name": "hoodie_teen",
+ "source": "../assets/zombies/hoodie_teen/hoodie_teen_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.73,
+  "reference_volume_m3": 0.0898,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0941,
+ "mass_kg": 73.8,
+ "hip_height": 0.869,
+ "torque_scale": 0.99,
+ "arm_torque_scale": {
+  "l": 1.36,
+  "r": 1.49
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.172,
+  "abdomen_r": 0.126,
+  "chest_r": 0.163,
+  "half_width": 0.172
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.106,
+   "hip_z": -0.089,
+   "th": 0.363,
+   "sh": 0.36,
+   "rt": 0.084,
+   "rs": 0.071,
+   "ankle_h": 0.158,
+   "foot_len": 0.166,
+   "foot_r": 0.042
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.201,
+   "z": 0.315,
+   "ua": 0.206,
+   "fa": 0.247,
+   "ru": 0.064,
+   "rf": 0.057,
+   "hand_len": 0.207,
+   "rh": 0.059,
+   "rest_abduct": 0.149
+  },
+  "r_leg": {
+   "hip_y": -0.11,
+   "hip_z": -0.091,
+   "th": 0.37,
+   "sh": 0.356,
+   "rt": 0.093,
+   "rs": 0.068,
+   "ankle_h": 0.154,
+   "foot_len": 0.16,
+   "foot_r": 0.041
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.204,
+   "z": 0.315,
+   "ua": 0.228,
+   "fa": 0.24,
+   "ru": 0.066,
+   "rf": 0.058,
+   "hand_len": 0.189,
+   "rh": 0.061,
+   "rest_abduct": 0.145
+  }
+ }
+}

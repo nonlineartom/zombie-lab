@@ -1,0 +1,9 @@
+Office worker Left max change from first frame, degrees (physics, rig, shoe, error) [ '31.0326', '31.0326', '27.6672', '0.0003' ]
+Office worker Right max change from first frame, degrees (physics, rig, shoe, error) [ '36.6403', '36.6403', '36.2002', '0.0065' ]
+solverElbows 12600 min, median, p95, p99, max -8.731 3.655 126.236 137.667 139.815
+renderedElbows 12600 min, median, p95, p99, max -0.000 3.642 126.169 137.631 139.815
+solverWrists 12600 min, median, p95, p99, max 0.000 4.319 52.918 73.615 85.726
+renderedWrists 12600 min, median, p95, p99, max 0.000 4.319 46.100 63.693 70.000
+headDrift 6600 min, median, p95, p99, max 0.000 0.017 3.600 3.600 3.600
+palmDrift 12600 min, median, p95, p99, max 0.004 0.263 1.070 2.047 3.292
+contact 1776 min, median, p95, p99, max 0.000 0.161 0.895 1.217 1.590

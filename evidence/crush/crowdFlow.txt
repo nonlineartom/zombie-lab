@@ -1,0 +1,20 @@
+Bidirectional wall detour and deterministic restart passed.
+Apple M5 Pro v26.0.0 30 Hz, 11 near proxies, 6 obstacles, 540 measured ticks after warm-up
+{
+  count: 1000,
+  meanMs: 0.719,
+  p50: 0.643,
+  p95: 1.247,
+  max: 2.465,
+  radialGain: 6.83,
+  maxDiskOverlapCm: 0
+}
+{
+  count: 6000,
+  meanMs: 4.976,
+  p50: 4.34,
+  p95: 7.258,
+  max: 36.386,
+  radialGain: 6.94,
+  maxDiskOverlapCm: 0
+}

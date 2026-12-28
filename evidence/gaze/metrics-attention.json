@@ -1,0 +1,101 @@
+[
+  {
+    "id": "office_worker",
+    "frames": 225,
+    "maxOff": 73.45422,
+    "inCone": 11,
+    "withinOneDegree": 11,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 36.30806
+  },
+  {
+    "id": "hoodie_premium",
+    "frames": 225,
+    "maxOff": 58.0763,
+    "inCone": 82,
+    "withinOneDegree": 82,
+    "maxAlignmentError": 0,
+    "maxSocket": 50.43156
+  },
+  {
+    "id": "nurse",
+    "frames": 225,
+    "maxOff": 147.60468,
+    "inCone": 7,
+    "withinOneDegree": 7,
+    "maxAlignmentError": 0,
+    "maxSocket": 41.99933
+  },
+  {
+    "id": "farmer",
+    "frames": 225,
+    "maxOff": 73.41437,
+    "inCone": 10,
+    "withinOneDegree": 10,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 36.30806
+  },
+  {
+    "id": "legless",
+    "frames": 225,
+    "maxOff": 75.0967,
+    "inCone": 128,
+    "withinOneDegree": 128,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.99852
+  },
+  {
+    "id": "hoodie_teen",
+    "frames": 225,
+    "maxOff": 83.01947,
+    "inCone": 11,
+    "withinOneDegree": 11,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 36.52358
+  },
+  {
+    "id": "one_arm",
+    "frames": 225,
+    "maxOff": 69.95672,
+    "inCone": 54,
+    "withinOneDegree": 54,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.90858
+  },
+  {
+    "id": "mutant_arm",
+    "frames": 225,
+    "maxOff": 122.56676,
+    "inCone": 14,
+    "withinOneDegree": 14,
+    "maxAlignmentError": 0,
+    "maxSocket": 41.99823
+  },
+  {
+    "id": "lanky_stalker",
+    "frames": 225,
+    "maxOff": 81.59952,
+    "inCone": 35,
+    "withinOneDegree": 35,
+    "maxAlignmentError": 0.00001,
+    "maxSocket": 41.99973
+  },
+  {
+    "id": "builder",
+    "frames": 225,
+    "maxOff": 46.96936,
+    "inCone": 79,
+    "withinOneDegree": 79,
+    "maxAlignmentError": 0,
+    "maxSocket": 36.30805
+  },
+  {
+    "id": "bloated_giant",
+    "frames": 225,
+    "maxOff": 5.57026,
+    "inCone": 222,
+    "withinOneDegree": 222,
+    "maxAlignmentError": 0,
+    "maxSocket": 39.65492
+  }
+]

@@ -1,0 +1,269 @@
+{
+ "zombie": "one_arm",
+ "controller": "one_arm_preview",
+ "build": "2026-12-28T01:35Z dda8f511",
+ "browser": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+ "gpu": "ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Pro, Unspecified Version)",
+ "made": "2026-12-28T01:41:21.491Z",
+ "input": "key, click and mouse events with pointer lock, headless Chrome",
+ "page": {
+  "realtime": 1,
+  "frame_p50_ms": 16.7,
+  "frame_p95_ms": 16.8,
+  "work_p95_ms": 1.3,
+  "controller_ms": 0.14,
+  "physics_ms_per_s": 28.72,
+  "dropped_s": 1.45,
+  "minutes": 5.3,
+  "falls": 10,
+  "rises": 10,
+  "writes_to_bodies": 0,
+  "added_forces": 0,
+  "warnings": 0
+ },
+ "attempts": {
+  "P1": [
+   {
+    "ok": true,
+    "seconds": 6.8,
+    "from": 5.99,
+    "behind": false,
+    "limit": 11.82
+   },
+   {
+    "ok": true,
+    "seconds": 7.88,
+    "from": 4.52,
+    "behind": true,
+    "limit": 9.37
+   },
+   {
+    "ok": true,
+    "seconds": 6.6,
+    "from": 5.99,
+    "behind": false,
+    "limit": 11.82
+   }
+  ],
+  "P2": [
+   {
+    "ok": true,
+    "seconds": 2.97,
+    "escaped": 4.79,
+    "limit": 8.54
+   },
+   {
+    "ok": true,
+    "seconds": 3.1,
+    "escaped": 4.89,
+    "limit": 8.51
+   },
+   {
+    "ok": true,
+    "seconds": 3,
+    "escaped": 4.66,
+    "limit": 8.14
+   }
+  ],
+  "C1": [
+   {
+    "ok": true,
+    "seconds": 3.18,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 3.12,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 3.05,
+    "fell": 0
+   }
+  ],
+  "C2": [
+   {
+    "ok": true,
+    "seconds": 4.36,
+    "speed": 4.31,
+    "back": 0.93,
+    "fell": false,
+    "impulse": 261.66,
+    "low": 0.87
+   },
+   {
+    "ok": true,
+    "seconds": 5.46,
+    "speed": 4.31,
+    "back": 1.98,
+    "fell": true,
+    "impulse": 256.42,
+    "low": 0.21
+   },
+   {
+    "ok": true,
+    "seconds": 4.51,
+    "speed": 4.48,
+    "back": 1.05,
+    "fell": false,
+    "impulse": 277.59,
+    "low": 0.89
+   }
+  ],
+  "C3": [
+   {
+    "ok": true,
+    "offset": 0.2,
+    "seconds": 4.75,
+    "back": 0.71,
+    "fell": false,
+    "impulse": 234,
+    "low": 0.88
+   },
+   {
+    "ok": true,
+    "offset": -0.2,
+    "seconds": 4.33,
+    "back": 0.85,
+    "fell": false,
+    "impulse": 228.58,
+    "low": 0.88
+   },
+   {
+    "ok": true,
+    "near_miss": true,
+    "touched": false,
+    "fell": false,
+    "seconds": 5.46
+   }
+  ],
+  "C4": [
+   {
+    "ok": true,
+    "seconds": 2.58,
+    "held": true,
+    "out": 1.93,
+    "nearest_wall": 0.7,
+    "fell": 0
+   },
+   {
+    "ok": true,
+    "seconds": 4.43,
+    "held": true,
+    "out": 1.36,
+    "nearest_wall": 0.69,
+    "fell": 1
+   },
+   {
+    "ok": true,
+    "seconds": 4.18,
+    "held": true,
+    "out": 1.04,
+    "nearest_wall": 0.55,
+    "fell": 0
+   }
+  ],
+  "R1": [
+   {
+    "ok": true,
+    "seconds": 4.47,
+    "tries": 1,
+    "back": 0.89,
+    "fell": false,
+    "impulse": 270.06,
+    "low": 0.9
+   },
+   {
+    "ok": true,
+    "seconds": 4.73,
+    "tries": 1,
+    "back": 1.04,
+    "fell": false,
+    "impulse": 234.19,
+    "low": 0.9
+   },
+   {
+    "ok": true,
+    "seconds": 4.87,
+    "tries": 2,
+    "back": 1.2,
+    "fell": false,
+    "impulse": 264.83,
+    "low": 0.9
+   }
+  ],
+  "R2": [
+   {
+    "ok": true,
+    "seconds": 4.58,
+    "charges": 1,
+    "falls": 5
+   },
+   {
+    "ok": true,
+    "seconds": 4.55,
+    "charges": 1,
+    "falls": 6
+   },
+   {
+    "ok": true,
+    "seconds": 3.93,
+    "charges": 2,
+    "falls": 7
+   }
+  ],
+  "R3": [
+   {
+    "ok": true,
+    "seconds": 3.08,
+    "charges": 1,
+    "moved": 103.29,
+    "bumped": true,
+    "while_rising": true,
+    "down_to_pursuit": 6.99,
+    "falls": 8
+   },
+   {
+    "ok": true,
+    "seconds": 3.55,
+    "charges": 1,
+    "moved": 103.59,
+    "bumped": true,
+    "while_rising": true,
+    "down_to_pursuit": 7.96,
+    "falls": 9
+   },
+   {
+    "ok": true,
+    "seconds": 3.55,
+    "charges": 1,
+    "moved": 103.61,
+    "bumped": true,
+    "while_rising": true,
+    "down_to_pursuit": 7.88,
+    "falls": 10
+   }
+  ],
+  "W1": [
+   {
+    "ok": true,
+    "seconds": 2.63,
+    "dropped": 0.48,
+    "physics": 1.81
+   },
+   {
+    "ok": true,
+    "seconds": 3.06,
+    "dropped": 0.48,
+    "physics": 1.85
+   },
+   {
+    "ok": true,
+    "seconds": 2.92,
+    "dropped": 0.48,
+    "physics": 1.83
+   }
+  ]
+ }
+}

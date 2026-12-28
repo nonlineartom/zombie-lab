@@ -1,0 +1,12 @@
+office_worker   stay     falls 40  up in 15 s 26  median 6.09 s  touching >30% of the time 14, of those up 7  peak force 1354.73 N
+office_worker   press    falls 40  up in 15 s 0  median undefined s  touching >30% of the time 40, of those up 0  peak force 4286.77 N
+office_worker   clear    falls 40  up in 15 s 33  median 2.90 s  touching >30% of the time 0, of those up 0  peak force 0.00 N
+one_arm         stay     falls 40  up in 15 s 34  median 2.79 s  touching >30% of the time 13, of those up 7  peak force 1266.25 N
+one_arm         press    falls 40  up in 15 s 4  median 4.05 s  touching >30% of the time 40, of those up 4  peak force 4215.40 N
+one_arm         clear    falls 40  up in 15 s 40  median 2.40 s  touching >30% of the time 0, of those up 0  peak force 0.00 N
+nurse           stay     falls 40  up in 15 s 26  median 4.20 s  touching >30% of the time 21, of those up 8  peak force 1932.77 N
+nurse           press    falls 40  up in 15 s 1  median 4.25 s  touching >30% of the time 40, of those up 1  peak force 4272.74 N
+nurse           clear    falls 40  up in 15 s 40  median 2.05 s  touching >30% of the time 0, of those up 0  peak force 0.00 N
+farmer          stay     falls 40  up in 15 s 14  median 5.46 s  touching >30% of the time 9, of those up 0  peak force 3041.85 N
+farmer          press    falls 40  up in 15 s 2  median 5.13 s  touching >30% of the time 40, of those up 2  peak force 4566.35 N
+farmer          clear    falls 40  up in 15 s 24  median 4.03 s  touching >30% of the time 0, of those up 0  peak force 0.00 N

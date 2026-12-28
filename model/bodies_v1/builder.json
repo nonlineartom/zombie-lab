@@ -1,0 +1,77 @@
+{
+ "name": "builder",
+ "source": "../assets/zombies/builder/builder_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.81,
+  "reference_volume_m3": 0.0988,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.2245,
+ "mass_kg": 135.6,
+ "hip_height": 0.905,
+ "torque_scale": 1.89,
+ "arm_torque_scale": {
+  "l": 2.32,
+  "r": 2.38
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.18,
+  "abdomen_r": 0.231,
+  "chest_r": 0.221,
+  "half_width": 0.233
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.124,
+   "hip_z": -0.094,
+   "th": 0.387,
+   "sh": 0.373,
+   "rt": 0.122,
+   "rs": 0.112,
+   "ankle_h": 0.159,
+   "foot_len": 0.16,
+   "foot_r": 0.056
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.243,
+   "z": 0.371,
+   "ua": 0.213,
+   "fa": 0.248,
+   "ru": 0.096,
+   "rf": 0.069,
+   "hand_len": 0.236,
+   "rh": 0.073,
+   "rest_abduct": 0.168
+  },
+  "r_leg": {
+   "hip_y": -0.124,
+   "hip_z": -0.093,
+   "th": 0.384,
+   "sh": 0.379,
+   "rt": 0.121,
+   "rs": 0.095,
+   "ankle_h": 0.164,
+   "foot_len": 0.216,
+   "foot_r": 0.056
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.235,
+   "z": 0.371,
+   "ua": 0.236,
+   "fa": 0.252,
+   "ru": 0.098,
+   "rf": 0.065,
+   "hand_len": 0.22,
+   "rh": 0.068,
+   "rest_abduct": 0.158
+  }
+ }
+}

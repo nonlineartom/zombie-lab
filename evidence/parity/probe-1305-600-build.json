@@ -1,0 +1,227 @@
+{
+  "seed": 1305,
+  "steps": 600,
+  "entry": "/assets/platform-parity-worker-DOPFfCOT.js",
+  "legacy": false,
+  "exact": true,
+  "scalarSamples": 888278,
+  "diffSamples": [
+    {
+      "n": "sin",
+      "first": 62,
+      "node": 0.4843324578917729,
+      "browser": 0.48433245789177287
+    },
+    {
+      "n": "cos",
+      "first": 7,
+      "node": 0.858017008552749,
+      "browser": 0.8580170085527491
+    },
+    {
+      "n": "log",
+      "first": 32,
+      "node": -0.485157877017413,
+      "browser": -0.48515787701741303
+    },
+    {
+      "n": "atan2",
+      "first": 14,
+      "node": -0.8887762768593859,
+      "browser": -0.8887762768593858
+    },
+    {
+      "n": "tanh",
+      "first": 5,
+      "node": -0.5207731282379873,
+      "browser": -0.5207731282379872
+    },
+    {
+      "n": "exp",
+      "first": 21,
+      "node": 0.7607884113931882,
+      "browser": 0.7607884113931881
+    },
+    {
+      "n": "expm1",
+      "first": 3,
+      "node": -0.45957531780330185,
+      "browser": -0.4595753178033018
+    }
+  ],
+  "diffCalls": [],
+  "fields": {
+    "qpos": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "qvel": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "ctrl": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "qacc": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "sensordata": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "node": {
+    "best": {
+      "i": 10,
+      "t": 5.82,
+      "gap": 1.0214081862919482,
+      "height": 2.186726759344121,
+      "lift": -0.056714889715292705,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "attempt": {
+      "i": 1,
+      "t": 7.96,
+      "gap": 1.4374144742891068,
+      "height": 1.6659339042129353,
+      "lift": -0.07107590525158802,
+      "load": 0.6378136675778545,
+      "on": 7,
+      "link": 0.039506115728625286,
+      "feet": 0.42118251538230267
+    },
+    "progress": 0.28295685075719273,
+    "hand": {
+      "i": 10,
+      "t": 5.82,
+      "gap": 1.0214081862919482,
+      "height": 2.186726759344121,
+      "lift": -0.056714889715292705,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "bestLift": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "supported": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "contact": null,
+    "assisted": null,
+    "strike": null,
+    "pushOff": null,
+    "novelty": 0,
+    "supports": 0,
+    "last": null,
+    "maxZ": 2.277136937394653
+  },
+  "browser": {
+    "best": {
+      "i": 10,
+      "t": 5.82,
+      "gap": 1.0214081862919482,
+      "height": 2.186726759344121,
+      "lift": -0.056714889715292705,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "attempt": {
+      "i": 1,
+      "t": 7.96,
+      "gap": 1.4374144742891068,
+      "height": 1.6659339042129353,
+      "lift": -0.07107590525158802,
+      "load": 0.6378136675778545,
+      "on": 7,
+      "link": 0.039506115728625286,
+      "feet": 0.42118251538230267
+    },
+    "progress": 0.28295685075719273,
+    "hand": {
+      "i": 10,
+      "t": 5.82,
+      "gap": 1.0214081862919482,
+      "height": 2.186726759344121,
+      "lift": -0.056714889715292705,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "bestLift": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "supported": {
+      "i": -1,
+      "t": 0,
+      "gap": 20,
+      "height": 0,
+      "lift": 0,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "contact": null,
+    "assisted": null,
+    "strike": null,
+    "pushOff": null,
+    "novelty": 0,
+    "supports": 0,
+    "last": null,
+    "maxZ": 2.277136937394653
+  }
+}

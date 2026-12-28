@@ -1,0 +1,50 @@
+--- a/web/src/crowdContacts.ts
++++ b/web/src/crowdContacts.ts
+@@ -657,7 +657,19 @@
+       }
+       if(best<Infinity){
+         const m=Math.min(1,(anticipate||.072)/Math.max(EPS,Math.sqrt(best)));
+-        x[i]+=m*(a-ox);y[i]+=m*(b-oy);changed=true;
++        let tx=ox+m*(a-ox),ty=oy+m*(b-oy);
++        // The chosen exit is clear, but a shorter step toward it can cut
++        // through a crate corner. Keep the tangential component on the
++        // entry face even when the following focus finds no body pairs.
++        if(m<1)for(const w of this.blocks){
++          const sx=w.w*.5+r,sy=w.d*.5+r;
++          const dx=sx-Math.abs(tx-w.x),dy=sy-Math.abs(ty-w.y);
++          if(dx<=0||dy<=0)continue;
++          const outsideX=Math.abs(ox-w.x)>=sx,outsideY=Math.abs(oy-w.y)>=sy;
++          if(outsideX&&!outsideY||outsideX===outsideY&&dx<dy)tx=w.x+(ox<w.x?-1:1)*(sx+.00001);
++          else ty=w.y+(oy<w.y?-1:1)*(sy+.00001);
++        }
++        x[i]=tx;y[i]=ty;changed=true;
+       }
+     }
+     return changed;
+--- a/web/src/crowdRelief.ts
++++ b/web/src/crowdRelief.ts
+@@ -76,7 +76,9 @@
+       // Use the ordinary movement and projection path, never a jump.
+       const dx=f.x[i]-f.x[j],dy=f.y[i]-f.y[j],d=Math.hypot(dx,dy);
+       const gap=f.radius[i]+f.radius[j]+.009-d;
+-      if(gap<=0)continue;
++      // Float32 coordinates can leave a few microns of the 9 mm
++      // safety margin after the final step, especially near the yard edge.
++      if(gap<=.00002)continue;
+       const remaining=fall+rest+rise-.32-age,speed=Math.min(.76,gap/Math.max(dt,remaining));
+       f.pushX[i]=speed*(d>1e-6?dx/d:Math.cos(f.knockYaw[i]));
+       f.pushY[i]=speed*(d>1e-6?dy/d:Math.sin(f.knockYaw[i]));
+@@ -145,6 +147,13 @@
+       }
+     }
+     for(const i of affected)this.resolve(f,i,lastX[i],lastY[i],wasLow,owner,hardRadius,buffer);
++    // A displaced body may initially block another's return, then regain
++    // its own footing later in this pass. Recheck only unresolved long
++    // moves against the new positions, with the same full clearance tests.
++    if(affected.size>1)for(const i of affected){
++      if((x[i]-lastX[i])**2+(y[i]-lastY[i])**2>(reach+.0001)**2)
++        this.resolve(f,i,lastX[i],lastY[i],wasLow,owner,hardRadius,buffer);
++    }
+     if(affected.size)this.absorb(f,pairs);
+     for(const [i,t] of stack){
+       const j=t.base,age=f.knockdown[i];

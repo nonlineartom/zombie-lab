@@ -1,0 +1,12 @@
+bloated_giant    span <= 2.78066 m    gap >= 0.26934 m    r_hand to l_foot_out
+builder          span <= 2.47759 m    gap >= 0.57241 m    r_hand to l_foot_out
+farmer           span <= 2.24641 m    gap >= 0.80359 m    l_hand to r_foot_out
+hoodie_premium   span <= 2.26281 m    gap >= 0.78719 m    l_hand to l_foot_out
+hoodie_teen      span <= 2.27240 m    gap >= 0.77760 m    l_hand to r_foot_out
+lanky_stalker    span <= 2.89626 m    gap >= 0.15374 m    l_hand to r_foot_out
+legless          span <= 1.35590 m    gap >= 1.69410 m    l_hand to r_hand
+mutant_arm       span <= 2.31101 m    gap >= 0.73899 m    r_hand to l_foot_out
+nurse            span <= 2.18818 m    gap >= 0.86182 m    l_hand to r_foot_out
+office_worker    span <= 2.36054 m    gap >= 0.68946 m    l_hand to r_foot_out
+one_arm          span <= 2.29450 m    gap >= 0.75550 m    r_hand to r_foot_out
+PASS  2.90 m deck, player x=0.30 m, minimum grounded gap 0.15374 m

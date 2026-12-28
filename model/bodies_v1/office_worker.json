@@ -1,0 +1,77 @@
+{
+ "name": "office_worker",
+ "source": "../assets/zombies/office_worker/office_worker_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.78,
+  "reference_volume_m3": 0.0949,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0885,
+ "mass_kg": 70.8,
+ "hip_height": 0.916,
+ "torque_scale": 1.0,
+ "arm_torque_scale": {
+  "l": 1.9,
+  "r": 1.83
+ },
+ "motors": 25,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.144,
+  "abdomen_r": 0.134,
+  "chest_r": 0.043,
+  "half_width": 0.151
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.109,
+   "hip_z": -0.093,
+   "th": 0.381,
+   "sh": 0.4,
+   "rt": 0.088,
+   "rs": 0.063,
+   "ankle_h": 0.155,
+   "foot_len": 0.188,
+   "foot_r": 0.038
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.187,
+   "z": 0.308,
+   "ua": 0.23,
+   "fa": 0.27,
+   "ru": 0.063,
+   "rf": 0.058,
+   "hand_len": 0.205,
+   "rh": 0.061,
+   "rest_abduct": 0.187
+  },
+  "r_leg": {
+   "hip_y": -0.109,
+   "hip_z": -0.097,
+   "th": 0.396,
+   "sh": 0.387,
+   "rt": 0.099,
+   "rs": 0.076,
+   "ankle_h": 0.143,
+   "foot_len": 0.16,
+   "foot_r": 0.046
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.195,
+   "z": 0.308,
+   "ua": 0.249,
+   "fa": 0.257,
+   "ru": 0.062,
+   "rf": 0.057,
+   "hand_len": 0.192,
+   "rh": 0.06,
+   "rest_abduct": 0.185
+  }
+ }
+}

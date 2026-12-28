@@ -1,0 +1,195 @@
+{
+  "seed": 22133,
+  "model": "public/platform.json",
+  "body": "lanky_stalker",
+  "mass": 30.896,
+  "peakLift": 0.702998,
+  "dt": 0.005,
+  "contacts": 9,
+  "first": {
+    "time": 9.375,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.115886,
+      -0.232252,
+      3.049889
+    ],
+    "distance": -0.006686,
+    "normal": 159.530616,
+    "up": -47.332583,
+    "rise": 0.692055
+  },
+  "last": {
+    "time": 9.415,
+    "part": "r_hand_p8",
+    "against": "player",
+    "other": -1,
+    "surface": "player_body",
+    "xyz": [
+      0.115778,
+      -0.229959,
+      3.054382
+    ],
+    "distance": -0.007227,
+    "normal": 0.617185,
+    "up": -0.307188,
+    "rise": 0.702817
+  },
+  "maxNormal": 159.530616,
+  "impulseOnPlayer": 2.114932,
+  "support": {
+    "first": {
+      "time": 9.135,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.553724,
+        -0.680831,
+        0.316844
+      ],
+      "distance": -0.00484,
+      "normal": 1607.138925,
+      "up": 1215.141279,
+      "rise": 0.30548
+    },
+    "last": {
+      "time": 9.24,
+      "part": "r_foot_p8",
+      "against": "r_shin_p6",
+      "other": 6,
+      "surface": "r_shin_p6",
+      "xyz": [
+        -0.588231,
+        -0.663575,
+        0.519054
+      ],
+      "distance": -0.000368,
+      "normal": 28.75296,
+      "up": 34.858259,
+      "rise": 0.504049
+    },
+    "seconds": 0.3,
+    "impulse": 72.373387,
+    "maxForce": 1740.688412,
+    "recentSeconds": 0.09,
+    "recentImpulse": 49.357514,
+    "gap": 0.135
+  },
+  "flight": [
+    "r_shin_p6",
+    "r_foot_out_p6",
+    "r_foot_in_p6"
+  ],
+  "warnings": 0,
+  "forceOverrides": 0,
+  "trial": {
+    "best": {
+      "i": 8,
+      "t": 9.4,
+      "gap": -0.010216,
+      "height": 3.082063,
+      "lift": 0.701936,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "attempt": {
+      "i": 8,
+      "t": 9.24,
+      "gap": 0.320337,
+      "height": 3.043002,
+      "lift": 0.504049,
+      "load": 0.11501,
+      "on": 6,
+      "link": 0.095525,
+      "feet": 0.519054
+    },
+    "progress": 2.153403,
+    "hand": {
+      "i": 8,
+      "t": 9.4,
+      "gap": -0.010216,
+      "height": 3.082063,
+      "lift": 0.701936,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "bestLift": {
+      "i": 8,
+      "t": 9.24,
+      "gap": 0.320337,
+      "height": 3.043002,
+      "lift": 0.504049,
+      "load": 0.11501,
+      "on": 6,
+      "link": 0.095525,
+      "feet": 0.519054
+    },
+    "supported": {
+      "i": 8,
+      "t": 9.24,
+      "gap": 0.320337,
+      "height": 3.043002,
+      "lift": 0.504049,
+      "load": 0.11501,
+      "on": 6,
+      "link": 0.095525,
+      "feet": 0.519054
+    },
+    "contact": {
+      "i": 8,
+      "t": 9.375,
+      "gap": -0.009951,
+      "height": 3.079138,
+      "lift": 0.692055,
+      "load": 0,
+      "on": -1,
+      "link": 0,
+      "feet": 0
+    },
+    "assisted": null,
+    "strike": {
+      "i": 8,
+      "t": 9.375,
+      "part": "r_hand",
+      "x": 0.115886,
+      "y": -0.232252,
+      "z": 3.049889,
+      "force": 159.530616,
+      "lift": 0.692055
+    },
+    "pushOff": {
+      "i": 8,
+      "t": 9.24,
+      "gap": 0.320337,
+      "height": 3.043002,
+      "lift": 0.504049,
+      "load": 0.11501,
+      "on": 6,
+      "link": 0.095525,
+      "feet": 0.519054
+    },
+    "novelty": 2,
+    "supports": 1,
+    "last": {
+      "i": 8,
+      "t": 9.16,
+      "gap": 0.589402,
+      "height": 2.974562,
+      "lift": 0.329249,
+      "load": 3.761506,
+      "on": 6,
+      "link": 0.06,
+      "feet": 0.345818
+    },
+    "maxZ": 3.08646
+  }
+}

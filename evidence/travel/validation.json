@@ -1,0 +1,583 @@
+{
+  "split": "validation",
+  "all": {
+    "n": 220,
+    "wins": 212,
+    "reference": {
+      "pathM": 0.663661,
+      "pathMMedian": 0.598249,
+      "pathMP95": 1.389369,
+      "finalM": 1.198224,
+      "finalMMedian": 0.981248,
+      "finalMP95": 2.806602,
+      "headingDeg": 16.756971,
+      "velocityMps": 0.26018,
+      "speedMps": 0.124175,
+      "actualM": 4.047284,
+      "predictedM": 4.018664,
+      "loopResidualMps": 0.077446
+    },
+    "travel": {
+      "pathM": 0.245847,
+      "pathMMedian": 0.186903,
+      "pathMP95": 0.673349,
+      "finalM": 0.444232,
+      "finalMMedian": 0.261139,
+      "finalMP95": 1.901045,
+      "headingDeg": 12.337332,
+      "velocityMps": 0.160348,
+      "speedMps": 0.081891,
+      "actualM": 4.047284,
+      "predictedM": 4.153513,
+      "loopResidualMps": 0.047788
+    }
+  },
+  "alwaysUp": {
+    "n": 207,
+    "wins": 201,
+    "reference": {
+      "pathM": 0.617364,
+      "pathMMedian": 0.558387,
+      "pathMP95": 1.272934,
+      "finalM": 1.061887,
+      "finalMMedian": 0.93737,
+      "finalMP95": 2.222396,
+      "headingDeg": 15.722735,
+      "velocityMps": 0.236525,
+      "speedMps": 0.109834,
+      "actualM": 4.068682,
+      "predictedM": 3.860226,
+      "loopResidualMps": 0.075513
+    },
+    "travel": {
+      "pathM": 0.20695,
+      "pathMMedian": 0.180493,
+      "pathMP95": 0.4723,
+      "finalM": 0.321567,
+      "finalMMedian": 0.244071,
+      "finalMP95": 0.829543,
+      "headingDeg": 11.170859,
+      "velocityMps": 0.136204,
+      "speedMps": 0.067308,
+      "actualM": 4.068682,
+      "predictedM": 4.091386,
+      "loopResidualMps": 0.049366
+    }
+  },
+  "byRig": {
+    "office_worker": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.998972,
+        "pathMMedian": 1.071342,
+        "pathMP95": 1.367371,
+        "finalM": 1.612044,
+        "finalMMedian": 1.839144,
+        "finalMP95": 2.48203,
+        "headingDeg": 15.112336,
+        "velocityMps": 0.293888,
+        "speedMps": 0.111027,
+        "actualM": 3.95026,
+        "predictedM": 3.626007,
+        "loopResidualMps": 0.159702
+      },
+      "travel": {
+        "pathM": 0.305389,
+        "pathMMedian": 0.269366,
+        "pathMP95": 0.590848,
+        "finalM": 0.494051,
+        "finalMMedian": 0.4512,
+        "finalMP95": 1.384338,
+        "headingDeg": 8.022307,
+        "velocityMps": 0.178968,
+        "speedMps": 0.077323,
+        "actualM": 3.95026,
+        "predictedM": 4.034673,
+        "loopResidualMps": 0.037762
+      }
+    },
+    "hoodie_premium": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.800165,
+        "pathMMedian": 0.776585,
+        "pathMP95": 1.272934,
+        "finalM": 1.454141,
+        "finalMMedian": 1.42964,
+        "finalMP95": 2.269127,
+        "headingDeg": 14.447364,
+        "velocityMps": 0.357876,
+        "speedMps": 0.157655,
+        "actualM": 5.626872,
+        "predictedM": 5.533935,
+        "loopResidualMps": 0.099769
+      },
+      "travel": {
+        "pathM": 0.234755,
+        "pathMMedian": 0.25952,
+        "pathMP95": 0.367978,
+        "finalM": 0.381745,
+        "finalMMedian": 0.359646,
+        "finalMP95": 0.829543,
+        "headingDeg": 8.449674,
+        "velocityMps": 0.158127,
+        "speedMps": 0.088139,
+        "actualM": 5.626872,
+        "predictedM": 5.667586,
+        "loopResidualMps": 0.035591
+      }
+    },
+    "nurse": {
+      "n": 20,
+      "wins": 16,
+      "reference": {
+        "pathM": 0.409564,
+        "pathMMedian": 0.362141,
+        "pathMP95": 0.837226,
+        "finalM": 0.756117,
+        "finalMMedian": 0.67281,
+        "finalMP95": 2.033378,
+        "headingDeg": 12.887738,
+        "velocityMps": 0.229585,
+        "speedMps": 0.132055,
+        "actualM": 4.132369,
+        "predictedM": 3.484339,
+        "loopResidualMps": 0.032001
+      },
+      "travel": {
+        "pathM": 0.227179,
+        "pathMMedian": 0.222267,
+        "pathMP95": 0.414769,
+        "finalM": 0.299938,
+        "finalMMedian": 0.312611,
+        "finalMP95": 0.623392,
+        "headingDeg": 7.805432,
+        "velocityMps": 0.1465,
+        "speedMps": 0.068423,
+        "actualM": 4.132369,
+        "predictedM": 4.156497,
+        "loopResidualMps": 0.044887
+      }
+    },
+    "farmer": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 1.035563,
+        "pathMMedian": 1.086489,
+        "pathMP95": 1.533767,
+        "finalM": 1.933376,
+        "finalMMedian": 2.009236,
+        "finalMP95": 3.013979,
+        "headingDeg": 12.979159,
+        "velocityMps": 0.301735,
+        "speedMps": 0.150867,
+        "actualM": 3.786873,
+        "predictedM": 2.797494,
+        "loopResidualMps": 0.132997
+      },
+      "travel": {
+        "pathM": 0.227894,
+        "pathMMedian": 0.204498,
+        "pathMP95": 0.494703,
+        "finalM": 0.346866,
+        "finalMMedian": 0.318475,
+        "finalMP95": 0.940281,
+        "headingDeg": 7.219868,
+        "velocityMps": 0.143702,
+        "speedMps": 0.071061,
+        "actualM": 3.786873,
+        "predictedM": 3.760865,
+        "loopResidualMps": 0.09118
+      }
+    },
+    "legless": {
+      "n": 20,
+      "wins": 19,
+      "reference": {
+        "pathM": 0.141426,
+        "pathMMedian": 0.124411,
+        "pathMP95": 0.339199,
+        "finalM": 0.241829,
+        "finalMMedian": 0.194376,
+        "finalMP95": 0.665286,
+        "headingDeg": 37.521519,
+        "velocityMps": 0.073828,
+        "speedMps": 0.035692,
+        "actualM": 1.154463,
+        "predictedM": 1.015498,
+        "loopResidualMps": 0.008739
+      },
+      "travel": {
+        "pathM": 0.064649,
+        "pathMMedian": 0.059586,
+        "pathMP95": 0.119622,
+        "finalM": 0.110056,
+        "finalMMedian": 0.105016,
+        "finalMP95": 0.240769,
+        "headingDeg": 37.107613,
+        "velocityMps": 0.059319,
+        "speedMps": 0.028664,
+        "actualM": 1.154463,
+        "predictedM": 1.144322,
+        "loopResidualMps": 0.015107
+      }
+    },
+    "hoodie_teen": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.900461,
+        "pathMMedian": 0.919654,
+        "pathMP95": 1.586581,
+        "finalM": 1.363814,
+        "finalMMedian": 1.384864,
+        "finalMP95": 2.407707,
+        "headingDeg": 15.075171,
+        "velocityMps": 0.348925,
+        "speedMps": 0.145922,
+        "actualM": 6.566844,
+        "predictedM": 6.807604,
+        "loopResidualMps": 0.044227
+      },
+      "travel": {
+        "pathM": 0.261702,
+        "pathMMedian": 0.266886,
+        "pathMP95": 0.530314,
+        "finalM": 0.401546,
+        "finalMMedian": 0.487993,
+        "finalMP95": 0.857302,
+        "headingDeg": 9.141177,
+        "velocityMps": 0.168452,
+        "speedMps": 0.090565,
+        "actualM": 6.566844,
+        "predictedM": 6.661954,
+        "loopResidualMps": 0.06491
+      }
+    },
+    "one_arm": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.553112,
+        "pathMMedian": 0.493251,
+        "pathMP95": 1.293444,
+        "finalM": 0.775425,
+        "finalMMedian": 0.739549,
+        "finalMP95": 2.28702,
+        "headingDeg": 15.584698,
+        "velocityMps": 0.211133,
+        "speedMps": 0.09369,
+        "actualM": 5.339113,
+        "predictedM": 5.476696,
+        "loopResidualMps": 0.064097
+      },
+      "travel": {
+        "pathM": 0.26111,
+        "pathMMedian": 0.235333,
+        "pathMP95": 0.902595,
+        "finalM": 0.370543,
+        "finalMMedian": 0.312482,
+        "finalMP95": 1.627684,
+        "headingDeg": 11.996001,
+        "velocityMps": 0.127784,
+        "speedMps": 0.07404,
+        "actualM": 5.339113,
+        "predictedM": 5.385675,
+        "loopResidualMps": 0.072543
+      }
+    },
+    "mutant_arm": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.360492,
+        "pathMMedian": 0.360535,
+        "pathMP95": 0.718256,
+        "finalM": 0.623579,
+        "finalMMedian": 0.657724,
+        "finalMP95": 1.400113,
+        "headingDeg": 11.040027,
+        "velocityMps": 0.142005,
+        "speedMps": 0.051764,
+        "actualM": 4.01389,
+        "predictedM": 4.104779,
+        "loopResidualMps": 0.067047
+      },
+      "travel": {
+        "pathM": 0.103348,
+        "pathMMedian": 0.081163,
+        "pathMP95": 0.313553,
+        "finalM": 0.168674,
+        "finalMMedian": 0.106819,
+        "finalMP95": 0.624927,
+        "headingDeg": 9.316399,
+        "velocityMps": 0.099314,
+        "speedMps": 0.051601,
+        "actualM": 4.01389,
+        "predictedM": 3.967648,
+        "loopResidualMps": 0.033271
+      }
+    },
+    "lanky_stalker": {
+      "n": 20,
+      "wins": 18,
+      "reference": {
+        "pathM": 1.239669,
+        "pathMMedian": 1.172248,
+        "pathMP95": 2.048268,
+        "finalM": 2.804627,
+        "finalMMedian": 2.806602,
+        "finalMP95": 5.308957,
+        "headingDeg": 25.642568,
+        "velocityMps": 0.536687,
+        "speedMps": 0.298669,
+        "actualM": 3.620102,
+        "predictedM": 5.905704,
+        "loopResidualMps": 0.103674
+      },
+      "travel": {
+        "pathM": 0.735203,
+        "pathMMedian": 0.673349,
+        "pathMP95": 1.61239,
+        "finalM": 1.872597,
+        "finalMMedian": 2.206733,
+        "finalMP95": 3.817106,
+        "headingDeg": 22.943586,
+        "velocityMps": 0.445407,
+        "speedMps": 0.247158,
+        "actualM": 3.620102,
+        "predictedM": 4.634204,
+        "loopResidualMps": 0.0257
+      }
+    },
+    "builder": {
+      "n": 20,
+      "wins": 20,
+      "reference": {
+        "pathM": 0.523533,
+        "pathMMedian": 0.542559,
+        "pathMP95": 0.664495,
+        "finalM": 1.048256,
+        "finalMMedian": 1.084967,
+        "finalMP95": 1.506933,
+        "headingDeg": 13.46235,
+        "velocityMps": 0.236253,
+        "speedMps": 0.140022,
+        "actualM": 3.649456,
+        "predictedM": 2.895676,
+        "loopResidualMps": 0.090145
+      },
+      "travel": {
+        "pathM": 0.146142,
+        "pathMMedian": 0.156455,
+        "pathMP95": 0.253688,
+        "finalM": 0.253792,
+        "finalMMedian": 0.261139,
+        "finalMP95": 0.538312,
+        "headingDeg": 6.748228,
+        "velocityMps": 0.122926,
+        "speedMps": 0.060427,
+        "actualM": 3.649456,
+        "predictedM": 3.618677,
+        "loopResidualMps": 0.05597
+      }
+    },
+    "bloated_giant": {
+      "n": 20,
+      "wins": 19,
+      "reference": {
+        "pathM": 0.337311,
+        "pathMMedian": 0.382368,
+        "pathMP95": 0.510407,
+        "finalM": 0.56726,
+        "finalMMedian": 0.624569,
+        "finalMP95": 0.875424,
+        "headingDeg": 10.573752,
+        "velocityMps": 0.13007,
+        "speedMps": 0.048558,
+        "actualM": 2.679882,
+        "predictedM": 2.55757,
+        "loopResidualMps": 0.049507
+      },
+      "travel": {
+        "pathM": 0.136941,
+        "pathMMedian": 0.114072,
+        "pathMP95": 0.664264,
+        "finalM": 0.18675,
+        "finalMMedian": 0.141181,
+        "finalMP95": 0.844812,
+        "headingDeg": 6.960361,
+        "velocityMps": 0.11333,
+        "speedMps": 0.043396,
+        "actualM": 2.679882,
+        "predictedM": 2.656546,
+        "loopResidualMps": 0.04875
+      }
+    }
+  },
+  "byKind": {
+    "steady": {
+      "n": 44,
+      "wins": 42,
+      "reference": {
+        "pathM": 0.667147,
+        "pathMMedian": 0.557703,
+        "pathMP95": 1.367371,
+        "finalM": 1.194533,
+        "finalMMedian": 1.039743,
+        "finalMP95": 2.48203,
+        "headingDeg": 10.9324,
+        "velocityMps": 0.216354,
+        "speedMps": 0.111844,
+        "actualM": 5.181886,
+        "predictedM": 5.154289,
+        "loopResidualMps": 0.076319
+      },
+      "travel": {
+        "pathM": 0.18495,
+        "pathMMedian": 0.13004,
+        "pathMP95": 0.673349,
+        "finalM": 0.300104,
+        "finalMMedian": 0.152377,
+        "finalMP95": 1.445737,
+        "headingDeg": 9.988609,
+        "velocityMps": 0.144772,
+        "speedMps": 0.073021,
+        "actualM": 5.181886,
+        "predictedM": 5.194766,
+        "loopResidualMps": 0.033055
+      }
+    },
+    "curve": {
+      "n": 44,
+      "wins": 43,
+      "reference": {
+        "pathM": 0.714837,
+        "pathMMedian": 0.581721,
+        "pathMP95": 1.440048,
+        "finalM": 1.401023,
+        "finalMMedian": 0.895659,
+        "finalMP95": 4.260746,
+        "headingDeg": 13.151485,
+        "velocityMps": 0.25067,
+        "speedMps": 0.11982,
+        "actualM": 4.707865,
+        "predictedM": 4.819474,
+        "loopResidualMps": 0.076409
+      },
+      "travel": {
+        "pathM": 0.229397,
+        "pathMMedian": 0.173634,
+        "pathMP95": 0.730221,
+        "finalM": 0.513866,
+        "finalMMedian": 0.22265,
+        "finalMP95": 2.688577,
+        "headingDeg": 12.01868,
+        "velocityMps": 0.163658,
+        "speedMps": 0.079522,
+        "actualM": 4.707865,
+        "predictedM": 4.879797,
+        "loopResidualMps": 0.044966
+      }
+    },
+    "surge": {
+      "n": 44,
+      "wins": 43,
+      "reference": {
+        "pathM": 0.680071,
+        "pathMMedian": 0.620955,
+        "pathMP95": 1.283628,
+        "finalM": 1.228542,
+        "finalMMedian": 1.074262,
+        "finalMP95": 2.27993,
+        "headingDeg": 11.604924,
+        "velocityMps": 0.229373,
+        "speedMps": 0.113044,
+        "actualM": 4.990228,
+        "predictedM": 5.04145,
+        "loopResidualMps": 0.07889
+      },
+      "travel": {
+        "pathM": 0.219474,
+        "pathMMedian": 0.186408,
+        "pathMP95": 0.66921,
+        "finalM": 0.364505,
+        "finalMMedian": 0.261139,
+        "finalMP95": 0.607198,
+        "headingDeg": 10.23516,
+        "velocityMps": 0.148978,
+        "speedMps": 0.071373,
+        "actualM": 4.990228,
+        "predictedM": 5.108479,
+        "loopResidualMps": 0.046328
+      }
+    },
+    "turn": {
+      "n": 44,
+      "wins": 43,
+      "reference": {
+        "pathM": 0.713784,
+        "pathMMedian": 0.718256,
+        "pathMP95": 1.499171,
+        "finalM": 1.264474,
+        "finalMMedian": 1.242174,
+        "finalMP95": 2.28702,
+        "headingDeg": 31.456972,
+        "velocityMps": 0.411657,
+        "speedMps": 0.150699,
+        "actualM": 2.550387,
+        "predictedM": 2.244488,
+        "loopResidualMps": 0.106299
+      },
+      "travel": {
+        "pathM": 0.315318,
+        "pathMMedian": 0.303622,
+        "pathMP95": 0.664264,
+        "finalM": 0.584356,
+        "finalMMedian": 0.504293,
+        "finalMP95": 1.384338,
+        "headingDeg": 17.634791,
+        "velocityMps": 0.190597,
+        "speedMps": 0.092339,
+        "actualM": 2.550387,
+        "predictedM": 2.718617,
+        "loopResidualMps": 0.070464
+      }
+    },
+    "restart": {
+      "n": 44,
+      "wins": 41,
+      "reference": {
+        "pathM": 0.542465,
+        "pathMMedian": 0.493251,
+        "pathMP95": 1.044993,
+        "finalM": 0.90255,
+        "finalMMedian": 0.756089,
+        "finalMP95": 1.785335,
+        "headingDeg": 16.639075,
+        "velocityMps": 0.192848,
+        "speedMps": 0.125466,
+        "actualM": 2.806053,
+        "predictedM": 2.833618,
+        "loopResidualMps": 0.049312
+      },
+      "travel": {
+        "pathM": 0.280094,
+        "pathMMedian": 0.23635,
+        "pathMP95": 0.59385,
+        "finalM": 0.458331,
+        "finalMMedian": 0.362159,
+        "finalMP95": 1.299896,
+        "headingDeg": 11.809418,
+        "velocityMps": 0.153735,
+        "speedMps": 0.093198,
+        "actualM": 2.806053,
+        "predictedM": 2.865907,
+        "loopResidualMps": 0.044128
+      }
+    }
+  }
+}

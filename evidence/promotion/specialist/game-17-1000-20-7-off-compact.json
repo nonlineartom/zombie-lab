@@ -1,0 +1,131 @@
+{
+  "seed": 7,
+  "enabled": false,
+  "near": 17,
+  "crowd": 1000,
+  "seconds": 20,
+  "events": [
+    {
+      "slot": 11,
+      "proxy": 396,
+      "at": 5.8,
+      "inId": 413,
+      "outId": 11,
+      "approaching": 5.624956544263738,
+      "receding": 7.9565620567550575,
+      "margin": 2.369861441399715,
+      "floor": -0.0011016765807272295,
+      "inX": 4.7901181016981695,
+      "inY": -1.5121798468230063,
+      "outX": -1.7462661239499586,
+      "outY": 3.9575093790222478,
+      "rig": "office_worker",
+      "specialist": false,
+      "firstStep": 0.01392153120037635,
+      "balance": true,
+      "seen": 0.020000000000000462,
+      "samples": 50,
+      "errorIn": 0,
+      "errorOut": 2.668690340069202e-8
+    },
+    {
+      "slot": 16,
+      "proxy": 427,
+      "at": 7.2,
+      "inId": 444,
+      "outId": 16,
+      "approaching": 3.9595687927280596,
+      "receding": 7.022882154877068,
+      "margin": 3.5105847541737525,
+      "floor": -0.0010276221678254087,
+      "inX": 3.5081516594102604,
+      "inY": -4.9143836063046615,
+      "outX": 1.0906044858170163,
+      "outY": 2.463776483777868,
+      "rig": "builder",
+      "specialist": false,
+      "firstStep": 0.015173468040880548,
+      "balance": true,
+      "seen": null,
+      "samples": 50,
+      "errorIn": 0,
+      "errorOut": 7.228684686774039e-8
+    }
+  ],
+  "hits": [
+    {
+      "person": 3,
+      "kind": "hand",
+      "i": 3,
+      "t": 3.2349999999999532,
+      "x": -1.3953708868684709,
+      "y": -0.3738288989593847,
+      "z": 1.1916062566380425,
+      "damage": 7
+    },
+    {
+      "person": 14,
+      "kind": "shove",
+      "i": 14,
+      "t": 7.61499999999986,
+      "x": -0.3757941620998293,
+      "y": -4.569361014660505,
+      "z": 1.1447046483690049,
+      "damage": 0
+    },
+    {
+      "person": 13,
+      "kind": "shove",
+      "i": 13,
+      "t": 8.749999999999968,
+      "x": -1.0601646827864522,
+      "y": -4.932116261848641,
+      "z": 0.9969665524965823,
+      "damage": 0
+    },
+    {
+      "person": 14,
+      "kind": "shove",
+      "i": 14,
+      "t": 9.78500000000013,
+      "x": -1.7632598701709314,
+      "y": -5.036041306517675,
+      "z": 1.30313507434402,
+      "damage": 0
+    },
+    {
+      "person": 14,
+      "kind": "shove",
+      "i": 14,
+      "t": 11.120000000000339,
+      "x": -2.5424087185296167,
+      "y": -5.105514286592932,
+      "z": 0.4046473948289712,
+      "damage": 0
+    }
+  ],
+  "contacts": 6,
+  "student": {
+    "active": 2,
+    "mask": 66560,
+    "eligible": 15,
+    "decisions": 17000,
+    "compact": 6414,
+    "switches": 84,
+    "failed": false
+  },
+  "compactModels": [
+    "student_lite",
+    "student_reduced_mutant_arm",
+    "student_reduced_legless",
+    "student_reduced_bloated_giant"
+  ],
+  "within6": 15.030000000000001,
+  "specialWithin6": 3.9800000000000004,
+  "nearest": 1.429641185101217,
+  "upright": 12.722,
+  "warnings": 0,
+  "scratchWarnings": 0,
+  "stepMean": 0.6087517966280187,
+  "step95": 1.5513750000000073
+}

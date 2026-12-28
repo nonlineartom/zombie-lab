@@ -1,0 +1,25 @@
+[
+  {
+    "key": "brace1/center",
+    "n": 1,
+    "lifts": 1,
+    "viable": 1,
+    "hold": 0,
+    "hits": 0,
+    "credit": 0,
+    "best": 0.2800153,
+    "longest": 0.1,
+    "near": 0.8198949,
+    "quality": 0.9957824,
+    "aggregate": 0.3729787,
+    "pressure": 0.7535169,
+    "maxProgress": 0.4700153,
+    "standing": 0.5067943,
+    "energy": 5.3023617,
+    "peak": 42.5127123,
+    "bearing": 0.2,
+    "lifted": 0.2800153,
+    "gap": 0.8198949,
+    "height": 2.2632303
+  }
+]
