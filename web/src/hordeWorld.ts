@@ -1,3 +1,4 @@
+import {Rush} from './rush.ts';
 // Shared by the worker, offline camera and Node tests. The only outputs of navigation
 // are the target seen by each trained policy and the ordinary capped player drive.
 import type { HuntConfig } from './hunt.ts';
@@ -143,6 +144,7 @@ export class Horde {
   elevation?:PerceivedFloor;
   private usual:number[]=[];
   hunt?:PhysicalHunt;
+  rush?:Rush;
   fight?:Interaction;
   defense?:DefensePolicy;
   readonly travel:boolean;
@@ -189,6 +191,7 @@ export class Horde {
       if(platform)throw Error('Hunting requires a ground chase');
       this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,crowd?this.half:0);
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack);
+      if(options.hunt.rush)this.rush=new Rush(this.cast,options.hunt.rush);
     }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);
     this.floor=mj.mj_name2id(pack.model,5,'floor');
@@ -272,6 +275,7 @@ export class Horde {
     const rand=this.random=stream(seed);
     this.navigator=this.crowd?new Pursuit(seed,district,this.half):new Pursuit(seed);
     this.hunt?.reset(seed);
+    this.rush?.blend.fill(0);
     this.navigator.hunt=this.hunt;
     this.ticks=this.novelty=this.loads=this.contacts=0;
     this.nextTouch.fill(0); this.pairs.clear(); this.reached.clear(); this.crossedRamp.clear();
@@ -338,6 +342,7 @@ export class Horde {
     this.attention?.replace(i);
     this.fight?.replace(i,id,this.seed);
     this.hunt?.replace(i,id);
+    if(this.rush)this.rush.blend[i]=0;
     this.navigator.replace(i,a,this.player);
   }
   protected sense() {
@@ -481,6 +486,7 @@ export class Horde {
       if(this.elevation&&!z.groundZ)obs[3]-=this.elevation.level[i];
       const begin=cost?performance.now():0;
       let action=this.student?this.student.act(i,obs):p.act(obs);
+      this.rush?.run(i,z,this.actors[i],this.player,this.hunt!,obs,action);
       if(cost)cost.neural+=performance.now()-begin;
       if(this.trial)action=this.trial.modulate(i,action);
       if(this.fight)action=this.fight.modulate(i,action);

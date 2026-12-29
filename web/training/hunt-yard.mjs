@@ -15,7 +15,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,near=23,attack,auto=true}={}) {
+export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f)),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -25,6 +25,7 @@ export async function laboratory({crowd=0,near=23,attack,auto=true}={}) {
     const key=mode+'/'+guard;
     if(registry.has(key))return registry.get(key);
     const hunt=mode==='baseline'?undefined:{
+      rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
       steering,attack:mode==='steer'||mode==='forecast'?undefined:attack,
       approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
       shuffle:mode==='shuffle'?1:0,mix:personas.includes(mode)?mode:'mixed',
@@ -48,7 +49,7 @@ export async function laboratory({crowd=0,near=23,attack,auto=true}={}) {
     const initial=data.qpos.slice();
     const identities=h.actors.map((_,i)=>h.hunt?.roles[i]??persona(seed,i));
     const stats=personas.map(()=>({samples:0,effort:0,call:0,heard:0,turn:0,speed:0,advance:0,
-      rush:0,lead:0,cross:0,arrivals:0,hits:0,latches:0,damage:0}));
+      rush:0,boost:0,lead:0,cross:0,arrivals:0,hits:0,latches:0,damage:0}));
     const wasUp=h.actors.map(a=>a.up),up=new Set(),contacted=new Set();
     const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
     const route=[];
@@ -82,7 +83,7 @@ export async function laboratory({crowd=0,near=23,attack,auto=true}={}) {
         if(a.crawler||d<1.9)continue;
         const pace=Math.hypot(a.vx,a.vy),advance=(dx*a.vx+dy*a.vy)/d;
         b.samples++;b.speed+=pace;b.advance+=advance;
-        b.rush+=+(advance>1.17);
+        b.rush+=+(advance>1.17);b.boost+=h.rush?.blend[i]??0;
         const q=h.hunt;
         if(q){
           b.effort+=q.effort[i];b.call+=q.call[i];b.heard+=q.heard[i];
@@ -136,7 +137,7 @@ export function summarize(rows){
     out.roles=personas.map((role,j)=>{
       const keys=Object.keys(group[0].stats[j]);
       const sum=Object.fromEntries(keys.map(key=>[key,group.reduce((a,b)=>a+b.stats[j][key],0)]));
-      for(const k of ['effort','turn','call','heard','speed','advance','rush'])sum[k]/=Math.max(1,sum.samples);
+      for(const k of ['effort','turn','call','heard','speed','advance','rush','boost'])sum[k]/=Math.max(1,sum.samples);
       sum.lead/=Math.max(1,sum.cross);
       return {role,...sum};
     });
@@ -161,7 +162,8 @@ if(workerData?.type==='hunt-yard'){
   const crowd=+(process.env.CROWD||0);
   const attack=process.env.ATTACK?JSON.parse(await readFile(process.env.ATTACK,'utf8')).weights:undefined;
   if(!attack&&modes.some(x=>x==='hunt'))throw Error('Pass ATTACK=<attack checkpoint>');
-  const options={attack,crowd};
+  const rush=process.env.RUSH?JSON.parse(await readFile(process.env.RUSH,'utf8')):undefined;
+  const options={attack,crowd,rush};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
     guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,

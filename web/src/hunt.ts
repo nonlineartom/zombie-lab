@@ -6,6 +6,7 @@ export interface HuntConfig {
   steering: readonly number[];
   attack?: readonly number[];
   approach?: readonly number[];
+  rush?: import('./policy.ts').PolicyBundle;
   mix?: Temperament;
   shuffle?: number;
   quiet?: boolean;
