@@ -1,5 +1,7 @@
 // Shared by the worker, offline camera and Node tests. The only outputs of navigation
 // are the target seen by each trained policy and the ordinary capped player drive.
+import type { HuntConfig } from './hunt.ts';
+import { PhysicalHunt } from './huntPhysical.ts';
 import type { MainModule } from '@mujoco/mujoco';
 import type { ControllerSpec } from './sim.ts';
 import { Attention } from './attention.ts';
@@ -31,7 +33,7 @@ import { TeenSurge, rearStart, type SprintPolicy } from './teenSurge.ts';
 import { RaisedReach, type ReachLayer } from './raisedReach.ts';
 import { SurgeMeter } from './surgeMeter.ts';
 import { PackIntent } from './packIntent.ts';
-export interface HordeOptions { reserve?:boolean; senseFeet?:boolean; climb?:ReachLayer[]; reflex?:number[]; sprint?:SprintPolicy; siege?:boolean; strain?:Strain; autoDefense?:boolean; travel?:boolean; swarm?:boolean; waves?:boolean; expanded?:boolean; near?:number; pressure?:number[]; scheduledTouch?:boolean; settledBodies?:string; treads?:boolean }
+export interface HordeOptions { hunt?:HuntConfig; reserve?:boolean; senseFeet?:boolean; climb?:ReachLayer[]; reflex?:number[]; sprint?:SprintPolicy; siege?:boolean; strain?:Strain; autoDefense?:boolean; travel?:boolean; swarm?:boolean; waves?:boolean; expanded?:boolean; near?:number; pressure?:number[]; scheduledTouch?:boolean; settledBodies?:string; treads?:boolean }
 // Cumulative worker timings, in ms. Read only on demand to keep the live
 // simulation and the training harness free of clock calls during normal use.
 export interface TickTotals { ticks:number; worker:number; neural:number; solve:number; crowd:number; over:number }
@@ -140,6 +142,7 @@ export class Horde {
   measureWalk(){if(!this.burst)throw Error('No runner equipped');this.measuring=true}
   elevation?:PerceivedFloor;
   private usual:number[]=[];
+  hunt?:PhysicalHunt;
   fight?:Interaction;
   defense?:DefensePolicy;
   readonly travel:boolean;
@@ -182,6 +185,11 @@ export class Horde {
       this.trial=new PlatformTrial(pack,platform);
       if(options.senseFeet)this.elevation=new PerceivedFloor(pack);
     }else if(fight)this.fight=new Interaction(pack);
+    if(options.hunt){
+      if(platform)throw Error('Hunting requires a ground chase');
+      this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,this.half);
+      this.fight?.setAttack(this.hunt.roles,options.hunt.attack);
+    }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);
     this.floor=mj.mj_name2id(pack.model,5,'floor');
     if(attention)this.attention=new Attention(pack.sims);
@@ -263,6 +271,8 @@ export class Horde {
     this.seed=seed;
     const rand=this.random=stream(seed);
     this.navigator=this.crowd?new Pursuit(seed,district,this.half):new Pursuit(seed);
+    this.hunt?.reset(seed);
+    this.navigator.hunt=this.hunt;
     this.ticks=this.novelty=this.loads=this.contacts=0;
     this.nextTouch.fill(0); this.pairs.clear(); this.reached.clear(); this.crossedRamp.clear();
     this.lastLoad=null; this.onTop.clear(); this.climbs=[];
@@ -327,6 +337,7 @@ export class Horde {
     this.footing?.replace(i);
     this.attention?.replace(i);
     this.fight?.replace(i,id,this.seed);
+    this.hunt?.replace(i,id);
     this.navigator.replace(i,a,this.player);
   }
   protected sense() {
@@ -451,6 +462,7 @@ export class Horde {
       if(!this.measuring)this.burst!.reset();
       this.engaged=true;
     }
+    if(this.hunt&&this.ticks%10===0)this.hunt.sense(this.actors,this.pack.sims,this.traits,this.player);
     const choice=this.trial?{vx:0,vy:0,aims:this.actors.map((a,i)=>this.trial!.aim(i,a,this.player,this.actors))}:this.navigator.step(dt,this.player,this.actors);
 
     if(this.intents){
@@ -460,7 +472,10 @@ export class Horde {
     const {vx,vy}=!this.trial&&manual&&!manual.assist?manual:choice;
     for(let i=0;i<this.actors.length;i++){
       const z=this.pack.sims[i],p=this.engines[i],t=this.traits[i],aim=choice.aims[i];
-      const speed=this.urges[i].next(Math.min(t.ranges.speed![1],t.values.speed*aim.speed*(this.fight?.speed(i)??1)),t.values.lurch,dt);
+      const limit=t.ranges.speed![1];
+      const pace=this.hunt?.pace(i,t.values.speed,limit)??t.values.speed;
+      const lurch=this.hunt?t.values.lurch*(1-.78*this.hunt.effort[i]):t.values.lurch;
+      const speed=this.urges[i].next(Math.min(limit,pace*aim.speed*(this.fight?.speed(i)??1)),lurch,dt);
       if(this.engaged&&this.surge?.index===i)this.reflex?.sense(z,i,this.actors,this.surge.enabled);
       const obs=z.observe(speed,aim.x,aim.y);
       if(this.elevation&&!z.groundZ)obs[3]-=this.elevation.level[i];
@@ -508,7 +523,7 @@ export class Horde {
       contacts:this.contacts,reached:this.reached.size,loads:this.loads,climbs:this.climbs.length,
       load:this.lastLoad,over:this.climbs.at(-1),upright:this.actors.filter(a=>a.up).length,
       novelty:this.novelty,discoveries:this.navigator.discoveries,pairs:this.pairs.size,ramp:this.crossedRamp.size,
-      student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
+      hunt:this.hunt?.snapshot(),student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
   }
   dispose(){this.fight?.dispose();this.f6.delete();this.pack.dispose()}
 }

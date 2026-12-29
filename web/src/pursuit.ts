@@ -176,6 +176,7 @@ class Traffic {
 
 export class Pursuit {
   flow?:PilotFlow;
+  hunt?:{angle:Float32Array};
   private traffic?:Traffic;
   private walkers: Routes;
   private giant: Routes;
@@ -316,14 +317,16 @@ export class Pursuit {
     return choice;
   }
 
-  private chase(dt: number, z: Pursuer, m: Mind, player: Moving, bodies: Pursuer[]) {
+  private chase(i: number, dt: number, z: Pursuer, m: Mind, player: Moving, bodies: Pursuer[]) {
     const map = z.id === 'bloated_giant' ? this.giant : this.walkers;
     const a = map.free(z), d = dist(z, player);
-    const lead = m.lead * unit((d - 0.8) / 2);
+    const lead = this.hunt ? 0 : m.lead * unit((d - 0.8) / 2);
     const b = map.free(player), future = { x: b.x + player.vx * lead, y: b.y + player.vy * lead };
     const goal = map.clear(b, future) ? future : b;
     const guide = map.guide(a, goal, m.angle, bodies), detour = guide !== goal;
-    const target = heading(z, guide);
+    // The route graph wins at corners and every candidate stride is
+    // still checked for walls. Fade the learned angle in the last metre.
+    const target = heading(z, guide) + (this.hunt && !detour ? this.hunt.angle[i] : 0);
     const nearby = bodies.filter(o => o !== z && dist(z, o) < 1.65);
     const crowded = nearby.length > 0;
     const context = Number(crowded) + 2 * Number(nearby.some(o => !o.up || o.crawler) || detour);
@@ -391,7 +394,7 @@ export class Pursuit {
     });
     if (fresh || this.elapsed >= 0.1 - 1e-8) {
       this.flee(this.elapsed, player, bodies);
-      this.minds.forEach((m, i) => this.chase(this.elapsed, bodies[i], m, player, bodies));
+      this.minds.forEach((m, i) => this.chase(i, this.elapsed, bodies[i], m, player, bodies));
       this.elapsed = 0;
     }
     return { vx: this.vx, vy: this.vy, aims: this.minds.map(m => m.aim), novelty: this.novelty };

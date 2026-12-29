@@ -1,11 +1,13 @@
 // Local perception for the district. No motion integration, player prediction
 // or path decisions here. A packet keeps its original observation time on
 // every hop. A crowd can pass on a sighting but cannot keep it fresh by echo.
+import type { Hunt } from './hunt.ts';
 import type { WildCrowd } from './wildCrowd.ts';
 import type { Rect } from './crowdFlow.ts';
 
 export interface FlockBodies {
   wild?:WildCrowd;
+  hunt?:Hunt;
   x:Float32Array; y:Float32Array; vx:Float32Array; vy:Float32Array;
   yaw:Float32Array; floorHeight:Float32Array; radius:Float32Array;
 }
@@ -202,7 +204,7 @@ export class SwarmFlock {
   private sample(i:number,px:number,py:number,b:FlockBodies){
     const {x,y,yaw,vx,vy,radius}=b;
     const wild=b.wild;
-    wild?.begin(i);
+    wild?.begin(i);b.hunt?.begin(i);
     const vx0=vx[i],vy0=vy[i],r0=radius[i],stamp=this.stamp[i];
     const {priorBias,priorPressure,sent,mailTrust}=this;
     const ax=x[i],ay=y[i],h=this.bins[i],mask=this.mask[h],now=this.time;
@@ -242,6 +244,7 @@ export class SwarmFlock {
       lean+=w*priorBias[j];
       const distance=Math.max(.01,Math.sqrt(r2));
       const closing=(tx*(vx0-vx[j])+ty*(vy0-vy[j]))/distance;
+      b.hunt?.peer(i,j,w);
       wild?.peer(i,j,tx,ty,distance,w,closing,vx[j]-vx0,vy[j]-vy0);
       const gap=distance-r0-radius[j];
       if(wild?.fever)wild.fever.peer(i,j,gap,closing,radius[j],wild.brace[j]);

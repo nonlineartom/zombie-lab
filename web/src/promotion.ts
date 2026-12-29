@@ -203,7 +203,7 @@ export class Promotion {
     // loses balance at some phases. Keep its live slot permanently assigned.
     this.specialist=h.cast.map(r=>specialists&&r.policy.id===r.id+'_preview'&&
       ['one_arm','mutant_arm','bloated_giant','legless'].includes(r.id));
-    this.flow=new CrowdFlow(h.crowd-h.cast.length,h.seed,district,h.travel,true,h.swarm,h.waves,h.half,h.strain);
+    this.flow=new CrowdFlow(h.crowd-h.cast.length,h.seed,district,h.travel,true,h.swarm,h.waves,h.half,h.strain,h.hunt?.config,h.cast.length);
     this.falls=new Knockdowns(this.flow);
     if(this.flow.waves){
       this.shoves=new LiveShoves(this.flow);
@@ -466,6 +466,7 @@ export class Promotion {
       if(f.wild&&this.family)f.wild.type[j]=this.family[this.proxyIds[j]];
       this.shoves?.forget(j);
       f.adopt(j,disk.x,disk.y,a.vx,a.vy,disk.yaw,disk.phase);
+      f.hunt?.replace(j,this.proxyIds[j]);
       this.falls.clear(j);
       q.set(next.q,s.rootQ);v.set(next.v,s.rootV);
       (data.qfrc_applied as Float64Array).fill(0,s.rootV,s.rootV+3);

@@ -70,7 +70,7 @@ export class Swarm {
     for(let j=0;j<n;j++){
       const i=this.cursor++;
       if(this.cursor===flow.count)this.cursor=0;
-      if(flow.floorHeight[i]>.01||flow.mobility[i]<=0){this.familiar[i]=0;flow.wild?.adopt(i);continue}
+      if(flow.floorHeight[i]>.01||flow.mobility[i]<=0){this.familiar[i]=0;flow.wild?.adopt(i);flow.hunt?.rest(i);continue}
       this.choose(i,flow,pace[flow.rig[i]]);
     }
   }
@@ -137,12 +137,26 @@ export class Swarm {
       a.wild.sense(i,a,f,b,ux,uy,free,room);
       ux=a.wild.dx;uy=a.wild.dy;
     }
+    if(a.hunt){
+      const mind=a.hunt;
+      mind.decide(i,a,f,Math.min(1.45,speed*1.68));
+      // At a visible goal, interpolate towards the pack's approach.
+      // At blind corners stay with the route graph and follow old news.
+      const theta=mind.angle[i],c=Math.cos(theta),s=Math.sin(theta);
+      const authority=free*belief*.87;
+      ux+=authority*(dx*c-dy*s+.33*f.avoidX[i]-ux);
+      uy+=authority*(dy*c+dx*s+.33*f.avoidY[i]-uy);
+    }
     const norm=1/Math.max(.01,Math.sqrt(ux*ux+uy*uy));
     ux*=norm;uy*=norm;
     // Damp rapid changes of mind in open space. Keep a clear wall turn.
     const blend=this.familiar[i]&&r.visible?.58:1;
     this.dx[i]+=blend*(ux-this.dx[i]);this.dy[i]+=blend*(uy-this.dy[i]);
     this.pace[i]+=k*(1+room*(.27*action[4]-.13-.21*(1-belief))-this.pace[i]);
+    if(a.hunt){
+      const multiplier=.53+.77*a.hunt.effort[i];
+      this.pace[i]*=1+belief*(multiplier-1)*k;
+    }
     this.familiar[i]=1;
   }
 }

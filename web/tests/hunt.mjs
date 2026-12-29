@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {HuntNet, huntSize} from '../src/huntNet.ts';
+import {Hunt} from '../src/hunt.ts';
+import {SwarmFlock} from '../src/swarmFlock.ts';
+import {CrowdFlow} from '../src/crowdFlow.ts';
+import {huntWeights as steering} from '../src/huntWeights.ts';
+import {persona} from '../src/persona.ts';
+import {district} from '../src/district.ts';
+
+const seq = JSON.parse(await readFile(new URL('fixtures/hunt.json',import.meta.url)));
+const net = new HuntNet(2,steering);
+assert.equal(steering.length,huntSize);
+assert.throws(()=>new HuntNet(2,steering.slice(1)));
+assert.throws(()=>new HuntNet(2,steering.with(0,NaN)));
+let maxError = 0;
+for (const [t,row] of seq.entries()) {
+  if (t === 14) net.clear(1);
+  row.x.forEach((features,i)=>{
+    net.obs.set(features);
+    net.run(i).forEach((v,j)=>{maxError=Math.max(maxError,Math.abs(v-row.y[i][j]))});
+  });
+}
+assert.ok(maxError < 1e-5, 'PyTorch disagrees with browser '+maxError);
+
+const n = 4, seed = 709;
+const hunt = new Hunt(n,{steering});
+const f = new SwarmFlock(n,seed,[{x:0,y:0,w:.10,d:1}]);
+const make = x=>new Float32Array(n).fill(x);
+const b = {x:Float32Array.of(-1,-2,1,-5),y:make(0),vx:make(0),vy:make(0),
+  radius:make(.31),yaw:make(0),floorHeight:make(0),hunt};
+hunt.reset(seed);
+hunt.call[0]=1;
+f.update(.2,-1.5,2,b);
+assert.equal(hunt.heard[0],0,'self echo');
+assert.ok(hunt.heard[1]>.88);
+assert.equal(hunt.heard[2],0,'signal through container');
+assert.equal(hunt.heard[3],0,'out of earshot');
+for(let i=0;i<n;i++)hunt.decide(i,b,f,1.23);
+assert.equal(hunt.heard[3],0,'same-tick relay');
+hunt.rest(0);
+assert.equal(hunt.call[0]+hunt.heard[0]+hunt.angle[0],0);
+hunt.replace(0,201);
+assert.equal(hunt.roles[0],persona(seed,201));
+hunt.reset(seed);
+assert.equal(hunt.roles[0],persona(seed,0));
+
+const create = options => new CrowdFlow(165,seed,district,true,true,true,true,50,undefined,options,23);
+const flow = create({steering}), old = create(), muted = create({steering,quiet:true});
+assert.deepEqual(flow.x,old.x);
+assert.deepEqual(flow.y,old.y);
+assert.deepEqual(flow.rig,old.rig);
+assert.deepEqual(flow.hunt.roles,Uint8Array.from(flow.rig,(_,i)=>persona(seed,i+23)));
+function run(world){
+  for(let k=0;k<240;k++)world.step(.02,k*.009,Math.sin(k*.015),[]);
+  for(const a of [world.x,world.y,world.hunt.effort,world.hunt.heard,world.hunt.angle])
+    assert.ok(a.every(Number.isFinite));
+  return [world.x.slice(),world.y.slice(),world.hunt.snapshot()];
+}
+const first=run(flow);
+assert.ok(Math.max(...flow.hunt.call)>.5);
+assert.ok(Math.max(...flow.hunt.heard)>.2);
+assert.notDeepEqual(first[0],run(muted)[0],'signals should affect motion');
+assert.equal(Math.max(...muted.hunt.heard),0);
+flow.reset(seed+1);run(flow);flow.reset(seed);
+assert.deepEqual(first,run(flow),'reset should forget all previous orders and impulses');
+console.log('Hunt parity and local signals passed, maximum network error',maxError);

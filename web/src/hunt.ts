@@ -1,0 +1,100 @@
+import {HuntNet} from './huntNet.ts';
+import {draw, persona, type Temperament} from './persona.ts';
+import type {SwarmFlock, FlockBodies} from './swarmFlock.ts';
+
+export interface HuntConfig {
+  steering: readonly number[];
+  attack?: readonly number[];
+  mix?: Temperament;
+  shuffle?: number;
+  quiet?: boolean;
+}
+const clamp = (x:number) => Math.max(0,Math.min(1,x));
+const signed = (x:number) => Math.max(-1,Math.min(1,x));
+
+// All meanings are local to one agent. A call carries only intensity.
+// The flock's existing 3 m occlusion test also applies to calls. Sampling
+// finishes before updating senders, so no one sees their own signal echoed.
+export class Hunt {
+  readonly net:HuntNet;
+  readonly config:HuntConfig;
+  readonly roles:Uint8Array;
+  readonly effort:Float32Array;
+  readonly angle:Float32Array;
+  readonly call:Float32Array;
+  readonly heard:Float32Array;
+  readonly stamina:Float32Array;
+  private readonly intent:Float32Array;
+  private readonly bold:Float32Array;
+  private readonly side:Float32Array;
+  private readonly impulse:Float32Array;
+  private readonly identity:Uint32Array;
+  private readonly sample:Uint32Array;
+  private readonly start:number;
+  private seed=0;
+
+  constructor(count:number,config:HuntConfig,start=0) {
+    this.config=config;
+    this.net=new HuntNet(count,config.steering);
+    this.roles=new Uint8Array(count);
+    this.identity=new Uint32Array(count);
+    this.sample=new Uint32Array(count);
+    this.start=start;
+    const f=()=>new Float32Array(count);
+    this.effort=f();this.angle=f();this.call=f();this.heard=f();
+    this.intent=f();this.stamina=f();this.bold=f();this.side=f();this.impulse=f();
+  }
+  reset(seed:number){
+    this.seed=seed^Math.imul(this.config.shuffle??0,0xc2b2ae35);
+    for(let i=0;i<this.roles.length;i++)this.replace(i,this.start+i);
+  }
+  replace(i:number,id:number){
+    this.identity[i]=id;
+    this.roles[i]=persona(this.seed,id,this.config.mix);
+    this.sample[i]=0;
+    this.side[i]=draw(this.seed,id,4)<.5?-1:1;
+    this.bold[i]=2*draw(this.seed,id,5)-1;
+    this.impulse[i]=2*draw(this.seed,id,6)-1;
+    this.stamina[i]=.45+.55*draw(this.seed,id,7);
+    this.rest(i);
+  }
+  rest(i:number){
+    this.net.clear(i);
+    this.intent[i]=this.angle[i]=this.call[i]=this.heard[i]=0;
+    this.effort[i]=.5;
+  }
+  begin(i:number){this.heard[i]=0}
+  peer(i:number,j:number,weight:number){
+    if(!this.config.quiet) this.heard[i]=Math.max(this.heard[i],this.call[j]*weight);
+  }
+  decide(i:number,b:FlockBodies,f:SwarmFlock,peak:number){
+    const dx=f.goalX[i]-b.x[i],dy=f.goalY[i]-b.y[i],r=Math.max(.05,Math.sqrt(dx*dx+dy*dy));
+    const x=dx/r,y=dy/r,sign=this.side[i],obs=this.net.obs;
+    const noise=draw(this.seed,this.identity[i],8+this.sample[i]++);
+    obs[0]=signed(r/6-1);obs[1]=signed((r-1.5)*.76);
+    obs[2]=signed(x*b.vx[i]+y*b.vy[i]);
+    obs[3]=signed(sign*(x*b.vy[i]-y*b.vx[i]));
+    obs[4]=signed(.72*(x*f.trackX[i]+y*f.trackY[i]));
+    obs[5]=signed(.72*sign*(x*f.trackY[i]-y*f.trackX[i]));
+    obs[6]=x*f.avoidX[i]+y*f.avoidY[i];
+    obs[7]=sign*(x*f.avoidY[i]-y*f.avoidX[i]);
+    obs[8]=x*f.alignX[i]+y*f.alignY[i];
+    obs[9]=sign*(x*f.alignY[i]-y*f.alignX[i]);
+    obs[10]=clamp(f.density[i]*4.5);
+    obs[11]=this.heard[i];obs[12]=f.confidence[i];
+    obs[13]=this.impulse[i]=signed(.88*this.impulse[i]+(noise-.5)*.83);
+    obs[14]=this.bold[i];obs[15]=this.stamina[i];obs[16]=signed((peak-1)*2);
+    obs[17]=this.intent[i];obs[18]=this.effort[i];
+    for(let j=0;j<4;j++)obs[19+j]=+(j===this.roles[i]);
+    const a=this.net.run(i);
+    this.intent[i]=a[0];
+    this.angle[i]=sign*a[0]*clamp((r-.88)*.88)*f.confidence[i];
+    this.effort[i]=a[1];
+    this.call[i]=a[2]*f.confidence[i];
+    this.stamina[i]=clamp(this.stamina[i]+.2*(.45-.625*a[1]));
+  }
+  snapshot(){
+    return {roles:this.roles.slice(), angle:this.angle.slice(), effort:this.effort.slice(),
+      call:this.call.slice(), heard:this.heard.slice()};
+  }
+}

@@ -2,6 +2,7 @@
 // pressure-driven falls and sole clearance over prone bodies. Nearby actors
 // retain articulated dynamics and full contact sensors.
 // Coordinates are those of MuJoCo: metres, +Z up, yaw from +X towards +Y.
+import { Hunt, type HuntConfig } from './hunt.ts';
 import { travel } from './travel.ts';
 import { WildCrowd, type Strain } from './wildCrowd.ts';
 import { Swarm } from './swarm.ts';
@@ -257,8 +258,9 @@ export class CrowdFlow {
   readonly swarm?:Swarm;
   readonly waves?:SwarmWaves;
   readonly wild?:WildCrowd;
+  readonly hunt?:Hunt;
   readonly half:number;
-  constructor(count: number, seed: number, obstacles: readonly Rect[] = [], learned=false, fast=false, swarm=false, waves=false, half=50, strain?:Strain) {
+  constructor(count: number, seed: number, obstacles: readonly Rect[] = [], learned=false, fast=false, swarm=false, waves=false, half=50, strain?:Strain, hunt?:HuntConfig, firstId=0) {
     if((half!==50&&half!==74)||(!swarm&&half>50))throw Error('Unsupported district size');
     this.half=half;
     this.learned=learned;
@@ -284,6 +286,10 @@ export class CrowdFlow {
     this.rig=new Uint8Array(count); this.next=new Int32Array(count);
     this.blocks=obstacles; this.field=new Field(obstacles);
     if(swarm)this.swarm=new Swarm(count,seed,obstacles,half);
+    if(hunt){
+      if(!this.swarm)throw Error('Hunting requires local perception');
+      this.hunt=new Hunt(count,hunt,firstId);
+    }
     if(waves)this.waves=new SwarmWaves(count);
     if(strain){
       if(!this.swarm||!this.waves)throw Error('Wild policies require the local pack sensors');
@@ -348,6 +354,7 @@ export class CrowdFlow {
     this.waves?.reset(this,this.blocks,seed);
     this.swarm?.reset(seed,this);
     this.wild?.reset(this,seed);
+    this.hunt?.reset(seed);
   }
 
   /** Transfer a walker of the same rig into this disk between steps. Start
@@ -373,6 +380,7 @@ export class CrowdFlow {
     this.swarm?.adopt(i);
     this.waves?.adopt(i);
     this.wild?.replace(i);
+    this.hunt?.rest(i);
   }
 
   private clearContacts() {
