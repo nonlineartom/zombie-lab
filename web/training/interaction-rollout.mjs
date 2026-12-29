@@ -4,6 +4,8 @@ import { Worker, parentPort, workerData } from 'node:worker_threads';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import loadMujoco from '@mujoco/mujoco';
+import { DefensePolicy } from '../src/defense.ts';
+import { Attention } from '../src/attention.ts';
 import { Interaction } from '../src/interaction.ts';
 import { Pack } from '../src/pack.ts';
 import { loadCast } from '../src/hordeWorld.ts';
@@ -22,15 +24,17 @@ export async function experiment(){
     const s=pack.sims[0],fight=new Interaction(pack);
     const t=new Traits(p.bundle,new URLSearchParams(),manifest.characters);
     t.fit(s,id);
-    return data[who]={id,pack,s,fight,t,brain:createFastPolicy(p)};
+    return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,trace=false,stationary=false,close=false,far=false}){
-    const {id,pack,s,fight,t,brain}=body(who);
+  function run({who,seed,weights,defense,seconds=3.4,attack,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
+    const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
     const rnd=random(seed),r=()=>rnd()*2-1;
     const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7)+r()*(s.crawler?.26:.51);
     const y=r()*(s.crawler?.2:.48);
     pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
     t.apply(s);fight.reset(seed,weights);
+    fight.setAttack(Uint8Array.of(role),attack);
+    if(attention)gaze.reset();
     const ux=stationary?0:r()*.20-.06,uy=stationary?0:r()*.42;
     const urge=new SpeedRequest(rnd);
     let near=99,handGap=99,held=false,up=0,hitSpeed=0,maxClosing=0,power=0,
@@ -43,9 +47,10 @@ export async function experiment(){
     const dir=(id,px,py)=>Math.hypot(d.geom_xpos[id*3]-px,d.geom_xpos[id*3+1]-py);
     for(let tick=0;tick<ticks;tick++){
       const x=fight.speed(0);
-      const speed=urge.next(Math.min(t.ranges.speed[1],t.values.speed*x),t.values.lurch,.02);
+      const speed=urge.next(Math.min(t.ranges.speed[1],t.values.speed*x*pace),t.values.lurch,.02);
       const raw=brain.act(s.observe(speed));
-      s.setAction(s.stir(fight.modulate(0,raw),rnd));
+      const act=fight.modulate(0,raw);
+      s.setAction(s.stir(attention?gaze.modulate(0,act):act,rnd));
       let input=null;
       const p=s.playerXY(),q=s.pelvisPos();
       const gap=Math.hypot(p[0]-q[0],p[1]-q[1]);
@@ -59,13 +64,15 @@ export async function experiment(){
       }
       const face=dir(head,...p)-pack.model.geom_size[3*head]-.22;
       near=Math.min(near,face);
-      if(defense&&!defended){
+      if(defense==='learned'){
+        if(!fight.buttonHeld)input=guard.choose([{touching:fight.contacts.length>0}]);
+      }else if(defense&&!defended){
         if(defense==='parry'&&Math.min(face,handDist)<.125){input={parry:true};defended=true}
         else if(defense==='shove'&&fight.contacts.length>0){input={shove:true};defended=true}
         else if(defense==='pry'&&fight.stats().grips){input={shove:true};defended=true}
       }
       for(let k=0;k<spec.substeps;k++){
-        fight.step(ux,uy,c,input);
+        fight.step(ux,uy+dodge*Math.sin(tick*.055),c,input);
         const z=fight.stats();
         if(z.event&&z.event!==blow){
           if(!blow)hitSpeed=closing;
@@ -88,7 +95,7 @@ export async function experiment(){
     }
     assert.equal(s.warningCount(),0);
     assert.ok(d.qpos.every(Number.isFinite)&&d.qvel.every(Number.isFinite));
-    const out={who,id,seed,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
+    const out={who,id,seed,role,firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
       hitSpeed,maxClosing,delta:maxClosing-velocityAtReach,front,claw,pull,power,meanPower:meanPower/ticks,
       gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{})};
     return out;

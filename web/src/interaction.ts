@@ -1,5 +1,6 @@
 // A learned close-range residual over the usual locomotion nets. Grip and
 // guard are contact mechanics. Neither one advances a pose or sets a velocity.
+import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
 
@@ -73,6 +74,16 @@ export class Interaction {
   private hands=0;
   private contacts:Contact[]=[];
   measure=counter();
+  private attack?:AttackNet;
+  private roles?:Uint8Array;
+
+  /** Optional learned corrections only. The solver, grip limits, cooldowns
+   * and impact thresholds are identical in the two conditions. */
+  setAttack(roles?:Uint8Array,weights?:readonly number[]){
+    if(weights&&roles?.length!==this.arms.length)throw Error('Expected one persona per body');
+    this.attack=weights?new AttackNet(this.arms.length,weights):undefined;
+    this.roles=roles;
+  }
 
   constructor(pack:Pack,weights=interactionWeights){
     this.pack=pack;this.weights=weights;
@@ -112,6 +123,7 @@ export class Interaction {
     this.previous=false;this.defended=-1;this.press=null;
     this.measure=counter();this.contacts=[];this.event=null;
     for(const i of this.pack.sims.keys()){
+      this.attack?.clear(i);
       this.arms[i]=this.arms[i].map(a=>armState(a.hand));
       this.temperament[i]=rnd()*2-1;
       this.mouthNext[i]=this.holdoff[i]=this.locked[i]=0;
@@ -141,6 +153,7 @@ export class Interaction {
     let v=(seed^0xd17655c3)>>>0;
     for(let k=0;k<=id;k++)v=(Math.imul(v,1664525)+1013904223)>>>0;
     this.temperament[i]=v/4294967296*2-1;
+    this.attack?.clear(i);
     this.arms[i]=this.arms[i].map(a=>armState(a.hand));
     this.mouthNext[i]=this.holdoff[i]=this.locked[i]=0;
     this.mouthLast[i]=-1;
@@ -155,6 +168,7 @@ export class Interaction {
     const pose=s.posture(),near=cap((1.86-dist)/.68);
     if(!near||s.out>0||(!s.crawler&&!pose.up)){
       for(const arm of this.arms[i])arm.signal.fill(0);
+      this.attack?.clear(i);
       return 1;
     }
     const R=s.pelvisR(),flank=(R[1]*dx+R[4]*dy)/dist;
@@ -168,10 +182,15 @@ export class Interaction {
       const gap=Math.hypot(g[u]-px,g[u+1]-py)-.22-hand.r;
       const x=[1,unit((dist-.84)*1.85),unit(closing*.65),cap(1-gap*2.5),Number(!!a[j].grip),
         Number(!!a[1-j].grip),(1-j*2)*flank,this.temperament[i],2*s.ctx[j]-1];
+      const sign=1-j*2;
+      const correction=this.attack?.run(i,j,this.roles![i],x,gap,
+        sign*((g[u+1]-py)*dx-(g[u]-px)*dy)/dist,g[u+2]-Number(d.xpos[3*this.player+2]),
+        sign*(v[s.pyV]*dx-v[s.pxV]*dy)/dist,this.holdoff[i]>d.time,d.time-a[j].last);
       const out=a[j].signal;
       for(let k=0;k<OUTPUTS;k++){
         let value=0;
         for(let f=0;f<INPUTS;f++)value+=x[f]*this.weights[k*INPUTS+f];
+        if(correction)value+=correction[k];
         out[k]+=.36*(near*Math.tanh(value)-out[k]);
       }
       n++;total+=out[SPEED];
