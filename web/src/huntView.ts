@@ -3,7 +3,7 @@ import {personas,type Temperament} from './persona.ts';
 import {Sound} from './sound.ts';
 
 export const colours=['#ff8877','#ffdc71','#65ebcc','#c2a1ff'];
-const titles=['Aggressive','Fast','Boisterous','Clever'];
+export const titles=['Aggressive','Fast','Boisterous','Clever'];
 const descriptions=[
   'Press straight in and fight at close range',
   'Close ground in bursts',

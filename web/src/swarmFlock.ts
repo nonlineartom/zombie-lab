@@ -139,6 +139,29 @@ export class SwarmFlock {
     }
     return true;
   }
+  // Read both groups' previous calls before either group acts. The bounded
+  // articulated pool is small (at most 23), so this stays linear in crowd
+  // size. An outsider supplies no position or target heading to the receiver.
+  exchange(a:FlockBodies,b:FlockBodies){
+    const u=a.hunt,v=b.hunt;
+    if(!u||!v)return;
+    u.outside.fill(0);v.outside.fill(0);
+    if(u.config.quiet&&v.config.quiet)return;
+    for(let i=0;i<a.x.length;i++){
+      if(a.floorHeight[i]>0)continue;
+      const x=a.x[i],y=a.y[i];
+      neighbours:for(let j=0;j<b.x.length;j++){
+        const dx=b.x[j]-x;
+        if(Math.abs(dx)>=RANGE)continue;
+        const dy=b.y[j]-y,r2=dx*dx+dy*dy;
+        if(r2>=RANGE*RANGE||b.floorHeight[j]>0)continue;
+        for(const block of this.blocks)if(blocked(block,x,y,dx,dy))continue neighbours;
+        const w=1-r2/(RANGE*RANGE);
+        u.outside[i]=Math.max(u.outside[i],v.call[j]*w);
+        v.outside[j]=Math.max(v.outside[j],u.call[i]*w);
+      }
+    }
+  }
   update(dt:number,px:number,py:number,b:FlockBodies){
     const n=this.n;
     if(!(dt>0)||!n)return;

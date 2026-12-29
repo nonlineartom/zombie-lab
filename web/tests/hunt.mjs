@@ -45,6 +45,25 @@ assert.equal(hunt.roles[0],persona(seed,201));
 hunt.reset(seed);
 assert.equal(hunt.roles[0],persona(seed,0));
 
+// A call must cross the simulation boundary in either direction, only
+// within range and on the same side of a container. A downed sender stops.
+const other=new Hunt(n,{steering},n);
+const far={...b,hunt:other,floorHeight:make(0),x:Float32Array.of(-1.5,2,1.6,-7)};
+other.reset(seed);hunt.call[0]=.75;other.call[0]=1;
+f.exchange(b,far);
+other.begin(0);hunt.begin(0);
+assert.ok(Math.abs(other.heard[0]-.75*(1-.25/9))<1e-6);
+assert.ok(Math.abs(hunt.heard[0]-(1-.25/9))<1e-6);
+assert.equal(hunt.outside[2],0,'external signal through wall');
+assert.equal(hunt.outside[3],0,'external signal past range');
+other.replace(0,151);
+assert.equal(other.outside[0],0);
+other.call[0]=1;far.floorHeight[0]=1;
+f.exchange(b,far);
+assert.equal(hunt.outside[1],0,'downed external caller');
+far.floorHeight[0]=0;
+other.config.quiet=true;other.begin(0);
+assert.equal(other.heard[0],0);
 const create = options => new CrowdFlow(165,seed,district,true,true,true,true,50,undefined,options,23);
 const flow = create({steering}), old = create(), muted = create({steering,quiet:true});
 assert.deepEqual(flow.x,old.x);

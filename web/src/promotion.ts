@@ -21,7 +21,7 @@ export interface PromotionFrame {
    * 3 grounded. Used for observation only. */
   signals?:Uint8Array<ArrayBuffer>;
   /** Bottom two bits are the controller, bit two records a solved
-   * pressure contact. Never used as policy input. */
+   * pressure contact, bit three marks a rally call. Display only. */
   traces?:Uint8Array<ArrayBuffer>;
   shoves?:ShoveReading;
   /** Optional walk-to-run mix, one unsigned normalized byte per proxy. */
@@ -204,6 +204,7 @@ export class Promotion {
     this.specialist=h.cast.map(r=>specialists&&r.policy.id===r.id+'_preview'&&
       ['one_arm','mutant_arm','bloated_giant','legless'].includes(r.id));
     this.flow=new CrowdFlow(h.crowd-h.cast.length,h.seed,district,h.travel,true,h.swarm,h.waves,h.half,h.strain,h.hunt?.config,h.cast.length);
+    if(h.hunt)h.hunt.neighbours=this.flow;
     this.falls=new Knockdowns(this.flow);
     if(this.flow.waves){
       this.shoves=new LiveShoves(this.flow);
@@ -308,7 +309,10 @@ export class Promotion {
       }
     }
   }
-  dispose(){this.unload();this.check.dispose()}
+  dispose(){
+    if(this.h.hunt?.neighbours===this.flow)this.h.hunt.neighbours=undefined;
+    this.unload();this.check.dispose();
+  }
 
   camera(cam?:PromotionCamera){
     this.view=cam?.clip?.length===16&&cam.clip.every(Number.isFinite)?planes(cam.clip):undefined;
@@ -338,10 +342,11 @@ export class Promotion {
     if(f.waves){
       traces=new Uint8Array(n);
       const {compression,impact}=f.contacts;
-      const tags=f.wild?.fever?.dominant??f.wild?.type,colours=f.wild?.colours;
+      const tags=f.hunt?.roles??f.wild?.fever?.dominant??f.wild?.type,colours=f.wild?.colours;
       for(let i=0;i<n;i++){
         const k=tags?.[i]??0;
-        traces[i]=(colours?colours[k]:k)|((compression[i]>.004||impact[i]>.32)?4:0);
+        traces[i]=(colours?colours[k]:k)|((compression[i]>.004||impact[i]>.32)?4:0)
+          |(f.hunt&&f.hunt.call[i]>.55?8:0);
       }
     }
     return {packed,signals,traces,shoves:this.shoves?.read(),run,down,stepping,falls:this.falls.total,ids:this.ids.slice(),count:this.count,slot:this.event?.slot??-1,steer:this.steer,steps:this.steps};

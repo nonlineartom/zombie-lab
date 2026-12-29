@@ -19,6 +19,7 @@ export class PhysicalHunt extends Hunt {
   private readonly forecast?:ApproachNet;
   readonly flock:SwarmFlock;
   private readonly bodies:FlockBodies;
+  neighbours?:FlockBodies;
   constructor(n:number,config:HuntConfig,blocks:readonly Rect[],half:number) {
     super(n,config);
     this.flock=new SwarmFlock(n,0,blocks,half||50);
@@ -49,6 +50,7 @@ export class PhysicalHunt extends Hunt {
       b.radius[i]=a.id==='bloated_giant'?.645:a.crawler?.48:.34;
       b.floorHeight[i]=+((!a.up&&!a.crawler)||s.out>0);
     }
+    if(this.neighbours)this.flock.exchange(b,this.neighbours);
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
       if(b.floorHeight[i]>0){this.rest(i);this.stride?.clear(i);this.risk[i]=0;continue}

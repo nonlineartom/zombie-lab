@@ -1,8 +1,9 @@
+import {colours,titles} from './huntView.ts';
 import type { Binding,Frame } from './hordeWorld.ts';
 import type { buildView } from './hordeView.ts';
 import { cells, expertIndex, groupNames, names } from './wildCrowd.ts';
 
-const palette=['#51ffde','#c6a5ff','#ff8bbe','#a7e868'];
+const legacyColours=['#51ffde','#c6a5ff','#ff8bbe','#a7e868'];
 const experts=['Echo','Vortex','Tangle','Stampede'];
 const orange='#ffae5c';
 const history=23;
@@ -19,12 +20,13 @@ export function packView(bind:Binding,view:Awaited<ReturnType<typeof buildView>>
   const times=new Float64Array(history),valid=new Uint8Array(n),pressure=new Float32Array(n).fill(-10);
   const speed=new Float32Array(n),light=new Float32Array(n).fill(-10);
   const start=new Uint8Array(n);
-  const kind=bind.strain,mix=kind==='mix'||kind==='fever'||kind==='draw';
-  const labels=kind==='draw'?groupNames:experts;
-  const name=kind?names[kind]:'Packs';
-  const weight=kind&&!mix?cells.find(v=>v.id===kind)?.group??expertIndex(kind):0;
+  const kind=bind.strain,wild=kind==='mix'||kind==='fever'||kind==='draw';
+  const weight=kind&&!wild?cells.find(v=>v.id===kind)?.group??expertIndex(kind):0;
   let head=0,at=-10,printed='',last=-10;
   return (ctx:CanvasRenderingContext2D,f:Frame,film=false,rate=1,clean=false,gain=1)=>{
+    const hunt=!!f.hunt,mix=hunt||wild,palette=hunt?colours:legacyColours;
+    const labels=hunt?titles:kind==='draw'?groupNames:experts;
+    const name=hunt?'Pack hunt':kind?names[kind]:'Packs';
     const flow=view.mass?.flow,width=ctx.canvas.width,height=ctx.canvas.height;
     if(!film)ctx.clearRect(0,0,width,height);
     if(!flow)return;
@@ -85,6 +87,10 @@ export function packView(bind:Binding,view:Awaited<ReturnType<typeof buildView>>
         ctx.globalAlpha=movingNow||bright?1:mix?.6:.37;
         ctx.fillStyle=bright?'#fcffff':movingNow||mix?color:'#d3e3e7';
         point(ctx,p.x,p.y,(bright?5.6:movingNow?3.35:2.2)*r);ctx.fill();
+        if(hunt&&trace&&(trace[i]&8)){
+          ctx.strokeStyle=color;ctx.globalAlpha=.87;ctx.lineWidth=1.6*r;
+          point(ctx,p.x,p.y,8*r);ctx.stroke();
+        }
         if(pressed){
           ctx.globalAlpha=1;ctx.strokeStyle=orange;ctx.lineWidth=2.9*r;
           point(ctx,p.x,p.y,7.3*r);ctx.stroke();
@@ -151,20 +157,20 @@ export function packView(bind:Binding,view:Awaited<ReturnType<typeof buildView>>
       if(!clean){
         ctx.font='600 18px system-ui';
         if(mix){
-          const left=kind==='draw'?[45,134,225,310]:[45,117,204,291];
+          const left=hunt?[45,165,225,344]:kind==='draw'?[45,134,225,310]:[45,117,204,291];
           for(let k=0;k<4;k++){ctx.fillStyle=palette[k];ctx.fillText(labels[k],left[k],101)}
         }else{
           ctx.fillStyle=palette[weight];ctx.fillText('Moving',45,101);
           ctx.fillStyle='#fff';ctx.fillText('New burst',134,101);
         }
-        const col=mix?421:279;
+        const col=hunt?451:mix?421:279;
         ctx.strokeStyle=orange;ctx.lineWidth=2.5;point(ctx,col-12,95,5.5);ctx.stroke();
         ctx.fillStyle=orange;ctx.fillText('Contact',col,101);
       }
     }else{
       const text=mix?'<span class="wildKey">'+labels.map((label,k)=>'<b style="color:'+palette[k]+'">'+label+'</b>').join(' ')+'</span>':
         '<div><b style="color:'+palette[weight]+'">'+moving+' moving</b> · White bursts</div>';
-      const chain=f.handoff?.shoves,info=text+'<span style="color:'+orange+'">○ '+hits+' recent contacts</span>'+
+      const chain=f.handoff?.shoves,info=text+(hunt?'<span>Coloured rings · rally calls</span>':'')+'<span style="color:'+orange+'">○ '+hits+' recent contacts</span>'+
         (chain?'<span title="Successive shoves by distinct walkers within 1.45 seconds">Links '+chain.links+' · best '+(chain.peak||'–')+'</span>':'');
       if(info!==printed){document.getElementById('sight')!.innerHTML=info;printed=info}
     }

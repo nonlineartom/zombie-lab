@@ -27,6 +27,7 @@ export class Hunt {
   readonly angle:Float32Array;
   readonly call:Float32Array;
   readonly heard:Float32Array;
+  readonly outside:Float32Array;
   readonly stamina:Float32Array;
   private readonly intent:Float32Array;
   private readonly bold:Float32Array;
@@ -45,7 +46,7 @@ export class Hunt {
     this.sample=new Uint32Array(count);
     this.start=start;
     const f=()=>new Float32Array(count);
-    this.effort=f();this.angle=f();this.call=f();this.heard=f();
+    this.effort=f();this.angle=f();this.call=f();this.heard=f();this.outside=f();
     this.intent=f();this.stamina=f();this.bold=f();this.side=f();this.impulse=f();
   }
   reset(seed:number){
@@ -64,10 +65,10 @@ export class Hunt {
   }
   rest(i:number){
     this.net.clear(i);
-    this.intent[i]=this.angle[i]=this.call[i]=this.heard[i]=0;
+    this.intent[i]=this.angle[i]=this.call[i]=this.heard[i]=this.outside[i]=0;
     this.effort[i]=.5;
   }
-  begin(i:number){this.heard[i]=0}
+  begin(i:number){this.heard[i]=this.config.quiet?0:this.outside[i]}
   peer(i:number,j:number,weight:number){
     if(!this.config.quiet) this.heard[i]=Math.max(this.heard[i],this.call[j]*weight);
   }

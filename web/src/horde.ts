@@ -906,7 +906,7 @@ let nextMap=0,nextReport=0;
 function paint(){
   if($('hud').hidden){packHud?.hush();return}
   const f=inspecting??current,t=f.t;
-  packHud?.update(f,subject,mode==='eyes',paused||!!inspecting,!overlay.hidden);
+  packHud?.update(f,subject,mode==='eyes',paused||!!inspecting,!overlay.hidden&&!showTrails);
   $('drive').textContent=paused?'Paused':manual?'Manual':autoDefense?'Auto defence':'Autopilot';
   $('time').textContent=two(t/60)+':'+two(t%60);
   $('reach').textContent=String(f.reached);$('climb').textContent=String(f.climbs);
