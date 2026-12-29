@@ -14,6 +14,8 @@ import mujoco
 import numpy as np
 import torch
 
+from zlab.core import Lab
+
 from zlab.bundle import BundleActor, body_file, set_context
 from zlab.core import ROOT
 
@@ -41,6 +43,7 @@ while f"pi.{n}.weight" in sd:
 b64 = lambda a: base64.b64encode(np.ascontiguousarray(a, "<f4").tobytes()).decode()
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 speed = args.speed
+lab_dim = lambda b: Lab(body_file(b), obs_version=2).obs_dim
 bundle = dict(
     bundle_version=2, obs_version=2, policy_id=args.id, body=bodies[0], bodies=bodies, label=args.label, spec_version=1,
     obs_dim=len(ck["rms"]["mean"]), act_dim=layers[-1][0].shape[0], activation="elu", action_filter=P["act_filter"], vig_muscle=P.get("vig_muscle", 0.0), limp_flex=P.get("limp_flex", 0.0), stun=P.get("stun", 0.0), tone=P.get("tone", 0) > 0, stoop=P.get("stoop", 0.0), feeble=P.get("feeble", 0.0),
@@ -52,7 +55,7 @@ bundle = dict(
                  defaults=dict(l_arm=1, r_arm=1, l_leg=1, r_leg=1, neck=args.neck, lean=args.lean, reach=args.reach, vigour=args.vigour, lurch=args.lurch),
                  trained=dict(speed=[P["speed_lo"], P["speed_hi"]], lean=[P["lean_lo"], P["lean_hi"]], reach=[P["reach_lo"], P["reach_hi"]], vigour=[P["vig_lo"], P["vig_hi"]],
                               limbs=P["trait_p"] > 0, neck=[P["neck_lo"], P["neck_hi"]], min_arm=P["trait_min_arm"], min_leg=P["trait_min_leg"])),
-    test_vectors=[],
+    test_vectors=[], terrain=(len(ck["rms"]["mean"]) - lab_dim(bodies[0])) if ck.get("extra", {}).get("terrain") else 0,  # how many of the last inputs are ground heights, 35 or 51: see Lab.feel
     meta=dict(exported=time.strftime("%Y-%m-%dT%H:%M:%S"), checkpoint=str(args.checkpoint), train_steps=ck["steps"], train_config=ck["args"], env_params=P,
               assist_level=float(np.mean(ck["levels"])), model_sha256={b: sha(body_file(b)) for b in bodies}, mujoco=mujoco.__version__,
               params=int(sum(w.size + b.size for w, b in layers))),

@@ -14,6 +14,7 @@ export interface PolicyBundle {
   spec_version: number;
   /** Fields below marked "v2" are absent from the first controllers. */
   obs_version?: number; // v2
+  terrain?: boolean | number; // how many of the last inputs are ground heights, 35 (true) or 51: see Sim.feel
   action_filter?: number; // v2
   /** Low vigour slows the muscles by up to this share (v2). */
   vig_muscle?: number;
@@ -104,7 +105,7 @@ export class Policy {
   }
 
   get simOptions() {
-    return { obsVersion: this.bundle.obs_version ?? 1, actionFilter: this.bundle.action_filter ?? 0, vigMuscle: this.bundle.vig_muscle ?? 0, limpFlex: this.bundle.limp_flex ?? 0, stun: this.bundle.stun ?? 0, feeble: this.bundle.feeble ?? 0, contextLayout: this.bundle.context?.layout };
+    return { terrain: this.bundle.terrain === true ? 35 : Number(this.bundle.terrain ?? 0), obsVersion: this.bundle.obs_version ?? 1, actionFilter: this.bundle.action_filter ?? 0, vigMuscle: this.bundle.vig_muscle ?? 0, limpFlex: this.bundle.limp_flex ?? 0, stun: this.bundle.stun ?? 0, feeble: this.bundle.feeble ?? 0, contextLayout: this.bundle.context?.layout };
   }
 
   /** Largest absolute error against the Python outputs stored in the bundle. */

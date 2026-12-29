@@ -48,6 +48,8 @@ class BundleActor:
         lab.stun = float(self.b.get("stun", 0.0))
         lab.feeble = float(self.b.get("feeble", 0.0))
         lab.stoop_share = float(self.b.get("stoop", 0.0))
+        if self.b.get("terrain"):
+            lab.feels = 35 if self.b["terrain"] is True else int(self.b["terrain"]); lab.obs_dim += lab.feels
         if lab.obs_dim != self.b["obs_dim"]:
             raise ValueError(f"{self.id} does not fit body {body}")
         return lab

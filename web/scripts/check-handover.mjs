@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { roster } from '../src/roster.ts';
+import { crowdCast, roster } from '../src/roster.ts';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const raw = path => readFileSync(root + path);
@@ -19,9 +19,11 @@ assert.ok(existsSync(root + 'web/dist/lab/manifest.json'), 'Run npm run build in
 const manifest = json(lab + 'manifest.json');
 const mujoco = json('web/package.json').dependencies['@mujoco/mujoco'];
 const cast = roster(manifest).filter(a => a.id !== 'v1');
-assert.equal(manifest.policies.length, 12);
-assert.equal(manifest.rigs.length, 11);
-assert.equal(cast.length, 11);
+// The first cast of eleven, and the second of fifteen (29 December) with its eleven terrain controllers.
+assert.equal(manifest.policies.length, 23);
+assert.equal(manifest.rigs.length, 26);
+assert.equal(cast.length, 26);
+assert.equal(crowdCast(manifest).length, 11);
 assert.equal(cast[5].id, 'hoodie_teen');
 assert.equal(manifest.current, 'family_preview');
 assert.deepEqual(manifest.characters, json('model/characters.json'));
@@ -38,7 +40,8 @@ for (const actor of cast) {
   same(lab + 'bodies/' + name + '.xml', 'model/bodies/' + name + '.xml');
   live.add(actor.policy);
 }
-assert.equal(live.size, 6);
+assert.equal(live.size, 17);
+assert.equal([...live].filter(id => id.startsWith('cast2_')).length, 11);
 for (const {id} of manifest.policies) {
   same(lab + 'policies/' + id + '.json', 'bundles/' + id + '/policy.json');
 }

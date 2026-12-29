@@ -43,7 +43,8 @@ for body, stand in [(b, k) for b in bodies for k in (0, 1)]:
             lab.take_tone(s["misc"])
             for k in range(60):
                 act = np.zeros((n, e.nact), np.float32); act[i] = seq[k]
-                e.step(act)
+                if e.step(act)[3][i]:  # its episode ended here and a new one began: nothing left to compare
+                    break
                 p = e.peek(i, m.nq, m.nv)
                 lab.set_action(seq[k])
                 lab.step_control(p["misc"][1:3], p["misc"][3])

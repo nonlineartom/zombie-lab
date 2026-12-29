@@ -38,6 +38,8 @@ class Lab:
         # their own motor and touch-sensor counts: every actuator except the two player motors is a zombie motor.
         self.generated = Path(model_path).resolve() != MODEL_PATH.resolve()
         self.n_act = int(m.nu) - 2
+        self.ground = None  # terrain controllers (bundle field "terrain"): a function (x, y) -> height of the ground there, m. None: flat floor at 0
+        self.feels = False; self.gz = self.gp = 0.0; self._gt = None
         self.obs_dim = 18 + 3 * self.n_act + int(m.nsensordata) + (11 if obs_version == 2 else 0)
         if not self.generated and obs_version == 1:
             assert self.n_act == int(self.spec["zombie"]["n_act"]) and self.obs_dim == int(self.spec["observation"]["dim"])
@@ -148,7 +150,7 @@ class Lab:
         fr = self.model.actuator_forcerange
         fr[: self.n_act, 0] = -self.limit * np.where(w < 0, np.maximum(1 + w, 0), 1.0)
         # The weaker leg folds and swings slowly but pushes at normal speed. The stiffness comes with standing: down on the floor it folds as before.
-        stiff = self.limp_flex * np.clip((self.data.qpos[self.root_q + 2] / self.pel_rest - 0.7) / 0.15, 0, 1)
+        stiff = self.limp_flex * np.clip(((self.data.qpos[self.root_q + 2] - self.gz) / self.pel_rest - 0.7) / 0.15, 0, 1)
         up = np.where(self.flexor & (w > 0), w / np.maximum(1 - stiff * self.weaker, 0.2), w)
         fr[: self.n_act, 1] = self.limit * np.where(up > 0, np.maximum(1 - up, 0), 1.0)
 
@@ -156,10 +158,10 @@ class Lab:
         """Dead weight. Twin of tone (zenv.c) and Sim.tone (sim.ts); once per control interval, just before the controller looks (observe calls it).
         A fall knocks the strength out of it: stun 1 is 0.7 s for a lively zombie to 2 s for a feeble one, then 0.8 s to come back. On its feet the
         spine is loose (spine: share of its stiffness), and the arms hang dead (slack 0..1) until the player is near. On the floor both are as before."""
-        if not (self.has_limb[2] or self.has_limb[3]) or (self.spine >= 1 and self.slack <= 0 and self.stun <= 0 and self.feeble == 0) or self._toned == self.data.time:
+        if not self.legged or (self.spine >= 1 and self.slack <= 0 and self.stun <= 0 and self.feeble == 0) or self._toned == self.data.time:
             return
         d, self._toned = self.data, self.data.time
-        h, p = d.site_xpos[self.head_site][2] / self.head_rest, d.qpos[self.root_q + 2] / self.pel_rest
+        h, p = (d.site_xpos[self.head_site][2] - self.gz) / self.head_rest, (d.qpos[self.root_q + 2] - self.gz) / self.pel_rest
         if self.out > 0:
             self.out = max(self.out - self.substeps * self.model.opt.timestep, 0.0)
         if h > 0.8 and p > 0.8:
@@ -172,7 +174,7 @@ class Lab:
 
     def _loosen(self) -> None:
         d = self.data
-        stand = np.clip((d.qpos[self.root_q + 2] / self.pel_rest - 0.7) / 0.15, 0, 1)
+        stand = np.clip(((d.qpos[self.root_q + 2] - self.gz) / self.pel_rest - 0.7) / 0.15, 0, 1)
         g = 1.0 if self.out <= 0 else 0.08 if self.out >= 0.8 else 1 - 0.92 * self.out / 0.8
         far = np.clip((np.hypot(*(self.player_xy() - d.qpos[self.root_q : self.root_q + 2])) - 1.3) / 0.6, 0, 1) * stand
         self.ctx[0], self.ctx[1] = (a * (1 - self.slack * far) for a in self.own_arms)
@@ -193,7 +195,7 @@ class Lab:
         self.spine, self.slack, self.tall, self.stun = misc[10], misc[11], bool(misc[13]), misc[14]
         self.stoop, self.side, self.feeble = misc[15], misc[16], misc[17]
         self.out, self._toned = misc[12], None
-        if self.has_limb[2] or self.has_limb[3]:
+        if self.legged:
             self._loosen()
 
     def rested(self) -> None:
@@ -201,7 +203,57 @@ class Lab:
         self.tall, self.out, self._toned = False, 0.0, None
 
     # --- controller interface ------------------------------------------------
+    @property
+    def legged(self):
+        """Does it stand? Told by a motor called knee, as in zenv.c and sim.ts: the one-legged soldier has a leg and crawls all the same."""
+        if not hasattr(self, "_legged"):
+            self._legged = any(self.model.actuator(i).name.endswith("_knee") for i in range(self.model.nu))
+        return self._legged
+
+    @property
+    def scan_k(self):
+        """Spacing of the felt points: the legs' length, or 0.8 for a body that crawls (no motor called knee)."""
+        m = self.model
+        if not any(m.actuator(i).name.endswith("_knee") for i in range(m.nu)):
+            return 0.8
+        return float(np.clip(m.qpos0[self.root_q + 2], 0.55, 1.5))
+
+    SCAN_X, SCAN_Y = (-0.35, 0.0, 0.2, 0.4, 0.62, 0.9, 1.25), (-0.45, -0.2, 0.0, 0.2, 0.45)
+
+    def feel(self):
+        """The ground under and ahead of it, toward the player: twin of t_sense in zenv.c and Sim.feel in sim.ts. Once per control step; keeps gz (height
+        reference under the body, smoothed) and gp (under the player). Returns heights relative to gz: 35 round the body
+        and ahead (x2, clipped at 1 m), and for newer controllers (feels = 51) 2 x 4 more from each foot forward, or each hand for a crawler (x4)."""
+        n_ = int(self.feels) if self.feels > 1 else 35
+        if self.ground is None:
+            return np.zeros(n_)
+        d, h = self.data, self.ground
+        x, y, px, py = d.qpos[self.root_q], d.qpos[self.root_q + 1], d.qpos[self.px_q], d.qpos[self.py_q]
+        five = lambda a, b: 0.2 * (h(a, b) + h(a + 0.15, b) + h(a - 0.15, b) + h(a, b + 0.15) + h(a, b - 0.15))
+        if self._gt != d.time:
+            first = self._gt is None or d.time < self._gt
+            self.gz += (five(x, y) - self.gz) * (1 if first else 0.2); self.gp += (five(px, py) - self.gp) * (1 if first else 0.15); self._gt = d.time
+        n = max(np.hypot(px - x, py - y), 1e-6); dx, dy = (px - x) / n, (py - y) / n
+        k = self.scan_k
+        far = np.array([h(x + u * k * dx - v * k * dy, y + u * k * dy + v * k * dx) - self.gz for u in self.SCAN_X for v in self.SCAN_Y])
+        far = np.clip(far, -1, 1) * 2
+        if n_ == 35:
+            return far
+        near = []
+        for f in self.feelers():
+            near += [0.0] * 8 if f is None else [h(f[0] + 0.12 * (j // 2) * k * dx - s_ * dy, f[1] + 0.12 * (j // 2) * k * dy + s_ * dx) - self.gz for j in range(8) for s_ in [(0.07 if j % 2 else -0.07) * k]]
+        return np.concatenate([far, np.clip(near, -1, 1) * 4])
+
+    def feelers(self):
+        """Where the two fine patches sit: the feet, or the hands of a body that crawls. None: it has no such limb."""
+        m, d = self.model, self.data
+        crawls = not any(m.actuator(i).name.endswith("_knee") for i in range(m.nu))
+        ids = [mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_SITE if crawls else mujoco.mjtObj.mjOBJ_BODY, f"{s}_hand_touch" if crawls else f"{s}_foot") for s in "lr"]
+        ids = [i for i in ids if i >= 0][:2]
+        return [(d.site_xpos if crawls else d.xpos)[i] for i in ids] + [None] * (2 - len(ids))
+
     def observe(self, speed_cmd: float) -> np.ndarray:
+        felt = self.feel()
         if self.obs_version == 2:
             self.tone()
         d = self.data
@@ -209,14 +261,14 @@ class Lab:
         pos = self.pelvis_pos()
         vlin = d.qvel[self.root_v : self.root_v + 3]
         vang = d.qvel[self.root_v + 3 : self.root_v + 6]
-        to_p = np.array([d.qpos[self.px_q] - pos[0], d.qpos[self.py_q] - pos[1], self.player_ref_z - pos[2]])
+        to_p = np.array([d.qpos[self.px_q] - pos[0], d.qpos[self.py_q] - pos[1], self.player_ref_z + self.gp - pos[2]])
         hdist = float(np.hypot(to_p[0], to_p[1]))
         dir_local = R.T @ (to_p / max(float(np.linalg.norm(to_p)), 1e-6))
         relv = np.array([d.qvel[self.px_v] - vlin[0], d.qvel[self.py_v] - vlin[1], -vlin[2]])
         obs = np.concatenate(
             [
                 R.T @ np.array([0.0, 0.0, -1.0]),
-                [pos[2]],
+                [pos[2] - self.gz],
                 R.T @ vlin,
                 vang * 0.25,
                 d.qpos[self.jq] - self.q0,
@@ -228,6 +280,7 @@ class Lab:
                 (R.T @ relv) * 0.3,
                 [speed_cmd],
                 self.ctx if self.obs_version == 2 else [],
+                felt if self.feels else [],
             ]
         )
         c = self.spec["observation"]["clip"]
@@ -243,7 +296,7 @@ class Lab:
         still, moving, on = self.lying or (0, 0, False)
         if self.head_rest is None:
             return action
-        low = d.site_xpos[self.head_site][2] < 0.6 * self.head_rest
+        low = d.site_xpos[self.head_site][2] - self.gz < 0.6 * self.head_rest
         if np.sqrt(np.mean(d.qvel[self.jv] ** 2)) < 0.35 and np.linalg.norm(d.qvel[self.root_v : self.root_v + 3]) < 0.12:
             still, moving = still + 1, 0
         else:
@@ -254,7 +307,7 @@ class Lab:
         if on and (moving >= 30 or not low):
             still, on = 0, False
         self.lying = still, moving, on
-        self.low_for = self.low_for + 1 if low and self.out <= 0 and (self.has_limb[2] or self.has_limb[3]) else 0
+        self.low_for = self.low_for + 1 if low and self.out <= 0 and self.legged else 0
         on = on or 0 < self.stir_after < self.low_for * 0.02
         return np.asarray(action) + 0.3 * rng.standard_normal(self.n_act) if on else action
 

@@ -4,6 +4,7 @@
 import loadMujoco, { type MainModule } from '@mujoco/mujoco';
 import wasmUrl from '@mujoco/mujoco/mujoco.wasm?url';
 import * as THREE from 'three';
+import { Terrain } from './terrain.ts';
 import { Sim, type ControllerSpec } from './sim.ts';
 import { Policy, type PolicyBundle } from './policy.ts';
 import { Skin, type RestPose } from './skin.ts';
@@ -29,7 +30,7 @@ const FOV = 55; // vertical, degrees
 const startDistance = (pace: number, crawler: boolean) => (crawler ? 1.8 : Math.min(Math.max(1 + 6 * pace, 3.4), 6));
 
 /** A physics world for one body with the controller that drives it, before it is drawn. `stale`: the body file changed after the controller was trained on it. */
-interface Loaded { sim: Sim; body: string | null; policy: Policy | null; stale: boolean }
+interface Loaded { ground: Terrain | null; sim: Sim; body: string | null; policy: Policy | null; stale: boolean }
 type Loader = (body: string | null, policy: string | null) => Promise<Loaded>;
 
 /** Loads bodies and controllers, and checks that they fit each other. A controller is fetched and tested once. */
@@ -46,8 +47,9 @@ function loader(mj: MainModule, spec: ControllerSpec): Loader {
   return async (body, pid) => {
     const name = body ?? 'mannequin';
     const [policy, xml] = await Promise.all([pid ? getPolicy(pid) : null, fetch(body ? `lab/bodies/${body}.xml` : 'lab/lab.xml', { cache: 'no-store' }).then(async (res) => { const t = await res.text(); if (!res.ok || !t.includes('<mujoco')) throw new Error(`There is no physics body called ${name}`); return t; })]);
-    const sim = new Sim(mj, xml, spec, policy?.simOptions);
-    if (!policy) return { sim, body, policy, stale: false };
+    const ground = Terrain.from(params), sim = new Sim(mj, ground ? ground.into(xml) : xml, spec, policy?.simOptions);
+    ground?.attach(sim);
+    if (!policy) return { ground, sim, body, policy, stale: false };
     const b = policy.bundle;
     if (b.spec_version !== spec.spec_version || b.obs_dim !== sim.obsDim || b.act_dim !== sim.nAct) {
       sim.dispose();
@@ -60,7 +62,7 @@ function loader(mj: MainModule, spec: ControllerSpec): Loader {
       const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(xml)));
       stale = Array.from(hash, (x) => x.toString(16).padStart(2, '0')).join('') !== want;
     }
-    return { sim, body, policy, stale };
+    return { ground, sim, body, policy, stale };
   };
 }
 
@@ -519,6 +521,7 @@ function run({ first, want, load, spec, manifest }: Awaited<ReturnType<typeof bo
   function reset(why: string, turn = true, floor = false) {
     const far = startAt();
     if (floor) sim.layDown(far, 0); else sim.reset(far, 0);
+    stage.ground?.lay(far);
     leave();
     if (turn) { yaw = START_YAW; pitch = sim.crawler ? -Math.atan2(spec.player.eye_height, far) : START_PITCH; }
     snapshot(); snapshot();
@@ -536,6 +539,7 @@ function run({ first, want, load, spec, manifest }: Awaited<ReturnType<typeof bo
   function physicsStep(ago = -1) {
     if (subStep === 0) {
       const t0 = performance.now();
+      if (stage.ground) { const [x, y] = sim.pelvisPos(); stage.ground.step(spec.control_dt, [x, y]); (sim.model.body_pos as Float64Array)[3 * sim.playerBody + 2] = sim.playerGround; }
       if (traits?.dirty) traits.apply(sim); // slider changes land between control intervals
       // Without a policy the motors hold the rest pose; the on-screen status says so.
       if (traits) speedAsked = request.next(traits.values.speed, traits.values.lurch, spec.control_dt);
@@ -654,15 +658,15 @@ function run({ first, want, load, spec, manifest }: Awaited<ReturnType<typeof bo
         const far = sim.crawler ? 3 : 4.4, high = sim.crawler ? 1.15 : 1.8; // lower and closer for the one on the floor
         // the arena's walls stand at 12 m: stay inside them, and look down from higher when that brings the camera close
         const inside = (v: number) => Math.min(Math.max(v, -11.5), 11.5), cx = inside(zb.x + far * Math.cos(a)), cz = inside(-zb.y + far * Math.sin(a)), near = Math.hypot(cx - zb.x, cz + zb.y);
-        camera.position.set(cx, high + Math.max(2.6 - near, 0) * 0.9, cz);
-        camera.lookAt(P.set(zb.x, sim.crawler ? 0.2 : 0.8, -zb.y));
+        camera.position.set(cx, high + sim.groundZ + Math.max(2.6 - near, 0) * 0.9, cz);
+        camera.lookAt(P.set(zb.x, sim.groundZ + (sim.crawler ? 0.2 : 0.8), -zb.y));
       } else {
         camera.position.set(Math.min((pb.x + zb.x) / 2 + 4.5, 11.5), 3.2, Math.min(-(pb.y + zb.y) / 2 + 5.5, 11.5));
         camera.lookAt(P.set((pb.x + zb.x) / 2, 0.9, -(pb.y + zb.y) / 2));
       }
     } else {
       const jolt = head.view(yaw, alpha);
-      camera.position.set(pb.x + jolt.dx, spec.player.eye_height + jolt.dz, -(pb.y + jolt.dy));
+      camera.position.set(pb.x + jolt.dx, spec.player.eye_height + pb.z + jolt.dz, -(pb.y + jolt.dy));
       camera.rotation.set(Math.min(Math.max(pitch + jolt.pitch, -1.5), 1.5), yaw - Math.PI / 2, jolt.roll);
     }
     const w = innerWidth, h = innerHeight; // the picture keeps its size while it is being recorded
@@ -670,7 +674,7 @@ function run({ first, want, load, spec, manifest }: Awaited<ReturnType<typeof bo
       renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); resizeNow = false;
     }
     world.updateMatrixWorld(true);
-    if (skin && skinOn) { skin.update(); skin.eyes.update(gazeAt.set(pb.x, spec.player.eye_height, -pb.y), Math.min(wall, 0.1)); }
+    if (skin && skinOn) { skin.update(); skin.eyes.update(gazeAt.set(pb.x, spec.player.eye_height + pb.z, -pb.y), Math.min(wall, 0.1)); }
     const v = sim.data.qvel as Float64Array, mouth = bodies[stage.headBody].getWorldPosition(A), zp = bodies[sim.pelvis].getWorldPosition(Z);
     figure.update(pb.x, -pb.y, going ? v[sim.pxV] : 0, going ? v[sim.pyV] : 0, yaw, going ? seconds * timeScale : 0);
     look.beginCapsules();

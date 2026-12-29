@@ -25,6 +25,8 @@ const OBJ_BODY = 1, OBJ_JOINT = 3, OBJ_GEOM = 5, OBJ_SITE = 6, OBJ_ACTUATOR = 19
 export interface SimOptions {
   /** 1: the first controllers. 2: touch in body weights, plus context values appended (see `ctx`). */
   obsVersion?: number;
+  /** How many ground heights the controller feels after the usual inputs: 0, 35 or 51 (Sim.feel). */
+  terrain?: number;
   /** Obs v2: names of the context values, in the order this controller expects (bundle.context.layout). */
   contextLayout?: string[];
   /** Low-pass on the action: applied = f * previous + (1 - f) * new. 0 turns it off. */
@@ -54,6 +56,7 @@ export const LIMBS = ['l_arm', 'r_arm', 'l_leg', 'r_leg'] as const;
 /** The context of core.py today. The first obs v2 bundles have no vigour; each bundle carries its own layout. */
 export const CONTEXT_LAYOUT = [...LIMBS, 'neck', 'lean', 'reach', 'vigour', 'rest_pelvis_z', 'rest_head_z', 'log_mass_over_70'];
 
+export const SCAN_X = [-0.35, 0, 0.2, 0.4, 0.62, 0.9, 1.25], SCAN_Y = [-0.45, -0.2, 0, 0.2, 0.45];
 /** Parts of the zombie that make their own noise on the floor. Trunk is everything that is not a limb. */
 export const PARTS = ['l_foot', 'r_foot', 'l_hand', 'r_hand', 'l_leg', 'r_leg', 'l_arm', 'r_arm', 'trunk'] as const;
 /** What the solver found in the last physics step. Refilled in place by Sim.scanContacts. */
@@ -86,7 +89,15 @@ export class Sim {
   readonly firstTouch: number;
   /** Local terrain datum. Only the inputs and posture tests are floor-relative. Never changes a body position. */
   groundZ = 0;
+  /** Height of the ground at a point, m. Set it wherever the floor is not flat: a terrain controller feels ahead with it, and every height is taken from it. */
+  ground: ((x: number, y: number) => number) | null = null;
+  /** Ground under the player, smoothed. */
+  playerGround = 0;
+  private feels = 0; private feelers: number[] = []; private feltAt = -1; private felt = new Float64Array(51); private scanK = 1; private legged = true;
   private playerZ: number;
+  private moving_!: Int32Array; private groundLoad = new Map<number, number>();
+  /** Normal force on each piece of uneven ground at the last scanContacts, N. */
+  eachGroundLoad(f: (geom: number, force: number) => void) { this.groundLoad.forEach((v, g) => f(g, v)); }
   jq: Int32Array; jv: Int32Array;
   lo: Float64Array; hi: Float64Array; q0: Float64Array; scale: Float64Array;
   nTouch: number;
@@ -181,7 +192,8 @@ export class Sim {
     this.substeps = spec.substeps;
     this.nAct = slice?.nAct ?? m.nu - 2;
     this.nTouch = slice?.nTouch ?? m.nsensordata;
-    this.obsDim = 18 + 3 * this.nAct + this.nTouch + this.ctx.length;
+    this.feels = opts.terrain ?? 0;
+    this.obsDim = 18 + 3 * this.nAct + this.nTouch + this.ctx.length + this.feels;
     const id = (type: number, name: string) => {
       const i = mj.mj_name2id(m, type, name);
       if (i < 0) throw new Error(`model has no ${name}`);
@@ -210,10 +222,14 @@ export class Sim {
     this.prevAction = new Float64Array(n);
     this.geomBody = Int32Array.from(m.geom_bodyid as Int32Array);
     this.bodyRoot = Int32Array.from(m.body_rootid as Int32Array);
+    this.moving_ = Int32Array.from(m.body_mocapid as Int32Array);
     this.f6 = new mj.DoubleBuffer(6);
     this.obs = new Float32Array(this.obsDim);
     this.totalMass = (m.body_subtreemass as Float64Array)[this.pelvis];
     this.limb = new Int8Array(n).fill(-1);
+    this.legged = Array.from({ length: n }, (_, i) => mj.mj_id2name(m, OBJ_ACTUATOR, this.firstMotor + i)).some((s) => /^a_[lr]_knee/.test(s));
+    this.feelers = ['l', 'r'].map((s) => mj.mj_name2id(m, this.legged ? OBJ_BODY : OBJ_SITE, this.legged ? `${s}_foot${this.suffix}` : `${s}_hand_touch${this.suffix}`)).filter((k) => k >= 0);
+    this.scanK = this.legged ? Math.min(Math.max((m.qpos0 as Float64Array)[this.rootQ + 2], 0.55), 1.5) : 0.8;
     this.flexor = new Uint8Array(n);
     for (let i = 0; i < n; i++) {
       const name = mj.mj_id2name(m, OBJ_ACTUATOR, this.firstMotor + i), side = name.slice(2, 4);
@@ -404,7 +420,7 @@ export class Sim {
   }
 
   /** No legs: it lives on its belly, and falling over means nothing. */
-  get crawler(): boolean { return !this.hasLimb[2] && !this.hasLimb[3]; }
+  get crawler(): boolean { return !this.legged; } // no motor called knee: the one-legged soldier has a leg and drags herself all the same
 
   /**
    * Posture by the trainer's own tests (bookkeeping in train/zfast/zenv.c). up: standing, not kneeling; for a crawler, belly
@@ -444,7 +460,30 @@ export class Sim {
   get standingHead(){return this.restHead}
   get standingPelvis(){return this.restPelvis}
   /** Optional absolute pursuit target. Never changes the real player's body, velocity or contact distance for tone. */
+  /**
+   * The ground under and ahead of it, toward the player: 7 x 5 heights relative to a smoothed height under the body, spaced by leg length.
+   * Twin of t_sense (zenv.c) and Lab.feel (core.py). In a game, `ground` is a downward ray or a height-map lookup.
+   */
+  private feel(tx: number, ty: number) {
+    const h = this.ground, d = this.data, q = d.qpos as Float64Array; if (!h) { this.felt.fill(0); return; }
+    const x = q[this.rootQ], y = q[this.rootQ + 1], five = (a: number, b: number) => 0.2 * (h(a, b) + h(a + 0.15, b) + h(a - 0.15, b) + h(a, b + 0.15) + h(a, b - 0.15));
+    if (this.feltAt !== d.time) {
+      const first = this.feltAt < 0 || d.time < this.feltAt;
+      this.groundZ += (five(x, y) - this.groundZ) * (first ? 1 : 0.2); this.playerGround += (five(tx, ty) - this.playerGround) * (first ? 1 : 0.15); this.feltAt = d.time;
+    }
+    const n = Math.max(Math.hypot(tx - x, ty - y), 1e-6), dx = (tx - x) / n, dy = (ty - y) / n; let i = 0;
+    for (const u of SCAN_X) for (const v of SCAN_Y) this.felt[i++] = h(x + this.scanK * (u * dx - v * dy), y + this.scanK * (u * dy + v * dx)) - this.groundZ;
+    if (this.feels <= 35) return;
+    // and closer: 2 x 4 heights from each foot forward, or each hand of a body that crawls
+    const at = (this.legged ? d.xpos : d.site_xpos) as Float64Array; this.felt.fill(0, 35);
+    this.feelers.forEach((id, k) => { for (let j = 0; j < 8; j++) {
+      const u = 0.12 * (j >> 1) * this.scanK, v = (j % 2 ? 0.07 : -0.07) * this.scanK;
+      this.felt[35 + 8 * k + j] = h(at[3 * id] + u * dx - v * dy, at[3 * id + 1] + u * dy + v * dx) - this.groundZ;
+    } });
+  }
+
   observe(speedCmd: number, targetX?: number, targetY?: number, targetGround?: number): Float32Array {
+    { const q = this.data.qpos as Float64Array; if (this.ground) this.feel(targetX ?? q[this.pxQ], targetY ?? q[this.pyQ]); }
     if (this.obsVersion === 2) this.tone();
     const d = this.data, q = d.qpos as Float64Array, v = d.qvel as Float64Array, s = d.sensordata as Float64Array;
     const R = this.pelvisR(), o = this.obs, n = this.nAct, c = this.spec.observation.clip;
@@ -461,7 +500,7 @@ export class Sim {
     for (let k = 0; k < n; k++) o[i++] = this.prevAction[k];
     for (let k = 0; k < this.nTouch; k++) o[i++] = Math.min(s[this.firstTouch + k] / touchUnit, 3.0);
     const tx = (targetX ?? q[this.pxQ]) - q[rq], ty = (targetY ?? q[this.pyQ]) - q[rq + 1];
-    const tz = this.playerRefZ + (targetGround ?? (this.playerZ >= 0 ? q[this.playerZ] : 0)) - q[rq + 2];
+    const tz = this.playerRefZ + (targetGround ?? (this.playerZ >= 0 ? q[this.playerZ] : this.ground ? this.playerGround : 0)) - q[rq + 2];
     const hd = Math.hypot(tx, ty), nrm = Math.max(Math.sqrt(tx * tx + ty * ty + tz * tz), 1e-6);
     for (let k = 0; k < 3; k++) o[i++] = tl(tx / nrm, ty / nrm, tz / nrm, k);
     o[i++] = Math.min(Math.max(hd - 0.45, 0), 8) / 8;
@@ -469,6 +508,7 @@ export class Sim {
     for (let k = 0; k < 3; k++) o[i++] = tl(rx, ry, rz, k) * 0.3;
     o[i++] = speedCmd;
     if (this.obsVersion === 2) for (let k = 0; k < this.ctx.length; k++) o[i++] = this.ctx[k];
+    for (let k = 0; k < this.feels; k++) o[i++] = (k < 35 ? 2 : 4) * Math.min(Math.max(this.felt[k], -1), 1);
     if (i !== this.obsDim) throw new Error(`observation has ${i} values, spec says ${this.obsDim}`);
     for (let k = 0; k < i; k++) o[k] = Math.min(Math.max(o[k], -c), c);
     return o;
@@ -560,7 +600,7 @@ export class Sim {
   /** One pass over the contacts of the last step: the player's push, and what each part of the zombie does to the floor. */
   scanContacts(): ContactReport {
     const r = this.contacts, d = this.data, ncon = d.ncon;
-    r.pair.fill(0); r.load.fill(0); r.rub.fill(0); r.pairContacts = 0;
+    r.pair.fill(0); r.load.fill(0); r.rub.fill(0); r.pairContacts = 0; this.groundLoad.clear();
     if (ncon === 0) return r;
     const contacts = d.contact, cvel = d.cvel as Float64Array, com = d.subtree_com as Float64Array, floor = 0;
     for (let i = 0; i < ncon; i++) {
@@ -569,10 +609,12 @@ export class Sim {
       if (z1 !== z2) {
         const sgn = z2 ? 1 : -1, zg = z2 ? g2 : g1, other = this.geomBody[z2 ? g1 : g2];
         const onPlayer = other === this.playerBody;
-        if (onPlayer || other === floor) {
+        const piece = !onPlayer && this.moving_[other] >= 0; // a piece of uneven ground (terrain.ts) is floor too
+        if (onPlayer || other === floor || piece) {
           this.mj.mj_contactForce(this.model, d, i, this.f6);
           const f = this.f6.GetView() as Float64Array, fr = c.frame as Float64Array;
           const F = (k: number) => sgn * (fr[k] * f[0] + fr[3 + k] * f[1] + fr[6 + k] * f[2]); // on the zombie, world frame
+          if (piece) this.groundLoad.set(z2 ? g1 : g2, (this.groundLoad.get(z2 ? g1 : g2) ?? 0) + f[0]);
           if (onPlayer) { for (let k = 0; k < 3; k++) r.pair[k] += F(k); r.pairContacts++; }
           else {
             const part = this.geomPart[zg], p = c.pos as Float64Array, b = 6 * this.geomBody[zg], o = 3 * this.pelvis;

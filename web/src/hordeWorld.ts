@@ -14,7 +14,7 @@ import { Pack } from './pack.ts';
 import { withCrawlerTraction } from './crawlerTraction.ts';
 import { SpeedRequest, Traits } from './traits.ts';
 import { varyIndividual } from './individual.ts';
-import { roster, type Manifest } from './roster.ts';
+import { crowdCast, type Manifest } from './roster.ts';
 import { Pursuit } from './pursuit.ts';
 import { groundZ, arenaXml, HX, HY, obstacles } from './arena.ts';
 import { Interaction } from './interaction.ts';
@@ -40,7 +40,7 @@ export async function loadCast(read:(path:string)=>Promise<string>) {
   const manifest:Manifest = JSON.parse(await read('manifest.json'));
   const spec:ControllerSpec = JSON.parse(await read('controller_spec.json'));
   const policies = new Map<string,Promise<Policy>>();
-  const cast = await Promise.all(roster(manifest).filter(z=>manifest.rigs?.includes(z.id)).map(async ({id,policy})=>{
+  const cast = await Promise.all(crowdCast(manifest).map(async ({id,policy})=>{
     if (!policy) throw Error('Missing controller for '+id);
     if (!policies.has(policy)) policies.set(policy,read('policies/'+policy+'.json').then(raw=>{
       const p = new Policy(JSON.parse(raw));
@@ -224,7 +224,7 @@ export class Horde {
     if(options.siege){
       if(!platform||crowd)throw Error('Pack intent requires articulated platform actors');
       this.usual=this.traits.map(t=>t.values.speed);
-      const ids=roster(assets.manifest).filter(c=>assets.manifest.rigs?.includes(c.id)).map(c=>c.id);
+      const ids=crowdCast(assets.manifest).map(c=>c.id);
       this.intents=new PackIntent(this.cast.map(c=>ids.indexOf(c.id)),options.strain);
     }
     this.seed=seed;

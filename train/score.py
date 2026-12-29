@@ -139,6 +139,8 @@ class World:
         self.body = body
         self.file, self.note = trained_body(b, body)
         self.lab = Lab(self.file, obs_version=self.actor.obs_version)
+        if self.actor.b.get("terrain"):  # a terrain controller: its 35 ground heights read 0 on this flat floor
+            self.lab.feels = 35 if self.actor.b["terrain"] is True else int(self.actor.b["terrain"]); self.lab.obs_dim += self.lab.feels
         self.lab.action_filter = float(b.get("action_filter", 0.0))
         self.lab.vig_muscle, self.lab.limp_flex = float(b.get("vig_muscle", 0.0)), float(b.get("limp_flex", 0.0))
         own = json.loads((ROOT / "model" / "characters.json").read_text()).get(body, {}) if b.get("tone") else {}

@@ -17,6 +17,11 @@
 #include <mujoco/mujoco.h>
 
 #define MAXA 40
+#define MAXT 48    // terrain pieces: mocap boxes t0.. added by env.py (terrain=True)
+#define SCANX 7
+#define SCANY 5
+#define NFEEL 16                // and closer: 2 x 4 heights from each foot forward (each hand, for a crawler)
+#define NSCAN (SCANX * SCANY)   // ground heights felt around and ahead, toward the player
 #define NTRAIT 5   // l_arm, r_arm, l_leg, r_leg, neck strength (0..1), real motor limits
 #define NSTYLE 3   // lean (rad), reach (0..1), vigour (0 slow and heavy .. 1 fast)
 #define NBODYD 3   // rest pelvis height, rest head height, log(mass/70)
@@ -88,7 +93,18 @@ static inline double sq(double x) { return x * x; }
   /* the face up close: height of the player's eyes, how sharply the face must meet them (rad), how much further the neck may tip back near him */ \
   X(eye_z, 1.62) X(near_sig, 0.3) X(near_back, 0.2) \
   /* limp: how much slower the weaker leg folds and swings once he is on his feet, by how much weaker it is than the other (hip and knee flexors only; it still pushes at full speed) */ \
-  X(limp_flex, 0)
+  X(limp_flex, 0) \
+  /* terrain (only with the pieces in the model): share of starts on flat ground; tallest piece at full difficulty as a share of the rest pelvis height; steepest tilt, rad; \
+     share of pieces that give way when stood on; how often (per s) one near it collapses or heaves; difficulty steps up and down; noise on the felt heights, m */ \
+  X(t_flat, 0.15) X(t_high, 0.62) X(t_tilt, 0.24) X(t_loose, 0.25) X(t_event, 0.35) X(t_up, 0.03) X(t_dn, 0.03) X(t_noise, 0.012) X(w_climb, 2.0) X(t_recycle, 1) \
+  /* faced with something too tall to step onto: getting on over it is paid however it is done, hands and knees included, and so is each bit of height won */ \
+  X(w_clamber, 0) \
+  /* 1 to 5: only this kind of ground (for tests); 0: any */ \
+  X(t_kind, 0) \
+  /* share of uneven worlds that are blocks or walls, the two that beat them (29 Dec); 0: all five alike */ \
+  X(t_tough, 0) \
+  /* 1: the player stands still (for tests) */ \
+  X(bot_still, 0)
 enum {
 #define X(n, v) P_##n,
   PARAMS(X)
@@ -111,7 +127,7 @@ static const double PDEF[NP] = {
   X(steps) X(gate) X(up) X(v_toward) X(cmd) X(touch) \
   X(r_height) X(r_track) X(r_face) X(r_look) X(r_lean) X(r_reach) X(r_hands) X(r_gait) X(r_cost) X(rew) \
   X(eps) X(ep_fallen) X(ep_fallen_ok) X(ep_test) X(ep_test_ok) X(ep_stand) X(ep_stand_ok) X(ep_falls) X(ep_level) X(ep_dist_ok) X(bad) \
-  X(steps_l) X(steps_r) X(knee_l) X(knee_r) X(air_l) X(air_r) X(ep_chr) X(ep_chr_ok) X(ep_lchr) X(rise_n) X(rise_t) X(pwr) X(pwr_hi)
+  X(steps_l) X(steps_r) X(knee_l) X(knee_r) X(air_l) X(air_r) X(ep_chr) X(ep_chr_ok) X(ep_lchr) X(rise_n) X(rise_t) X(pwr) X(pwr_hi) X(tlev) X(ep_t) X(ep_t_ok) X(tmax)
 enum {
 #define X(n) S_##n,
   STATS(X)
@@ -150,7 +166,7 @@ typedef struct {
   int flexor[MAXA], lumbar[MAXA], head_geom;                     // flexor: 1 for the hip and knee motors that fold a leg (positive angle folds)
   double wmax[MAXA];                               // speed at which a muscle has no force left, rad/s (0: none given)
   double mass, weight, head_rest, pel_rest, hip_w, touch_r, body_r, player_z, floor_fric;  // body_r: pelvis-to-player distance at trunk contact
-  int floor;
+  int floor, nt, tgeom[MAXT], tmoc[MAXT]; double tsz[MAXT][3], scan_k;   // terrain pieces: geom, mocap index, half sizes; spacing of the felt points
   int crawler, has_chr;
   double chr[12];                                  // its own character (model/characters.json): 4 limbs, neck, lean, reach, vigour, speed m/s
 } Body;
@@ -192,6 +208,10 @@ typedef struct {
   double stoop, lean_m, side_m, side_t;                   // averages of lean and side slump over a second, and the slump asked for
   double wpos, comv, over[2], wscale, extm[2];    // positive joint work of this control step (J, every physics step), last centre-of-mass climb, time both feet were loaded before each lift-off, slow average of each arm's reach
   double st[NS];
+  // terrain
+  int tkind, tnear[MAXT], ntnear; double D, tlev, gz, gp, gh[2], gf[2], gl[2], rough, scan[NSCAN], sole[NFEEL], tprog, task, tevent, gmax, trecyc, wall, tl[6];  // tl: difficulty of each kind of ground, each at its own pace
+ 
+  double tp[MAXT][3], tq[MAXT][4], tn[MAXT][9], tv[MAXT], tgoal[MAXT], ttilt[MAXT][2]; int tloose[MAXT];
 } Env;
 
 typedef struct Pool Pool;
@@ -253,7 +273,12 @@ static Body* body_new(const char* path) {
   b->m = m;
   b->nact = (int)m->nu - 2;
   b->ntouch = (int)m->nsensordata;
-  b->nobs = 18 + 3 * b->nact + b->ntouch + NCTX;
+  for (int i = 0; i < MAXT; i++) {
+    char nm[8]; snprintf(nm, sizeof nm, "t%d", i);
+    int g_ = mj_name2id(m, mjOBJ_GEOM, nm); if (g_ < 0) break;
+    b->tgeom[i] = g_; b->tmoc[i] = m->body_mocapid[m->geom_bodyid[g_]]; mju_copy3(b->tsz[i], m->geom_size + 3 * g_); b->nt = i + 1;
+  }
+  b->nobs = 18 + 3 * b->nact + b->ntouch + NCTX + (b->nt ? NSCAN + NFEEL : 0);
   b->pelvis = mj_name2id(m, mjOBJ_BODY, "pelvis");
   b->player = mj_name2id(m, mjOBJ_BODY, "player");
   b->chest = mj_name2id(m, mjOBJ_BODY, "chest");
@@ -313,6 +338,7 @@ static Body* body_new(const char* path) {
   b->head_rest = d->site_xpos[3 * b->head_site + 2];
   b->pel_rest = m->qpos0[b->rq + 2];
   b->crawler = b->nleg == 0;
+  b->scan_k = b->crawler ? 0.8 : clampd(b->pel_rest, 0.55, 1.5);
   if (b->nleg == 2) { const mjtNum *hp = d->xpos + 3 * b->head, *lt = d->xpos + 3 * b->leg[0].thigh, *rt = d->xpos + 3 * b->leg[1].thigh; b->line0 = atan2(hp[0] - 0.5 * (lt[0] + rt[0]), hp[2] - 0.5 * (lt[2] + rt[2])); }
   b->player_z = m->site_pos[3 * mj_name2id(m, mjOBJ_SITE, "player_ref") + 2];
   int g = mj_name2id(m, mjOBJ_GEOM, "abdomen");
@@ -326,6 +352,138 @@ static Body* body_new(const char* path) {
 // ---------------------------------------------------------------- shared conventions (twins of core.py / sim.ts)
 static void pelvis_R(const Env* e, double R[9]) { mju_quat2Mat(R, e->d->qpos + e->b->rq + 3); }
 
+// ---------------------------------------------------------------- terrain
+// The ground is the floor plus tilted boxes sunk into it. Everything that asks "how high" goes through ground(); the page and the game answer the same question.
+static double box_top(const Env* e, int i, double x, double y) {
+  const double *c = e->tp[i], *R = e->tn[i], *s = e->b->tsz[i];
+  double ox = c[0] + R[2] * s[2], oy = c[1] + R[5] * s[2], oz = c[2] + R[8] * s[2], X = x - ox, Y = y - oy, Z = -(R[2] * X + R[5] * Y) / R[8];
+  if (fabs(R[0] * X + R[3] * Y + R[6] * Z) > s[0] || fabs(R[1] * X + R[4] * Y + R[7] * Z) > s[1]) return 0;
+  return oz + Z;
+}
+static double ground(const Env* e, double x, double y) {
+  double h = 0;
+  for (int k = 0; k < e->ntnear; k++) h = fmax(h, box_top(e, e->tnear[k], x, y));
+  return h;
+}
+static void t_apply(Env* e, int i) {
+  mju_quat2Mat(e->tn[i], e->tq[i]);
+  int k = e->b->tmoc[i]; mju_copy3(e->d->mocap_pos + 3 * k, e->tp[i]); mju_copy4(e->d->mocap_quat + 4 * k, e->tq[i]);
+}
+static void t_turn(Env* e, int i, double yaw, double tx, double ty) {
+  double a[4] = {cos(yaw / 2), 0, 0, sin(yaw / 2)}, t = hypot(tx, ty), q[4] = {1, 0, 0, 0};
+  if (t > 1e-6) { q[0] = cos(t / 2); q[1] = tx / t * sin(t / 2); q[2] = ty / t * sin(t / 2); }
+  mju_mulQuat(e->tq[i], q, a);
+}
+// Which pieces can matter this step: near the zombie, or under the player.
+static void t_near(Env* e) {
+  const Body* b = e->b; const mjtNum* q = e->d->qpos; e->ntnear = 0;
+  for (int i = 0; i < b->nt; i++) {
+    double r = hypot(b->tsz[i][0], b->tsz[i][1]), z = hypot(e->tp[i][0] - q[b->rq], e->tp[i][1] - q[b->rq + 1]), y = hypot(e->tp[i][0] - q[b->pxq], e->tp[i][1] - q[b->pyq]);
+    if (e->tp[i][2] > -b->tsz[i][2] - 0.2 && (z < r + 2.2 * fmax(b->scan_k, 1) || y < r + 0.3)) e->tnear[e->ntnear++] = i;
+  }
+}
+// Kinds: 0 flat, 1 broken slabs, 2 blocks and steps, 3 a mound of rubble, 4 barriers across the way, 5 all of it.  Heights go with the body's legs and the difficulty.
+static void t_place(Env* e, const double* P, int i, double x, double y, double way) {
+  Body* b = e->b; const double* s = b->tsz[i]; int bar = s[1] > 3 * s[0], kind = e->tkind == 5 ? 1 + (int)(ru(e) * 4) : e->tkind;
+  double leg = b->crawler ? 0.38 : b->pel_rest, top = P[P_t_high] * leg * e->D, h, tilt = P[P_t_tilt] * e->D;
+  if (kind == 1) h = rr(e, 0.1, 0.45) * top; else if (kind == 2) { h = rr(e, 0.15, 1.0) * top; tilt *= 0.15; } else if (kind == 3) h = rr(e, 0.4, 1.0) * top; else { h = bar ? rr(e, 0.5, 1.0) * top : rr(e, 0.05, 0.3) * top; tilt *= 0.4; }
+  if (kind != 4 && bar) h *= 0.6;
+  double yaw = bar && kind == 4 ? way + rr(e, -0.35, 0.35) : kind == 2 ? way + (int)(ru(e) * 4) * M_PI / 2 + rr(e, -0.1, 0.1) : rr(e, -M_PI, M_PI);
+  tilt = fmin(tilt, 0.9 * h / fmax(s[0], s[1]) + 0.03);
+  e->ttilt[i][0] = rr(e, -tilt, tilt); e->ttilt[i][1] = rr(e, -tilt, tilt);
+  t_turn(e, i, yaw, e->ttilt[i][0], e->ttilt[i][1]);
+  e->tp[i][0] = x; e->tp[i][1] = y; e->tp[i][2] = h - s[2]; e->tv[i] = 0; e->tgoal[i] = e->tp[i][2]; e->tloose[i] = ru(e) < P[P_t_loose];
+  t_apply(e, i);
+}
+static void t_hide(Env* e, int i) { e->tp[i][0] = 40 + i; e->tp[i][1] = 40; e->tp[i][2] = -3; e->tv[i] = 0; e->tloose[i] = 0; t_turn(e, i, 0, 0, 0); t_apply(e, i); }
+static void t_reset(Env* e, const double* P) {
+  Body* b = e->b; if (!b->nt) { e->ntnear = 0; e->D = 0; return; }
+  const mjtNum* q = e->d->qpos; double zx = q[b->rq], zy = q[b->rq + 1], px = q[b->pxq], py = q[b->pyq], way = atan2(py - zy, px - zx), len = hypot(px - zx, py - zy);
+  e->tkind = ru(e) < P[P_t_flat] ? 0 : P[P_t_kind] > 0 ? (int)P[P_t_kind] : ru(e) < P[P_t_tough] ? (ru(e) < 0.55 ? 2 : 4) : 1 + (int)(ru(e) * 5); e->D = e->tkind ? e->tl[e->tkind] * rr(e, 0.35, 1.0) : 0;
+  double mx = zx + cos(way) * fmin(rr(e, 1.4, 2.6), 0.6 * len + 0.6), my = zy + sin(way) * fmin(rr(e, 1.4, 2.6), 0.6 * len + 0.6);
+  int nbar = 0;
+  for (int i = 0; i < b->nt; i++) {
+    int bar = b->tsz[i][1] > 3 * b->tsz[i][0];
+    if (!e->tkind || e->D < 0.02) { t_hide(e, i); continue; }
+    if (e->tkind == 3) {  // highest in the middle
+      double r = 1.5 * sqrt(ru(e)), a = rr(e, 0, 2 * M_PI), D = e->D; e->D *= 1.15 - 0.6 * r; t_place(e, P, i, mx + r * cos(a), my + r * sin(a), way); e->D = D;
+    } else if (bar && e->tkind == 4) { double at = 0.9 + 1.5 * nbar++; t_place(e, P, i, zx + cos(way) * at + rr(e, -0.3, 0.3), zy + sin(way) * at + rr(e, -0.3, 0.3), way); }
+    else { double f = rr(e, -1.0, 4.5), l = rr(e, -1.6, 1.6); t_place(e, P, i, zx + cos(way) * f - sin(way) * l, zy + sin(way) * f + cos(way) * l, way); }
+  }
+  e->tevent = rr(e, 0.5, 4); e->trecyc = 0; e->gmax = 0;
+}
+// Pieces left behind come round again ahead, never close to either of them; now and then one gives way, tips or heaves up.
+static void t_step(Env* e, const double* P) {
+  Body* b = e->b; if (!b->nt) return;
+  const mjtNum* q = e->d->qpos; double zx = q[b->rq], zy = q[b->rq + 1], px = q[b->pxq], py = q[b->pyq], way = atan2(py - zy, px - zx);
+  if (e->D > 0.02) {
+    if (P[P_t_recycle] > 0 && (e->trecyc -= DT_CTRL) < 0) {
+      e->trecyc = 0.12; int i = (int)(ru(e) * b->nt); double r = hypot(b->tsz[i][0], b->tsz[i][1]), ox = e->tp[i][0] - zx, oy = e->tp[i][1] - zy;
+      if (hypot(ox, oy) > r + 1.6 && ox * cos(way) + oy * sin(way) < -0.3 && hypot(e->tp[i][0] - px, e->tp[i][1] - py) > r + 0.6) {
+        double f = rr(e, 1.6, 4.2) + r, l = rr(e, -1.4, 1.4), x = zx + cos(way) * f - sin(way) * l, y = zy + sin(way) * f + cos(way) * l;
+        if (hypot(x - px, y - py) > r + 0.5) t_place(e, P, i, x, y, way);
+      }
+    }
+    if ((e->tevent -= DT_CTRL) < 0) {
+      e->tevent = -log(1 - 0.999 * ru(e)) / fmax(P[P_t_event], 1e-3);
+      if (e->ntnear) {
+        int i = e->tnear[(int)(ru(e) * e->ntnear)]; double top = e->tp[i][2] + b->tsz[i][2];
+        if (ru(e) < 0.65) { e->tgoal[i] = e->tp[i][2] - rr(e, 0.4, 1.0) * fmax(top, 0); e->tv[i] = rr(e, 0.3, 2.0); }
+        else { e->tgoal[i] = e->tp[i][2] + rr(e, 0.1, 0.4) * P[P_t_high] * b->pel_rest * e->D; e->tv[i] = rr(e, 0.1, 0.5); }
+      }
+    }
+    // stood on, a loose piece sinks and tips a little toward the load
+    for (int c = 0; c < e->d->ncon; c++) {
+      int g1 = e->d->contact[c].geom1, g2 = e->d->contact[c].geom2, t = g1 >= b->tgeom[0] && g1 <= b->tgeom[b->nt - 1] ? g1 : g2;
+      if (t < b->tgeom[0] || t > b->tgeom[b->nt - 1]) continue;
+      int i = t - b->tgeom[0]; if (!e->tloose[i] || e->tv[i] > 0) continue;
+      double f[6]; mj_contactForce(e->m, e->d, c, f); if (f[0] < 0.25 * b->weight) continue;
+      e->tloose[i] = 0; e->tgoal[i] = e->tp[i][2] - rr(e, 0.15, 0.6) * fmax(e->tp[i][2] + b->tsz[i][2], 0); e->tv[i] = rr(e, 0.2, 0.9);
+    }
+    for (int i = 0; i < b->nt; i++) if (e->tv[i] > 0) {
+      double dz = e->tgoal[i] - e->tp[i][2], st = e->tv[i] * DT_CTRL;
+      if (fabs(dz) <= st) { e->tp[i][2] = e->tgoal[i]; e->tv[i] = 0; } else e->tp[i][2] += dz > 0 ? st : -st;
+      double tw[4] = {1, 0.15 * st * (i % 3 - 1), 0.15 * st * (i / 3 % 3 - 1), 0}, qn[4]; mju_mulQuat(qn, tw, e->tq[i]); mju_normalize4(qn); mju_copy4(e->tq[i], qn);
+      t_apply(e, i);
+    }
+  }
+}
+static double ground5(const Env* e, double x, double y, double r) { return 0.2 * (ground(e, x, y) + ground(e, x + r, y) + ground(e, x - r, y) + ground(e, x, y + r) + ground(e, x, y - r)); }
+// Once per control step, after the physics: the height reference under it (first: no smoothing), under the player, hands and feet, and the felt heights ahead.
+static void t_sense(Env* e, const double* P, int first) {
+  Body* b = e->b; if (!b->nt) return;
+  mjData* d = e->d; const mjtNum* q = d->qpos; t_near(e);
+  double x = q[b->rq], y = q[b->rq + 1], dx = q[b->pxq] - x, dy = q[b->pyq] - y, n = fmax(hypot(dx, dy), 1e-6), g = ground5(e, x, y, 0.15), gp = ground5(e, q[b->pxq], q[b->pyq], 0.15), hi = 0; dx /= n; dy /= n;
+  e->gz += (g - e->gz) * (first ? 1 : 0.2); e->gp += (gp - e->gp) * (first ? 1 : 0.15); e->gmax = fmax(e->gmax, e->gz);
+  e->m->body_pos[3 * b->player + 2] = b->m->body_pos[3 * b->player + 2] + e->gp;
+  for (int k = 0; k < b->narm; k++) { const mjtNum* h = d->site_xpos + 3 * b->arm[k].hand_site; e->gh[k] = ground(e, h[0], h[1]); }
+  for (int k = 0; k < b->nleg; k++) {
+    const mjtNum* f = d->xpos + 3 * b->leg[k].foot; e->gf[k] = ground(e, f[0], f[1]); double m_ = e->gf[k];
+    for (int i = 1; i < 5; i++) m_ = fmax(m_, ground(e, f[0] + 0.12 * i * dx, f[1] + 0.12 * i * dy));
+    e->gl[k] = m_;  // what this foot has to clear next
+  }
+  static const double SX[SCANX] = {-0.35, 0, 0.2, 0.4, 0.62, 0.9, 1.25}, SY[SCANY] = {-0.45, -0.2, 0, 0.2, 0.45};
+  for (int i = 0; i < SCANX; i++) for (int j = 0; j < SCANY; j++) {
+    double u = SX[i] * b->scan_k, v = SY[j] * b->scan_k, h = ground(e, x + u * dx - v * dy, y + u * dy + v * dx) - e->gz;
+    if (i > 0 && i < 5) hi = fmax(hi, fabs(h));
+    e->scan[i * SCANY + j] = h + (e->D > 0.02 ? P[P_t_noise] * rn(e) : 0);
+  }
+  e->rough = clampd(hi / (0.12 * b->scan_k), 0, 1);
+  for (int k = 0; k < 2; k++) {
+    int id = b->crawler ? (k < b->narm ? b->arm[k].hand_site : -1) : k < b->nleg ? b->leg[k].foot : -1; const mjtNum* f = id < 0 ? NULL : (b->crawler ? d->site_xpos : d->xpos) + 3 * id;
+    for (int j = 0; j < 8; j++) {
+      if (!f) { e->sole[8 * k + j] = 0; continue; }
+      double u = (0.12 * (j / 2)) * b->scan_k, v = (j % 2 ? 0.07 : -0.07) * b->scan_k;
+      e->sole[8 * k + j] = ground(e, f[0] + u * dx - v * dy, f[1] + u * dy + v * dx) - e->gz + (e->D > 0.02 ? 0.5 * P[P_t_noise] * rn(e) : 0);
+    }
+  }
+  double tall = 0; for (int i = 2; i < 5; i++) for (int j = 1; j < 4; j++) tall = fmax(tall, e->scan[i * SCANY + j]);
+  tall = fmax(tall, g - e->gz);  // half way up counts too
+  double now = clampd((tall / (b->crawler ? 0.38 : b->pel_rest) - 0.18) / 0.2, 0, 1);
+  e->wall = first ? now : fmax(now, e->wall - DT_CTRL / 1.0);  // and for a second after
+}
+static int is_ground(const Body* b, int g) { return g == b->floor || (b->nt && g >= b->tgeom[0] && g <= b->tgeom[b->nt - 1]); }
+
 static void observe(const Env* e, float* o) {
   const Body* b = e->b;
   const mjtNum *q = e->d->qpos, *v = e->d->qvel, *s = e->d->sensordata;
@@ -334,14 +492,14 @@ static void observe(const Env* e, float* o) {
   int i = 0;
 #define TL(x, y, z, k) (R[k] * (x) + R[3 + k] * (y) + R[6 + k] * (z))
   for (int k = 0; k < 3; k++) buf[i++] = -R[6 + k];
-  buf[i++] = q[b->rq + 2];
+  buf[i++] = q[b->rq + 2] - e->gz;
   for (int k = 0; k < 3; k++) buf[i++] = TL(v[b->rv], v[b->rv + 1], v[b->rv + 2], k);
   for (int k = 0; k < 3; k++) buf[i++] = v[b->rv + 3 + k] * 0.25;
   for (int k = 0; k < b->nact; k++) buf[i++] = q[b->jq[k]];
   for (int k = 0; k < b->nact; k++) buf[i++] = v[b->jv[k]] * 0.1;
   for (int k = 0; k < b->nact; k++) buf[i++] = e->prev[k];
   for (int k = 0; k < b->ntouch; k++) buf[i++] = fmin(s[k] / b->weight, 3.0);
-  double tx = q[b->pxq] - q[b->rq], ty = q[b->pyq] - q[b->rq + 1], tz = b->player_z - q[b->rq + 2];
+  double tx = q[b->pxq] - q[b->rq], ty = q[b->pyq] - q[b->rq + 1], tz = b->player_z + e->gp - q[b->rq + 2];
   double hd = hypot(tx, ty), nrm = fmax(sqrt(tx * tx + ty * ty + tz * tz), 1e-6);
   for (int k = 0; k < 3; k++) buf[i++] = TL(tx / nrm, ty / nrm, tz / nrm, k);
   buf[i++] = clampd(hd - 0.45, 0, 8) / 8;
@@ -349,6 +507,7 @@ static void observe(const Env* e, float* o) {
   for (int k = 0; k < 3; k++) buf[i++] = TL(rx, ry, rz, k) * 0.3;
   buf[i++] = e->speed_cmd;
   for (int k = 0; k < NCTX; k++) buf[i++] = e->ctx[k];
+  if (b->nt) { for (int k = 0; k < NSCAN; k++) buf[i++] = clampd(e->scan[k], -1, 1) * 2; for (int k = 0; k < NFEEL; k++) buf[i++] = clampd(e->sole[k], -1, 1) * 4; }
   for (int k = 0; k < i; k++) o[k] = (float)clampd(buf[k], -10, 10);
 }
 
@@ -362,7 +521,7 @@ static void tone(Env* e) {
   Body* b = e->b;
   if (!b->nleg || (e->spine >= 1 && e->slack <= 0 && e->stun_s <= 0 && e->feeble == 0)) return;
   const mjtNum* q = e->d->qpos;
-  double h = e->d->site_xpos[3 * b->head_site + 2] / b->head_rest, p = q[b->rq + 2] / b->pel_rest, stand = clampd((p - 0.7) / 0.15, 0, 1);
+  double h = (e->d->site_xpos[3 * b->head_site + 2] - e->gz) / b->head_rest, p = (q[b->rq + 2] - e->gz) / b->pel_rest, stand = clampd((p - 0.7) / 0.15, 0, 1);
   if (e->stun > 0) e->stun = fmax(e->stun - DT_CTRL, 0);
   if (h > 0.8 && p > 0.8) e->tall = 1;
   else if (e->tall && h < 0.5) { e->tall = 0; if (e->stun_s > 0) e->stun = 0.8 + e->stun_s * (0.7 + 1.3 * (1 - e->ctx[7])); }
@@ -386,7 +545,7 @@ static void tone(Env* e) {
 static void muscle_limits(Env* e) {
   Body* b = e->b;
   // The stiff leg of a stroke: tone comes with standing on it. Down on the floor, below 0.7 of its rest height, the leg folds as before, so getting up is not touched.
-  double stiff = e->limp_flex * clampd((e->d->qpos[b->rq + 2] / b->pel_rest - 0.7) / 0.15, 0, 1);
+  double stiff = e->limp_flex * clampd(((e->d->qpos[b->rq + 2] - e->gz) / b->pel_rest - 0.7) / 0.15, 0, 1);
   for (int i = 0; i < b->nact; i++) {
     double w = b->wmax[i] > 0 ? e->d->qvel[b->jv[i]] / (b->wmax[i] * (b->limb[i] == 4 ? 1 : e->wscale)) : 0;
     e->m->actuator_forcerange[2 * i] = -e->lim[i] * (w < 0 ? fmax(1 + w, 0) : 1);
@@ -586,12 +745,13 @@ static void env_reset(Pool* p, Env* e) {
   double fr = rr(e, P[P_fric_lo], P[P_fric_hi]);
   // MuJoCo takes the larger friction of two touching surfaces, so the floor alone cannot be made slippery: scale both
   for (int g = 0; g < m->ngeom; g++)
-    if (g == b->floor || m->body_rootid[m->geom_bodyid[g]] == b->pelvis) m->geom_friction[3 * g] = b->m->geom_friction[3 * g] * fr;
+    if (is_ground(b, g) || m->body_rootid[m->geom_bodyid[g]] == b->pelvis) m->geom_friction[3 * g] = b->m->geom_friction[3 * g] * fr;
   mju_copy(m->actuator_gainprm, b->m->actuator_gainprm, mjNGAIN * m->nu); mju_copy(m->actuator_biasprm, b->m->actuator_biasprm, mjNBIAS * m->nu);  // tone may have loosened them
   mjtNum* q = d->qpos;
   q[b->rq] = zx; q[b->rq + 1] = zy;
   double ang = rr(e, 0, 2 * M_PI), dist = rr(e, 2, 8);
   q[b->pxq] = clampd(zx + dist * cos(ang), -9, 9); q[b->pyq] = clampd(zy + dist * sin(ang), -9, 9);
+  e->gz = e->gp = 0; for (int k = 0; k < 2; k++) e->gh[k] = e->gf[k] = e->gl[k] = 0; e->rough = e->wall = 0; memset(e->scan, 0, sizeof e->scan); memset(e->sole, 0, sizeof e->sole); if (b->nt) m->body_pos[3 * b->player + 2] = b->m->body_pos[3 * b->player + 2];
   if (hypot(q[b->pxq] - zx, q[b->pyq] - zy) < 1.5) { q[b->pxq] = zx > 0 ? zx - 3 : zx + 3; }
   memset(e->prev, 0, sizeof e->prev); memset(e->raw, 0, sizeof e->raw);
   if (fallen) {
@@ -661,6 +821,16 @@ static void env_reset(Pool* p, Env* e) {
     d->qvel[b->rv] = rn(e) * 0.3; d->qvel[b->rv + 1] = rn(e) * 0.3;
   }
   memset(d->xfrc_applied, 0, sizeof(mjtNum) * 6 * m->nbody);
+  if (b->nt) {  // lay the ground, then lift the body clear of it
+    t_reset(e, P); t_near(e); mj_kinematics(m, d);
+    double up_ = 0;
+    for (int g = 0; g < m->ngeom; g++) if (m->body_rootid[m->geom_bodyid[g]] == b->pelvis) {
+      const mjtNum *x = d->geom_xpos + 3 * g, *R_ = d->geom_xmat + 9 * g, *s_ = m->geom_size + 3 * g; double hl = m->geom_type[g] == mjGEOM_CAPSULE ? s_[1] : 0;
+      for (int k = -1; k <= 1; k++) { double X = x[0] + k * hl * R_[2], Y = x[1] + k * hl * R_[5], Z = x[2] + k * hl * R_[8] - s_[0]; up_ = fmax(up_, fmax(fmax(ground(e, X, Y), ground(e, X + s_[0], Y)), fmax(ground(e, X - s_[0], Y), fmax(ground(e, X, Y + s_[0]), ground(e, X, Y - s_[0])))) - Z); }
+    }
+    if (up_ > 0) q[b->rq + 2] += up_ + 0.005;
+    mj_kinematics(m, d); t_sense(e, P, 1);
+  }
   e->wscale = 1 - P[P_vig_muscle] * (1 - e->ctx[7]); e->limp_flex = P[P_limp_flex];
   mj_forward(m, d);
   e->strength_ep = P[P_strength] * rr(e, 0.95, 1.05);
@@ -676,6 +846,7 @@ static void env_reset(Pool* p, Env* e) {
   bot_reset(e, P[P_charge] > 0 && (P[P_charge] >= 1 || ru(e) < P[P_charge]));
   e->crowd = P[P_p_crowd]; e->t_td = -1000; e->tall = 0; e->stun = 0; e->strong = 1; e->bent = P[P_stoop] > 0; e->hpush = 0; e->hmove[0] = e->hmove[1] = 0.1; memset(e->hlast, 0, sizeof e->hlast); e->lean_m = e->ctx[5]; e->side_m = e->side_t; e->held = 0; e->pk[0] = e->pk[1] = -9; e->pk_t[0] = e->pk_t[1] = 9;
   if (fallen && P[P_p_crowd] > 0 && ru(e) < P[P_p_crowd]) { crowd_in(e, rr(e, 0, 2 * M_PI)); e->mode = M_CROWD; mj_forward(m, d); }
+  if (P[P_bot_still] > 0) e->mode = M_STILL;
   double sc = sqrt(b->crawler ? 0.35 : b->pel_rest / 1.0);
   e->base_speed = e->speed_cmd = rr(e, P[P_speed_lo], P[P_speed_hi]) * sc;
   e->lurch = ru(e) < P[P_lurch] ? rr(e, 0.2, 1) : 0; e->going = 1; e->lurch_t = rr(e, 1.0, 4.0);
@@ -691,8 +862,8 @@ static void env_reset(Pool* p, Env* e) {
   for (int k = 0; k < 2; k++) { e->air[k] = e->kpk[k] = e->contact_t[k] = 0; e->kema[k] = 0.4; e->hair[k] = 0; e->hema[k] = 0.3; e->hland[k] = e->hlift[k] = e->hplant[k] = e->hheld[k] = e->hup[k] = e->hadv[k] = 0; e->hdist[k] = 1e3; e->ptop[k] = -10; e->padv[k] = e->travel[k] = 0; }
   e->last_hand = -1; e->hold = e->prog = e->asked = 0; e->press = 1; e->hprev[0] = e->hprev[1] = 0;
   e->push_left = 0; e->next_push = (int)(rr(e, 2, 6) / DT_CTRL);
-  mj_kinematics(m, d); mj_comPos(m, d);
-  e->hcred = d->site_xpos[3 * b->head_site + 2] / b->head_rest; e->pcred = d->qpos[b->rq + 2] / b->pel_rest;
+  mj_kinematics(m, d); mj_comPos(m, d); t_sense(e, P, 1); e->tprog = e->task = 0;
+  e->hcred = (d->site_xpos[3 * b->head_site + 2] - e->gz) / b->head_rest; e->pcred = (d->qpos[b->rq + 2] - e->gz) / b->pel_rest;
   e->pwr = 0; e->comv = 0; e->over[0] = e->over[1] = P[P_ds_target];
   e->comz = d->subtree_com[3 * b->pelvis + 2]; e->tpk[0] = e->tpk[1] = -1; e->tuck = tucked(b, d);
   tone(e);
@@ -709,7 +880,7 @@ static void privileged(const Env* e, float* o, double hn, double upc) {
   v[5] = e->m->geom_friction[3 * b->floor]; v[6] = e->vbar;
   v[7] = e->air[0] * 2; v[8] = e->air[1] * 2; v[9] = e->kpk[0]; v[10] = e->kpk[1]; v[11] = e->last_td;
   v[12] = e->mode == M_CHARGE; v[13] = e->phase * 0.25; v[14] = e->vx * 0.3; v[15] = e->vy * 0.3;
-  v[16] = cz[2]; v[17] = cz[5]; v[18] = d->subtree_com[3 * b->pelvis + 2] / b->head_rest; v[19] = e->strength_ep * e->strong; v[20] = e->kema[0]; v[21] = e->kema[1];
+  v[16] = cz[2]; v[17] = cz[5]; v[18] = (d->subtree_com[3 * b->pelvis + 2] - e->gz) / b->head_rest; v[30] = e->D; v[31] = e->rough; v[19] = e->strength_ep * e->strong; v[20] = e->kema[0]; v[21] = e->kema[1];
   if (b->crawler) { v[7] = e->hair[0] * 2; v[8] = e->hair[1] * 2; v[11] = e->last_hand; v[20] = e->hema[0]; v[21] = e->hema[1]; }
   { const mjtNum* hR = d->xmat + 9 * b->head; v[26] = hR[8]; v[27] = d->cvel[6 * b->head] * 0.2; v[28] = d->cvel[6 * b->head + 1] * 0.2; v[29] = e->pwr * 0.1; }
   v[22] = e->hcred; v[23] = e->pcred; v[24] = e->lurch ? e->lurch_t : 0; v[25] = e->base_speed;
@@ -724,8 +895,8 @@ static double floor_on(const Env* e, int body) {
   double sum = 0, f[6];
   for (int c = 0; c < d->ncon; c++) {
     int g1 = d->contact[c].geom1, g2 = d->contact[c].geom2;
-    if (g1 != b->floor && g2 != b->floor) continue;
-    if (e->m->geom_bodyid[g1 == b->floor ? g2 : g1] != body) continue;
+    int f1 = is_ground(b, g1); if (!f1 && !is_ground(b, g2)) continue;
+    if (e->m->geom_bodyid[f1 ? g2 : g1] != body) continue;
     mj_contactForce(e->m, d, c, f);
     sum += f[0];
   }
@@ -762,7 +933,7 @@ static void env_step(Pool* p, int idx) {
   // ---- training-only forces on the chest
   mjtNum* xf = d->xfrc_applied + 6 * b->chest;
   mju_zero(xf, 6);
-  double head_z = d->site_xpos[3 * b->head_site + 2], hn = head_z / b->head_rest;
+  double head_z = d->site_xpos[3 * b->head_site + 2] - e->gz, hn = head_z / b->head_rest, gz0 = e->gz;
   const mjtNum* cR = d->xmat + 9 * b->chest;
   if (b->crawler && e->level_ep > 0) {
     // Training only: while a planted hand is being drawn back toward the body, the body gets some extra forward pull. Fades to none.
@@ -793,7 +964,9 @@ static void env_step(Pool* p, int idx) {
   double pd0 = hypot(d->qpos[b->pxq] - d->qpos[b->rq], d->qpos[b->pyq] - d->qpos[b->rq + 1]);
   bot_update(e, d->qpos[b->rq], d->qpos[b->rq + 1], pd0 < b->touch_r);
   e->wpos = 0;
+  t_step(e, P);
   phys(e, SUB, e->vx, e->vy, e->cap);
+  t_sense(e, P, 0);
 
   int bad = 0;
   if (d->warning[mjWARN_BADQACC].number || d->warning[mjWARN_BADQPOS].number || d->warning[mjWARN_BADQVEL].number) bad = 1;
@@ -807,9 +980,9 @@ static void env_step(Pool* p, int idx) {
   double vto = v[b->rv] * dx + v[b->rv + 1] * dy, vlat = -v[b->rv] * dy + v[b->rv + 1] * dx;
   e->vbar += (vto - e->vbar) * (DT_CTRL / 0.3);
   double hz_prev = head_z;
-  head_z = d->site_xpos[3 * b->head_site + 2]; hn = head_z / b->head_rest;
-  double head_vz = (head_z - hz_prev) / DT_CTRL;
-  double pn = q[b->rq + 2] / b->pel_rest, upp = clampd(R[8], 0, 1), upc = cR[8];
+  head_z = d->site_xpos[3 * b->head_site + 2] - e->gz; hn = head_z / b->head_rest;
+  double head_vz = (head_z + e->gz - hz_prev - gz0) / DT_CTRL;
+  double pz_ = q[b->rq + 2] - e->gz, pn = pz_ / b->pel_rest, upp = clampd(R[8], 0, 1), upc = cR[8];
   // Height is credited no faster than the zombie's own vigour allows: leaping up earns nothing extra, falling costs at once.
   double vig = e->ctx[7], rate_up = P[P_rise_slow] + (P[P_rise_fast] - P[P_rise_slow]) * vig;
   e->hcred = fmin(hn, e->hcred + rate_up * DT_CTRL / b->head_rest);
@@ -819,12 +992,12 @@ static void env_step(Pool* p, int idx) {
     double planted = 0;  // a loaded foot with its knee up off the floor
     for (int k = 0; k < b->nleg; k++) {
       Leg* g = &b->leg[k]; const mjtNum* o = m->body_pos + 3 * g->foot;
-      double kz = d->xpos[3 * m->body_parentid[g->foot] + 2] / fmax(sqrt(o[0] * o[0] + o[1] * o[1] + o[2] * o[2]), 1e-3);
+      double kz = (d->xpos[3 * m->body_parentid[g->foot] + 2] - e->gf[k]) / fmax(sqrt(o[0] * o[0] + o[1] * o[1] + o[2] * o[2]), 1e-3);
       planted = fmax(planted, clampd((kz - 0.45) / 0.3, 0, 1) * clampd((d->sensordata[g->heel] + d->sensordata[g->toe]) / (0.06 * b->weight), 0, 1));
     }
     if (P[P_kneel_hand] > 0 && b->narm) {
       double hl_ = 0;
-      for (int k = 0; k < b->narm; k++) hl_ += d->site_xpos[3 * b->arm[k].hand_site + 2] < 0.2 ? floor_on(e, m->site_bodyid[b->arm[k].hand_site]) : 0;
+      for (int k = 0; k < b->narm; k++) hl_ += d->site_xpos[3 * b->arm[k].hand_site + 2] - e->gh[k] < 0.2 ? floor_on(e, m->site_bodyid[b->arm[k].hand_site]) : 0;
       e->hpush = fmax(hl_, e->hpush - DT_CTRL * 0.24);
       planted *= 1 - 0.6 * P[P_kneel_hand] * (1 - clampd(e->hpush / (b->narm > 1 ? 0.12 : 0.08), 0, 1));
     }
@@ -906,7 +1079,7 @@ static void env_step(Pool* p, int idx) {
   double shot = 1;
   {  // eyes on the player, also while it is down
     const mjtNum *hR = d->xmat + 9 * b->head, *hp = d->geom_xpos + 3 * b->head_geom;
-    double lx = q[b->pxq] - hp[0], ly = q[b->pyq] - hp[1], lz = P[P_eye_z] - hp[2], n = fmax(sqrt(lx * lx + ly * ly + lz * lz), 1e-6);
+    double lx = q[b->pxq] - hp[0], ly = q[b->pyq] - hp[1], lz = P[P_eye_z] + e->gp - hp[2], n = fmax(sqrt(lx * lx + ly * ly + lz * lz), 1e-6);
     double close = clampd((dist - b->body_r < 0 ? 1 : (2.0 - (dist - b->body_r)) / 1.0), 0, 1);  // up close it lifts its face to you
     double cosf = (hR[0] * lx + hR[3] * ly + hR[6] * lz) / n, off = acos(clampd(cosf, -1, 1));
     if (P[P_in_shot] > 0 && close > 0 && !b->crawler) {
@@ -961,7 +1134,7 @@ static void env_step(Pool* p, int idx) {
       want = fmin(want, fmax(room, 0.3));
       double ext = ((h[0] - u[0]) * dx + (h[1] - u[1]) * dy) / a->len, er = fabs(ext - want);
       s += w * (0.5 * exp(-sq(er / 0.2)) + 0.5 * clampd(1 - er / 1.8, 0, 1)); wsum += w;  // never flat: an arm parked behind is drawn forward
-      if (!b->crawler && P[P_w_raise] > 0) r_reach += P[P_w_raise] * shot * near * gate * e->ctx[6] * w * (1 - P[P_raise_ext] * (1 - clampd((ext - 0.15) / 0.35, 0, 1))) * clampd((h[2] - 0.62 * b->head_rest) / (0.2 * b->head_rest), 0, 1) / b->narm;  // up to his chest and face, where he sees them
+      if (!b->crawler && P[P_w_raise] > 0) r_reach += P[P_w_raise] * shot * near * gate * e->ctx[6] * w * (1 - P[P_raise_ext] * (1 - clampd((ext - 0.15) / 0.35, 0, 1))) * clampd((h[2] - e->gz - 0.62 * b->head_rest) / (0.2 * b->head_rest), 0, 1) / b->narm;  // up to his chest and face, where he sees them
       if (!b->crawler) {
         double whip = 0;  // swing is judged by how far the hand strays from its own slow average, not by joint speed, which exploration noise swamps
         if (e->t == 0) e->extm[k] = ext;
@@ -973,7 +1146,7 @@ static void env_step(Pool* p, int idx) {
       if (!b->crawler && a->hand_s >= 0) {
         // Down: weight on a hand in front of the chest is paid, a prop behind the back costs; and raising the body with loaded hands is paid.
         double xh = cR[0] * (h[0] - cp[0]) + cR[3] * (h[1] - cp[1]) + cR[6] * (h[2] - cp[2]), front = clampd(xh / 0.15, -1, 1);
-        double fw = down > 0 && h[2] < 0.15 ? floor_on(e, m->site_bodyid[a->hand_site]) : 0;
+        double fw = down > 0 && h[2] - e->gh[k] < 0.15 ? floor_on(e, m->site_bodyid[a->hand_site]) : 0;
         r_hands += P[P_w_hands] * down * fmin(fw / 0.15, 1) * front + P[P_w_handlift] * down * fmin(fw, 0.35) * fmax(front, 0) * clampd(comv, -0.6, 0.6);
       }
     }
@@ -997,7 +1170,7 @@ static void env_step(Pool* p, int idx) {
         const mjtNum* h = d->site_xpos + 3 * b->arm[k].hand_site; double x[3] = {h[0] - q[b->pxq], h[1] - q[b->pyq], h[2]}, mv = sqrt(sq(x[0] - e->hlast[k][0]) + sq(x[1] - e->hlast[k][1]) + sq(x[2] - e->hlast[k][2])) / DT_CTRL;
         e->hmove[k] += (fmin(mv, 1) - e->hmove[k]) * 0.03; for (int j = 0; j < 3; j++) e->hlast[k][j] = x[j];
       }
-      for (int k = 0; k < b->narm; k++) r_reach += P[P_w_hold] * (1 - P[P_hold_move] * (1 - clampd(e->hmove[k] / 0.1, 0, 1))) * gate * clampd(1.5 * e->ctx[6], 0, 1) * hit[k] * (0.3 + 0.7 * clampd((d->site_xpos[3 * b->arm[k].hand_site + 2] - 0.85) / 0.3, 0, 1)) / b->narm;
+      for (int k = 0; k < b->narm; k++) r_reach += P[P_w_hold] * (1 - P[P_hold_move] * (1 - clampd(e->hmove[k] / 0.1, 0, 1))) * gate * clampd(1.5 * e->ctx[6], 0, 1) * hit[k] * (0.3 + 0.7 * clampd((d->site_xpos[3 * b->arm[k].hand_site + 2] - e->gp - 0.85) / 0.3, 0, 1)) / b->narm;
     }
     if (wsum > 0 && !b->crawler) r_reach += P[P_w_reach] * gate * s / wsum;
     e->held += (held - e->held) * 0.1;
@@ -1015,12 +1188,12 @@ static void env_step(Pool* p, int idx) {
       double ahead = ((h[0] - u[0]) * dx + (h[1] - u[1]) * dy) / a->len, load = arm_load(e, k);
       r_reach += P[P_cr_reach] * (0.3 + 0.7 * gate) * clampd(str, 0.2, 1) * clampd((ahead + 0.6) / 1.05, 0, 1) / b->narm;  // arms out in front, not trailing
       if (load > 0.05) r_reach += 0.3 * gate * clampd(q[b->jq[a->elbow]] / 1.8, 0, 1) / b->narm;  // on a bent, planted forearm
-      if (load < 0.02) { if (e->hair[k] == 0) { e->hlift[k] = ahead; e->hheld[k] = e->hplant[k]; e->hplant[k] = 0; e->hup[k] = 0; e->hadv[k] = e->travel[k] * a->len; } e->hair[k] += DT_CTRL; e->hup[k] = fmax(e->hup[k], h[2]); }
+      if (load < 0.02) { if (e->hair[k] == 0) { e->hlift[k] = ahead; e->hheld[k] = e->hplant[k]; e->hplant[k] = 0; e->hup[k] = 0; e->hadv[k] = e->travel[k] * a->len; } e->hair[k] += DT_CTRL; e->hup[k] = fmax(e->hup[k], h[2] - e->gh[k]); }
       else {
         // every landing costs unless the pull before it was a long one and the other hand held the body meanwhile: no patting
         if (e->hair[k] > (P[P_cr_plant] > 0 ? 0.0 : 0.02)) {  // one-step flickers count too: it learned to buzz its hands on the floor to slip under this
           double got = clampd((e->hland[k] - e->hlift[k]) / P[P_cr_pull], 0, 1);
-          cost += P[P_cr_tap] * gate * go * (1 - got * (e->last_hand != k ? 1.0 : 0.4));
+          cost += P[P_cr_tap] * gate * go * (1 - got * (b->narm < 2 || e->last_hand != k ? 1.0 : 0.4));
         }
         if (e->hair[k] > 0.1) {
           // the pull just finished ran from where the hand was planted to where it let go, in arm lengths. Squared: short, quick
@@ -1048,7 +1221,7 @@ static void env_step(Pool* p, int idx) {
         if (load > 0.1) cost += P[P_c_slip] * gate * fmin(sv * sv / (sv + 0.08), 1.0);
       }
       if (e->hair[k] > 1.5) e->hema[k] *= 0.97;
-      cost += 0.8 * clampd((h[2] - 0.28) / 0.25, 0, 1);  // arms belong near the floor, not waving
+      cost += 0.8 * clampd((h[2] - fmax(e->gh[k], e->gz) - 0.28 - 0.2 * e->rough) / 0.25, 0, 1);  // arms belong near the floor, not waving
       if (str > 0.35) { used++; worst = fmin(worst, e->hema[k]); }
     }
     if (used) r_gait += P[P_cr_both] * gate * go * moving * worst;
@@ -1070,7 +1243,7 @@ static void env_step(Pool* p, int idx) {
     double kn = q[b->jq[g->knee]], str = e->ctx[2 + g->side];
     if (!nfoot[k]) {
       if (e->air[k] == 0 && b->nleg == 2) e->over[k] = nfoot[1 - k] ? e->contact_t[1 - k] : 0;  // both feet were loaded this long: the weight was shifted, not hopped
-      cost += P[P_c_lift] * gate * clampd((fmin(d->site_xpos[3 * g->heel_site + 2], d->site_xpos[3 * g->toe_site + 2]) - b->sole0[k] - P[P_lift_free]) / 0.08, 0, 1.5);  // a zombie shuffles, it does not march
+      cost += P[P_c_lift] * gate * clampd((fmin(d->site_xpos[3 * g->heel_site + 2], d->site_xpos[3 * g->toe_site + 2]) - b->sole0[k] - e->gl[k] - (1 + 0.6 * e->rough) * P[P_lift_free]) / 0.08, 0, 1.5);  // a zombie shuffles, it does not march
       airborne++;
       const mjtNum *hp = d->xpos + 3 * g->thigh, *kp = d->xpos + 3 * m->body_parentid[g->foot];
       double tl = fmax(sqrt(sq(kp[0] - hp[0]) + sq(kp[1] - hp[1]) + sq(kp[2] - hp[2])), 1e-3);
@@ -1085,7 +1258,7 @@ static void env_step(Pool* p, int idx) {
         cost += P[P_c_stopstep] * gate * halt;
         if (other_ok) r_gait += P[P_w_step] * (b->nleg == 2 ? 1 - P[P_ds_pay] * 0.7 * (1 - clampd(e->over[k] / fmax(P[P_ds_target], 0.02), 0, 1)) : 1) * gate * stepping * vgo * sq(clampd(e->air[k] / at, 0, 1)) * through * (0.1 + 0.9 * clampd(e->kpk[k] / kt, 0, 1))
                             * (b->nleg < 2 ? 1.0 : 0.15 + 0.85 * e->kema[1 - k]);  // a busy leg earns little while the other stays stiff
-        if (b->nleg == 2 && e->last_td == 1 - k) cost += P[P_c_quick] * calm * gate * clampd(1 - (e->t - e->t_td) * DT_CTRL / (0.9 * (at + (0.6 + 0.4 * P[P_ds_pay]) * P[P_ds_target])), 0, 1);  // a shambler does not hurry
+        if (b->nleg == 2 && e->last_td == 1 - k) cost += P[P_c_quick] * calm * (1 - 0.7 * e->rough) * gate * clampd(1 - (e->t - e->t_td) * DT_CTRL / (0.9 * (at + (0.6 + 0.4 * P[P_ds_pay]) * P[P_ds_target])), 0, 1);  // a shambler does not hurry
         e->t_td = e->t;
         double sc = clampd(e->kpk[k] / kt, 0, 1) * clampd(e->air[k] / (0.8 * at), 0, 1) * through;
         if (P[P_air_over] > 0) sc *= clampd(1 - (e->air[k] / at - P[P_air_over]) / 0.7, 0.3, 1);
@@ -1113,7 +1286,7 @@ static void env_step(Pool* p, int idx) {
   if (b->nleg && P[P_w_stop] > 0) r_gait += P[P_w_stop] * gate * (1 - clampd(e->speed_cmd / 0.05, 0, 1)) * clampd(1 - hypot(v[b->rv], v[b->rv + 1]) / 0.6, 0, 1);  // slower is better all the way down, or it never finds out how to stop
   if (b->nleg && P[P_w_still] > 0) r_gait += P[P_w_still] * gate * (1 - clampd(e->speed_cmd / 0.1, 0, 1)) * (airborne == 0) * exp(-sq(e->vbar / 0.12));
 
-  for (int k = 0; k < b->nleg; k++) if (!nfoot[k]) cost += 0.5 * gate * clampd((q[b->jq[b->leg[k].knee]] - 1.15) / 0.5, 0, 1);  // no high kicks
+  for (int k = 0; k < b->nleg; k++) if (!nfoot[k]) cost += 0.5 * gate * (1 - 0.8 * e->rough) * clampd((q[b->jq[b->leg[k].knee]] - 1.15) / 0.5, 0, 1);  // no high kicks
   // ---- costs
   double tau2 = 0, pw = 0, pos = 0, qv = 0, lim = 0, qfree = P[P_qvel_free] * (0.6 + 0.6 * vig);
   for (int i = 0; i < na; i++) {
@@ -1144,7 +1317,7 @@ static void env_step(Pool* p, int idx) {
   }
   if (b->necky >= 0 && b->neckx >= 0) {  // the head is heavy but it tries: not parked on the stops, and the player kept where the eyes can turn. A dead neck is excused.
     const mjtNum *hR = d->xmat + 9 * b->head, *hp = d->geom_xpos + 3 * b->head_geom;
-    double can = clampd((e->ctx[4] - 0.15) / 0.2, 0, 1) * (b->crawler ? 0.5 : gate), lx = q[b->pxq] - hp[0], ly = q[b->pyq] - hp[1], lz = P[P_eye_z] - hp[2], n = fmax(sqrt(lx * lx + ly * ly + lz * lz), 1e-6);
+    double can = clampd((e->ctx[4] - 0.15) / 0.2, 0, 1) * (b->crawler ? 0.5 : gate), lx = q[b->pxq] - hp[0], ly = q[b->pyq] - hp[1], lz = P[P_eye_z] + e->gp - hp[2], n = fmax(sqrt(lx * lx + ly * ly + lz * lz), 1e-6);
     double back = P[P_neck_back] + P[P_near_back] * clampd(2.0 - gap, 0, 1);  // in the lunge the head tips back while the trunk pitches forward
     double ny = q[b->jq[b->necky]], off = fmax(fmax(ny, P[P_neck_free] - back - ny), fabs(q[b->jq[b->neckx]]));
     double ex = (hR[0] * lx + hR[3] * ly + hR[6] * lz) / n, ey = (hR[1] * lx + hR[4] * ly + hR[7] * lz) / n, ez = (hR[2] * lx + hR[5] * ly + hR[8] * lz) / n;
@@ -1165,10 +1338,10 @@ static void env_step(Pool* p, int idx) {
   if (P[P_c_kneel] > 0 && b->nleg && b->narm) {  // kneeling bolt upright with empty hands: the way up a fit man takes
     double kl = 0, ha = 0;
     for (int k = 0; k < b->nleg; k++) kl += floor_on(e, m->body_parentid[b->leg[k].foot]);
-    for (int k = 0; k < b->narm; k++) ha += d->site_xpos[3 * b->arm[k].hand_site + 2] < 0.2 ? floor_on(e, m->site_bodyid[b->arm[k].hand_site]) : 0;
+    for (int k = 0; k < b->narm; k++) ha += d->site_xpos[3 * b->arm[k].hand_site + 2] - e->gh[k] < 0.2 ? floor_on(e, m->site_bodyid[b->arm[k].hand_site]) : 0;
     cost += P[P_c_kneel] * clampd(kl / 0.15, 0, 1) * clampd((cR[8] - 0.45) / 0.3, 0, 1) * (1 - clampd(ha / 0.08, 0, 1));
   }
-  if (down > 0) for (int k = 0; k < b->nleg; k++) cost += P[P_c_kick] * down * clampd(d->xpos[3 * b->leg[k].foot + 2] - fmax(q[b->rq + 2], 0.25) - 0.2, 0, 0.6);  // no cartwheels
+  if (down > 0) for (int k = 0; k < b->nleg; k++) cost += P[P_c_kick] * down * clampd(d->xpos[3 * b->leg[k].foot + 2] - e->gz - fmax(pz_, 0.25) - 0.2, 0, 0.6);  // no cartwheels
   if (b->nleg == 2) {
     double f[3];
     mju_sub3(f, d->xpos + 3 * b->leg[0].foot, d->xpos + 3 * b->leg[1].foot);
@@ -1179,6 +1352,12 @@ static void env_step(Pool* p, int idx) {
     double dv = 0;
     for (int k = 0; k < 2; k++) dv += sq(q[b->jq[b->leg[k].hipx]]) + sq(q[b->jq[b->leg[k].hipz]]);
     cost += P[P_c_devi] * gate * dv;
+  }
+  e->tprog += clampd(vto, -1, 2) * DT_CTRL; e->task += veff * DT_CTRL;
+  if (e->D > 0.02 && !b->crawler) r_track += P[P_w_climb] * gate * clampd(fmax(q[b->rq + 2] - pz_ - gz0, 0) / 0.01, 0, 1) * clampd(vto / 0.2, 0, 1);  // up onto something, on its feet, on its way
+  if (P[P_w_clamber] > 0 && e->wall > 0) {
+    double won = clampd((e->gz - gz0) / (DT_CTRL * 0.25), 0, 1), on = clampd(e->speed_cmd / 0.1, 0, 1);
+    r_track += P[P_w_clamber] * e->wall * (on * clampd(vto / 0.25, -0.5, 1) * (1 - 0.6 * gate) + 1.5 * won);
   }
   double rew = r_height + r_track + r_face + r_look + r_lean + r_reach + r_hands + r_gait - cost;
   if (bad) rew = 0;
@@ -1212,6 +1391,12 @@ static void env_step(Pool* p, int idx) {
     st[S_ep_dist_ok] += dist < b->touch_r + 0.6;
     if (e->start_fallen) { st[S_ep_fallen]++; st[S_ep_fallen_ok] += ok; }
     else { st[S_ep_stand]++; st[S_ep_stand_ok] += ok; }
+    if (b->nt && e->tkind) {  // harder ground once it copes: on its feet at the end and most of the way it was asked to come
+      int got = (b->crawler ? 1 : e->up_tail > 0.6) && !bad && (e->tprog > 0.5 * e->task || dist < b->touch_r + 0.4);
+      st[S_ep_t]++; st[S_ep_t_ok] += got; e->tl[e->tkind] = clampd(e->tl[e->tkind] + (got ? P[P_t_up] : -P[P_t_dn]), 0, 1);
+      e->tlev = 0.2 * (e->tl[1] + e->tl[2] + e->tl[3] + e->tl[4] + e->tl[5]);
+    }
+    st[S_tlev] += e->tlev; st[S_tmax] += e->gmax;
     if (e->level_ep == 0 && (e->start_fallen || b->crawler)) {
       if (e->is_chr) { st[S_ep_chr]++; st[S_ep_chr_ok] += ok; } else { st[S_ep_test]++; st[S_ep_test_ok] += ok; }
     }
@@ -1219,7 +1404,7 @@ static void env_step(Pool* p, int idx) {
 { double* lv = e->is_chr ? &e->level_chr : &e->level; *lv = clampd(*lv + (ok ? -P[P_assist_dn] : P[P_assist_up]), 0, 1); }
     st[S_ep_level] += e->level; st[S_ep_lchr] += e->level_chr;
     env_reset(p, e);
-    hn = d->site_xpos[3 * b->head_site + 2] / b->head_rest; upc = d->xmat[9 * b->chest + 8];
+    hn = (d->site_xpos[3 * b->head_site + 2] - e->gz) / b->head_rest; upc = d->xmat[9 * b->chest + 8];
   }
   observe(e, p->obs + idx * no);
   privileged(e, p->priv + (size_t)idx * NPRIV, hn, upc);
@@ -1286,7 +1471,7 @@ Pool* zs_new(int n, int nthread, int nbody, const char** mjb, const int* env_bod
     e->b = p->bodies[env_body[i]];
     e->m = mj_copyModel(NULL, e->b->m);
     e->d = mj_makeData(e->m);
-    e->level = e->level_chr = 1.0;
+    e->level = e->level_chr = 1.0; e->tlev = 0.1; for (int k = 0; k < 6; k++) e->tl[k] = 0.1;
     rseed(e, seed * 1000003ULL + i);
   }
   pthread_mutex_init(&p->mu, NULL); pthread_cond_init(&p->cv, NULL); pthread_cond_init(&p->cv_done, NULL);
@@ -1340,3 +1525,13 @@ void zs_peek(Pool* p, int i, double* qpos, double* qvel, double* ctx, double* pr
   misc[8] = e->arm0[0]; misc[9] = e->arm0[1]; misc[10] = e->spine; misc[11] = e->slack; misc[12] = e->stun; misc[13] = e->tall; misc[14] = e->stun_s; misc[15] = e->stoop; misc[16] = e->bent ? e->side_t : 0; misc[17] = e->feeble;
 }
 void zs_drive(Pool* p, int i, double* v3) { Env* e = &p->env[i]; v3[0] = e->vx; v3[1] = e->vy; v3[2] = e->cap; }
+void zs_set_tlev(Pool* p, double v) { for (int i = 0; i < p->n; i++) { double x = clampd(v + 0.15 * (ru(&p->env[i]) - 0.5), 0, 1); p->env[i].tlev = x; for (int k = 0; k < 6; k++) p->env[i].tl[k] = x; } }
+void zs_set_tlk(Pool* p, int k, double v) { for (int i = 0; i < p->n; i++) p->env[i].tl[k] = clampd(v + 0.15 * (ru(&p->env[i]) - 0.5), 0, 1); }
+double zs_mean_tlk(Pool* p, int k) { double s = 0; for (int i = 0; i < p->n; i++) s += p->env[i].tl[k]; return s / p->n; }
+double zs_mean_tlev(Pool* p) { double s = 0; for (int i = 0; i < p->n; i++) s += p->env[i].tlev; return s / p->n; }
+// pieces of one world (x y z, quaternion, half sizes) and its felt heights, for pictures and parity
+int zs_terrain(Pool* p, int i, double* out, double* scan, double* ref) {
+  Env* e = &p->env[i]; int n = e->b->nt;
+  for (int k = 0; k < n; k++) { memcpy(out + 10 * k, e->tp[k], 24); memcpy(out + 10 * k + 3, e->tq[k], 32); memcpy(out + 10 * k + 7, e->b->tsz[k], 24); }
+  memcpy(scan, e->scan, sizeof e->scan); memcpy(scan + NSCAN, e->sole, sizeof e->sole); ref[0] = e->gz; ref[1] = e->gp; ref[2] = e->D; ref[3] = e->tkind; return n;
+}

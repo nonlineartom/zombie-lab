@@ -69,8 +69,19 @@ def logp(mu, log_std, a):
 
 def save(path, net, opt, rms, prms, ret_rms, args, env, steps, extra=None):
     torch.save(dict(net=net.state_dict(), opt=opt.state_dict(), rms=vars(rms), prms=vars(prms), ret=vars(ret_rms), args=vars(args),
-                    env_params=env.params, bodies=env.bodies, steps=steps, levels=env.levels(), extra=dict(extra or {}, level_chr=env.level_chr())), str(path) + ".tmp")
+                    env_params=env.params, bodies=env.bodies, steps=steps, levels=env.levels(), extra=dict(extra or {}, level_chr=env.level_chr(), tlev=env.tlev(), tlk=env.tlk() if args.terrain else None, terrain=int(args.terrain))), str(path) + ".tmp")
     os.replace(str(path) + ".tmp", path)
+
+
+def widen(ck, nobs):
+    """Room for the 35 felt ground heights in a checkpoint that never had them: same behaviour until it learns to use them."""
+    old = len(ck["rms"]["mean"])
+    if old == nobs:
+        return
+    add = nobs - old
+    ck["rms"]["mean"] = np.concatenate([ck["rms"]["mean"], np.zeros(add)]); ck["rms"]["var"] = np.concatenate([ck["rms"]["var"], np.full(add, 0.04)])
+    w = ck["net"]["pi.0.weight"]; ck["net"]["pi.0.weight"] = torch.cat([w, torch.zeros(w.shape[0], add)], 1)
+    w = ck["net"]["v.0.weight"]; ck["net"]["v.0.weight"] = torch.cat([w[:, :old], torch.zeros(w.shape[0], add), w[:, old:]], 1)  # the critic's private inputs come after
 
 
 def main():
@@ -102,6 +113,8 @@ def main():
     ap.add_argument("--reset-std", type=float, default=None)
     ap.add_argument("--level", type=float, default=None, help="start assist level")
     ap.add_argument("--level-chr", type=float, default=None, help="start harness level for episodes as its own character")
+    ap.add_argument("--terrain", type=int, default=0, help="1: uneven, climbable, changing ground, and 35 felt heights after the usual inputs. A flat-floor checkpoint is widened and starts blind to them")
+    ap.add_argument("--tlev", type=float, default=None, help="start difficulty of the ground, 0 to 1; it then follows each world's success")
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--mirror", type=int, default=0, help="1: left-right data augmentation (symmetric bodies only)")
     ap.add_argument("--env", default="{}")
@@ -123,7 +136,7 @@ def main():
         ck = torch.load(args.init if args.init.endswith(".pt") else args.init + ".pt", map_location="cpu", weights_only=False)
     params = dict(ck["env_params"]) if ck else {}
     params.update(json.loads(args.env))
-    env = BatchEnv(bodies, args.envs, args.threads, seed=args.seed, params={k: v for k, v in params.items() if k in BatchEnvParams()})
+    env = BatchEnv(bodies, args.envs, args.threads, seed=args.seed, params={k: v for k, v in params.items() if k in BatchEnvParams()}, terrain=bool(args.terrain))
     N, T = args.envs, args.horizon
     hp, hv = [int(x) for x in args.hidden.split(",")], [int(x) for x in args.hidden_v.split(",")]
     if ck:
@@ -134,6 +147,7 @@ def main():
     rms, prms, ret_rms = RMS(env.nobs), RMS(env.npriv), RMS(1)
     steps = 0
     if ck:
+        widen(ck, env.nobs)
         net.load_state_dict(ck["net"])
         for r, k in ((rms, "rms"), (prms, "prms"), (ret_rms, "ret")):
             r.__dict__.update(ck[k])
@@ -148,6 +162,11 @@ def main():
     if args.level is not None:
         env.set_levels(args.level)
     env.set_levels_chr(args.level_chr if args.level_chr is not None else (ck or {}).get("extra", {}).get("level_chr", float(env.levels().mean())))
+    if args.terrain:
+        env.set_tlev(args.tlev if args.tlev is not None else (ck or {}).get("extra", {}).get("tlev", 0.1))
+        old_k = (ck or {}).get("extra", {}).get("tlk")
+        if args.tlev is None and ck:
+            t_ = ck["extra"].get("tlev", 0.1); env.tlk(old_k or [t_, 0.6 * t_, t_, 0.7 * t_, 0.85 * t_])
     mt = [torch.as_tensor(x) for x in mirror_tables(body_path(bodies[0]))] if args.mirror else None
     (run / "config.json").write_text(json.dumps(dict(vars(args), env_params=env.params), indent=1))
     lr = args.lr
@@ -281,12 +300,14 @@ def main():
                 lv = env.levels()[env.which == bodies.index(b)].mean()
                 e = dict(level=float(lv), up=q(s["up"], n_), gate=q(s["gate"], n_), v=q(s["v_toward"], n_), cmd=q(s["cmd"], n_), touch=q(s["touch"], n_), rew=q(s["rew"], n_),
                          stand_ok=q(s["ep_stand_ok"], s["ep_stand"]), rise_ok=q(s["ep_fallen_ok"], s["ep_fallen"]), rise0=q(s["ep_test_ok"], s["ep_test"]), n0=s["ep_test"], own=q(s["ep_chr_ok"], s["ep_chr"]), n_own=s["ep_chr"], l_own=q(s["ep_lchr"], s["eps"]),
-                         falls=q(s["ep_falls"], s["eps"]), wkg=q(s["pwr"], n_), burst=q(s["pwr_hi"], n_), rise_t=q(s["rise_t"], s["rise_n"]), bad=s["bad"],
+                         falls=q(s["ep_falls"], s["eps"]), tlev=q(s["tlev"], s["eps"]), t_ok=q(s["ep_t_ok"], s["ep_t"]), tmax=q(s["tmax"], s["eps"]), wkg=q(s["pwr"], n_), burst=q(s["pwr_hi"], n_), rise_t=q(s["rise_t"], s["rise_n"]), bad=s["bad"],
                          cad_l=q(s["steps_l"], n_ * 0.02), cad_r=q(s["steps_r"], n_ * 0.02), knee_l=q(s["knee_l"], s["steps_l"]), knee_r=q(s["knee_r"], s["steps_r"]),
                          air_l=q(s["air_l"], s["steps_l"]), air_r=q(s["air_r"], s["steps_r"]), **{k: q(s[k], n_) for k in s if k.startswith("r_")})
                 out["bodies"][b] = {k: (round(v, 4) if isinstance(v, float) else v) for k, v in e.items()}
                 z = lambda x, f="{:.2f}": "  - " if x is None else f.format(x)
-                print(f"{steps/1e6:7.1f}M {b[:12]:12s} L {z(e['level'])} up {z(e['up'])} rise {z(e['rise_ok'])} rise0 {z(e['rise0'])} ({int(e['n0'])}) own {z(e['own'])} ({int(e['n_own'])}) Lo {z(e['l_own'])} stand {z(e['stand_ok'])} v {z(e['v'])}/{z(e['cmd'])} falls {z(e['falls'])} t_up {z(e['rise_t'],'{:.1f}')} knee {z(e['knee_l'])}/{z(e['knee_r'])} cad {z(e['cad_l'])}/{z(e['cad_r'])} W/kg {z(e['wkg'],'{:.1f}')} burst {z(e['burst'],'{:.3f}')} rew {z(e['rew'])} | std {out['std']:.2f} kl {out['kl']:.3f} lr {lr:.0e} {out['sps']/1e3:.0f}k sps", flush=True)
+                print(f"{steps/1e6:7.1f}M {b[:12]:12s} L {z(e['level'])} up {z(e['up'])} rise {z(e['rise_ok'])} rise0 {z(e['rise0'])} ({int(e['n0'])}) own {z(e['own'])} ({int(e['n_own'])}) Lo {z(e['l_own'])} stand {z(e['stand_ok'])} v {z(e['v'])}/{z(e['cmd'])} falls {z(e['falls'])} T {z(e['tlev'])} t_ok {z(e['t_ok'])} hi {z(e['tmax'])} t_up {z(e['rise_t'],'{:.1f}')} knee {z(e['knee_l'])}/{z(e['knee_r'])} cad {z(e['cad_l'])}/{z(e['cad_r'])} W/kg {z(e['wkg'],'{:.1f}')} burst {z(e['burst'],'{:.3f}')} rew {z(e['rew'])} | std {out['std']:.2f} kl {out['kl']:.3f} lr {lr:.0e} {out['sps']/1e3:.0f}k sps", flush=True)
+            if args.terrain and it % 200 == 0:
+                print("ground (broken, blocks, rubble, walls, mixed):", env.tlk(), flush=True)
             with open(run / "progress.jsonl", "a") as f:
                 f.write(json.dumps(out) + "\n")
             on_schedule(steps - run0)

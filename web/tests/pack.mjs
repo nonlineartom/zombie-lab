@@ -7,11 +7,11 @@ import { Pack } from '../src/pack.ts';
 import { Sim } from '../src/sim.ts';
 import { Policy } from '../src/policy.ts';
 import { Traits } from '../src/traits.ts';
-import { roster } from '../src/roster.ts';
+import { crowdCast } from '../src/roster.ts';
 
 const read = f => readFileSync(new URL('../public/lab/' + f, import.meta.url), 'utf8');
 const mj = await loadMujoco(), manifest = JSON.parse(read('manifest.json')), spec = JSON.parse(read('controller_spec.json'));
-const members = roster(manifest).filter(z => manifest.rigs.includes(z.id)).map(z => {
+const members = crowdCast(manifest).map(z => {
   const policy = new Policy(JSON.parse(read('policies/' + z.policy + '.json')));
   assert.ok(policy.bodies.includes(z.id));
   return { id: z.id, xml: read('bodies/' + z.id + '.xml'), policy, opts: policy.simOptions };
