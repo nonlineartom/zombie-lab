@@ -1,0 +1,84 @@
+// Run against npm run preview. Uses a private headless profile on loopback.
+// CHROME=... HUNT_URL=http://127.0.0.1:4173 node tests/live/hunt.mjs
+import assert from 'node:assert/strict';
+import {open} from './chrome.mjs';
+import {yardHunt,districtHunt} from '../../src/huntScenes.ts';
+const base=process.env.HUNT_URL||'http://127.0.0.1:4173';
+const events=`
+window.samples=[];
+const StandardWorker=window.Worker;
+window.Worker=class extends StandardWorker {
+  constructor(...args){
+    super(...args);
+    this.addEventListener('message',e=>{
+      for(const f of e.data.frames||[]){
+        const h=f.hunt;
+        if(!h)continue;
+        if(f.t===0)window.samples.push({roles:[...h.roles],pos:[...f.pos]});
+        window.recentHunt={t:f.t,heard:Math.max(...h.heard),call:Math.max(...h.call)};
+        window.highCall=Math.max(window.highCall||0,window.recentHunt.call);
+      }
+    });
+  }
+};`;
+async function trial(q,w,h,count){
+  const page=await open(base+'/horde.html?'+q,{w,h,before:events});
+  const {ev,until,send}=page;
+  const click=async selector=>{
+    const pt=await ev('(()=>{const r=document.querySelector('+JSON.stringify(selector)+').getBoundingClientRect();return {x:r.x+r.width*.5,y:r.y+r.height*.5}})()');
+    for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...pt,button:'left',clickCount:1});
+  };
+  const tap=async (code,key)=>{
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,code,key});
+  };
+  try{
+    await until('document.getElementById("load")?.hidden && window.recentHunt?.t>.5',60000);
+    const start=await ev('samples.at(-1)');
+    assert.equal(start.roles.length,count);
+    assert.equal(new Set(start.roles).size,4);
+    assert.ok(await ev('document.querySelectorAll("#hunt-tags span:not([hidden])").length>0'));
+    assert.equal(await ev('Array.from(document.querySelectorAll("#roles output"),e=>+e.value).reduce((a,b)=>a+b,0)'),count);
+    const clear=await ev(`(()=>{const ids=['#hunt','#defense','#scale','#variants','#map','#experiment'];
+      const boxes=ids.map(id=>[id,document.querySelector(id).getBoundingClientRect()]).filter(([,b])=>b.width*b.height>0);
+      const a=boxes[0][1];
+      return boxes.slice(1).filter(([,b])=>a.right>b.x&&a.x<b.right&&a.bottom>b.y&&a.y<b.bottom).map(e=>e[0])})()`);
+    assert.deepEqual(clear,[],'Pack controls overlap '+clear);
+    await click('#roles button:last-child');
+    await until('document.querySelector("[data-view=close]").getAttribute("aria-pressed")==="true"');
+    await tap('KeyY','y');
+    assert.equal(await ev('document.querySelector("#tags").getAttribute("aria-pressed")'),'false');
+    await click('#tags');
+    assert.equal(await ev('document.querySelector("#tags").getAttribute("aria-pressed")'),'true');
+    await click('#calls');
+    assert.equal(await ev('document.querySelector("#calls").getAttribute("aria-pressed")'),'true');
+    await ev('document.querySelector("#mix").value="boisterous";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+    await until('samples.length===2&&samples[1].roles.every(r=>r===2)&&recentHunt.t>.4&&highCall>.55');
+    assert.deepEqual(await ev('samples[1].pos'),start.pos);
+    await click('#calls');
+    assert.equal(await ev('document.querySelector("#calls").getAttribute("aria-pressed")'),'false');
+    await tap('KeyU','u');
+    await until('samples.length===3&&recentHunt.t>.3&&location.search.includes("shuffle=1")');
+    const next=await ev('samples.at(-1)');
+    assert.deepEqual(start.pos,next.pos,'shuffling roles changed spawn');
+    assert.notDeepEqual(start.roles,next.roles);
+    await tap('KeyR','r');
+    await until('samples.length===4&&recentHunt.t>.2');
+    assert.deepEqual(await ev('samples.at(-1)'),next,'repeat should lock the current draw');
+    if(count===23){
+      const href=await ev('const a=document.querySelector("#scale a:last-child");a.addEventListener("click",e=>e.preventDefault());a.click();a.href');
+      const q=new URL(href).searchParams;
+      assert.equal(q.get('crowd'),'6000');assert.equal(q.get('shuffle'),'1');
+    }
+    assert.ok(await ev('document.getElementById("load").hidden'));
+    assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
+    console.log(w+'×'+h,count,'rigs, role selection, markers, calls, shuffle and replay passed');
+  }catch(error){
+    console.log('Browser',await ev('document.getElementById("status")?.textContent'),page.logs.slice(-5));
+    if(process.env.FAIL_SHOT)await page.shot(process.env.FAIL_SHOT);
+    throw error;
+  }finally{await page.close()}
+}
+await trial(yardHunt,1280,720,11);
+await trial(districtHunt,1440,900,23);
+await trial(yardHunt,390,844,11);
+await trial(districtHunt,390,844,23);

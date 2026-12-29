@@ -26,6 +26,6 @@ export async function open(url, { w = 1280, h = 720, dpr = 1, downloads = null, 
   const ev = async (expression) => { const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true, userGesture: false }); if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description ?? r.exceptionDetails.text); return r.result.value; };
   const until = async (expression, ms = 30000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await ev(expression).catch(() => false)) return true; await sleep(60); } throw new Error(`timed out: ${expression}\n${logs.join('\n')}`); };
   const shot = async (file) => { const r = await send('Page.captureScreenshot', { format: 'jpeg', quality: 90 }); writeFileSync(file, Buffer.from(r.data, 'base64')); };
-  const close = async () => { try { await send('Browser.close'); } catch { /* gone */ } await sleep(300); proc.kill('SIGKILL'); await sleep(200); rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); };
+  const close = async () => { try { await Promise.race([send('Browser.close'), sleep(500)]); } catch { /* gone */ } await sleep(300); proc.kill('SIGKILL'); await sleep(200); rmSync(profile, { recursive: true, force: true, maxRetries: 5 }); };
   return { send, ev, until, shot, close, logs };
 }
