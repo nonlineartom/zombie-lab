@@ -1,97 +1,120 @@
 # Zombie Lab
 
-In the browser yard, eleven zombies pursue a physical player. Each has a fitted body, joints, limited muscle strength and a learned controller. The larger district uses the same physical characters nearby and cheaper walkers with shared gait samples and local contact handling for the rest of the crowd.
+Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animated: no motion capture, no keyframes, no scripted moves. Each one is a physical body with limited muscles and a small neural network that learned to walk, fall, get up and climb.
 
-[Current handover](HANDOVER_4.md) · [Recipe book](docs/PHASE_2_RECIPE_BOOK.md) · [Live experiments](docs/PHASE_2_EXPERIMENTS.md) · [Aftershock for phones](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Master](evidence/mobile/Zombie-Lab-Aftershock.mp4)
+![Fifteen zombies crossing broken ground](evidence/cast2/New_zombies_on_rubble.gif)
 
-## Start it
+**[Watch the full film, with sound](evidence/cast2/New_zombies_on_rubble.mp4)** (1½ minutes). The grey figure is an autopilot player barging into them.
 
-If the lab is already running, open [the horde](http://localhost:4173/horde.html?fight&defend&attention&footing&variety&student&seed=972&view=close) or [the solo lab](http://localhost:4173/). To start an existing build, run `npm --prefix web run preview` from the project root.
+## See it for yourself
 
-For a fresh checkout use Node 26 and npm. The browser does not require Python.
+You need [Node 26](https://nodejs.org) and Chrome.
 
 ```sh
 npm --prefix web ci
 npm --prefix web run build
-npm --prefix web run verify:handover
 npm --prefix web run preview
 ```
 
-Open the lab in Chrome. The preview serves `web/dist` on port 4173. Leave it running while you play. Use `npm --prefix web run dev` for live development on port 5173.
+Then open the **[master lab](http://localhost:4173/master.html)**.
 
-## Phase 2 · Horde
+![A tour of the master lab](evidence/cast2/Master_lab_tour.gif)
 
-[Wild draw, 6,000](http://localhost:4173/horde.html?crowd=6000&near=23&seed=81&swarm&waves&strain=draw&fight&defend&attention&footing&travel&specialists&view=track&pulse) · [Hand catch and recovery](http://localhost:4173/horde.html?platform&siege&rigs=23&mixed&dense&brace&seed=20197917&strain=tangle&clutch&replant&loads&supports&loop&view=track&pan=-1.61&look=-.65,.25&tilt=.13&zoom=.49) · [Steer through the pack](http://localhost:4173/horde.html?platform&siege&surge&field&drive&pace&style=steer&rigs=23&seed=31274193&strain=cell42&view=close&who=5&pan=-.39&tilt=.55&zoom=1.15&loads&loop)
-
-**R** repeats a start and **N** samples another. In the sprint experiment, press **G** and then **R** to compare against walking. The [high-platform report](evidence/siege/pack-comparison.md) separates a support chain, a hip rise, a player touch and standing on the deck.
-
-[Run all eleven in the yard](http://localhost:4173/horde.html?seed=8&view=track). The orange player navigates on autopilot. Press `Space` to pause and scrub the last 12 seconds. Click any zombie to follow it. Press `I` for live measurements and a choice of grouped or scattered starts.
-
-[Teenager climbing](http://localhost:4173/horde.html?ramp=hold) · [Body pile](http://localhost:4173/horde.html?ramp=hands) · [1,000 zombies](http://localhost:4173/horde.html?crowd=1000&near=23&seed=7&view=track&forward&travel&handoff&footing&fight&defend&attention&specialists) · [Watch a crossing](http://localhost:4173/horde.html?crowd=1000&near=23&seed=7&view=track&forward&travel&footing&fight&defend&attention&specialists&watch=pair)
-
-[Phase 2 experiments and measurements](docs/PHASE_2_EXPERIMENTS.md) · [Original yard controls and measurements](docs/PHASE_2_HORDE.md)
-
-## Solo keys
+Pick a zombie, pick the ground, set how rough it is, and watch. **Play as its victim** puts you in front of it. The **Crowds** tab has the big scenes, up to 6,000 zombies. [Tour as video](evidence/cast2/Master_lab_tour.mp4).
 
 | Key | |
 | --- | --- |
-| `W` `A` `S` `D`, mouse | walk, look |
-| `Shift` | run. Run into its chest to knock it down, then step back and let it get up |
-| `N` | next zombie |
-| `R` | start again |
-| `F` | start it on the floor, to watch it get up |
-| `V` | record, and stop recording |
-| `C` | camera: your eyes, circling, from the side |
-| `Esc` | pause, and the menu |
+| `W` `A` `S` `D`, mouse | walk and look |
+| `Shift` | run: hit its chest to knock it down |
+| `F` | start it on the floor and watch it get up |
+| `N` / `R` | next zombie / start again |
+| `C` / `V` | change camera / record |
 
-In the menu, `K` sends in an autopilot who runs at the zombie while you watch from outside; click the picture to take over. The rest: `P` pause, `L` film look or clean lab, `M` skin or the physics shapes under it, `J` whether the camera takes hits, `U` sound, `H` hides the menu and brings it back, `` ` `` numbers. Slow motion is under Lab.
+## The cast
 
-## Pick a zombie
+![All 26 zombies](evidence/cast2/cast.jpg)
 
-Use the list at the top of the menu, or `N`. Each has its own character. Open "This zombie" to change it: strength of each limb, neck, lean, reach, vigour, speed, lurch. Rest the mouse on a slider to see what it does. "Back to itself" undoes it all. The address in the browser follows your changes, so you can keep it as a bookmark.
+Bodies are measured from the 3D models: limb lengths, girth and weight come from the mesh, and muscles are scaled to a person's. So the 395 kg brute plods, the 11 kg husk scuttles, and the man with two heads has two loose necks. Eyes follow you, all four of his included.
 
-- The **man in a hoodie** has separate eyes that stay on you while his head rolls.
-- The **legless crawler** drags itself on its belly. Look down, or press `C`.
-- The **builder** (146 kg) takes a proper run-up: hit one shoulder and keep `W` down.
-- The **giant** (476 kg) can hardly be knocked over by one man. To see him get up, press `F`.
+## Learning to cross rubble
 
-Under "Lab" you can give the six standard zombies another controller. **Earlier set** stands steadier and straighter and kneels to get up. **Early hands-first** scrabbles longest on hands and feet and topples easily.
+The first eleven trained on flat floors. The next fifteen also trained overnight on ground that is broken, stepped, heaped and walled, and that collapses, heaves up or gives way underfoot. Each feels the height of the ground around its feet and just ahead.
 
-The characters are in `model/characters.json`.
+![The same zombies on the same ground, before and after](evidence/cast2/Before_and_after.gif)
 
-## Record in the solo lab
+Same zombie, same rubble: flat-floor training on the left, terrain training on the right. These are chosen examples; [here is the clip](evidence/cast2/Before_and_after.mp4), and here are the counts. You stand still 3 to 6 m away. Does it get to you within 30 seconds?
 
-For horde footage, see [the clean MP4 and film recipes](docs/PHASE_2_RECIPE_BOOK.md#8-film-and-export-for-a-phone).
+| | 80% difficulty, before | 80%, now | Hardest, before | Hardest, now |
+| --- | --- | --- | --- | --- |
+| Runner | 57% | **88%** | 46% | **82%** |
+| Riot officer | 33% | **84%** | 27% | **69%** |
+| Two heads | 34% | **82%** | 24% | **71%** |
+| Armless man | 32% | **83%** | 18% | **75%** |
 
-Press `V`, play, press `V` again. The film goes to your downloads folder as `zombie-lab_DATE_TIME_ZOMBIE.mp4`: 60 pictures a second, with sound, without any text or menu. With your next key or click a `.json` of the same name follows. It holds the measurements (positions, forces, blows) on the same clock as the film. The film has the size of the browser window, so make the window as large as you need before you start.
+About 100 attempts each, so give or take 5 to 10 points. "Before" is the flat-floor network in today's body. At full difficulty the tallest pieces reach about 60% of hip height. [All fifteen, and how it was measured](docs/SECOND_CAST.md#results).
 
-## Clips and reports
+## The horde
 
-| | |
+![Scenes from Aftershock](evidence/cast2/Aftershock.gif)
+
+The crowd scenes use the first eleven: a yard chase, piles of bodies that hold weight, a sprint through the pack, and districts of up to 6,000. In the biggest, the 23 zombies nearest you are full physics and the rest are cheaper walkers. [Aftershock, the one-minute film](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Guide to every scene](docs/PHASE_2_EXPERIMENTS.md)
+
+## Use them in a game
+
+The ground can be anything: a voxel world, a height map, a level that is being blown apart. A zombie only ever asks one question, which you answer:
+
+```ts
+import { Sim } from './web/src/sim.ts';
+
+const zombie = new Sim(mujoco, bodyXml, spec, policy.simOptions);
+zombie.ground = (x, y) => world.heightAt(x, y);   // metres. A ray cast downward does fine
+
+// 50 times a second
+zombie.setAction(zombie.stir(policy.act(zombie.observe(speed))));
+for (let i = 0; i < zombie.substeps; i++) zombie.step(playerVx, playerVy, playerForce);
+```
+
+The feet still need real collision with your ground in MuJoCo. [web/src/terrain.ts](web/src/terrain.ts) is a complete example, moving pieces included.
+
+## How it works
+
+```
+concept picture ─► Meshy 3D model and rig ─► rig repair (Blender)
+                                                   │
+                        train/bodygen.py measures the mesh ─► model/bodies/NAME.xml
+                                                   │
+        train/zfast: C environment on MuJoCo, 1,000 to 2,000 worlds at once, PPO
+                                                   │
+                      bundles/ID/policy.json ─► web/src/sim.ts, the same physics in WebAssembly
+```
+
+The network sees joint angles, touch, where you are and the ground nearby, and asks its muscles for something 50 times a second. The muscles decide what is possible: they have a peak force, and lose it the faster they move. Trainer, scoring tools and page each implement the same rules, and tests check that they agree.
+
+| Folder | |
 | --- | --- |
-| `NIGHT_LOG.md` | overnight Phase 1 notes, newest first |
-| `evidence/clips/` | local clips from the night, `_phone` are small copies, `lab/` were recorded in the page |
-| `evidence/screens/` | local stills |
-| `docs/FILM_ZOMBIE_MOTION_STUDY.md` | how zombies move in films, and the numbers we aim for |
-| `docs/ACCEPTANCE_RESULTS.md`, `evidence/SCOREBOARD.md` | test results from the night, each with its hour |
-| `HANDOVER.md`, `HANDOVER_2.md` | the first briefs |
+| `web/` | the pages: master lab, solo lab, horde |
+| `train/` | body generator, trainer, scoring and filming tools |
+| `model/` | generated bodies, and `characters.json`: who each zombie is |
+| `bundles/` | trained networks, ready for the page |
+| `assets/` | rigged 3D models |
+| `tools/` | model generation, rig repair, eyes, portraits |
+| `evidence/` | films, measurements and experiment records |
 
-## Train a new controller
+## What still needs work
 
-For new crowd behaviour and climbing, start with [the Phase 2 training recipes](docs/PHASE_2_RECIPE_BOOK.md#7-train-without-overwriting-a-winner). They include small, verified runs for swarm variety, loaded hands, sprint steering and walking. The [overnight training notes](docs/PHASE_1_RECIPE_BOOK.md) cover the original locomotion work.
+- **Hands.** Most of them get up on their legs: hands do 4 to 9% of the push, where film zombies do 25 to 45%.
+- **Tall walls** usually stop the brute and the ball.
+- **The half crawler** manages gentle bumps only, and about one time in four cannot right himself within 20 seconds.
+- **The one-legged soldier** never learned to stand, so she crawls.
+- **The first eleven** have not been trained on rubble, and the new fifteen are not in the crowd scenes yet.
 
-The six standard zombies share `family_preview`, from `train/runs/keep/final2_40M.pt`. The earlier `family_0610.pt` is available in the solo selector as **Earlier set**. The five specialist bundles have the following export defaults. Their character settings come from `model/characters.json`.
+## Go further
 
-| Zombie | `--id` | `--speed` | `--neck` | `--lurch` | in the page now |
-| --- | --- | --- | --- | --- | --- |
-| One-armed man | `one_arm_preview` | 0.8 | 0.3 | 0.6 | `one_arm_0650.pt` |
-| Mutant | `mutant_arm_preview` | 0.65 | 0.5 | 0.6 | `mutant_arm_0610.pt` |
-| Stalker | `lanky_stalker_preview` | 0.8 | 0.3 | 0.6 | `lanky_stalker_0650.pt` |
-| Crawler | `legless_preview` | 0.2 | 0.35 | 0 | `legless_0430.pt` |
-| Giant | `bloated_giant_preview` | 0.5 | 0.6 | 0.6 | `giant_g7.pt` |
+- [The second cast](docs/SECOND_CAST.md): how the fifteen were made and trained, and what we learned
+- [Lab guide](docs/LAB_GUIDE.md): every key, setting and scene
+- [Training recipes](docs/PHASE_2_RECIPE_BOOK.md) and [the first night's findings](docs/PHASE_1_RECIPE_BOOK.md)
+- [Current handover](HANDOVER_4.md) for the crowd and climbing work, [overnight log](CAST2_LOG.md) for the terrain work
 
-A controller belongs to the exact body it learned on. Changing a file in `model/bodies/` means training again. A folder in `bundles/` that contains a file called `HIDDEN` is left out of the page.
+Training needs macOS on Apple silicon and [uv](https://docs.astral.sh/uv/). Check a build with `npm --prefix web run verify:handover`.
 
-## Physics and scale
-
-In the powered trials, the controllers request bounded joint actions. Inspect the actual solver contacts for claims about support, shoving or climbing. The active platform lab uses up to 47 articulated characters. The 6,000-agent district uses a smaller articulated pool and local movement, contact and fall models for the rest. See [the handover](HANDOVER_4.md) for the measured limits and how to test them.
+The 3D models were generated with [Meshy](https://www.meshy.ai). Check its licence terms, and those of your plan, before publishing them.

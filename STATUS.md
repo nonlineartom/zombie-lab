@@ -1,5 +1,11 @@
 # Zombie Lab status
 
+## Second cast and master lab · 29 December 2026
+
+[README](README.md) · [How it was done, results and what is next](docs/SECOND_CAST.md) · [Film](evidence/cast2/New_zombies_on_rubble.mp4)
+
+Twenty-six zombies, eleven of the networks trained on broken, collapsing ground. `web/master.html` brings every zombie, every kind of ground and the crowd scenes together. Training is stopped; the shipped checkpoints are `train/runs/keep/cast2_*.pt`. Open: hands, the brute and ball at tall walls, the half crawler on bumps, the first eleven on rubble, the new cast in the crowd.
+
 ## Phase 2 · 28 December 2026, evening
 
 [Current handover](HANDOVER_4.md) · [Recipe book](docs/PHASE_2_RECIPE_BOOK.md) · [Scenes](docs/PHASE_2_EXPERIMENTS.md) · [Aftershock](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4)

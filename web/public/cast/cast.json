@@ -1,0 +1,210 @@
+[
+ {
+  "id": "riot_officer",
+  "kg": 105,
+  "m": 1.88,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "bride",
+  "kg": 44,
+  "m": 1.66,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "chef",
+  "kg": 104,
+  "m": 1.76,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "old_woman",
+  "kg": 46,
+  "m": 1.5,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "runner",
+  "kg": 77,
+  "m": 1.92,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "knuckle_brute",
+  "kg": 395,
+  "m": 1.9,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "tiny_husk",
+  "kg": 11,
+  "m": 1.05,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "stilt_legs",
+  "kg": 98,
+  "m": 2.5,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "ball",
+  "kg": 93,
+  "m": 1.35,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "armless",
+  "kg": 73,
+  "m": 1.8,
+  "motors": 24,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "one_leg",
+  "kg": 58,
+  "m": 1.74,
+  "motors": 20,
+  "terrain": true,
+  "crawls": true
+ },
+ {
+  "id": "half_crawler",
+  "kg": 43,
+  "m": 0.9,
+  "motors": 10,
+  "terrain": true,
+  "crawls": true
+ },
+ {
+  "id": "scythe_arm",
+  "kg": 84,
+  "m": 1.84,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "big_head",
+  "kg": 21,
+  "m": 1.45,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "two_heads",
+  "kg": 119,
+  "m": 1.86,
+  "motors": 26,
+  "terrain": true,
+  "crawls": false
+ },
+ {
+  "id": "office_worker",
+  "kg": 73,
+  "m": 1.8,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "nurse",
+  "kg": 60,
+  "m": 1.68,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "builder",
+  "kg": 146,
+  "m": 1.85,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "hoodie_teen",
+  "kg": 76,
+  "m": 1.75,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "farmer",
+  "kg": 74,
+  "m": 1.72,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "hoodie_premium",
+  "kg": 81,
+  "m": 1.75,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "one_arm",
+  "kg": 78,
+  "m": 1.78,
+  "motors": 25,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "legless",
+  "kg": 26,
+  "m": 0.95,
+  "motors": 14,
+  "terrain": false,
+  "crawls": true
+ },
+ {
+  "id": "mutant_arm",
+  "kg": 75,
+  "m": 1.45,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "lanky_stalker",
+  "kg": 30,
+  "m": 2.2,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ },
+ {
+  "id": "bloated_giant",
+  "kg": 475,
+  "m": 2.05,
+  "motors": 26,
+  "terrain": false,
+  "crawls": false
+ }
+]
