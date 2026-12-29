@@ -15,9 +15,9 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,near=23,attack,rush,strike,stride,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
-    loadMujoco(),loadCast(f=>asset('lab/'+f)),asset('student.json').then(JSON.parse),
+    loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
   ]);
   const registry=new Map();
@@ -173,7 +173,9 @@ if(workerData?.type==='hunt-yard'){
   const rush=process.env.RUSH?JSON.parse(await readFile(process.env.RUSH,'utf8')):undefined;
   const stride=process.env.STRIDE?JSON.parse(await readFile(process.env.STRIDE,'utf8')).weights:undefined;
   const strike=process.env.STRIKE?JSON.parse(await readFile(process.env.STRIKE,'utf8')):undefined;
-  const options={attack,crowd,rush,strike,stride};
+  const all=process.env.CAST==='all';
+  if(all&&crowd)throw Error('The extended cast requires the yard');
+  const options={attack,crowd,rush,strike,stride,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
     guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,

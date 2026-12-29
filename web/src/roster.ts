@@ -26,7 +26,7 @@ export function controllerFor(body: string, m: Manifest): PolicyEntry | null {
   return fit.find((p) => p.id === m.current) ?? fit.sort((a, b) => draft(a) - draft(b) || (b.exported ?? '').localeCompare(a.exported ?? '') || (b.steps ?? 0) - (a.steps ?? 0))[0] ?? null;
 }
 
-/** The crowd, yard and platform scenes are fitted to these eleven: their places, gait samples, spacing and climbing data. Later zombies play on the solo page. */
+/** The district and platform scenes use the first eleven gait and climbing datasets. Full-cast hunts extend the yard roster separately. */
 const CROWD = new Set(['office_worker', 'hoodie_premium', 'nurse', 'farmer', 'legless', 'hoodie_teen', 'one_arm', 'mutant_arm', 'lanky_stalker', 'builder', 'bloated_giant']);
 export const crowdCast = (m: Manifest): Zombie[] => roster(m).filter((z) => CROWD.has(z.id) && m.rigs?.includes(z.id));
 

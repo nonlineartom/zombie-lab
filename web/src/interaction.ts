@@ -129,8 +129,10 @@ export class Interaction {
       return {g,r:Number(model.geom_size[3*g]),half:Number(model.geom_size[3*g+1])};
     });
     this.arms=sims.map(s=>{
-      const head=mj.mj_name2id(model,5,'head'+s.suffix);
-      if(head>=0)this.side[head]=2;
+      for(const name of ['head','head2']){
+        const head=mj.mj_name2id(model,5,name+s.suffix);
+        if(head>=0)this.side[head]=2;
+      }
       return ['l_hand','r_hand'].map((name,k)=>{
         const g=mj.mj_name2id(model,5,name+s.suffix);
         if(g>=0)this.side[g]=k;
@@ -412,7 +414,7 @@ export class Interaction {
         const mat=d.xmat as Float64Array,r=body*9;
         const facing=-(nx*mat[r]+ny*mat[r+3]+nz*mat[r+6]);
         const high=-(nx*mat[r+2]+ny*mat[r+5]+nz*mat[r+8]);
-        // The fitted rig has one sphere for the skull. Only the frontal,
+        // Each fitted skull is a sphere. Only the frontal,
         // lower patch is a mouth. A back-of-head or forehead hit scores zero.
         mouth=facing>.57&&high<.02&&high>-.82;
       }

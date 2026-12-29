@@ -22,10 +22,10 @@ export class DefensePolicy {
     this.fight=fight;
     this.weights=weights;
     const {mj,model,sims}=fight.pack;
-    this.channels=sims.map(s=>['l_hand','r_hand','head'].flatMap(name=>{
+    this.channels=sims.map(s=>['l_hand','r_hand','head','head2'].flatMap(name=>{
       const g=mj.mj_name2id(model,5,name+s.suffix);
       if(g<0)return [];
-      const head=name==='head',body=s.geomBody[g],r=Number(model.geom_size[3*g]);
+      const head=name.startsWith('head'),body=s.geomBody[g],r=Number(model.geom_size[3*g]);
       return [{g,body,r,half:head?0:Number(model.geom_size[3*g+1]),head}];
     }));
   }

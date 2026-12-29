@@ -16,7 +16,7 @@ let h:Horde;
 let pool:Promotion|undefined;
 let cost:TickTotals|undefined;
 interface Request {
-  hunt?:HuntSettings;
+  hunt?:HuntSettings;allCast?:boolean;
   profile?:boolean;
   ramp?:string;bare?:boolean;
   handoff?:boolean;camera?:PromotionCamera;dense?:boolean;footing?:boolean;attention?:boolean;
@@ -49,7 +49,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
     if(r.base){
       const [mj,assets]=await Promise.all([
         loadMujoco({locateFile:(f:string)=>f.endsWith('.wasm')?wasmUrl:f}),
-        loadCast(async f=>{const response=await fetch(r.base+f);if(!response.ok)throw Error(f+' could not load');return response.text()})
+        loadCast(async f=>{const response=await fetch(r.base+f);if(!response.ok)throw Error(f+' could not load');return response.text()},r.allCast)
       ]);
       const slope=inclineFile(r.ramp),group=activeFile(r.ramp);
       if(slope){

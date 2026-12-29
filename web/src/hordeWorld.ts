@@ -1,3 +1,4 @@
+import {fullStarts,yardSurface} from './fullCast.ts';
 import {Rush} from './rush.ts';
 // Shared by the worker, offline camera and Node tests. The only outputs of navigation
 // are the target seen by each trained policy and the ordinary capped player drive.
@@ -17,7 +18,7 @@ import { Pack } from './pack.ts';
 import { withCrawlerTraction } from './crawlerTraction.ts';
 import { SpeedRequest, Traits } from './traits.ts';
 import { varyIndividual } from './individual.ts';
-import { crowdCast, type Manifest } from './roster.ts';
+import { crowdCast, roster, type Manifest } from './roster.ts';
 import { Pursuit } from './pursuit.ts';
 import { groundZ, arenaXml, HX, HY, obstacles } from './arena.ts';
 import { Interaction } from './interaction.ts';
@@ -39,11 +40,15 @@ export interface HordeOptions { hunt?:HuntConfig; reserve?:boolean; senseFeet?:b
 // simulation and the training harness free of clock calls during normal use.
 export interface TickTotals { ticks:number; worker:number; neural:number; solve:number; crowd:number; over:number }
 interface CastMember { id:string; xml:string; policy:Policy }
-export async function loadCast(read:(path:string)=>Promise<string>) {
+export async function loadCast(read:(path:string)=>Promise<string>,all=false) {
   const manifest:Manifest = JSON.parse(await read('manifest.json'));
   const spec:ControllerSpec = JSON.parse(await read('controller_spec.json'));
   const policies = new Map<string,Promise<Policy>>();
-  const cast = await Promise.all(crowdCast(manifest).map(async ({id,policy})=>{
+  const lineup=crowdCast(manifest);
+  if(all)for(const z of roster(manifest)){
+    if(manifest.rigs?.includes(z.id)&&!lineup.some(r=>r.id===z.id))lineup.push(z);
+  }
+  const cast = await Promise.all(lineup.map(async ({id,policy})=>{
     if (!policy) throw Error('Missing controller for '+id);
     if (!policies.has(policy)) policies.set(policy,read('policies/'+policy+'.json').then(raw=>{
       const p = new Policy(JSON.parse(raw));
@@ -54,7 +59,7 @@ export async function loadCast(read:(path:string)=>Promise<string>) {
     if (!net.bodies.includes(id)) throw Error('Untrained pairing for '+id);
     return {id,xml,policy:net};
   }));
-  if (cast.length!==11) throw Error('Expected eleven fitted bodies, found '+cast.length);
+  if(cast.length!==(all?26:11))throw Error('Incomplete cast, found '+cast.length);
   return {manifest,spec,cast};
 }
 type Assets = Awaited<ReturnType<typeof loadCast>>;
@@ -202,6 +207,7 @@ export class Horde {
     this.traits = pack.sims.map((s,i)=>{
       const {id,policy:p}=this.cast[i];
       if (p.bundle.obs_dim!==s.obsDim || p.bundle.act_dim!==s.nAct) throw Error('Motor layout mismatch for '+id);
+      if(!platform&&!crowd&&p.bundle.terrain)s.ground=yardSurface;
       const t = new Traits(p.bundle,new URLSearchParams(),assets.manifest.characters);
       t.fit(s,id);
       return t;
@@ -301,6 +307,13 @@ export class Horde {
         const r=extra?6.33+rand()*.26:3.45+rand()*1.85;
         return {x:r*Math.cos(angle),y:r*Math.sin(angle),yaw:angle+Math.PI};
       }));
+    }else if(this.templates===26){
+      this.startDraws=0;
+      do{
+        if(++this.startDraws>32)throw Error('Unable to separate all twenty-six starts');
+        const {player,slots}=fullStarts(this.cast.map(c=>c.id),rand,disperse);
+        this.pack.reset(player.x,player.y,slots,groundZ(player.x,player.y));
+      }while(this.overlapAtRest());
     }else{
     const px=-.95,py=(rand()-.5)*.26;
     const spawns=this.cast.map(({id})=>{

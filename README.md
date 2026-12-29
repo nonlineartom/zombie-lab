@@ -18,7 +18,7 @@ npm --prefix web run preview
 
 Then open the **[master lab](http://localhost:4173/master.html)**.
 
-Try **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** in the yard or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation.
+Try **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** with the original eleven, **[Full cast hunt](http://localhost:4173/master.html?scene=full-hunt)** with all 26, or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation.
 
 ![A tour of the master lab](evidence/cast2/Master_lab_tour.gif)
 
@@ -59,7 +59,7 @@ About 100 attempts each, so give or take 5 to 10 points. "Before" is the flat-fl
 
 ![Scenes from Aftershock](evidence/cast2/Aftershock.gif)
 
-The crowd scenes use the first eleven: a yard chase, piles of bodies that hold weight, a sprint through the pack, and districts of up to 6,000. In the biggest, the 23 zombies nearest you are full physics and the rest are cheaper walkers. [Aftershock, the one-minute film](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Guide to every scene](docs/PHASE_2_EXPERIMENTS.md)
+The full cast can hunt together in the freight yard. The fifteen terrain walkers use their ground sensors on the ramps and obstacles. The original eleven also have gait data for piles, sprinting through the pack and districts of up to 6,000. District hunt uses 23 fully simulated bodies and cheaper walkers for the rest. Select **Trails** to see the walkers by personality and spot rally calls. [Aftershock, the one-minute film](evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Guide to every scene](docs/PHASE_2_EXPERIMENTS.md)
 
 ## Use them in a game
 
@@ -108,7 +108,7 @@ The network sees joint angles, touch, where you are and the ground nearby, and a
 - **Tall walls** usually stop the brute and the ball.
 - **The half crawler** manages gentle bumps only, and about one time in four cannot right himself within 20 seconds.
 - **The one-legged soldier** never learned to stand, so she crawls.
-- **The first eleven** have not been trained on rubble, and the new fifteen are not in the crowd scenes yet.
+- **The first eleven** have not been trained on rubble, and the newer fifteen still need district gait samples.
 
 ## Go further
 

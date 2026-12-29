@@ -2,7 +2,7 @@
 // CHROME=... HUNT_URL=http://127.0.0.1:4173 node tests/live/hunt.mjs
 import assert from 'node:assert/strict';
 import {open} from './chrome.mjs';
-import {yardHunt,districtHunt} from '../../src/huntScenes.ts';
+import {yardHunt,districtHunt,fullHunt} from '../../src/huntScenes.ts';
 const base=process.env.HUNT_URL||'http://127.0.0.1:4173';
 const events=`
 window.samples=[];
@@ -80,5 +80,6 @@ async function trial(q,w,h,count){
 }
 await trial(yardHunt,1280,720,11);
 await trial(districtHunt,1440,900,23);
+await trial(fullHunt,1366,768,26);
 await trial(yardHunt,390,844,11);
 await trial(districtHunt,390,844,23);

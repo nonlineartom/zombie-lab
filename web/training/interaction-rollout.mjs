@@ -16,8 +16,8 @@ export function random(seed){
   let v=seed>>>0;
   return ()=>{v=(v+0x6D2B79F5)|0;let a=Math.imul(v^(v>>>15),v|1);a^=a+Math.imul(a^(a>>>7),a|61);return ((a^(a>>>14))>>>0)/4294967296};
 }
-export async function experiment(){
-  const [mj,{cast,spec,manifest}]=await Promise.all([loadMujoco(),loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'))]);
+export async function experiment(all=false){
+  const [mj,{cast,spec,manifest}]=await Promise.all([loadMujoco(),loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'),all)]);
   const data=[];
   function body(who){
     if(data[who])return data[who];
@@ -110,14 +110,14 @@ export async function experiment(){
   return {run,close:()=>data.forEach(({fight,pack})=>{fight.dispose();pack.dispose()})};
 }
 if(workerData?.type==='interaction'){
-  const lab=await experiment();
+  const lab=await experiment(workerData.all);
   parentPort.on('message',task=>{
     if(!task){lab.close();parentPort.close();return}
     parentPort.postMessage(task.map(lab.run));
   });
 }
-export function pool(count=3){
-  const workers=Array.from({length:count},()=>new Worker(new URL(import.meta.url),{workerData:{type:'interaction'}}));
+export function pool(count=3,all=false){
+  const workers=Array.from({length:count},()=>new Worker(new URL(import.meta.url),{workerData:{type:'interaction',all}}));
   return {
     async run(tasks){
       const results=await Promise.all(workers.map((w,i)=>new Promise((resolve,reject)=>{
