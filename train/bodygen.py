@@ -169,6 +169,18 @@ def cap_mass(r, length):
     return DENSITY * (np.pi * r * r * length + 4 / 3 * np.pi * r**3)
 
 
+# Muscle goes by mass x hip height, which misjudges a body whose trunk is out of proportion to its legs. Factors (legs, spine) that bring these to the
+# margins the first cast has (margins.py: hip about 1.8, knee about 2, spine about 1.5 times what the pose needs). 28 Dec 2026: measured, not tuned by eye.
+PROPORTION = dict(ball=(2.0, 2.15), big_head=(1.2, 1.75), one_leg=(1.75, 1.0), tiny_husk=(0.42, 0.5), half_crawler=(1.0, 2.3))
+
+
+# Slow strength for climbing (29 Dec 2026): one leg could push the body up a step of only 4 to 8 cm (step_height.py). Hips and knees 1.4 times as strong and
+# a quarter slower, so their peak power, force times speed, stays where it was: about 3 N m per kg at the knee, a fit adult's.
+CLIMBS = {"riot_officer", "bride", "chef", "old_woman", "runner", "armless", "scythe_arm", "stilt_legs", "two_heads", "tiny_husk"}
+DRAGS = {"one_leg"}
+PULL = dict(half_crawler=1.55, one_leg=1.6)  # measured 28 Dec 2026: 0.92 and 0.55 of the drag before
+
+
 def build(path, out_dir, mesh_fit=False, arms_out=0.0):
     name = Path(path).parent.name
     B, V, dom, mesh_vol, T = bind_pose(path, tris=True)
@@ -182,6 +194,8 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
     for s, S in (("l", "Left"), ("r", "Right")):
         arms[s] = "full" if has(f"{S}ForeArm") and has(f"{S}Hand") else "stump" if has(f"{S}Arm") else None
     any_legs = any(legs.values())
+    drags = mesh_fit and (not any_legs or name in DRAGS)  # lives on its belly; a leg it still has pushes from behind
+    knee_name = 'shank' if name in DRAGS else 'knee'  # trainer and page take a body without a motor called knee for a crawler
 
     # ---- torso ----
     hips = B["Hips"]
@@ -245,6 +259,12 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         hv = X_[np.isin(lab, ["Head", "head_end", "headfront"])]
         head_r = float((3 * len(hv) * dv / (4 * np.pi)) ** (1 / 3))
         head_c = np.array([np.clip(hv[:, 0].mean() - neck[0], -0.07, 0.07), 0.0, max(hv[:, 2].mean() - neck[2], head_r)])
+    twin = None  # a second head (bones neck2, Head2): its own floppy neck, no muscle of its own; then neither head sits over the middle
+    if mesh_fit and has("Head2"):
+        h2 = X_[lab == "Head2"]
+        r2 = float((3 * len(h2) * dv / (4 * np.pi)) ** (1 / 3))
+        twin = dict(y1=float(neck[1] - hips[1]), y2=float(B["neck2"][1] - hips[1]), x=float(np.clip(B["neck2"][0] - hips[0] - lx, -0.2, 0.2)), z=float(B["neck2"][2]),
+                    r=r2, c=np.array([np.clip(h2[:, 0].mean() - B["neck2"][0], -0.07, 0.07), 0.0, max(h2[:, 2].mean() - B["neck2"][2], r2)]))
     hl = lambda w, r: max(w - r, 0.01)
 
     masses = {}
@@ -326,6 +346,8 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         for key, q in zip(("pelvis", "abdomen", "chest"), slabs):
             masses[key] = max(q["n"] * dv, 1e-5) * DENSITY
         masses["head"] = vol("neck", "Head", "head_end", "headfront") * 1.1
+        if twin:
+            masses["head2"] = vol("neck2", "Head2") * 1.1
         for s, S in (("l", "Left"), ("r", "Right")):
             for key, n in ((f"{s}_thigh", ("UpLeg",)), (f"{s}_shin", ("Leg",)), (f"{s}_foot", ("Foot", "ToeBase")), (f"{s}_upper_arm", ("Arm",)), (f"{s}_forearm", ("ForeArm",)), (f"{s}_hand", ("Hand",))):
                 if key in masses:
@@ -347,7 +369,17 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         for s in "lr":
             if f"{s}_hand" in masses:
                 masses[f"{s}_hand"] = max(masses[f"{s}_hand"], 0.35, 0.012 * M)
-        masses["head"] = max(masses["head"], 0.09 * M)  # a heavy head (about 7 % in a living adult), so it lolls and drags the neck about
+        if twin:
+            masses["head2"] = max(masses["head2"], 0.08 * M)
+        masses["head"] = max(masses["head"], (0.08 if twin else 0.09) * M)  # a heavy head (about 7 % in a living adult), so it lolls and drags the neck about
+        rest_ = sum(masses.values()) - masses["head"]
+        if masses["head"] > 0.3 * rest_:  # a skull this swollen is water, not bone; at full density it was most of the body and no neck could carry it
+            masses["head"] = 0.3 * rest_
+            report["head_capped"] = True
+            up_ = max(10.0 * height**2 / (1.3 * rest_), 1.0) if height else 1.0  # what is left is skin and bone, but not paper
+            masses = {n: v * up_ for n, v in masses.items()}
+        # and its ball may not start inside the shoulders
+        head_r = min(head_r, max(neck[2] + float(head_c[2]) - (lumbar_z + 0.68 * (neck[2] - lumbar_z) + che_r) + 0.01, 0.75 * head_r)) if report.get("head_capped") else head_r
         M = float(sum(masses.values()))
     # A very fat body has to lift its bulk round its own belly: up to 35 % more muscle above a mass/height^2 of 45 (only the giant gets it)
     fat = float(np.clip((M / height**2 - 45.0) / 70.0, 0.0, 1.0)) if mesh_fit and height else 0.0
@@ -360,6 +392,8 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
             own = (m_arm * (a["ua"] + a["fa"] + 0.05)) / (3.65 * 0.6)
             arm_S[s] = float(np.clip(max(own, S_body * (3.0 if not any_legs else 1.0)), 0.2, 20.0))
 
+    if mesh_fit and name in PULL:  # one arm outstretched must out-pull the trunk's drag as each of the first crawler's does (about 1.4 times)
+        arm_S = {k_: v_ * PULL[name] for k_, v_ in arm_S.items()}
     pelvis_z0 = hips[2] if any_legs else pel_r + 0.02
     if any_legs:  # stand it on the sole of its longest leg (a shorter leg hangs: real asymmetry)
         pelvis_z0 = max(-l0["hip_z"] + l0["th"] + l0["sh"] + l0["ankle_h"] for l0 in (limbs[f"{s}_leg"] for s in "lr" if legs[s]))
@@ -382,6 +416,8 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
     def act(n, kp, kv, fr, S):
         if mesh_fit:
             kp, kv, fr, wmax = TONE[n[2:] if n[:2] in ("l_", "r_") else n][:4]
+            if name in CLIMBS and n[2:] in ("hip_y", "knee"):
+                fr, wmax = 1.4 * fr, 0.75 * wmax
             if fat > 0.5 and "neck" not in n:
                 fr *= 1.15  # measured 28 Dec: the giant was just short of unfolding from hands and feet (11 % of falls; 39-50 % with 10-20 % more, untrained)
             A.append(f'    <position name="a_{n}" class="z" joint="{n}" kp="{f(kp * S)}" kv="{f(kv * S)}" forcerange="{f(-fr * S)} {f(fr * S)}" user="{wmax}"/>')
@@ -389,18 +425,20 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         A.append(f'    <position name="a_{n}" class="z" joint="{n}" kp="{f(kp * S)}" kv="{f(kv * S)}" forcerange="{f(-fr * S)} {f(fr * S)}"/>')
     DAMP = dict(z_hip=3, z_knee=3, z_ankle=1, z_spine=4, z_neck=0.5, z_arm=0.8)
     ARM = dict(z_hip=0.04, z_knee=0.04, z_ankle=0.02, z_spine=0.04, z_neck=0.01, z_arm=0.015)
-    Sb = float(S_body)
+    Sb = float(S_body) * (PROPORTION.get(name, (1, 1))[0] if mesh_fit else 1)
     Sl = Sb  # spine
     if mesh_fit:  # the spine must hold a lopsided pair of arms: static side moment with both arms hanging, at a third of the motor limit
         moment = sum(abs(limbs[f"{s}_arm"]["y"]) * (1 if s == "l" else -1) * sum(masses.get(f"{s}_{p}", 0) for p in ("upper_arm", "forearm", "hand")) for s in "lr" if arms[s]) * 9.81
         Sl = max(Sb, abs(moment) / (120 / 3))
         # and it must be able to unfold the trunk from level: everyone else has 1.5 to 2.1 times the torque that takes, the giant with his
         # belly had 1.16 and stayed folded on his hands and knees
-        up = [(masses["abdomen"], abd_z), (masses["chest"], che_z), (masses["head"] + 0.6, neck_dz + float(head_c[2]))] + [(sum(masses.get(f"{s}_{p}", 0) for p in ("upper_arm", "forearm", "hand")), limbs[f"{s}_arm"]["z"]) for s in "lr" if arms[s]]
+        up = [(masses["abdomen"], abd_z), (masses["chest"], che_z), (masses["head"] + masses.get("head2", 0) + 0.6, neck_dz + float(head_c[2]))] + [(sum(masses.get(f"{s}_{p}", 0) for p in ("upper_arm", "forearm", "hand")), limbs[f"{s}_arm"]["z"]) for s in "lr" if arms[s]]
         Sl = max(Sl, 1.6 * 9.81 * sum(m_ * z_ for m_, z_ in up) / 125 if any_legs and M / height**2 > 60 else 0)
+        if name in PROPORTION:
+            Sl = max(float(S_body), abs(moment) / (120 / 3)) * PROPORTION[name][1]
         report["spine_torque_scale"] = round(Sl, 2)
     # A body with no legs drags its trunk: rags on a floor slide (0.35), clawed hands grip (1.7). priority makes this value win over the floor's.
-    slide = '' if any_legs or not mesh_fit else ' friction="0.35 0.02 0.01" priority="1"'
+    slide = '' if not drags else ' friction="0.35 0.02 0.01" priority="1"'
     if mesh_fit:
         # G: the head's own tipping moment about the neck, laid flat. Nodding, the rubber (0.85 G per rad) is weaker than gravity (G per rad),
         # so without muscle the head falls forward and swings there; sideways it is firmer (1.5 G), so it rolls and comes back. Lightly damped: it bobs.
@@ -408,9 +446,19 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         G = (masses["head"] * float(np.hypot(head_c[0], head_c[2])) + 0.6 * head_r * 0.25) * 9.81
         soft = 'solreflimit="0.05 1" solimplimit="0.7 0.95 0.15"'
         # On its belly it has to look up at you: its neck has set tipped back, and goes further back than a standing zombie's: at rest on its belly the head hangs in balance some 45 degrees back.
-        neck_joints = "\n          ".join(f'<joint name="{n}" class="z_neck" axis="{ax}" range="{rg if any_legs or n != "neck_y" else "-1.5 0.9"}"{"" if any_legs or n != "neck_y" else ' springref="-1.45"'} stiffness="{f(k * G)}" damping="{f(c * G)}" armature="0.0080" {soft}/>'
-                                          for n, ax, rg, k, c in (("neck_z", "0 0 1", "-1.1 1.1", 0.8, 0.02), ("neck_y", "0 1 0", "-0.8 0.9", 0.85 if any_legs else 1.4, 0.02), ("neck_x", "1 0 0", "-0.6 0.6", 1.5, 0.03)))
+        neck_joints = "\n          ".join(f'<joint name="{n}" class="z_neck" axis="{ax}" range="{rg if not drags or n != "neck_y" else "-1.5 0.9"}"{"" if not drags or n != "neck_y" else ' springref="-1.45"'} stiffness="{f(k * G)}" damping="{f(c * G)}" armature="0.0080" {soft}/>'
+                                          for n, ax, rg, k, c in (("neck_z", "0 0 1", "-1.1 1.1", 0.8, 0.02), ("neck_y", "0 1 0", "-0.8 0.9", 1.4 if drags else 0.85, 0.02), ("neck_x", "1 0 0", "-0.6 0.6", 1.5, 0.03)))
         report["neck_G_Nm"] = round(G, 2)
+        if twin:
+            c2, G2 = twin["c"], (masses["head2"] * float(np.hypot(twin["c"][0], twin["c"][2])) + 0.6 * twin["r"] * 0.25) * 9.81
+            j2 = "\n          ".join(f'<joint name="{n}2" class="z_neck" axis="{ax}" range="{rg}" stiffness="{f(k * G2)}" damping="{f(c * G2)}" armature="0.0080" {soft}/>'
+                                    for n, ax, rg, k, c in (("neck_z", "0 0 1", "-1.1 1.1", 0.8, 0.03), ("neck_y", "0 1 0", "-0.8 0.9", 1.15, 0.04), ("neck_x", "1 0 0", "-0.6 0.6", 1.6, 0.04)))
+            twin["xml"] = f'''
+        <body name="head2" pos="{g0(twin['x'])} {f(twin['y2'])} {f(twin['z'] - lumbar_z)}">
+          {j2}
+          <geom name="neck2" type="capsule" fromto="0 0 -0.02 {g0(c2[0])} 0 {f(twin['r'] * 0.5)}" size="{f(twin['r'] * 0.45)}" mass="0.6"/>
+          <geom name="head2" type="sphere" pos="{g0(c2[0])} 0 {f(c2[2])}" size="{f(twin['r'])}" mass="{f(masses['head2'])}"/>
+        </body>'''
     else:
         neck_joints = joint("neck_z", "z_neck", "0 0 1", "-1.0 1.0", max(Sb, 0.5)) + "\n          " + joint("neck_y", "z_neck", "0 1 0", "-0.6 0.8", max(Sb, 0.5))
     X.append(f'''    <body name="pelvis" pos="0 0 {f(pelvis_z0)}" childclass="z">
@@ -426,12 +474,12 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
         <geom name="chest" type="capsule" fromto="{f(tx[2])} {f(-hl(che_w, che_r))} {f(che_z)} {f(tx[2])} {f(hl(che_w, che_r))} {f(che_z)}" size="{f(che_r)}" mass="{f(masses['chest'])}"{slide}/>
         <site name="chest_touch" type="box" pos="{f(0.5 * (tx[1] + tx[2]))} 0 {f(0.5 * neck_dz)}" size="{f(max(abd_r, che_r) + 0.03)} {f(max(abd_w, che_w) + 0.03)} {f(0.5 * neck_dz + 0.05)}"/>
         <site name="chest_ref" pos="0 0 {f(che_z)}" size="0.02"/>
-        <body name="head" pos="{g0(nx)} 0 {f(neck_dz)}">
+        <body name="head" pos="{g0(nx)} {g0(twin['y1'] if twin else 0)} {f(neck_dz)}">
           {neck_joints}
-          <geom name="neck" type="capsule" fromto="0 0 -0.02 {g0(head_c[0] if mesh_fit else 0.0)} 0 {f(head_r * 0.5)}" size="{f(head_r * 0.45)}" mass="0.6"/>
+          <geom name="neck" type="capsule" fromto="0 0 -0.02 {g0(head_c[0] if mesh_fit else 0.0)} 0 {f(head_r * 0.5)}" size="{f(min(head_r * 0.45, 0.045) if report.get("head_capped") else head_r * 0.45)}" mass="0.6"/>
           <geom name="head" type="sphere" pos="{g0(head_c[0])} 0 {f(head_c[2])}" size="{f(head_r)}" mass="{f(masses['head'])}"/>
           <site name="head_ref" pos="0 0 {f(head_c[2])}" size="0.02"/>
-        </body>''')
+        </body>''' + (twin["xml"] if twin else ""))
     for n, kp, kv, fr in (("lumbar_z", 250, 25, 90), ("lumbar_y", 350, 35, 160), ("lumbar_x", 300, 30, 120)):
         act(n, kp, kv, fr, Sl)
     if mesh_fit:
@@ -459,10 +507,13 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
             act(f"{s}_shoulder_{ax}", kp, kv, fr, Sa)
         if a["kind"] == "full":
             hl_ = max(a["hand_len"] - a["rh"], 0.02)
-            hand = (f'''<geom name="{s}_hand" type="capsule" fromto="0 0 {{z0}} 0 0 {{z1}}" size="{f(a['rh'])}" mass="{f(masses[f'{s}_hand'])}" friction="{1.3 if any_legs or not mesh_fit else 1.7} 0.02 0.01"/>
+            hand = (f'''<geom name="{s}_hand" type="capsule" fromto="0 0 {{z0}} 0 0 {{z1}}" size="{f(a['rh'])}" mass="{f(masses[f'{s}_hand'])}" friction="{1.7 if drags else 1.3} 0.02 0.01"/>
             <site name="{s}_hand_touch" type="sphere" pos="0 0 {{zc}}" size="{f(a['rh'] + hl_ / 2 + 0.03)}"/>''')
             if mesh_fit:
                 gh = masses[f"{s}_hand"] * 9.81 * (hl_ / 2 + 0.01)  # the hand's own hanging moment: the wrist rubber is of the same order
+                if a["hand_len"] > 0.3 and a["hand_len"] > 1.2 * a["fa"]:  # not a hand but a blade: bone grown out of the arm, so the wrist hardly gives
+                    gh *= 30
+                    report["blade"] = s
                 hand = (f'''<body name="{s}_hand" pos="0 0 {f(-a['fa'])}">
               <joint name="{s}_wrist" class="z_arm" axis="0 -1 0" range="-1.1 1.1" stiffness="{f(1.5 * gh)}" damping="{f(0.05 * gh + 0.01)}" armature="0.0020" solreflimit="0.04 1" solimplimit="0.7 0.95 0.1"/>
               ''' + hand.replace("{z0}", f(-0.01)).replace("{z1}", f(-0.01 - hl_)).replace("{zc}", f(-0.01 - hl_ / 2)) + "\n            </body>")
@@ -516,6 +567,8 @@ def build(path, out_dir, mesh_fit=False, arms_out=0.0):
       </body>''')
         for n, kp, kv, fr in (("hip_x", 300, 30, 120), ("hip_z", 200, 20, 80), ("hip_y", 350, 35, 190), ("knee", 350, 35, 200), ("ankle_y", 150, 12, 100), ("ankle_x", 80, 6, 45)):
             act(f"{s}_{n}", kp, kv, fr, Sb)
+            if n == "knee" and knee_name != n:
+                A[-1] = A[-1].replace(f'name="a_{s}_knee"', f'name="a_{s}_{knee_name}"')
         Sn += [f"{s}_heel", f"{s}_toe", f"{s}_knee"]
     X.append("    </body>")
     Sn += ["pelvis", "chest"]
@@ -557,12 +610,14 @@ if __name__ == "__main__":
     dest = Path(argv[argv.index("--out") + 1]) if "--out" in argv else Path(__file__).resolve().parents[1] / "model" / "bodies"
     for p in [a for a in argv if a.endswith(".glb")]:
         out, r = build(p, dest, mesh_fit=fit)
-        if fit and not r["has_legs"]:  # a keyframe to start from in play: on its belly, arms ahead
+        if fit and (not r["has_legs"] or r["name"] in DRAGS):  # a keyframe to start from in play: on its belly, arms ahead
             import mujoco
             m = mujoco.MjModel.from_xml_path(str(out)); d = mujoco.MjData(m)
             d.qpos[0], d.qpos[1], d.qpos[2:9] = 8.0, 8.0, [1.0, 0, 0, 0, 0, 0, 0]
             d.qpos[2:9] = [0, 0, 1.0, np.cos(0.7), 0, np.sin(0.7), 0]
             for j, v in (("l_shoulder_y", 2.3), ("r_shoulder_y", 1.7), ("l_elbow", 0.5), ("r_elbow", 1.0), ("neck_y", -0.4)):
+                if mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_JOINT, j) < 0:
+                    continue
                 d.qpos[m.joint(j).qposadr[0]] = v
             mujoco.mj_kinematics(m, d)
             low = min(d.geom_xpos[g][2] - abs(d.geom_xmat[g][8]) * m.geom_size[g][1] * (m.geom_type[g] == 3) - m.geom_size[g][0] for g in range(m.ngeom) if m.body_rootid[m.geom_bodyid[g]] == m.body("pelvis").id)

@@ -21,7 +21,8 @@ const odd = Object.entries(people).flatMap(([b, c]) => [
   ...['spine', 'slack'].filter((k) => k in c && !(c[k] >= 0 && c[k] <= 1)).map((k) => `${b}: ${k}`), ...('side' in c && !(Math.abs(c.side) <= 0.3) ? [`${b}: side`] : []), ...('stir' in c && !(c.stir >= 0 && c.stir <= 10) ? [`${b}: stir`] : []), // dead weight: how loose the spine, how dead the arms, how far it slumps to one side (rad)
   ...Object.keys(c).filter((k) => !['note', 'spine', 'slack', 'side', 'stir'].includes(k) && !KEYS.includes(k)).map((k) => `${b}: unknown ${k}`)]);
 check(!odd.length, `one-line notes and ten sensible values each ${odd.join(', ')}`);
-const names = Object.keys(people); let closest = [9, ''];
+const STRANGE = /^(one_arm|mutant_arm|lanky_stalker|legless|bloated_giant|knuckle_brute|tiny_husk|stilt_legs|ball|armless|one_leg|half_crawler|scythe_arm|big_head|two_heads)$/; // told apart by their bodies
+const names = Object.keys(people).filter((n) => !STRANGE.test(n)); let closest = [9, ''];
 names.forEach((a, i) => names.slice(i + 1).forEach((b) => { // in how many ways two of them differ enough to see
   const n = KEYS.filter((k) => Math.abs(people[a][k] - people[b][k]) > 0.15 * (SPAN[k] ?? 1)).length; if (n < closest[0]) closest = [n, `${a} and ${b}`];
 }));

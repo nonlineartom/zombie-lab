@@ -13,12 +13,11 @@ const SIDE = 42 * DEG, UP = 31 * DEG, DOWN = 33 * DEG;
 /** Fastest turn, rad/s. Real eyes hold a target against head motion almost perfectly and jump at up to about 9 rad/s. */
 const RATE = 9;
 
-interface Eye { node: THREE.Object3D; bind: THREE.Quaternion; look: THREE.Vector3; lens?:THREE.Vector3 }
+interface Skull { node: THREE.Object3D; bind: THREE.Quaternion }
+interface Eye { skull: Skull; node: THREE.Object3D; bind: THREE.Quaternion; look: THREE.Vector3; lens?:THREE.Vector3 }
 
 export class Eyes {
   private eyes: Eye[] = [];
-  private head: THREE.Object3D | null = null;
-  private headBind = new THREE.Quaternion();
   private forward: THREE.Vector3;
   /** Angle between the gaze and the player at the last update, degrees, worst eye: 0 while locked. */
   offTarget = 0;
@@ -26,17 +25,18 @@ export class Eyes {
   /** `model` must stand in its bind pose, facing `forward` (world), with world matrices up to date. */
   constructor(model: THREE.Object3D, forward: THREE.Vector3) {
     this.forward = forward;
+    // Usually one. The two-headed man has Head and Head2, and each pair of eyes answers to its own skull.
+    const skulls: Skull[] = [];
     model.traverse((o) => {
-      if ((o as THREE.Bone).isBone && /^head$/i.test(o.name)) this.head = o;
+      if ((o as THREE.Bone).isBone && /^head2?$/i.test(o.name)) skulls.push({ node: o, bind: o.getWorldQuaternion(new THREE.Quaternion()) });
     });
+    skulls.sort((a, b) => a.node.name.length - b.node.name.length);
     model.traverse((o) => {
-      if (/^((left|right|[lr])[ _.-]?eye(ball)?|eye(ball)?[ _.-]?(left|right|[lr]))$/i.test(o.name)) this.eyes.push({ node: o, bind: o.getWorldQuaternion(new THREE.Quaternion()), look: forward.clone() });
+      if (/^((left|right|[lr])[ _.-]?eye(ball)?|eye(ball)?[ _.-]?(left|right|[lr]))$/i.test(o.name)) skulls.length && this.eyes.push({ skull: skulls[0], node: o, bind: o.getWorldQuaternion(new THREE.Quaternion()), look: forward.clone() });
     });
-    if (!this.head) this.eyes = [];
-    else {
-      this.head.getWorldQuaternion(this.headBind);
-      if(!this.eyes.length)for(const [node,lens] of fitGaze(model,this.head)){
-        this.eyes.push({node,lens,bind:node.getWorldQuaternion(new THREE.Quaternion()),look:forward.clone()});
+    if (!this.eyes.length) {
+      for (const [i, skull] of skulls.entries()) for (const [node,lens] of fitGaze(model,skull.node,i)) {
+        this.eyes.push({skull,node,lens,bind:node.getWorldQuaternion(new THREE.Quaternion()),look:forward.clone()});
       }
     }
   }
@@ -71,13 +71,16 @@ export class Eyes {
   /** Call after the skeleton has been posed for this frame. `target` is the player's eye position, world. */
   update(target: THREE.Vector3, dt: number) {
     if (!this.present) return;
-    const head = this.head!;
-    head.updateWorldMatrix(true, false);
-    head.getWorldQuaternion(this.H).multiply(this.q.copy(this.headBind).invert()); // how the head has turned since the bind pose
-    this.Hi.copy(this.H).invert();
     this.side.set(0, 1, 0).cross(this.forward).normalize();
     this.offTarget = 0;
+    let skull: Skull | null = null;
     for (const eye of this.eyes) {
+      if (eye.skull !== skull) {
+        skull = eye.skull;
+        skull.node.updateWorldMatrix(true, false);
+        skull.node.getWorldQuaternion(this.H).multiply(this.q.copy(skull.bind).invert()); // how this head has turned since the bind pose
+        this.Hi.copy(this.H).invert();
+      }
       const n = eye.node;
       n.updateWorldMatrix(false, false);
       this.d.copy(target).sub(n.getWorldPosition(this.e)).normalize();

@@ -5,7 +5,8 @@
 import * as T from 'three';
 
 type Socket = [number, number, number, number, number];
-type Fit = {right: Socket; left: Socket; iris: number; pupil: number; radius: number};
+// unit: millimetres per number here, for a skull far from life size (then the eyeball grows with it). second: the face on bone Head2.
+type Fit = {right: Socket; left: Socket; iris: number; pupil: number; radius: number; unit?: number; second?: Fit};
 const fits: Record<number, Fit> = {
   22769: {right: [-42.4,210,11.1,6.2,.9], left: [22.3,210.6,11.5,6.5,-.9], iris: 0x998762, pupil: 1.8, radius: 5.9}, // giant
   21538: {right: [-44.3,155.5,14.5,5,1.2], left: [28.2,155.5,14.9,5,-1.2], iris: 0x899680, pupil: 2, radius: 6}, // builder
@@ -17,6 +18,23 @@ const fits: Record<number, Fit> = {
   20870: {right: [-27.9,122.8,13.6,5,-1.2], left: [34,122.8,13.6,5,1.2], iris: 0x73938d, pupil: 1.7, radius: 5.6}, // nurse
   22698: {right: [-27.5,120,10.8,5,.3], left: [34.4,120.3,10.8,5.3,0], iris: 0x8a9a99, pupil: 1.9, radius: 5.6}, // office worker
   22045: {right: [-29.7,132.5,12.7,5.3,.9], left: [35,132.2,12.7,5.3,-.9], iris: 0x997e5f, pupil: 1.85, radius: 5.8}, // one-armed man
+  // second cast, 28 Dec 2026: measured with tools/face_grid.py and face_axes.py
+  29198: {right: [-31.5, 141.5, 14, 5.2, 0], left: [38, 141.5, 14, 5.2, 0], iris: 0x9aa39c, pupil: 1.7, radius: 5.6}, // riot_officer
+  27036: {right: [-44, 143.8, 10.9, 5, 0], left: [31.2, 143.4, 11, 5, 0], iris: 0xa39a78, pupil: 1.7, radius: 5.4, unit: 1.25}, // knuckle_brute
+  26167: {right: [-27, 108, 13, 4.8, -1], left: [35, 108, 13, 4.8, 1], iris: 0x7fb4c6, pupil: 1.9, radius: 5.7}, // bride
+  27274: {right: [-36, 129.5, 13, 5.5, 0], left: [36.5, 129.5, 12.8, 5.5, 0], iris: 0xa9ada0, pupil: 1.8, radius: 5.8}, // chef
+  28553: {right: [-32, 121, 11.5, 4.8, 0], left: [32, 121, 11.5, 4.8, 0], iris: 0x8c9690, pupil: 1.6, radius: 5.4}, // old_woman
+  26767: {right: [-31, 138.7, 12.8, 5.2, 0], left: [39, 138.7, 12.3, 5.2, 0], iris: 0xa87f4c, pupil: 1.7, radius: 5.2}, // runner
+  28807: {right: [-21.5, 83.7, 11, 5.7, 0], left: [26, 83.7, 10.8, 5.7, 0], iris: 0x9db4a8, pupil: 1.7, radius: 5.2}, // tiny_husk
+  27634: {right: [-24.5, 173.4, 14, 5, -0.5], left: [45, 173.4, 14, 5, 0.5], iris: 0xb4b9b2, pupil: 1.4, radius: 5.7}, // stilt_legs
+  28591: {right: [-32, 108.7, 14, 6.1, 0], left: [38.5, 108.7, 14, 6.1, 0], iris: 0x7f9a9c, pupil: 2, radius: 6}, // ball
+  25287: {right: [-33.5, 140.3, 12.7, 5, 0], left: [34, 140.3, 12.5, 5, 0], iris: 0x5f8f8a, pupil: 1.6, radius: 5.2}, // armless
+  27617: {right: [-33.5, 116.2, 13, 4.4, -0.4], left: [35, 116.2, 13, 4.4, 0.4], iris: 0xa3aa9c, pupil: 1.6, radius: 5.6}, // one_leg
+  28013: {right: [-36.5, 91.7, 13, 4.9, 0], left: [34.5, 92, 13, 4.9, 0], iris: 0x8fb0c4, pupil: 1.9, radius: 6}, // half_crawler
+  32197: {right: [-40, 147.5, 13.5, 5.6, 0], left: [30.5, 147.5, 13.3, 5.6, 0], iris: 0x7d8c92, pupil: 2.1, radius: 5.6}, // scythe_arm
+  26685: {right: [-24.1, 55.4, 11, 5, 0], left: [21.6, 55.4, 10.8, 5, 0], iris: 0x93a399, pupil: 1.55, radius: 3.9, unit: 4.4}, // big_head
+  26739: {right: [-39.5, 144, 14.5, 7.2, 0], left: [32.5, 143.4, 14.5, 7, 0], iris: 0x9cbcb0, pupil: 1.8, radius: 5.7, second:
+    {right: [-34.5, 142.9, 14.5, 7, 0], left: [40, 142.9, 14.3, 7, 0], iris: 0xa2bdb4, pupil: 1.8, radius: 5.7}}, // two_heads
 };
 
 const R = 11.25; // eyeball radius
@@ -112,14 +130,14 @@ function project(mesh:T.SkinnedMesh, origin:T.Vector3, fit:Fit, scale:number) {
   };
 }
 
-export function fitGaze(model:T.Object3D,head:T.Object3D) {
+export function fitGaze(model:T.Object3D,head:T.Object3D,which=0) {
   const fitted=new Map<T.Object3D,T.Vector3>();
   const meshes:T.SkinnedMesh[]=[];
   model.traverse(o=>{if((o as T.SkinnedMesh).isSkinnedMesh)meshes.push(o as T.SkinnedMesh)});
   if(meshes.length!==1)return fitted;
-  const mesh=meshes[0], fit=fits[mesh.geometry.attributes.position.count];
+  const mesh=meshes[0], face=fits[mesh.geometry.attributes.position.count], fit=which?face?.second:face;
   if(!fit)return fitted;
-  const origin=head.getWorldPosition(new T.Vector3()),scale=model.getWorldScale(new T.Vector3()).x;
+  const origin=head.getWorldPosition(new T.Vector3()),scale=model.getWorldScale(new T.Vector3()).x*(fit.unit??1);
   const depth=project(mesh,origin,fit,scale);
   if(!depth)return fitted;
   const vertices:number[]=[], sockets:number[]=[],uv:number[]=[],indices:number[]=[];

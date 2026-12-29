@@ -16,6 +16,8 @@
 # Rebuildable code, environments and working copies
 node_modules/
 .venv/
+.venv
+node_modules
 __pycache__/
 *.py[cod]
 *.dylib
@@ -56,6 +58,8 @@ MUJOCO_LOG.TXT
 !/train/runs/keep/lanky_stalker_0650.pt
 !/train/runs/keep/legless_0430.pt
 !/train/runs/keep/giant_g7.pt
+# The second cast (29 December 2026): the shipped checkpoints.
+!/train/runs/keep/cast2_*.pt
 # Inputs used by the two historical scripts in train/recipes.
 !/train/runs/keep/giant_g4.pt
 !/train/runs/keep/m2_latest.pt
@@ -79,6 +83,9 @@ MUJOCO_LOG.TXT
 /evidence/**/*.err
 /evidence/**/node_modules/
 /evidence/clips/
+!/evidence/cast2/*.mp4
+!/evidence/cast2/*.gif
+!/evidence/cast2/*.jpg
 /evidence/showcase/preview/
 /evidence/showcase/sound/local/
 /evidence/showcase/sound/mix.wav

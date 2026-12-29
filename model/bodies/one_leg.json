@@ -1,0 +1,115 @@
+{
+ "name": "one_leg",
+ "source": "../assets/zombies_fit/one_leg/one_leg_rigged.glb",
+ "parts": {},
+ "missing": [
+  "r_leg"
+ ],
+ "trunk": [
+  {
+   "n": 22870.0,
+   "r": 0.107,
+   "w": 0.151,
+   "x": 0.02,
+   "y": -0.013
+  },
+  {
+   "n": 8391.0,
+   "r": 0.117,
+   "w": 0.15,
+   "x": 0.016,
+   "y": -0.01
+  },
+  {
+   "n": 11889.0,
+   "r": 0.118,
+   "w": 0.169,
+   "x": -0.011,
+   "y": -0.012
+  }
+ ],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 1.74,
+  "reference_volume_m3": 0.0908,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.0715,
+ "spine_torque_scale": 0.81,
+ "neck_G_Nm": 9.98,
+ "mass_kg": 58.0,
+ "hip_height": 0.906,
+ "torque_scale": 1.42,
+ "arm_torque_scale": {
+  "l": 1.3,
+  "r": 1.3
+ },
+ "motors": 20,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.107,
+  "abdomen_r": 0.117,
+  "chest_r": 0.118,
+  "half_width": 0.154
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.086,
+   "hip_z": -0.094,
+   "th": 0.375,
+   "sh": 0.387,
+   "rt": 0.084,
+   "rs": 0.069,
+   "ankle_h": 0.149,
+   "foot_len": 0.262,
+   "foot_r": 0.022,
+   "hip_x": -0.0,
+   "heel": -0.04,
+   "tip": 0.178,
+   "foot_hw": 0.056
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.154,
+   "z": 0.279,
+   "ua": 0.224,
+   "fa": 0.235,
+   "ru": 0.041,
+   "rf": 0.032,
+   "hand_len": 0.186,
+   "rh": 0.026,
+   "x": -0.018,
+   "rest_abduct": 0.192
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.176,
+   "z": 0.279,
+   "ua": 0.243,
+   "fa": 0.239,
+   "ru": 0.04,
+   "rf": 0.031,
+   "hand_len": 0.16,
+   "rh": 0.027,
+   "x": -0.018,
+   "rest_abduct": 0.134
+  }
+ },
+ "fit": "mesh",
+ "segment_mass_kg": {
+  "pelvis": 18.09,
+  "abdomen": 6.64,
+  "chest": 9.41,
+  "head": 5.15,
+  "l_thigh": 8.15,
+  "l_shin": 4.59,
+  "l_foot": 1.55,
+  "l_upper_arm": 0.97,
+  "l_forearm": 0.58,
+  "l_hand": 0.69,
+  "r_upper_arm": 0.99,
+  "r_forearm": 0.55,
+  "r_hand": 0.69
+ }
+}

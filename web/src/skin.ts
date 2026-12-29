@@ -171,7 +171,7 @@ export class Skin {
           arm:upper.turn,humerus:pos(upper.bone).distanceTo(pos(forearm.bone)),
           length:pos(forearm.bone).distanceTo(pos(hand.bone)),reach:palmLengths.get(hand.bone.name)??.08});
       }
-      if (!legs) this.stump = dressStump(model, need('Hips'), pelvisRest.y);
+      if (!legs) { const s = dressStump(model, need('Hips'), pelvisRest); this.stump = s.bone; this.hem = s; }
     }
     const neck = byName.get('neck'), skull = byName.get('Head'), headBody = bodyOf('head'), chestBody = bodyOf('chest'), joint = rest.pos('head'), headRest = rest.quat('head');
     if (exact && neck && skull && skull.parent === neck && headBody && chestBody && joint && headRest && this.driven.has(neck)) {
@@ -215,6 +215,7 @@ export class Skin {
   private stones: readonly Stone[] = [];
   private gripTime?: number;
   private stump: THREE.Bone | null = null;
+  private hem = { long: 0.16, thick: 0.085 }; // how far the flesh hangs below the hips, and half its thickness
 
   /** Once, in bind pose. Other modes keep the original skeleton and hand solve. */
   setHandholds(stones:readonly Stone[]) {
@@ -347,7 +348,7 @@ export class Skin {
 
   /** Lay the stump along the floor when the pelvis would drive it in. */
   private trail(pelvis: THREE.Object3D) {
-    const LONG = 0.16, THICK = 0.085, A = Math.hypot(LONG, THICK);
+    const { long: LONG, thick: THICK } = this.hem, A = Math.hypot(LONG, THICK);
     const down = this.a.set(0, 0, -1).applyQuaternion(pelvis.getWorldQuaternion(this.q)), height = pelvis.getWorldPosition(this.p).y;
     const dip = Math.asin(THREE.MathUtils.clamp(-down.y, -1, 1)), most = Math.asin(THREE.MathUtils.clamp(height / A, 0, 1)) - Math.atan2(THICK, LONG);
     const axis = this.b.crossVectors(down, UP), stump = this.stump!, hips = this.worldQ.get(this.hips)!;
@@ -450,7 +451,8 @@ function softenNeck(mesh: THREE.SkinnedMesh, skull: { at: THREE.Vector3; r: numb
  * What hangs below the hips of the legless rig is dead flesh the physics knows nothing of: 20 cm that went straight into the
  * floor whenever the pelvis pitched down in a pull. It gets a bone of its own, which gives way to the floor and trails.
  */
-function dressStump(model: THREE.Object3D, hips: THREE.Bone, top: number): THREE.Bone {
+function dressStump(model: THREE.Object3D, hips: THREE.Bone, at: THREE.Vector3): { bone: THREE.Bone; long: number; thick: number } {
+  const top = at.y, drop: number[] = [], deep: number[] = [];
   const stump = new THREE.Bone();
   stump.name = 'Stump';
   hips.add(stump);
@@ -464,6 +466,7 @@ function dressStump(model: THREE.Object3D, hips: THREE.Bone, top: number): THREE
     for (let i = 0; i < si.count; i++) {
       const low = 1 - THREE.MathUtils.smoothstep(mesh.getVertexPosition(i, v).applyMatrix4(mesh.matrixWorld).y, top - 0.09, top + 0.01);
       if (low <= 0) continue;
+      if (low >= 1) { drop.push(top - v.y); deep.push(Math.abs(v.x - at.x)); } // the drawn zombie faces +X here
       let k = 0, spare = 0;
       for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) < sw.getComponent(i, spare)) spare = c;
       while (k < 4 && !(si.getComponent(i, k) === from && sw.getComponent(i, k) > 0)) k++;
@@ -477,7 +480,9 @@ function dressStump(model: THREE.Object3D, hips: THREE.Bone, top: number): THREE
     mesh.bind(new THREE.Skeleton([...old.bones, stump], [...old.boneInverses, old.boneInverses[from].clone()]), mesh.bindMatrix);
     mesh.updateMatrixWorld(true); // bind() leaves the mesh thinking it stands at the origin until this
   }
-  return stump;
+  // The first crawler's measures are the least; a thicker or longer trunk has its own.
+  const high = (a: number[], least: number) => Math.max(a.sort((x, y) => x - y)[Math.floor(0.97 * a.length)] ?? 0, least);
+  return { bone: stump, long: high(drop, 0.16), thick: high(deep, 0.085) };
 }
 
 // This hand is a single weighted bone in the original mesh. Split its

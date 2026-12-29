@@ -11,7 +11,10 @@ export interface Zombie { id: string; name: string; policy: string | null }
 /** In the order of the list and of the N key: the first few go down at the first good run-in, the heavy ones come last. A new body needs no entry: it gets its file name, tidied up, at the end. */
 const NAMES: Record<string, string> = {
   office_worker: 'Office worker', hoodie_premium: 'Man in a hoodie', nurse: 'Nurse', farmer: 'Farmer', legless: 'Legless crawler', hoodie_teen: 'Teenager in a hoodie',
-  one_arm: 'One-armed man', mutant_arm: 'Mutant', lanky_stalker: 'Stalker', builder: 'Builder', bloated_giant: 'Giant', [TEST_BODY]: 'Mannequin (first test body)',
+  one_arm: 'One-armed man', mutant_arm: 'Mutant', lanky_stalker: 'Stalker', builder: 'Builder', bloated_giant: 'Giant',
+  riot_officer: 'Riot officer', bride: 'Bride', chef: 'Chef', old_woman: 'Old woman', runner: 'Runner',
+  knuckle_brute: 'Knuckle brute', tiny_husk: 'Husk', stilt_legs: 'Stilt', ball: 'Ball', armless: 'Armless man', one_leg: 'One-legged soldier',
+  half_crawler: 'Half crawler', scythe_arm: 'Scythe', big_head: 'Big head', two_heads: 'Two heads', [TEST_BODY]: 'Mannequin (first test body)',
 };
 export const nameOf = (id: string) => NAMES[id] ?? id.replace(/_/g, ' ').replace(/^./, (c) => c.toUpperCase());
 
@@ -22,6 +25,10 @@ export function controllerFor(body: string, m: Manifest): PolicyEntry | null {
   const fit = (m.policies ?? []).filter((p) => bodiesOf(p).includes(body)), draft = (p: PolicyEntry) => Number(/preview/.test(p.id));
   return fit.find((p) => p.id === m.current) ?? fit.sort((a, b) => draft(a) - draft(b) || (b.exported ?? '').localeCompare(a.exported ?? '') || (b.steps ?? 0) - (a.steps ?? 0))[0] ?? null;
 }
+
+/** The crowd, yard and platform scenes are fitted to these eleven: their places, gait samples, spacing and climbing data. Later zombies play on the solo page. */
+const CROWD = new Set(['office_worker', 'hoodie_premium', 'nurse', 'farmer', 'legless', 'hoodie_teen', 'one_arm', 'mutant_arm', 'lanky_stalker', 'builder', 'bloated_giant']);
+export const crowdCast = (m: Manifest): Zombie[] => roster(m).filter((z) => CROWD.has(z.id) && m.rigs?.includes(z.id));
 
 /** Everyone a controller can move, people first, the test body last. */
 export function roster(m: Manifest): Zombie[] {

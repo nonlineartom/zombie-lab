@@ -1,0 +1,131 @@
+{
+ "name": "stilt_legs",
+ "source": "../assets/zombies_fit/stilt_legs/stilt_legs_rigged.glb",
+ "parts": {},
+ "missing": [],
+ "trunk": [
+  {
+   "n": 18909.0,
+   "r": 0.117,
+   "w": 0.173,
+   "x": 0.005,
+   "y": 0.005
+  },
+  {
+   "n": 8778.0,
+   "r": 0.107,
+   "w": 0.155,
+   "x": 0.007,
+   "y": 0.006
+  },
+  {
+   "n": 25543.0,
+   "r": 0.127,
+   "w": 0.201,
+   "x": -0.016,
+   "y": 0.007
+  }
+ ],
+ "belly_capped": false,
+ "mass_rule": {
+  "height_m": 2.5,
+  "reference_volume_m3": 0.1875,
+  "dense_kg_m3": 800,
+  "bulk_kg_m3": 450
+ },
+ "mesh_volume_m3": 0.1187,
+ "spine_torque_scale": 2.18,
+ "neck_G_Nm": 19.91,
+ "mass_kg": 98.0,
+ "hip_height": 1.446,
+ "torque_scale": 2.18,
+ "arm_torque_scale": {
+  "l": 2.18,
+  "r": 2.18
+ },
+ "motors": 26,
+ "has_legs": true,
+ "torso": {
+  "pelvis_r": 0.117,
+  "abdomen_r": 0.107,
+  "chest_r": 0.127,
+  "half_width": 0.201
+ },
+ "limbs": {
+  "l_leg": {
+   "hip_y": 0.073,
+   "hip_z": -0.138,
+   "th": 0.552,
+   "sh": 0.712,
+   "rt": 0.072,
+   "rs": 0.063,
+   "ankle_h": 0.182,
+   "foot_len": 0.314,
+   "foot_r": 0.024,
+   "hip_x": -0.022,
+   "heel": -0.064,
+   "tip": 0.202,
+   "foot_hw": 0.06
+  },
+  "l_arm": {
+   "kind": "full",
+   "y": 0.21,
+   "z": 0.393,
+   "ua": 0.216,
+   "fa": 0.249,
+   "ru": 0.066,
+   "rf": 0.055,
+   "hand_len": 0.241,
+   "rh": 0.032,
+   "x": -0.009,
+   "rest_abduct": 0.187
+  },
+  "r_leg": {
+   "hip_y": -0.065,
+   "hip_z": -0.134,
+   "th": 0.539,
+   "sh": 0.729,
+   "rt": 0.064,
+   "rs": 0.059,
+   "ankle_h": 0.182,
+   "foot_len": 0.315,
+   "foot_r": 0.024,
+   "hip_x": 0.022,
+   "heel": -0.054,
+   "tip": 0.213,
+   "foot_hw": 0.06
+  },
+  "r_arm": {
+   "kind": "full",
+   "y": -0.205,
+   "z": 0.404,
+   "ua": 0.239,
+   "fa": 0.235,
+   "ru": 0.064,
+   "rf": 0.054,
+   "hand_len": 0.232,
+   "rh": 0.031,
+   "x": -0.013,
+   "rest_abduct": 0.191
+  }
+ },
+ "fit": "mesh",
+ "segment_mass_kg": {
+  "pelvis": 14.96,
+  "abdomen": 6.95,
+  "chest": 20.21,
+  "head": 8.55,
+  "l_thigh": 8.29,
+  "l_shin": 7.26,
+  "l_foot": 2.53,
+  "l_upper_arm": 2.63,
+  "l_forearm": 1.87,
+  "l_hand": 1.14,
+  "r_thigh": 7.71,
+  "r_shin": 7.58,
+  "r_foot": 2.72,
+  "r_upper_arm": 2.74,
+  "r_forearm": 1.67,
+  "r_hand": 1.14
+ }
+}

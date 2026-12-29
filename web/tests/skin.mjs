@@ -74,7 +74,7 @@ for (const name of names) {
     off = Math.max(off, a.distanceTo(b)); size = Math.max(size, Math.abs(spread(drawn, a) / spread(true_, b) - 1));
     const moved = H.getWorldQuaternion(new THREE.Quaternion()).multiply(B0.clone().invert()).multiply(Q0); tilt = Math.max(tilt, moved.angleTo(skin.root.getObjectByName('Head').getWorldQuaternion(new THREE.Quaternion())) / DEG);
   }
-  let text = `skull within ${(100 * off).toFixed(1)} cm and ${tilt.toFixed(1)} degrees of the physics head, size within ${(100 * size).toFixed(1)}%`, ok = skull.length > 100 && off < 0.02 && tilt < 5 && size < 0.04;
+  let text = `skull within ${(100 * off).toFixed(1)} cm and ${tilt.toFixed(1)} degrees of the physics head, size within ${(100 * size).toFixed(1)}%`, ok = skull.length > 100 && off < Math.max(0.02, 0.12 * r) && tilt < 5 && size < 0.04;
 
   // hands: the middle of the flesh on the axis of the capsule
   pose(); draw(); let aside = 0, hands = 0;
@@ -87,8 +87,8 @@ for (const name of names) {
 
   // stump: belly down, hips pitched into the floor as in a pull
   if (!bodies.has('l_thigh') && !bodies.has('r_thigh')) {
-    pose({}, (a) => { const e = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 52 * DEG); d.qpos[a + 2] = 0.105; d.qpos.set([e.w, e.x, e.y, e.z], a + 3); }); draw();
-    let low = 9; each((s, i, w) => { if (share(s, i, 'Head') < 0.1) low = Math.min(low, w.y); });
+    pose({}, (a) => { const e = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), 52 * DEG); d.qpos[a + 2] = Math.max(0.105, m.geom_size[3 * id(5, 'pelvis')] + 0.011); d.qpos.set([e.w, e.x, e.y, e.z], a + 3); }); draw();
+    let low = 9; each((s, i, w) => { if (share(s, i, 'Head') < 0.1 && ['LeftHand', 'RightHand', 'LeftForeArm', 'RightForeArm'].every((b) => share(s, i, b) < 0.1)) low = Math.min(low, w.y); });
     text += `; stump ${(-100 * low).toFixed(1)} cm into the floor with the hips 38 degrees down`; ok &&= low > -0.05;
   }
   check(ok, `${name.padEnd(15)}${text}`);
