@@ -4,6 +4,7 @@ import { Worker, parentPort, workerData } from 'node:worker_threads';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import loadMujoco from '@mujoco/mujoco';
+import {readStrike} from '../src/strike.ts';
 import { DefensePolicy } from '../src/defense.ts';
 import { Attention } from '../src/attention.ts';
 import { Interaction } from '../src/interaction.ts';
@@ -26,14 +27,15 @@ export async function experiment(){
     t.fit(s,id);
     return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,attack,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
+  function run({who,seed,weights,defense,seconds=3.4,attack,strike,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
     const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
     const rnd=random(seed),r=()=>rnd()*2-1;
-    const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7)+r()*(s.crawler?.26:.51);
+    const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7+approach)+r()*(s.crawler?.26:.51);
     const y=r()*(s.crawler?.2:.48);
     pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
     t.apply(s);fight.reset(seed,weights);
-    fight.setAttack(Uint8Array.of(role),attack);
+    fight.setAttack(Uint8Array.of(role),attack,strike);
+    let onset=null,decision=-1;
     if(attention)gaze.reset();
     const ux=stationary?0:r()*.20-.06,uy=stationary?0:r()*.42;
     const urge=new SpeedRequest(rnd);
@@ -46,7 +48,12 @@ export async function experiment(){
     const d=pack.data,c=spec.player.walk_force_cap,ticks=Math.round(seconds*50);
     const dir=(id,px,py)=>Math.hypot(d.geom_xpos[id*3]-px,d.geom_xpos[id*3+1]-py);
     for(let tick=0;tick<ticks;tick++){
+      if(entry&&!onset&&s.out<=0&&(s.crawler||s.posture().up)){
+        const [x,y]=s.pelvisPos(),[px,py]=s.playerXY();
+        if(Math.hypot(x-px,y-py)<1.86)onset={t:d.time,x:readStrike(s,fight.arms[0],role,fight.temperament[0])};
+      }
       const x=fight.speed(0);
+      if(strike&&decision<0)decision=fight.selected[0];
       const speed=urge.next(Math.min(t.ranges.speed[1],t.values.speed*x*pace),t.values.lurch,.02);
       const raw=brain.act(s.observe(speed));
       const act=fight.modulate(0,raw);
@@ -95,7 +102,7 @@ export async function experiment(){
     }
     assert.equal(s.warningCount(),0);
     assert.ok(d.qpos.every(Number.isFinite)&&d.qvel.every(Number.isFinite));
-    const out={who,id,seed,role,firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
+    const out={who,id,seed,role,...(entry?{onset}:{}),...(strike?{decision}:{}),firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
       hitSpeed,maxClosing,delta:maxClosing-velocityAtReach,front,claw,pull,power,meanPower:meanPower/ticks,
       gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{})};
     return out;

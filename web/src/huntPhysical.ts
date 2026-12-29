@@ -1,3 +1,4 @@
+import {Stride} from './stride.ts';
 import {ApproachNet,ApproachSensors} from './approach.ts';
 import {HX,HY} from './arena.ts';
 import {Hunt, type HuntConfig} from './hunt.ts';
@@ -12,6 +13,7 @@ import type {Rect} from './crowdFlow.ts';
 const unit=(v:number)=>Math.max(0,Math.min(1,v));
 
 export class PhysicalHunt extends Hunt {
+  readonly stride?:Stride;
   readonly risk:Float32Array;
   private readonly sensors:ApproachSensors;
   private readonly forecast?:ApproachNet;
@@ -22,6 +24,10 @@ export class PhysicalHunt extends Hunt {
     this.flock=new SwarmFlock(n,0,blocks,half||50);
     this.risk=new Float32Array(n);
     this.sensors=new ApproachSensors(blocks,half||HX,half||HY);
+    if(config.stride){
+      if(!config.approach)throw Error('Stride controller needs the approach forecast');
+      this.stride=new Stride(n,config.stride);
+    }
     if(config.approach)this.forecast=new ApproachNet(config.approach);
     const f=()=>new Float32Array(n);
     this.bodies={x:f(),y:f(),vx:f(),vy:f(),radius:f(),floorHeight:f(),yaw:f(),hunt:this};
@@ -31,7 +37,7 @@ export class PhysicalHunt extends Hunt {
     super.reset(seed);
   }
   override replace(i:number,id:number){
-    this.flock.adopt(i);this.risk[i]=0;
+    this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
     super.replace(i,id);
   }
   sense(actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
@@ -45,12 +51,13 @@ export class PhysicalHunt extends Hunt {
     }
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
-      if(b.floorHeight[i]>0){this.rest(i);this.risk[i]=0;continue}
+      if(b.floorHeight[i]>0){this.rest(i);this.stride?.clear(i);this.risk[i]=0;continue}
       this.decide(i,b,this.flock,traits[i].ranges.speed![1]);
       if(!this.forecast||actors[i].crawler)continue;
       const x=this.sensors.read(i,actors,sims[i],traits[i],p,this);
       const y=this.forecast.predict(x);
       this.risk[i]=y[0];
+      this.stride?.sense(i,sims[i],x,this);
       // Only a visible crossing permits a cut-off. Commit further ahead
       // on an open approach, then return aim to the real player for contact.
       if(!this.flock.seen[i])continue;
@@ -70,7 +77,8 @@ export class PhysicalHunt extends Hunt {
     // Relinquish the faster request if this stance seldom lasts another
     // second. Never withhold the original recovery controller after a fall.
     const danger=unit((this.risk[i]-.055)*3.8);
-    const chase=this.roles[i]===1?Math.min(limit,desire*1.19):desire;
+    let chase=this.roles[i]===1?Math.min(limit,desire*1.19):desire;
+    if(this.stride)chase=Math.min(limit,chase*(1+.52*this.stride.drive[i]));
     return chase+danger*(Math.min(chase,usual*.68)-chase);
   }
 }

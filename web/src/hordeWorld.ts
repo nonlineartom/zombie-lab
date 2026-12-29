@@ -190,7 +190,7 @@ export class Horde {
     if(options.hunt){
       if(platform)throw Error('Hunting requires a ground chase');
       this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,crowd?this.half:0);
-      this.fight?.setAttack(this.hunt.roles,options.hunt.attack);
+      this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
       if(options.hunt.rush)this.rush=new Rush(this.cast,options.hunt.rush);
     }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);

@@ -6,6 +6,8 @@ export interface HuntConfig {
   steering: readonly number[];
   attack?: readonly number[];
   approach?: readonly number[];
+  stride?: readonly number[];
+  strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
   mix?: Temperament;
   shuffle?: number;

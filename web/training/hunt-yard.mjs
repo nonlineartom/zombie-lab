@@ -15,7 +15,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
+export async function laboratory({crowd=0,near=23,attack,rush,strike,stride,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f)),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -25,6 +25,8 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
     const key=mode+'/'+guard;
     if(registry.has(key))return registry.get(key);
     const hunt=mode==='baseline'?undefined:{
+      stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
+      strike:mode==='steer'||mode==='forecast'||mode==='fixed'?undefined:strike,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
       steering,attack:mode==='steer'||mode==='forecast'?undefined:attack,
       approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
@@ -41,8 +43,9 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false}){
+  function run({weights,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false}){
     const {h,pool,events}=open(mode,guard);
+    if(weights)h.hunt.stride.w.set(weights);
     h.reset(seed,scatter);pool?.reset(seed);
     events.length=0;
     const {sims,data}=h.pack,f=h.fight,p=h.player;
@@ -50,6 +53,7 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
     const identities=h.actors.map((_,i)=>h.hunt?.roles[i]??persona(seed,i));
     const stats=personas.map(()=>({samples:0,effort:0,call:0,heard:0,turn:0,speed:0,advance:0,
       rush:0,boost:0,lead:0,cross:0,arrivals:0,hits:0,latches:0,damage:0}));
+    const bodies=h.actors.map(({id})=>({id,up:0,falls:0,fallenNear:0,pressure:0}));
     const wasUp=h.actors.map(a=>a.up),up=new Set(),contacted=new Set();
     const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
     const route=[];
@@ -65,7 +69,11 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
       for(let i=0;i<h.actors.length;i++){
         const a=h.actors[i],s=sims[i],role=h.hunt?.roles[i]??identities[i];
         if(!a.crawler){
-          if(wasUp[i]&&!a.up){falls++;up.add(i)}
+          if(wasUp[i]&&!a.up){
+            falls++;up.add(i);bodies[i].falls++;
+            bodies[i].fallenNear+=+(Math.hypot(a.x-p.x,a.y-p.y)<2.25);
+          }
+          bodies[i].up+=+a.up;
           wasUp[i]=a.up;
           upright+=+a.up;
           down+=+!a.up;
@@ -74,7 +82,7 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
         if(a.touching&&!contacted.has(i)){b.arrivals++;contacted.add(i);firstTouch??=h.time}
         if(!a.up&&!a.crawler)continue;
         if(d<2.25){
-          count++;
+          count++;bodies[i].pressure++;
           for(const [x,y] of close)if(x*dx+y*dy<0)flanked=true;
           close.push([dx,dy]);
         }
@@ -120,7 +128,7 @@ export async function laboratory({crowd=0,near=23,attack,rush,auto=true}={}) {
       attackers:new Set(events.filter(e=>e.damage>0).map(e=>e.i)).size,
       damage:m.damage,hands:m.hands,bites:m.mouths,latches:m.latches,held:m.held,parries:m.parries,shoves:m.shoves,
       travel,falls,fallen:up.size,upright:upright/(upright+down),nearby:nearby/ticks,pincer:pincer/ticks,
-      threat:threat/ticks,peak,identities,stats};
+      threat:threat/ticks,peak,identities,stats,bodies};
     if(trace)Object.assign(row,{route,events,distances});
     return {row,initial,pose:data.qpos.slice(),ms:elapsed/ticks};
   }
@@ -137,7 +145,7 @@ export function summarize(rows){
     out.roles=personas.map((role,j)=>{
       const keys=Object.keys(group[0].stats[j]);
       const sum=Object.fromEntries(keys.map(key=>[key,group.reduce((a,b)=>a+b.stats[j][key],0)]));
-      for(const k of ['effort','turn','call','heard','speed','advance','rush','boost'])sum[k]/=Math.max(1,sum.samples);
+      for(const k of ['effort','turn','call','heard','speed','advance','rush','boost'])sum[k]=(sum[k]??0)/Math.max(1,sum.samples);
       sum.lead/=Math.max(1,sum.cross);
       return {role,...sum};
     });
@@ -163,7 +171,9 @@ if(workerData?.type==='hunt-yard'){
   const attack=process.env.ATTACK?JSON.parse(await readFile(process.env.ATTACK,'utf8')).weights:undefined;
   if(!attack&&modes.some(x=>x==='hunt'))throw Error('Pass ATTACK=<attack checkpoint>');
   const rush=process.env.RUSH?JSON.parse(await readFile(process.env.RUSH,'utf8')):undefined;
-  const options={attack,crowd,rush};
+  const stride=process.env.STRIDE?JSON.parse(await readFile(process.env.STRIDE,'utf8')).weights:undefined;
+  const strike=process.env.STRIKE?JSON.parse(await readFile(process.env.STRIKE,'utf8')):undefined;
+  const options={attack,crowd,rush,strike,stride};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
     guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,
