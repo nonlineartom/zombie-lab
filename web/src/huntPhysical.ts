@@ -1,3 +1,5 @@
+import {ApproachNet,ApproachSensors} from './approach.ts';
+import {HX,HY} from './arena.ts';
 import {Hunt, type HuntConfig} from './hunt.ts';
 import {SwarmFlock, type FlockBodies} from './swarmFlock.ts';
 import type {Actor,Motion} from './hordeWorld.ts';
@@ -7,12 +9,20 @@ import type {Rect} from './crowdFlow.ts';
 
 // The articulated pool uses the same local graph as the district walkers.
 // Only route preference and requested pace are exposed to locomotion.
+const unit=(v:number)=>Math.max(0,Math.min(1,v));
+
 export class PhysicalHunt extends Hunt {
+  readonly risk:Float32Array;
+  private readonly sensors:ApproachSensors;
+  private readonly forecast?:ApproachNet;
   readonly flock:SwarmFlock;
   private readonly bodies:FlockBodies;
   constructor(n:number,config:HuntConfig,blocks:readonly Rect[],half:number) {
     super(n,config);
-    this.flock=new SwarmFlock(n,0,blocks,half);
+    this.flock=new SwarmFlock(n,0,blocks,half||50);
+    this.risk=new Float32Array(n);
+    this.sensors=new ApproachSensors(blocks,half||HX,half||HY);
+    if(config.approach)this.forecast=new ApproachNet(config.approach);
     const f=()=>new Float32Array(n);
     this.bodies={x:f(),y:f(),vx:f(),vy:f(),radius:f(),floorHeight:f(),yaw:f(),hunt:this};
   }
@@ -21,7 +31,7 @@ export class PhysicalHunt extends Hunt {
     super.reset(seed);
   }
   override replace(i:number,id:number){
-    this.flock.adopt(i);
+    this.flock.adopt(i);this.risk[i]=0;
     super.replace(i,id);
   }
   sense(actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
@@ -35,13 +45,32 @@ export class PhysicalHunt extends Hunt {
     }
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
-      if(b.floorHeight[i]>0)this.rest(i);
-      else this.decide(i,b,this.flock,traits[i].ranges.speed![1]);
+      if(b.floorHeight[i]>0){this.rest(i);this.risk[i]=0;continue}
+      this.decide(i,b,this.flock,traits[i].ranges.speed![1]);
+      if(!this.forecast||actors[i].crawler)continue;
+      const x=this.sensors.read(i,actors,sims[i],traits[i],p,this);
+      const y=this.forecast.predict(x);
+      this.risk[i]=y[0];
+      // Only a visible crossing permits a cut-off. Commit further ahead
+      // on an open approach, then return aim to the real player for contact.
+      if(!this.flock.seen[i])continue;
+      const r=Math.hypot(actors[i].x-p.x,actors[i].y-p.y);
+      const role=this.roles[i],long=(role===3?1:role===1?.28:0)*unit((r-1.2)/2);
+      const forward=y[1]+long*(y[3]-y[1]),side=y[2]+long*(y[4]-y[2]);
+      const bearing=Math.atan2(side,Math.max(.55*r,r+forward));
+      const lead=role===3?.93:role===1?.58:role===0?.22:0;
+      this.angle[i]=(1-.34*lead)*this.angle[i]+lead*unit((r-.91)*1.4)*bearing;
     }
   }
   pace(i:number,usual:number,limit:number) {
     if(this.bodies.floorHeight[i]>0)return usual;
     const top=.78*limit+.22*usual;
-    return top*(.12+.88*this.effort[i]);
+    const desire=top*(.12+.88*this.effort[i]);
+    if(!this.forecast)return desire;
+    // Relinquish the faster request if this stance seldom lasts another
+    // second. Never withhold the original recovery controller after a fall.
+    const danger=unit((this.risk[i]-.055)*3.8);
+    const chase=this.roles[i]===1?Math.min(limit,desire*1.19):desire;
+    return chase+danger*(Math.min(chase,usual*.68)-chase);
   }
 }

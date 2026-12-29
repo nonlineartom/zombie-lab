@@ -5,6 +5,7 @@ import type {SwarmFlock, FlockBodies} from './swarmFlock.ts';
 export interface HuntConfig {
   steering: readonly number[];
   attack?: readonly number[];
+  approach?: readonly number[];
   mix?: Temperament;
   shuffle?: number;
   quiet?: boolean;

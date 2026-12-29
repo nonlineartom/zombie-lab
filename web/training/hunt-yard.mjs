@@ -1,0 +1,185 @@
+// Paired yard chases with the browser worker's actual model, player and solver.
+// node training/hunt-yard.mjs results/yard.jsonl [number of layouts] [first seed]
+import assert from 'node:assert/strict';
+import {readFile, writeFile, appendFile} from 'node:fs/promises';
+import {Worker, workerData, parentPort} from 'node:worker_threads';
+import {once} from 'node:events';
+import loadMujoco from '@mujoco/mujoco';
+import {Horde,loadCast} from '../src/hordeWorld.ts';
+import {Promotion} from '../src/promotion.ts';
+import {huntWeights as steering} from '../src/huntWeights.ts';
+import {approachWeights} from '../src/approachWeights.ts';
+import {persona,personas} from '../src/persona.ts';
+
+const publicFile = f => new URL('../public/'+f,import.meta.url);
+const asset = f => readFile(publicFile(f),'utf8');
+const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
+const json = x => JSON.stringify(x,clean);
+export async function laboratory({crowd=0,near=23,attack,auto=true}={}) {
+  const [mj,assets,student,extra,bank]=await Promise.all([
+    loadMujoco(),loadCast(f=>asset('lab/'+f)),asset('student.json').then(JSON.parse),
+    crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
+  ]);
+  const registry=new Map();
+  const open=(mode,guard)=>{
+    const key=mode+'/'+guard;
+    if(registry.has(key))return registry.get(key);
+    const hunt=mode==='baseline'?undefined:{
+      steering,attack:mode==='steer'||mode==='forecast'?undefined:attack,
+      approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
+      shuffle:mode==='shuffle'?1:0,mix:personas.includes(mode)?mode:'mixed',
+    };
+    const h=new Horde(mj,assets,0,undefined,true,crowd,true,[student,...extra],true,true,
+      {hunt,autoDefense:guard,travel:!!crowd,swarm:!!crowd,waves:!!crowd,expanded:crowd>=3000,
+       near,scheduledTouch:true,treads:!!crowd});
+    const pool=bank?new Promotion(h,bank.buffer.slice(bank.byteOffset,bank.byteOffset+bank.byteLength),true):undefined;
+    const events=[];
+    // Observe every resolved event, including two during one 20 ms decision.
+    const f=h.fight,report=f.report.bind(f);
+    f.report=(...args)=>{report(...args);events.push(f.event)};
+    registry.set(key,{h,pool,events});
+    return registry.get(key);
+  };
+  function run({mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false}){
+    const {h,pool,events}=open(mode,guard);
+    h.reset(seed,scatter);pool?.reset(seed);
+    events.length=0;
+    const {sims,data}=h.pack,f=h.fight,p=h.player;
+    const initial=data.qpos.slice();
+    const identities=h.actors.map((_,i)=>h.hunt?.roles[i]??persona(seed,i));
+    const stats=personas.map(()=>({samples:0,effort:0,call:0,heard:0,turn:0,speed:0,advance:0,
+      rush:0,lead:0,cross:0,arrivals:0,hits:0,latches:0,damage:0}));
+    const wasUp=h.actors.map(a=>a.up),up=new Set(),contacted=new Set();
+    const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
+    const route=[];
+    let falls=0,upright=0,peak=0,travel=0,nearby=0,pincer=0,threat=0,down=0,firstTouch=null;
+    const ticks=Math.round(seconds*50);
+    const t0=performance.now();
+    for(let k=0;k<ticks;k++){
+      const {x:oldX,y:oldY}=p;
+      h.tick();pool?.step();
+      travel+=Math.hypot(p.x-oldX,p.y-oldY);
+      let count=0,flanked=false;
+      const close=[];
+      for(let i=0;i<h.actors.length;i++){
+        const a=h.actors[i],s=sims[i],role=h.hunt?.roles[i]??identities[i];
+        if(!a.crawler){
+          if(wasUp[i]&&!a.up){falls++;up.add(i)}
+          wasUp[i]=a.up;
+          upright+=+a.up;
+          down+=+!a.up;
+        }
+        const dx=p.x-a.x,dy=p.y-a.y,d=Math.max(.01,Math.hypot(dx,dy)),b=stats[role];
+        if(a.touching&&!contacted.has(i)){b.arrivals++;contacted.add(i);firstTouch??=h.time}
+        if(!a.up&&!a.crawler)continue;
+        if(d<2.25){
+          count++;
+          for(const [x,y] of close)if(x*dx+y*dy<0)flanked=true;
+          close.push([dx,dy]);
+        }
+        if(k%5!==4)continue;
+        peak=Math.max(peak,s.effort().power);
+        if(a.crawler||d<1.9)continue;
+        const pace=Math.hypot(a.vx,a.vy),advance=(dx*a.vx+dy*a.vy)/d;
+        b.samples++;b.speed+=pace;b.advance+=advance;
+        b.rush+=+(advance>1.17);
+        const q=h.hunt;
+        if(q){
+          b.effort+=q.effort[i];b.call+=q.call[i];b.heard+=q.heard[i];
+          b.turn+=Math.abs(q.angle[i]);
+        }
+        const slip=(dx*p.vy-dy*p.vx)/d;
+        if(Math.abs(slip)>.32){
+          b.cross++;
+          b.lead+=Math.sign(slip)*(dx*a.vy-dy*a.vx)/d;
+        }
+      }
+      nearby+=count;
+      pincer+=+flanked;
+      threat+=+(count>0);
+      if(trace&&k%10===9)route.push([p.x,p.y,...h.actors.flatMap(a=>[a.x,a.y])]);
+      if(!pool){
+        assert.ok(data.xfrc_applied.every(v=>v===0)&&data.qfrc_applied.every(v=>v===0),'leaked force');
+      }
+    }
+    const elapsed=performance.now()-t0;
+    for(const e of events){
+      const b=stats[identities[e.i]];
+      b.hits+=+(e.damage>0);b.damage+=e.damage;b.latches+=+(e.kind==='grip');
+    }
+    const m=f.measure;
+    assert.equal(sims[0].warningCount(),0);
+    assert.ok(data.qpos.every(Number.isFinite)&&data.qvel.every(Number.isFinite));
+    assert.ok(!h.student.stats().failed);
+    assert.ok(Math.abs(data.time-seconds)<1e-5);
+    assert.equal(events.reduce((v,e)=>v+e.damage,0),m.damage);
+    assert.ok(m.hands<=m.handContacts&&m.mouths<=m.mouthContacts&&m.maxForce<650.001);
+    const row={mode,seed,seconds,guard,scatter,crowd,actors:h.actors.length,
+      reached:h.reached.size,contacts:h.contacts,firstTouch,hit:+(m.damage>0),firstHit:events.find(e=>e.damage>0)?.t??null,
+      attackers:new Set(events.filter(e=>e.damage>0).map(e=>e.i)).size,
+      damage:m.damage,hands:m.hands,bites:m.mouths,latches:m.latches,held:m.held,parries:m.parries,shoves:m.shoves,
+      travel,falls,fallen:up.size,upright:upright/(upright+down),nearby:nearby/ticks,pincer:pincer/ticks,
+      threat:threat/ticks,peak,identities,stats};
+    if(trace)Object.assign(row,{route,events,distances});
+    return {row,initial,pose:data.qpos.slice(),ms:elapsed/ticks};
+  }
+  return {run,close(){for(const {h,pool} of registry.values()){pool?.dispose();h.dispose()}}};
+}
+
+export function summarize(rows){
+  const result={};
+  for(const name of new Set(rows.map(r=>r.mode))){
+    const group=rows.filter(r=>r.mode===name);
+    const out=result[name]={n:group.length};
+    for(const key of ['reached','contacts','hit','attackers','damage','hands','bites','latches','parries','shoves','travel','falls','upright','nearby','pincer','threat'])
+      out[key]=group.reduce((a,b)=>a+b[key],0)/group.length;
+    out.roles=personas.map((role,j)=>{
+      const keys=Object.keys(group[0].stats[j]);
+      const sum=Object.fromEntries(keys.map(key=>[key,group.reduce((a,b)=>a+b.stats[j][key],0)]));
+      for(const k of ['effort','turn','call','heard','speed','advance','rush'])sum[k]/=Math.max(1,sum.samples);
+      sum.lead/=Math.max(1,sum.cross);
+      return {role,...sum};
+    });
+  }
+  return result;
+}
+
+if(workerData?.type==='hunt-yard'){
+  const {options,jobs,modes}=workerData;
+  const lab=await laboratory(options);
+  try{
+    for(const job of jobs){
+      const batch=modes.map(mode=>lab.run({...job,mode}));
+      for(const b of batch)assert.deepEqual(b.initial,batch[0].initial,'unequal starts');
+      parentPort.postMessage(batch.map(b=>b.row));
+    }
+  }finally{lab.close()}
+} else if(import.meta.main) {
+  const [path='results/yard.jsonl',number='16',start='530001']=process.argv.slice(2);
+  const n=+number, count=Math.min(n,+(process.env.JOBS||3));
+  const modes=(process.env.MODES||'baseline,steer,hunt').split(',');
+  const crowd=+(process.env.CROWD||0);
+  const attack=process.env.ATTACK?JSON.parse(await readFile(process.env.ATTACK,'utf8')).weights:undefined;
+  if(!attack&&modes.some(x=>x==='hunt'))throw Error('Pass ATTACK=<attack checkpoint>');
+  const options={attack,crowd};
+  const rows=[];
+  const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
+    guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,
+    seconds:+(process.env.SECONDS_PER||16),trace:!!process.env.TRACE}));
+  await writeFile(path,'');
+  const workers=Array.from({length:count},(_,i)=>new Worker(new URL(import.meta.url),
+    {workerData:{type:'hunt-yard',modes,options,jobs:jobs.filter((_,j)=>j%count===i)}}));
+  let writing=Promise.resolve();
+  for(const w of workers)w.on('message',batch=>{
+    rows.push(...batch);
+    writing=writing.then(()=>appendFile(path,batch.map(json).join('\n')+'\n'));
+    console.log(rows.length+'/'+(jobs.length*modes.length),batch.map(b=>b.seed+' '+b.mode+' '+b.damage).join(' / '));
+  });
+  const codes=await Promise.all(workers.map(w=>once(w,'exit')));
+  for(const [code] of codes)assert.equal(code,0);
+  await writing;
+  assert.equal(rows.length,jobs.length*modes.length);
+  rows.sort((a,b)=>a.seed-b.seed||modes.indexOf(a.mode)-modes.indexOf(b.mode));
+  await writeFile(path,rows.map(json).join('\n')+'\n');
+  console.log(json(summarize(rows)));
+}
