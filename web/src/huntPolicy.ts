@@ -5,6 +5,6 @@ import type {HuntConfig} from './hunt.ts';
 import type {HuntSettings} from './huntView.ts';
 
 // Keep all model data inside the worker. UI messages carry only the draw.
-export function liveHunt(settings:HuntSettings):HuntConfig{
-  return {steering,approach,attack,...settings};
+export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush']):HuntConfig{
+  return {steering,approach,attack,rush,...settings};
 }

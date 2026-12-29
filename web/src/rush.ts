@@ -20,7 +20,7 @@ export class Rush {
     if(bundle.policy_id!=='hunt_rush'||bundle.meta.assist_level!==0||bundle.terrain||
       bundle.obs_version!==2||bundle.obs_dim!==117||bundle.act_dim!==26||
       !bundle.context||!bundle.test_vectors.length||!(policy.selfTest()<2e-4))throw Error('Invalid pursuit policy');
-    this.top=bundle.context.trained.speed[1];
+    this.top=Math.min(bundle.context.trained.speed[1],bundle.speed_cmd);
     this.engine=createFastPolicy(policy);
     this.blend=new Float32Array(rigs.length);
     this.capable=Uint8Array.from(rigs.map(({id,policy:{bundle:b}})=>+!!(

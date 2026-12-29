@@ -83,6 +83,7 @@ if(isMainThread&&import.meta.main){
   const {pairs,reps,steps,val,every}=cfg;
   const options={attack,stride:initial,rush:cfg.rush?await load(cfg.rush):undefined,
     strike:cfg.strike?await load(cfg.strike):undefined};
+  if(options.rush)options.rush.speed_cmd=1.91; // Search used an earlier 20M gait.
   const lab=batch(+(process.env.JOBS||5),options);
   const weights=last?.weights??initial.slice();
   const validation=bank(true,0,val);

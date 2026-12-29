@@ -23,6 +23,7 @@ ap = argparse.ArgumentParser()
 ap.add_argument("checkpoint")
 ap.add_argument("--id", required=True)
 ap.add_argument("--label", default=None)
+ap.add_argument("--out", type=Path, help="output directory for a standalone policy outside the solo catalogue")
 ap.add_argument("--speed", type=float, default=0.9)
 ap.add_argument("--lean", type=float, default=0.3)
 ap.add_argument("--reach", type=float, default=0.7)
@@ -61,11 +62,11 @@ bundle = dict(
               params=int(sum(w.size + b.size for w, b in layers))),
 )
 bundle.update(json.loads(args.set))
-out = ROOT / "bundles" / args.id
+out = args.out or ROOT / "bundles" / args.id
 out.mkdir(parents=True, exist_ok=True)
 (out / "policy.json").write_text(json.dumps(bundle))
 # test vectors from a real closed-loop rollout through the file just written
-actor = BundleActor(args.id)
+actor = BundleActor(str(out / "policy.json"))
 for body in bodies:
     lab = actor.lab(body)
     set_context(lab, lean=args.lean, reach=args.reach, vigour=args.vigour, neck=args.neck)
