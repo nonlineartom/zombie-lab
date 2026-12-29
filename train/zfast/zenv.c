@@ -69,7 +69,7 @@ static inline double sq(double x) { return x * x; }
   X(assist, 0) X(assist_force, 0.8) X(assist_right, 0.3) X(assist_dn, 0.06) X(assist_up, 0.03) X(assist_test, 0.15) \
   X(strength, 1) X(fric_lo, 0.7) X(fric_hi, 1.2) \
   X(neck_lo, 0) X(neck_hi, 1) X(trait_p, 0) X(trait_min_arm, 0.0) X(trait_min_leg, 0.3) X(trait_switch_s, 12) X(chr_p, 0) \
-  X(speed_lo, 0.35) X(speed_hi, 1.3) X(lurch, 0.6) X(lean_lo, 0.05) X(lean_hi, 0.45) X(reach_lo, 0) X(reach_hi, 1) X(vig_lo, 0) X(vig_hi, 1) \
+  X(chr_cmd, 0) X(speed_lo, 0.35) X(speed_hi, 1.3) X(lurch, 0.6) X(lean_lo, 0.05) X(lean_hi, 0.45) X(reach_lo, 0) X(reach_hi, 1) X(vig_lo, 0) X(vig_hi, 1) \
   X(w_head, 1.2) X(w_pelvis, 1.5) X(w_up, 1.0) X(w_track, 1.8) X(track_sigma, 0.35) X(w_face, 0.6) X(w_look, 0.12) \
   X(w_lean, 0.5) X(w_reach, 0.7) X(w_grab, 0.4) X(w_hands, 0.3) X(w_handlift, 1.5) X(w_step, 6) X(w_both, 0.8) X(w_stance, 0.1) X(w_flight, 0.4) \
   X(air_target, 0.5) X(knee_target, 0.95) X(rise_slow, 0.3) X(rise_fast, 0.95) X(c_ahead, 0) X(c_stamp, 0.6) \
@@ -854,7 +854,12 @@ static void env_reset(Pool* p, Env* e) {
   e->test_ep = ru(e) < P[P_assist_test];
   double lev = e->is_chr ? e->level_chr : e->level;
   e->level_ep = P[P_assist] <= 0 || e->test_ep ? 0 : ru(e) < 0.3 ? lev * ru(e) : lev;
-  if (e->is_chr) e->base_speed = e->speed_cmd = b->chr[8] * rr(e, 0.9, 1.1);
+  // Optional pursuit curriculum. Keep the character's limbs and posture,
+  // but teach it the full sampled speed range. Preserve the usual RNG draw.
+  if (e->is_chr) {
+    double usual = b->chr[8] * rr(e, 0.9, 1.1);
+    if (P[P_chr_cmd] <= 0) e->base_speed = e->speed_cmd = usual;
+  }
   if (P[P_assist] <= 0) e->test_ep = 1;
   e->t = 0; e->max_t = (int)(P[P_episode_s] / DT_CTRL);
   e->start_fallen = fallen; e->was_up = !fallen; e->falls = 0; e->last_td = -1;
