@@ -1,3 +1,4 @@
+import {yardHunt,districtHunt} from './huntScenes.ts';
 // The master lab: every zombie, every kind of ground and the crowd scenes on one page. The stage is the real solo or horde page in a frame, so nothing here
 // can drift from what it shows. The address keeps the choice: ?zombie=runner&ground=blocks&hard=0.6&seed=3 or ?scene=wild.
 import { nameOf, type Manifest } from './roster.ts';
@@ -5,6 +6,8 @@ import { nameOf, type Manifest } from './roster.ts';
 interface Card { id: string; kg: number; m: number; motors: number; terrain: boolean; crawls: boolean }
 const GROUND: [string, string][] = [['flat', 'Flat'], ['broken', 'Broken slabs'], ['blocks', 'Blocks'], ['rubble', 'Rubble'], ['walls', 'Low walls'], ['mixed', 'Everything']];
 const SCENES: { id: string; name: string; what: string; q: string }[] = [
+  { id: 'hunt', name: 'Pack hunt', what: 'Eleven pursuers. Shuffle their personalities or follow a runner, caller or flanker.', q: yardHunt },
+  { id: 'district', name: 'District hunt', what: 'A thousand zombies react to their neighbours. Watch the closest 23 fight for a way in.', q: districtHunt },
   { id: 'eleven', name: 'Eleven in pursuit', what: 'The first cast hunts one player across the yard.', q: 'fight&defend&attention&footing&variety&student&seed=972&view=close' },
   { id: 'wild', name: 'Wild draw, 6,000', what: 'Packs with different habits, evolved separately.', q: 'crowd=6000&near=23&seed=81&swarm&waves&strain=draw&fight&defend&travel&attention&footing&specialists&view=track&pulse' },
   { id: 'thousand', name: 'A thousand', what: 'Stepping over each other’s falls.', q: 'crowd=1000&near=23&seed=7&view=track&forward&travel&handoff&footing&fight&defend&attention&specialists' },

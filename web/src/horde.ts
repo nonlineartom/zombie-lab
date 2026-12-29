@@ -1,3 +1,6 @@
+import {yardHunt,districtHunt} from './huntScenes.ts';
+import {huntSettings,huntView,colours,roleName} from './huntView.ts';
+import './hunt.css';
 import { packCard } from './packCard.ts';
 import { siegeInk } from './siegeInk.ts';
 import { buildView, type View } from './hordeView.ts';
@@ -67,21 +70,28 @@ let fixtures:Record<string,{seed:number;height:number;layout:unknown[];seconds?:
 let recorded:Frame[]|undefined,playhead=0;
 const crowd=!platform&&param.has('crowd')?Math.max(22,Math.min(6000,Number(param.get('crowd'))|0)):0;
 const near=physicalBudget(crowd,Number(param.get('near')));
-const requestedStrain=(crowd||siege&&!directTrial)&&!param.has('uniform')?readStrain(param.get('strain')):undefined;
+const hunt=!platform?huntSettings(param):undefined;
+let packHud:ReturnType<typeof huntView>|undefined;
+function preserveHunt(q:URLSearchParams){
+  if(!hunt||!q.has('hunt'))return;
+  q.set('hunt',hunt.mix);
+  q.set('shuffle',String(hunt.shuffle));
+}
+const requestedStrain=!hunt&&(crowd||siege&&!directTrial)&&!param.has('uniform')?readStrain(param.get('strain')):undefined;
 const strain=requestedStrain&&readyStrain(requestedStrain)?requestedStrain:undefined;
 let gain=signalGain(param.get('gain'));
 
-const swarm=!!crowd&&(!!strain||param.has('swarm')||crowd===6000&&!param.has('direct'));
+const swarm=!!crowd&&(!!hunt||!!strain||param.has('swarm')||crowd===6000&&!param.has('direct'));
 const waves=swarm&&!param.has('uniform')&&(!!strain||crowd>=3000||param.has('waves'));
 const expanded=waves&&crowd>=3000&&!param.has('compact');
-const fight=!platform&&param.has('fight');
+const fight=!platform&&(!!hunt||param.has('fight'));
 const autoDefense=fight&&param.has('defend'),travel=!!crowd&&param.has('travel');
 const combined=fight&&autoDefense&&['attention','footing','student','variety'].every(k=>param.has(k));
 const handoff=!!crowd&&param.has('handoff');
 const specialists=!platform&&param.has('specialists');
 if(specialists&&!crowd&&!param.has('full'))param.set('student','1');
 const teamName=strain?names[strain]:directTrial?'Direct':'Packs';
-const modeLabel=surge?(profile==='tuck'?'Tuck through · ':'Teen sprint · ')+teamName:catchHand?'Hand catch · '+teamName:transfer||carry?'Weight transfer · '+teamName:clutch?'Teen step · '+teamName:siege?'Pile-up · '+teamName:activeGroup?'Live climb':bank?'Uneven slope':ramp?'Body ramp':platform?'Platform':crowd?(strain?(strain==='draw'||strain==='mix'?'':'Wild · ')+names[strain]+' · ':waves?'Packs · ':swarm?'Swarm · ':'Crowd · ')+crowd.toLocaleString('en-GB'):combined?'Full chase':fight?'Contact':param.has('footing')?'Footing':'Horde';
+const modeLabel=hunt?(crowd?'District hunt · '+crowd.toLocaleString('en-GB'):'Pack hunt'):surge?(profile==='tuck'?'Tuck through · ':'Teen sprint · ')+teamName:catchHand?'Hand catch · '+teamName:transfer||carry?'Weight transfer · '+teamName:clutch?'Teen step · '+teamName:siege?'Pile-up · '+teamName:activeGroup?'Live climb':bank?'Uneven slope':ramp?'Body ramp':platform?'Platform':crowd?(strain?(strain==='draw'||strain==='mix'?'':'Wild · ')+names[strain]+' · ':waves?'Packs · ':swarm?'Swarm · ':'Crowd · ')+crowd.toLocaleString('en-GB'):combined?'Full chase':fight?'Contact':param.has('footing')?'Footing':'Horde';
 document.title='Zombie Lab · '+modeLabel;
 document.querySelectorAll('.sub').forEach(el=>el.textContent='02  /  '+modeLabel);
 let fps=0,frames=0,lastSample=0;
@@ -112,6 +122,7 @@ if(crowd){
     scaled.searchParams.set('crowd',String(n));
     a.href=scaled.href;
     a.onclick=()=>{
+      preserveHunt(scaled.searchParams);
       if(strain&&gain!==1)scaled.searchParams.set('gain',String(gain));else scaled.searchParams.delete('gain');
       scaled.searchParams.set('seed',String(seed));scaled.searchParams.set('view',mode);a.href=scaled.href};
     a.textContent=n>999?n/1000+'k':String(n);
@@ -139,7 +150,7 @@ let worker:Worker;
 function receive(steps:number,skip=0,restart=false){
   return new Promise<Frame[]>(resolve=>{
     pending.push(resolve);
-    worker.postMessage({steps,skip,manual,gain,meter,sprintOn:sprintOn||siege&&(keys.has('ShiftLeft')||keys.has('ShiftRight')),profile:!!(probe||timing),camera:handoff&&!restart?view.cameraPacket():undefined,...(restart?{seed,scatter}:{})});
+    worker.postMessage({steps,skip,manual,gain,meter,sprintOn:sprintOn||siege&&(keys.has('ShiftLeft')||keys.has('ShiftRight')),profile:!!(probe||timing),camera:handoff&&!restart?view.cameraPacket():undefined,...(restart?{seed,scatter,hunt}:{})});
   });
 }
 function error(msg:string){
@@ -193,7 +204,7 @@ void (async()=>{
     if(!Object.hasOwn(fixtures,ramp))throw Error('Unknown body ramp experiment');
     if(!param.has('seed'))seed=fixtures[ramp].seed;
   }
-  worker.postMessage({seed,scatter,platform,rigs,surge,reserve,meter,profileStyle:profile,sprintOn,press,field,mixed,drive,clutch,pace,rise,transfer,carry,catchHand,replant,senseFeet,siege:siege&&!directTrial,ramp,bare,raw,crowd,swarm,waves,strain,gain,expanded,near,fight,handoff,autoDefense,travel,pressure,brace,specialists,lift:liftTrial,dense:param.has('dense'),student:!!(!platform&&(crowd||param.has('student')||specialists)&&!param.has('full')),
+  worker.postMessage({seed,scatter,hunt,platform,rigs,surge,reserve,meter,profileStyle:profile,sprintOn,press,field,mixed,drive,clutch,pace,rise,transfer,carry,catchHand,replant,senseFeet,siege:siege&&!directTrial,ramp,bare,raw,crowd,swarm,waves,strain,gain,expanded,near,fight,handoff,autoDefense,travel,pressure,brace,specialists,lift:liftTrial,dense:param.has('dense'),student:!!(!platform&&(crowd||param.has('student')||specialists)&&!param.has('full')),
   attention:param.has('attention'),footing:param.has('footing'),variety:param.has('variety'),base:new URL('./lab/',url).href});
 })().catch(e=>error(String(e)));
 }
@@ -233,6 +244,13 @@ async function start(frame:Frame){
     document.querySelector('progress')!.value=n;
     $('status').textContent=n<=fitted?'Fitting bodies · '+n+' / '+fitted:'Preparing crowd · '+(n-fitted)+' / '+binding.templates;
   },seed);
+  if(hunt&&!filming){
+    packHud=huntView(binding,stage,hunt,view.screenPoint,i=>choose('close',i),()=>{
+      param.set('hunt',hunt.mix);
+      param.set('shuffle',String(hunt.shuffle));
+      void restart(seed);
+    },!param.has('untagged'));
+  }
   drawTiers=brainView(binding,view);
   if(waves)drawPack=packView(binding,view);
   if(crowd)drawSwarm=swarmView(binding,view);
@@ -300,6 +318,8 @@ function controls(){
     if((e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)&&e.code!=='Escape')return;
     if(e.code==='Space'){e.preventDefault();play()}
     if(e.code==='KeyH')$('hud').hidden=!$('hud').hidden;
+    if(hunt&&e.code==='KeyU')$('reshuffle').click();
+    if(hunt&&e.code==='KeyY')$('tags').click();
     if(e.code==='KeyN')$('new').click();
     if(e.code==='KeyR')$('again').click();
     if(e.code==='KeyI')$('info').click();
@@ -363,6 +383,8 @@ function packSelector(){
 function experiments(){
   const select=$('experiment') as HTMLSelectElement;
   const options=[
+    ['Pack hunt','horde.html?'+yardHunt],
+    ['District hunt','horde.html?'+districtHunt],
     ['Horde','horde.html?seed=7'],
     ['Full chase','horde.html?fight&defend&attention&footing&variety&student&seed=972&view=close'],
     ['Contact','horde.html?fight&seed=8&view=close'],
@@ -391,6 +413,7 @@ function experiments(){
     if(query.includes('seed=')){
       const refresh=()=>{
         const q=new URLSearchParams(query);
+        preserveHunt(q);
         q.set('seed',String(seed));
         if(strain&&q.has('strain')&&gain!==1)q.set('gain',String(gain));
         if(ramp){
@@ -580,11 +603,13 @@ function experiments(){
   }
   if(crowd){
     variants.hidden=false;
-    const extras=['fight','attention','footing','full','travel','defend','brains','specialists','swarm','direct','signals','paths','pulse','waves','uniform','compact'].filter(x=>param.has(x)).map(x=>'&'+x).join('')+'&near='+near+(strain?'&strain='+strain:'');
+    const extras=['fight','attention','footing','full','travel','defend','brains','specialists','swarm','direct','signals','paths','pulse','waves','uniform','compact'].filter(x=>param.has(x)).map(x=>'&'+x).join('')+'&near='+near+(strain?'&strain='+strain:'')+
+      (hunt?'&hunt='+hunt.mix+'&shuffle='+hunt.shuffle+(hunt.quiet?'&quiet':''):'');
     const change=new URL(location.href);
     change.searchParams.delete(swarm?'swarm':'direct');
     change.searchParams.set(swarm?'direct':'swarm','');
     change.searchParams.delete('signals');
+    change.searchParams.delete('hunt');change.searchParams.delete('shuffle');change.searchParams.delete('quiet');
     change.searchParams.delete('strain');change.searchParams.delete('gain');change.searchParams.delete('pulse');
     const nextMode=document.createElement('a');
     nextMode.href=change.href;nextMode.textContent=swarm?'Direct chase':'Swarm';
@@ -616,8 +641,10 @@ function experiments(){
       variants.appendChild(button);
     };
     const selector=packSelector();
+    if(hunt)selector.add(new Option('District hunt','hunt',true,true),0);
     selector.onchange=()=>{
       const target=new URL(location.href),q=target.searchParams;
+      if(selector.value!=='hunt')for(const k of ['hunt','shuffle','quiet'])q.delete(k);
       q.delete('uniform');q.delete('direct');q.set('swarm','');q.set('waves','');
       q.set('seed',String(seed));q.set('view',mode);
       if(readStrain(selector.value))q.set('strain',selector.value);
@@ -664,6 +691,7 @@ function experiments(){
       layout.href=other.href;layout.textContent=waves?'Even start':'Packs';
       layout.title=waves?'Compare the old ring in the original yard':'Irregular groups and scattered runners';
       layout.onclick=()=>{
+        preserveHunt(other.searchParams);
         other.searchParams.set('view',mode);other.searchParams.set('seed',String(seed));layout.href=other.href;
       };
       variants.appendChild(layout);
@@ -876,13 +904,14 @@ function animate(now:number){
 const two=(x:number)=>String(Math.floor(x)).padStart(2,'0');
 let nextMap=0,nextReport=0;
 function paint(){
-  if($('hud').hidden)return;
+  if($('hud').hidden){packHud?.hush();return}
   const f=inspecting??current,t=f.t;
+  packHud?.update(f,subject,mode==='eyes',paused||!!inspecting,!overlay.hidden);
   $('drive').textContent=paused?'Paused':manual?'Manual':autoDefense?'Auto defence':'Autopilot';
   $('time').textContent=two(t/60)+':'+two(t%60);
   $('reach').textContent=String(f.reached);$('climb').textContent=String(f.climbs);
   $('climb-label').textContent=f.climbs===1?'climb':'climbs';
-  const label=(i:number)=>nameOf(binding.rigs[i].id);
+  const label=(i:number)=>(f.hunt?roleName(f.hunt.roles[i])+' · ':'')+nameOf(binding.rigs[i].id);
   if(!overlay.hidden){
     if(siege){
       tierInk.clearRect(0,0,overlay.width,overlay.height);
@@ -1075,7 +1104,7 @@ function paint(){
     ctx.beginPath();ctx.arc(f.pos[index*3],f.pos[index*3+1],crowd?r*2.8:r,0,Math.PI*2);
     ctx.fillStyle=color;ctx.fill();ctx.strokeStyle='#141a1a';ctx.stroke();
   };
-  binding.rigs.forEach((rig,i)=>mark(rig.root,.34,i===subject?'#5cf1ef':f.touched[i]?'#ffc38b':'#f5f3dd'));
+  binding.rigs.forEach((rig,i)=>mark(rig.root,.34,i===subject?'#5cf1ef':f.hunt?colours[f.hunt.roles[i]]:f.touched[i]?'#ffc38b':'#f5f3dd'));
   mark(binding.player,.5,'#ff6429');
 }
 async function film(){

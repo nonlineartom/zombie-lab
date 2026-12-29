@@ -1,0 +1,135 @@
+import type {Binding,Frame} from './hordeWorld.ts';
+import {personas,type Temperament} from './persona.ts';
+import {Sound} from './sound.ts';
+
+export const colours=['#ff8877','#ffdc71','#65ebcc','#c2a1ff'];
+const titles=['Aggressive','Fast','Boisterous','Clever'];
+const descriptions=[
+  'Press straight in and fight at close range',
+  'Close ground in bursts',
+  'Call nearby pack mates into a rush',
+  'Approach from the side and cut off a moving player'
+];
+export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean};
+export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
+  if(!q.has('hunt'))return;
+  return {mix:personas.find(k=>q.get('hunt')===k)??'mixed',
+    shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet')};
+}
+export function roleName(id:number){return titles[id]}
+type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
+
+export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSettings,
+  screen:Screen,follow:(i:number)=>void,restart:()=>void,showTags:boolean){
+  const hud=document.getElementById('hud')!;
+  const panel=document.createElement('section');
+  panel.id='hunt';panel.setAttribute('aria-label','Pack behaviour');
+  panel.innerHTML=`<div>
+    <select id="mix" aria-label="Pack personalities" title="Change the pack and replay this layout"></select>
+    <button id="reshuffle" title="Shuffle individual personalities on this layout (U)">Shuffle</button>
+    <button id="tags" title="Show or hide individual role markers (Y)">Tags</button>
+    <button id="calls" title="Listen to nearby rally calls" aria-pressed="false">Sound</button>
+  </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>`;
+  const select=panel.querySelector('select')!;
+  select.add(new Option('Mixed pack','mixed'));
+  personas.forEach((key,i)=>select.add(new Option(titles[i],key)));
+  select.value=options.mix;
+  select.onchange=()=>{options.mix=select.value as Temperament;select.blur();restart()};
+  const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
+  button('reshuffle').onclick=()=>{
+    select.value=options.mix='mixed';
+    options.shuffle=(options.shuffle+1)>>>0;
+    restart();
+  };
+  const group=document.createElement('div');
+  group.id='hunt-tags';group.setAttribute('aria-hidden','true');
+  const visible=(value:boolean)=>{
+    button('tags').setAttribute('aria-pressed',String(value));
+    showTags=value;group.hidden=!value;
+  };
+  visible(showTags);
+  button('tags').onclick=()=>visible(!showTags);
+  const sound=new Sound(.64,true);
+  button('calls').onclick=()=>{
+    if(sound.muted)sound.unlock();
+    sound.setLevel(.64,!sound.muted);
+    button('calls').setAttribute('aria-pressed',String(!sound.muted));
+    if(sound.muted)sound.hush();
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)sound.hush()});
+  const members:number[][]=personas.map(()=>[]);
+  let selected=-1;
+  const keys=personas.map((_,j)=>{
+    const b=document.createElement('button');
+    b.style.setProperty('--role',colours[j]);
+    b.title=descriptions[j]+'. Click to follow, click again to cycle.';
+    b.innerHTML='<i>'+titles[j][0]+'</i>'+titles[j]+'<output>0</output>';
+    b.onclick=()=>{
+      const ids=members[j];
+      if(ids.length)follow(ids[(ids.indexOf(selected)+1)%ids.length]);
+    };
+    panel.querySelector('#roles')!.append(b);
+    return b;
+  });
+  const heads=binding.rigs.map(r=>binding.names.indexOf('head'+r.suffix));
+  const markers=heads.map(()=>{
+    const tag=document.createElement('span');
+    group.append(tag);return tag;
+  });
+  hud.prepend(group);hud.append(panel);
+  let last=-1,caller=-1,until=0;
+  const wasCalling=new Uint8Array(heads.length);
+  function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean){
+    const h=f.hunt;
+    if(!h)return;
+    selected=subject;
+    for(const ids of members)ids.length=0;
+    group.hidden=!showTags||eyes||obscured;
+    const x=f.pos,p=3*binding.player;
+    const dt=f.t-last;
+    if(dt<0||f.t===0){caller=-1;until=0;wasCalling.fill(0);sound.hush()}
+    let voice=-1,loudest=0;
+    for(let i=0;i<markers.length;i++){
+      const role=h.roles[i],k=heads[i]*3;
+      members[role].push(i);
+      if(k<0)continue;
+      const tag=markers[i],call=h.call[i];
+      if(!group.hidden){
+        const at=screen(x[k],x[k+1],x[k+2]+.29);
+        tag.hidden=!at.visible||at.x<0||at.y<0||at.x>stage.width||at.y>stage.height;
+        if(!tag.hidden){
+          const initial=titles[role][0];
+          if(tag.textContent!==initial){tag.textContent=initial;tag.style.setProperty('--role',colours[role])}
+          tag.style.left=100*at.x/stage.width+'%';tag.style.top=100*at.y/stage.height+'%';
+          tag.classList.toggle('calling',call>.55);
+          tag.classList.toggle('following',i===subject);
+        }
+      }
+      const strength=call/(1+.055*Math.hypot(x[k]-x[p],x[k+1]-x[p+1]));
+      if(call>.55&&!wasCalling[i]&&strength>loudest){voice=i;loudest=strength}
+      if(call>.55||call<.32)wasCalling[i]=+(call>.55);
+    }
+    for(let j=0;j<keys.length;j++){
+      const ids=members[j],b=keys[j],n=String(ids.length);
+      if(b.lastElementChild!.textContent!==n)b.lastElementChild!.textContent=n;
+      b.disabled=!ids.length;
+      b.setAttribute('aria-pressed',String(ids.includes(subject)));
+    }
+    // The vocal synthesiser follows a rising activation, never the other
+    // way around. Listen to at most one voice. Silence cannot affect the hunt.
+    if(!sound.muted&&!paused&&dt>0&&last>=0&&!document.hidden){
+      const start=voice>=0&&f.t>=until;
+      if(start){caller=voice;until=f.t+1.05}
+      if(caller>=0){
+        const k=heads[caller]*3,at=screen(x[k],x[k+1],x[k+2]);
+        const pan=Math.max(-1,Math.min(1,2*at.x/stage.width-1));
+        const distance=Math.hypot(x[k]-x[p],x[k+1]-x[p+1]);
+        sound.rally(binding.rigs[caller].id,Math.min(.08,dt),start?h.call[caller]:0,
+          {x:pan*2,y:0,z:-Math.max(1,distance*.55)});
+        if(f.t>until+.4){caller=-1;sound.hush()}
+      }
+    }else if(paused||dt<0)sound.hush();
+    last=f.t;
+  }
+  return {update,hush:()=>sound.hush()};
+}

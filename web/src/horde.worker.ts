@@ -1,3 +1,5 @@
+import {liveHunt} from './huntPolicy.ts';
+import type {HuntSettings} from './huntView.ts';
 import { siegeCast } from './packIntent.ts';
 import loadMujoco from '@mujoco/mujoco';
 import wasmUrl from '@mujoco/mujoco/mujoco.wasm?url';
@@ -14,6 +16,7 @@ let h:Horde;
 let pool:Promotion|undefined;
 let cost:TickTotals|undefined;
 interface Request {
+  hunt?:HuntSettings;
   profile?:boolean;
   ramp?:string;bare?:boolean;
   handoff?:boolean;camera?:PromotionCamera;dense?:boolean;footing?:boolean;attention?:boolean;
@@ -104,7 +107,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
           r.specialists?optional('specialists.json'):undefined]):[];
         const student=r.student?[...(family?[family]:[]),...(Array.isArray(extra)?extra:[])]:undefined;
         const pressure=trial&&r.pressure&&!r.raw&&!r.lift?(await (await fetch(new URL(r.brace?'../brace.json':'../pressure.json',r.base))).json()).weights:undefined;
-        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
+        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{hunt:r.hunt?liveHunt(r.hunt):undefined,sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
         if(r.crowd){
           const bank=await fetch(new URL('../promotion.bin',r.base));
           if(!bank.ok)throw Error('Missing promotion.bin');
@@ -118,6 +121,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
     if(!r.profile||r.seed!==undefined)cost=undefined;
     if(r.profile)cost??={ticks:0,worker:0,neural:0,solve:0,crowd:0,over:0};
     if(r.seed!==undefined){
+      if(h.hunt&&r.hunt)Object.assign(h.hunt.config,r.hunt);
       h.reset(r.seed,r.scatter);
       if(r.meter&&h.burst&&!h.surge?.enabled)h.measureWalk();
       pool?.reset(r.seed);frames.push(frame());

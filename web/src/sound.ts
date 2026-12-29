@@ -386,6 +386,25 @@ export class Sound {
       if (b.t >= b.out + b.gap + b.into + b.rest) this.next();
       else if (working && this.sinceCry > 0.9 / this.voice.pace && this.pull > 5 && this.pull > (this.low ? 1.15 * this.usual : 1.5 * this.usual + 1) && (this.sim.crawler || this.low)) { if (Math.random() < (this.sim.crawler ? 0.3 : 0.75)) this.cry('heave', clamp(this.pull / 14)); else this.sinceCry = 0; } // a heave of the whole body: off the floor, or one pull of the crawler in three
     }
+    this.renderVoice(alive, floorAt, headAt);
+  }
+
+  /** Optional horde monitor. The same throat as solo play, driven by
+   * one of the pack's actual calls. No copy of the simulation is needed. */
+  rally(id: string, dt: number, start: number, at: { x: number; y: number; z: number }) {
+    if (!this.ready || this.isMuted) return;
+    if (start > 0) {
+      if (id !== this.name || !this.tone) {
+        this.name = id; this.voice = voiceOf(id, 70); this.grow();
+      }
+      this.effort = clamp(start);
+      this.next(start > .76 ? 'heave' : 'growl', start);
+    }
+    this.breath.t += dt;
+    this.renderVoice(true, at, at);
+  }
+
+  private renderVoice(alive: boolean, floorAt: { x: number; y: number; z: number }, headAt: { x: number; y: number; z: number }) {
     if (!this.ready || !this.tone || !this.pulses) return;
     const t = this.ctx!.currentTime, set = (p: AudioParam, v: number, slow = 0.03) => p.setTargetAtTime(Number.isFinite(v) ? v : 0, t, slow);
     for (const [pan, at] of [[this.floorPan, floorAt], [this.headPan, headAt]] as const) { set(pan.positionX, at.x, 0.015); set(pan.positionY, at.y, 0.015); set(pan.positionZ, at.z, 0.015); }
