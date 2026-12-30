@@ -16,7 +16,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,lunges,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,lunges,pincer,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -29,6 +29,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,s
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
       lunges:['steer','forecast','oldhands','fixed','withoutLunges'].includes(mode)?undefined:lunges,
+      pincer:['steer','blind','forecast','independent'].includes(mode)?undefined:pincer,
       trail:['steer','blind','short'].includes(mode)?undefined:trail,
       rally:mode==='steer'||mode==='forecast'?undefined:rally,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
@@ -191,7 +192,8 @@ if(workerData?.type==='hunt-yard'){
   const all=process.env.CAST==='all';
   if(all&&crowd)throw Error('The extended cast requires the yard');
   const lunges=custom?undefined:production.lunges;
-  const options={attack,crowd,rush,strike,stride,rally,trail,lunges,all};
+  const pincer=process.env.PINCER?(await file(process.env.PINCER)).weights:custom?undefined:production.pincer;
+  const options={attack,crowd,rush,strike,stride,rally,trail,lunges,pincer,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>{
     const state=process.env.GUARD;

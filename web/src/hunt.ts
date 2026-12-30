@@ -7,6 +7,7 @@ export interface HuntConfig {
   steering: readonly number[];
   attack?: readonly number[];
   approach?: readonly number[];
+  pincer?: readonly number[];
   stride?: readonly number[];
   trail?: readonly number[];
   lunges?: Readonly<Record<string,readonly number[]>>;

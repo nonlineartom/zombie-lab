@@ -1,5 +1,6 @@
 import {Trail} from './trail.ts';
 import {EscapeNet} from './escapeNet.ts';
+import {Pincer} from './pincer.ts';
 import {Stride} from './stride.ts';
 import {ApproachNet,ApproachSensors} from './approach.ts';
 import {HX,HY} from './arena.ts';
@@ -15,6 +16,7 @@ import type {Rect} from './crowdFlow.ts';
 const unit=(v:number)=>Math.max(0,Math.min(1,v));
 
 export class PhysicalHunt extends Hunt {
+  readonly pincer?:Pincer;
   readonly stride?:Stride;
   readonly trail?:Trail;
   readonly aim?:Float32Array;
@@ -36,6 +38,10 @@ export class PhysicalHunt extends Hunt {
       this.trail=new Trail(n);
       this.aim=new Float32Array(3*n);
     }
+    if(config.pincer){
+      if(!config.approach)throw Error('Pack gates need the approach forecast');
+      this.pincer=new Pincer(n,config.pincer);
+    }
     if(config.stride){
       if(!config.approach)throw Error('Stride controller needs the approach forecast');
       this.stride=new Stride(n,config.stride);
@@ -50,6 +56,7 @@ export class PhysicalHunt extends Hunt {
   }
   override replace(i:number,id:number){
     this.aim?.fill(0,3*i,3*i+3);
+    this.pincer?.clear(i);
     this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
     super.replace(i,id);
   }
@@ -66,6 +73,7 @@ export class PhysicalHunt extends Hunt {
     if(this.neighbours)this.flock.exchange(b,this.neighbours);
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
+      this.pincer?.clear(i);
       if(b.floorHeight[i]>0){this.rest(i);this.trail?.clear(i);this.stride?.clear(i);this.risk[i]=0;continue}
       this.decide(i,b,this.flock,traits[i].ranges.speed![1]);
       if(!this.forecast||actors[i].crawler)continue;
@@ -94,6 +102,7 @@ export class PhysicalHunt extends Hunt {
       }
       const lead=role===3?.93:role===1?.58:role===0?.22:0;
       this.angle[i]=(1-.34*lead)*this.angle[i]+lead*unit((r-.91)*1.4)*bearing;
+      this.pincer?.sense(i,x,this,r);
     }
   }
   pace(i:number,usual:number,limit:number) {
@@ -106,6 +115,7 @@ export class PhysicalHunt extends Hunt {
     const danger=unit((this.risk[i]-.055)*3.8);
     let chase=this.roles[i]===1?Math.min(limit,desire*1.19):desire;
     if(this.stride)chase=Math.min(limit,chase*(1+.52*this.stride.drive[i]));
+    if(this.pincer)chase=Math.min(limit,chase*(1+.34*this.pincer.drive[i]));
     return chase+danger*(Math.min(chase,usual*.68)-chase);
   }
 }

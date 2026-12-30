@@ -5,8 +5,8 @@ import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {liveHunt} from '../src/huntPolicy.ts';
 const [dir='results/hunt-seeds']=process.argv.slice(2);
-const {steering,approach,attack,stride,trail,rally,strike,lunges}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
-const nets={steering,approach,attack,rally,trail,stride,hold:strike.hold,bite:strike.bite,strike:strike.weights};
+const {steering,approach,attack,stride,trail,rally,strike,lunges,pincer}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
+const nets={steering,approach,attack,rally,trail,stride,pincer,hold:strike.hold,bite:strike.bite,strike:strike.weights};
 for(const [id,w] of Object.entries(lunges??{}))nets['lunge-'+id]=w;
 await mkdir(dir,{recursive:true});
 const store=async (key,data)=>{
