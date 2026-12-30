@@ -40,6 +40,8 @@ async function trial(q,w,h,count){
     const old=await ev('samples.at(-1)'),n=await ev('samples.length');
     const i=+await ev('new URL(location.href).searchParams.get("who")');
     assert.equal(old.roles[i],0);
+    const link=new URL(await ev('document.querySelector("#assign a").href'));
+    assert.ok(link.pathname.endsWith('/contact.html')&&link.searchParams.has('body')&&link.searchParams.has('seed'));
     await click('#assign button:nth-of-type(2)');
     await until('samples.length==='+String(n+1)+'&&location.search.includes("roles=")&&recentHunt.t>.25');
     const next=await ev('samples.at(-1)');

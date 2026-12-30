@@ -25,6 +25,18 @@ Click the simulation to give it keyboard focus. Hold **WASD** to take over from 
 
 **Sound** lets you hear the pack. **O** changes whether zombies respond to calls and restarts the encounter. **L** switches on Cover. When the player breaks sight, a pursuer searches using its previous observations, nearby reports and obstacles. Follow [this search](http://localhost:4173/master.html?scene=hunt&seed=43402298&scatter=1&sight=1&view=close&who=3) to see the dashed estimate. [A clever mutant](http://localhost:4173/master.html?scene=hunt&seed=7601555&scatter=1&view=close&who=7) shows a diamond where it expects the visible player to go.
 
+## One body, four attacks
+
+[![Fast strikes with a hand and Aggressive bites in the same approach](../evidence/hunt/Four_attacks.jpg)](http://localhost:4173/contact.html?body=runner&seed=69437)
+
+[Compare all four attacks by the Runner](http://localhost:4173/contact.html?body=runner&seed=69437) or click a followed zombie’s name in the role editor. This runs four fresh 4.4-second simulations in the browser with the same body, starting pose, approach command and player settings. The role changes. Actual movement, defence and impacts can then diverge. This isolates close combat. It doesn't reproduce a particular yard attack or simulate group steering.
+
+On start **69437** with drift and defence, Fast lands a left hand at **1.625 s**. Aggressive clips the player at **1.715 s**, draws a parry at **1.720 s** and bites at **2.055 s**. Try the same setup without automatic defence. Then try Weave or Stand still. The page address remembers these choices.
+
+* Click a mark to pause on an event. A solid mark means damage, a diamond means a loaded grip and an open circle means a parry or shove. The arrows beside the contact count step through every mark, even two contacts in the same frame. The keyboard equivalents are **[** and **]**.
+* A label such as **Grip attempt** is the selected approach. The health readout changes only on damaging physical contact. **Impacts** shows the contact point. Event times use 5 ms physics steps. A selected contact shows the pose at the end of that 20 ms control step.
+* Drag to orbit all four views, scroll to zoom, click a panel to enlarge or use **1–4**. **Esc** restores the grid. **Space** pauses, the left and right arrows step 20 ms, **R** repeats, **G** toggles defence and **N** tries the next start.
+
 ## Four ways to hunt
 
 | Role | What to watch for | What changed in matched tests |

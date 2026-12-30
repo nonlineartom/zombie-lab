@@ -18,7 +18,7 @@ npm --prefix web run build
 npm --prefix web run preview
 ```
 
-Then open the **[master lab](http://localhost:4173/master.html)**.
+Then open the **[master lab](http://localhost:4173/master.html)**. To see how the same zombie fights with four different personalities, open the **[attack comparison](http://localhost:4173/contact.html?body=runner&seed=69437)** and click a timeline mark.
 
 Try **[Ambush](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726)** with four attackers, **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** with the original eleven, **[Full cast hunt](http://localhost:4173/master.html?scene=full-hunt)** with all 26, or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation.
 

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111719">
+  <title>Zombie Lab · Attack comparison</title>
+  <link rel="stylesheet" href="./src/contact.css">
+</head>
+<body>
+  <header>
+    <a href="./master.html" id="home" title="Return to the master lab"><i></i>Zombie Lab</a>
+    <h1>Attack comparison</h1>
+    <div class="controls">
+      <select id="body" aria-label="Zombie body"></select>
+      <select id="motion" aria-label="Player movement">
+        <option value="drift">Drift</option>
+        <option value="weave">Weave</option>
+        <option value="hold">Stand still</option>
+      </select>
+      <button id="defend" aria-pressed="true" title="Toggle automatic defence (G)">Defence</button>
+    </div>
+    <button id="next" title="Another approach with this body (N)">New start ↗</button>
+  </header>
+  <main id="grid" aria-label="Four approaches on matching starts" aria-busy="true">
+    <canvas id="canvas" aria-label="Side-by-side replay of simulated attacks"></canvas>
+    <div id="wait" role="status">Loading the physical models…</div>
+  </main>
+  <footer>
+    <div id="transport">
+      <button id="play" aria-label="Pause" title="Play or pause (Space)"><svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg></button>
+      <button id="restart" title="Replay this start (R)" aria-label="Replay"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6M4 2v7h7" stroke="currentColor" stroke-width="2.5" fill="none"/></svg></button>
+      <button id="rate" title="Change playback speed">0.5×</button>
+      <output id="clock">0.000 s</output>
+    </div>
+    <div id="timeline">
+      <div id="lanes"></div>
+      <input id="time" type="range" min="0" max="4400" step="5" value="0" aria-label="Time in milliseconds">
+    </div>
+    <div id="view">
+      <button id="points" aria-pressed="true" title="Show contact points">Impacts</button>
+      <button id="reset" title="Reset the shared camera" aria-label="Reset camera">Reset view</button>
+    </div>
+    <div id="help">
+      <span id="start"></span>
+      <span>Drag to orbit · Scroll to zoom · Tap a panel to enlarge</span>
+      <div id="steps">
+        <button id="back" aria-label="Previous contact" title="Previous contact ([)">‹</button>
+        <output id="which">Contacts</output>
+        <button id="ahead" aria-label="Next contact" title="Next contact (])">›</button>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./src/contact.ts"></script>
+</body>
+</html>

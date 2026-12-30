@@ -136,7 +136,8 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   const edit=document.createElement('div');
   edit.id='assign';edit.hidden=true;
   edit.setAttribute('role','group');edit.setAttribute('aria-label','Change the followed personality and replay');
-  const member=document.createElement('span');
+  const member=document.createElement('a');
+  member.target='_blank';member.rel='noopener';
   edit.append(member);
   const choices=titles.map((name,j)=>{
     const choice=document.createElement('button');
@@ -150,7 +151,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     edit.append(choice);return choice;
   });
   if(!binding.crowd)panel.append(edit);
-  let lastMember=-1,priorOrder='';
+  let lastMember=-1,priorOrder='',lastSeed=-1;
   const heads=binding.rigs.map(r=>binding.names.indexOf('head'+r.suffix));
   const district=binding.crowd?document.createElement('canvas'):null;
   if(district){
@@ -222,11 +223,15 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     edit.hidden=!editing;
     if(editing){
       const order=h.roles.join('');
-      if(lastMember!==subject||priorOrder!==order){
+      if(lastMember!==subject||priorOrder!==order||lastSeed!==seed()){
         lastMember=subject;priorOrder=order;
         const who=nameOf(binding.rigs[subject].id);
         const swap=team!==undefined&&new Set(h.roles).size===4;
-        member.textContent=(swap?'Swap':'Set')+' · '+who;
+        lastSeed=seed();
+        member.textContent=(swap?'Swap':'Set')+' · '+who+' ↗';
+        member.href='./contact.html?body='+encodeURIComponent(binding.rigs[subject].id)+'&seed='+lastSeed;
+        member.title='Compare all four attacks by '+who+' in a separate window';
+        member.setAttribute('aria-label',member.title);
         for(const [i,b] of choices.entries()){
           const active=h.roles[subject]===i;
           b.setAttribute('aria-pressed',String(active));
