@@ -1,0 +1,443 @@
+{
+  "number": 5,
+  "seed": 871315127,
+  "mode": "wild",
+  "scatter": false,
+  "who": 12,
+  "other": 20,
+  "duo": [
+    "Bride",
+    "Armless man"
+  ],
+  "at": 6.8,
+  "start": 4.6,
+  "selector": "guard",
+  "names": [
+    "Office worker",
+    "Man in a hoodie",
+    "Nurse",
+    "Farmer",
+    "Legless crawler",
+    "Teenager in a hoodie",
+    "One-armed man",
+    "Mutant",
+    "Stalker",
+    "Builder",
+    "Giant",
+    "Riot officer",
+    "Bride",
+    "Chef",
+    "Old woman",
+    "Runner",
+    "Knuckle brute",
+    "Husk",
+    "Stilt",
+    "Ball",
+    "Armless man",
+    "One-legged soldier",
+    "Half crawler",
+    "Scythe",
+    "Big head",
+    "Two heads"
+  ],
+  "roles": [
+    "Boisterous",
+    "Fast",
+    "Clever",
+    "Fast",
+    "Aggressive",
+    "Boisterous",
+    "Clever",
+    "Fast",
+    "Boisterous",
+    "Fast",
+    "Aggressive",
+    "Boisterous",
+    "Aggressive",
+    "Fast",
+    "Clever",
+    "Boisterous",
+    "Aggressive",
+    "Aggressive",
+    "Clever",
+    "Fast",
+    "Clever",
+    "Fast",
+    "Fast",
+    "Clever",
+    "Clever",
+    "Fast"
+  ],
+  "paces": [
+    "Usual",
+    "Soft",
+    "Full"
+  ],
+  "runs": [
+    {
+      "key": "private",
+      "choices": [
+        [
+          [
+            1800,
+            2
+          ],
+          [
+            3800,
+            2
+          ],
+          [
+            5800,
+            2
+          ],
+          [
+            7800,
+            2
+          ],
+          [
+            9800,
+            1
+          ],
+          [
+            11800,
+            0
+          ]
+        ],
+        [
+          [
+            1000,
+            2
+          ],
+          [
+            3000,
+            2
+          ],
+          [
+            5000,
+            1
+          ],
+          [
+            7000,
+            1
+          ],
+          [
+            11000,
+            0
+          ]
+        ]
+      ],
+      "defenses": [
+        {
+          "ms": 8225,
+          "i": 11,
+          "kind": "shove",
+          "until": 8970,
+          "losses": [
+            [
+              8355,
+              1,
+              "hand",
+              4
+            ],
+            [
+              8835,
+              13,
+              "hand",
+              10
+            ]
+          ]
+        },
+        {
+          "ms": 9020,
+          "i": 13,
+          "kind": "parry",
+          "until": 9540,
+          "losses": []
+        },
+        {
+          "ms": 9580,
+          "i": 9,
+          "kind": "parry",
+          "until": 10060,
+          "losses": []
+        }
+      ]
+    },
+    {
+      "key": "model",
+      "choices": [
+        [
+          [
+            1800,
+            1
+          ],
+          [
+            3800,
+            1
+          ],
+          [
+            5800,
+            2
+          ],
+          [
+            9800,
+            0
+          ],
+          [
+            11800,
+            1
+          ],
+          [
+            13800,
+            1
+          ],
+          [
+            15800,
+            2
+          ]
+        ],
+        [
+          [
+            1000,
+            2
+          ],
+          [
+            3000,
+            2
+          ],
+          [
+            5000,
+            2
+          ],
+          [
+            9800,
+            0
+          ],
+          [
+            11800,
+            0
+          ],
+          [
+            13800,
+            1
+          ],
+          [
+            15800,
+            2
+          ]
+        ]
+      ],
+      "defenses": [
+        {
+          "ms": 5890,
+          "i": 13,
+          "kind": "shove",
+          "until": 6630,
+          "losses": []
+        },
+        {
+          "ms": 7485,
+          "i": 0,
+          "kind": "shove",
+          "until": 8230,
+          "losses": [
+            [
+              7730,
+              20,
+              "mouth",
+              22
+            ],
+            [
+              7965,
+              12,
+              "hand",
+              8
+            ]
+          ]
+        },
+        {
+          "ms": 8240,
+          "i": 12,
+          "kind": "parry",
+          "until": 8760,
+          "losses": [
+            [
+              8675,
+              20,
+              "mouth",
+              9
+            ]
+          ]
+        },
+        {
+          "ms": 8780,
+          "i": 20,
+          "kind": "parry",
+          "until": 9300,
+          "losses": []
+        },
+        {
+          "ms": 9320,
+          "i": 24,
+          "kind": "parry",
+          "until": 9840,
+          "losses": []
+        }
+      ]
+    }
+  ],
+  "speed": 0.5,
+  "frames": 300,
+  "seconds": 12,
+  "camera": {
+    "zoom": 1.11,
+    "pan": 1.72,
+    "tilt": 0.08
+  },
+  "summaries": [
+    {
+      "key": "private",
+      "framesTogether": 0,
+      "hpAtStart": 100,
+      "hpAtEnd": 70,
+      "contacts": [
+        [
+          8225,
+          11,
+          "shove",
+          0,
+          -24,
+          -75
+        ],
+        [
+          8355,
+          1,
+          "hand",
+          4,
+          12,
+          -83
+        ],
+        [
+          8835,
+          13,
+          "hand",
+          10,
+          23,
+          -17
+        ],
+        [
+          9020,
+          13,
+          "parry",
+          0,
+          40,
+          17
+        ],
+        [
+          9580,
+          9,
+          "parry",
+          0,
+          112,
+          85
+        ],
+        [
+          9780,
+          9,
+          "hand",
+          6,
+          140,
+          104
+        ],
+        [
+          10545,
+          9,
+          "hand",
+          10,
+          193,
+          106
+        ]
+      ]
+    },
+    {
+      "key": "model",
+      "framesTogether": 10,
+      "hpAtStart": 100,
+      "hpAtEnd": 39,
+      "contacts": [
+        [
+          5890,
+          13,
+          "shove",
+          0,
+          158,
+          -8
+        ],
+        [
+          7485,
+          0,
+          "shove",
+          0,
+          -57,
+          59
+        ],
+        [
+          7730,
+          20,
+          "mouth",
+          22,
+          -101,
+          89
+        ],
+        [
+          7965,
+          12,
+          "hand",
+          8,
+          -113,
+          116
+        ],
+        [
+          8240,
+          12,
+          "parry",
+          0,
+          -135,
+          123
+        ],
+        [
+          8675,
+          20,
+          "mouth",
+          9,
+          -231,
+          100
+        ],
+        [
+          8780,
+          20,
+          "parry",
+          0,
+          -250,
+          98
+        ],
+        [
+          9315,
+          24,
+          "mouth",
+          22,
+          -372,
+          123
+        ],
+        [
+          9320,
+          24,
+          "parry",
+          0,
+          -373,
+          123
+        ]
+      ]
+    }
+  ]
+}

@@ -776,6 +776,14 @@ The minute-long endurance test uses 48 new starts per arena and the automatic de
 
 Use `TRACE=1` for trajectories, `INPUT=1` for fixed movement commands and `REPLAY=1` for a reset and exact pose comparison on the first layout. Modes include `quiet` for silenced reception, `shuffle` for a new personality draw, `short` for the short forecast, `walk` for the original gait, `raw` for no stride gates, `independent` for no group turn policy, `fixed` for mixed hands without selection or lunges and `oldhands` for the old reflexes. See [the test runner](../web/training/hunt-yard.mjs) for the exact combinations. For new model choices, rotate the validation seeds and reserve a new test set.
 
+To reproduce the [Wild rush](../evidence/hunt/Join_the_rush.mp4) with Chrome, FFmpeg and ffprobe, run the following from `web/`. The [recorder](../web/scripts/surge-film.mjs) starts its own Vite server. Set `CHROME` to your browser executable if needed.
+
+```sh
+WINDOWS=1 node scripts/surge-film.mjs ../scratch/wild-film results/Join_the_rush.mp4 results/window-record.json
+```
+
+The recorder runs each side separately and matches the starting poses, personalities, speed readings, pair links, last pace choices, HP and contacts to the replay. Each frame advances the physics by 20 ms. The [log](../evidence/hunt/Join_the_rush.json) lists both sets of contacts. For the earlier continuous timing experiment, leave `WINDOWS` unset and run `node scripts/surge-film.mjs ../scratch/earlier-film results/Yard_surges.mp4 results/surge-record.json`.
+
 To film the two hoodie assignments, use `npm run hunt:swap` from `web/` on a machine with Chrome, FFmpeg and ffprobe. `CHROME` can point to the Chromium headless shell. The recorder draws 200 frames per side at 25 fps, checks the starting positions and role orders, and checks the four damage events at their solver times before combining the streams. [The log](../evidence/hunt/Role_swap.mp4.json) includes each query, the four roles, contact times and final HP.
 
 For the [four-way clip](../evidence/hunt/Four_attacks.mp4), start the preview server and run `npm run hunt:attacks -- results/Four_attacks.mp4` in `web/`. Chrome, FFmpeg and ffprobe are required. [The recorder](../web/scripts/contact-film.mjs) uses the normal viewer, one camera rotation across all four panels, a common starting pose and matching player commands with defence off. It compares every event with a fresh Node run and checks HP on every sampled frame. The [log](../evidence/hunt/Four_attacks.mp4.json) records all four event lists and the movie frames chosen for the pauses. Playback advances 20 ms of simulated time per frame at 25 fps between pauses. For a highlighted contact, the clock gives the 5 ms solver time and the pose is at the end of that control step.

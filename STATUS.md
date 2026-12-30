@@ -2,7 +2,7 @@
 
 ## Pack hunt · 30 December 2026
 
-[Play and compare](docs/HUNT.md) · [Training and checkpoints](docs/HUNT_TRAINING.md) · [55-second film](evidence/hunt/Pack_hunt.mp4) · [Two roles swapped](evidence/hunt/Role_swap.mp4) · [Paired rush experiment](evidence/hunt/Yard_surges.mp4) · [Four attacks](evidence/hunt/Four_attacks.mp4) · [Offline replay](evidence/hunt/Pack_replay.html)
+[Play and compare](docs/HUNT.md) · [Training and checkpoints](docs/HUNT_TRAINING.md) · [55-second film](evidence/hunt/Pack_hunt.mp4) · [Two roles swapped](evidence/hunt/Role_swap.mp4) · [Wild pack with Surges](evidence/hunt/Join_the_rush.mp4) · [Earlier paired rush experiment](evidence/hunt/Yard_surges.mp4) · [Four attacks](evidence/hunt/Four_attacks.mp4) · [Offline replay](evidence/hunt/Pack_replay.html)
 
 The browser now has four personalities on all 26 bodies. **Mixed** balances the roles. **Wild** gives nearby groups a shared tendency. **U** changes the draw on the same ground. **Shift+U** varies the individuals while keeping the roles, and **R** repeats a draw. The four-body ambush can also sample an **Adaptive** formation. The full cast has optional [neural Surges](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=871315127&view=close&who=12&surges=1). **Z** switches the timing network on and off. The district has its own **Surges** mode and supports 6,000 zombies with up to 23 using the full body simulation at a time.
 

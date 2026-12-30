@@ -241,6 +241,12 @@ A paired runner landed the first hit on 86 starts with solo timing and 157 with 
 
 ### Choosing when to join
 
+[![Two views of the same chase. In the right panel the armless man and the bride rush together.](../evidence/hunt/Join_the_rush.jpg)](../evidence/hunt/Join_the_rush.mp4)
+
+[Watch the same Wild pack twice at half speed](../evidence/hunt/Join_the_rush.mp4). Only the exchange of timing signals changes. At 6.8 seconds the Clever armless man and the Aggressive bride rush together on the right. The player shoves the office worker at 7.485 s and cannot defend again until 8.230 s. The armless man bites at 7.730 s for 22 HP. The bride hits 235 ms later for 8 more. The player parries her next attack, and the armless man gets in another bite. On the left neither runner deals any damage during the clip.
+
+This is a selected example. The [contact log](../evidence/hunt/Join_the_rush.json) covers 4.6 to 10.6 seconds of [this encounter](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=871315127&view=close&who=12&surges=1). The results below include all starts.
+
 In the [next 1,600 layouts](../evidence/hunt/windows/test.json) each upright zombie could keep its usual pace, slow less between bursts or use the full rhythm for up to two seconds. The neural selector weighs likely progress, contact and a burst alongside a neighbour against the risk of losing balance. It waits through the first second, then considers the choice only with a clear view of the player beyond 1.95 m. Losing sight, falling, contact or entering attack range ends the response.
 
 | Pace | Rushing together | Any damage | Mean HP lost | Falls per pack |
