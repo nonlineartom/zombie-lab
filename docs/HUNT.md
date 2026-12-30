@@ -54,4 +54,6 @@ In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bo
 
 These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.
 
+In the [12-second district check](../evidence/hunt/district.json) with 6,000 zombies, the mini spent an average of 4.73 ms per 20 ms simulation step after the first second. The 95th percentile was 6.57 ms. This measures the worker and snapshot only, excluding rendering. With reception muted, 3,116 of 5,977 distant walkers finished over a centimetre away from their positions in the normal run. The moving-camera check exercised 12 transfers between the two levels of simulation and checked that each personality followed its owner.
+
 See the [training guide](HUNT_TRAINING.md) for checkpoints, training commands, evaluation splits and the controls for each network. The [film log](../evidence/hunt/Pack_hunt.mp4.json) records the browser events behind the captions.

@@ -1,0 +1,1198 @@
+[
+  {
+    "active": {
+      "seed": 81,
+      "crowd": 1000,
+      "near": 23,
+      "shuffle": 0,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": false,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [],
+      "proxyFalls": 0,
+      "hit": 1,
+      "damage": 28,
+      "contacts": 4,
+      "reached": 4,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 14640,
+          "speed": 0.421488,
+          "turn": 0.034799,
+          "heard": 0.123251,
+          "call": 0.024515,
+          "effort": 0.591824,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 14640,
+          "speed": 0.542492,
+          "turn": 0.096836,
+          "heard": 0.138494,
+          "call": 0.010207,
+          "effort": 0.657808,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 14640,
+          "speed": 0.316374,
+          "turn": 0.115958,
+          "heard": 0.129438,
+          "call": 0.168901,
+          "effort": 0.53607,
+          "signals": 0.119331
+        },
+        {
+          "role": "clever",
+          "samples": 14700,
+          "speed": 0.342464,
+          "turn": 0.166643,
+          "heard": 0.122674,
+          "call": 0.000989,
+          "effort": 0.433406,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 14227,
+        "pressed": 737,
+        "outside": 101,
+        "inward": 92
+      },
+      "within6": 15.2,
+      "workerMs": {
+        "mean": 2.951148,
+        "p50": 3.008542,
+        "p95": 3.504083,
+        "max": 4.322916,
+        "over20": 0
+      }
+    },
+    "quiet": {
+      "seed": 81,
+      "crowd": 1000,
+      "near": 23,
+      "shuffle": 0,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": false,
+      "baseline": false,
+      "quiet": true,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [],
+      "proxyFalls": 0,
+      "hit": 1,
+      "damage": 20,
+      "contacts": 3,
+      "reached": 3,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 14640,
+          "speed": 0.37986,
+          "turn": 0.036544,
+          "heard": 0,
+          "call": 0.023664,
+          "effort": 0.55904,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 14640,
+          "speed": 0.521637,
+          "turn": 0.095081,
+          "heard": 0,
+          "call": 0.008513,
+          "effort": 0.634197,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 14640,
+          "speed": 0.26842,
+          "turn": 0.11457,
+          "heard": 0,
+          "call": 0.178279,
+          "effort": 0.506242,
+          "signals": 0.130533
+        },
+        {
+          "role": "clever",
+          "samples": 14700,
+          "speed": 0.298619,
+          "turn": 0.165154,
+          "heard": 0,
+          "call": 0.000911,
+          "effort": 0.401712,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 0,
+        "pressed": 0,
+        "outside": 0,
+        "inward": 0
+      },
+      "within6": 12.766667,
+      "workerMs": {
+        "mean": 2.75028,
+        "p50": 2.833875,
+        "p95": 3.138291,
+        "max": 3.384333,
+        "over20": 0
+      }
+    },
+    "moving": {
+      "seed": 7,
+      "crowd": 1000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [
+        [
+          7,
+          13,
+          399,
+          13
+        ],
+        [
+          7.2,
+          9,
+          329,
+          9
+        ],
+        [
+          7.6,
+          1,
+          541,
+          1
+        ],
+        [
+          7.8,
+          11,
+          155,
+          11
+        ],
+        [
+          8,
+          19,
+          256,
+          19
+        ],
+        [
+          8.2,
+          10,
+          99,
+          10
+        ],
+        [
+          9.6,
+          16,
+          791,
+          16
+        ],
+        [
+          10.2,
+          17,
+          265,
+          17
+        ],
+        [
+          10.8,
+          6,
+          95,
+          6
+        ],
+        [
+          11,
+          13,
+          443,
+          399
+        ],
+        [
+          11.2,
+          9,
+          582,
+          329
+        ],
+        [
+          11.4,
+          14,
+          862,
+          14
+        ]
+      ],
+      "proxyFalls": 1,
+      "hit": 1,
+      "damage": 69,
+      "contacts": 5,
+      "reached": 5,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 14633,
+          "speed": 0.423067,
+          "turn": 0.064698,
+          "heard": 0.13636,
+          "call": 0.02911,
+          "effort": 0.602779,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 14595,
+          "speed": 0.577444,
+          "turn": 0.120341,
+          "heard": 0.120607,
+          "call": 0.009495,
+          "effort": 0.657399,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 14623,
+          "speed": 0.347103,
+          "turn": 0.127883,
+          "heard": 0.152064,
+          "call": 0.183266,
+          "effort": 0.557393,
+          "signals": 0.123367
+        },
+        {
+          "role": "clever",
+          "samples": 14769,
+          "speed": 0.346683,
+          "turn": 0.219947,
+          "heard": 0.147355,
+          "call": 0.001332,
+          "effort": 0.463667,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 15242,
+        "pressed": 531,
+        "outside": 248,
+        "inward": 217
+      },
+      "within6": 15.466667,
+      "workerMs": {
+        "mean": 3.239936,
+        "p50": 3.192625,
+        "p95": 4.07525,
+        "max": 5.47,
+        "over20": 0
+      }
+    },
+    "moved": 928,
+    "meanDistance": 0.892109,
+    "wild": {
+      "seed": 7,
+      "crowd": 1000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "wild",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [
+        [
+          6.8,
+          13,
+          267,
+          13
+        ],
+        [
+          7.4,
+          11,
+          155,
+          11
+        ],
+        [
+          7.6,
+          19,
+          399,
+          19
+        ],
+        [
+          7.8,
+          1,
+          541,
+          1
+        ],
+        [
+          8,
+          9,
+          329,
+          9
+        ],
+        [
+          8.4,
+          14,
+          664,
+          14
+        ],
+        [
+          8.8,
+          12,
+          706,
+          12
+        ],
+        [
+          9,
+          17,
+          837,
+          17
+        ],
+        [
+          9.2,
+          10,
+          99,
+          10
+        ],
+        [
+          10.8,
+          1,
+          57,
+          541
+        ]
+      ],
+      "proxyFalls": 0,
+      "hit": 1,
+      "damage": 57,
+      "contacts": 3,
+      "reached": 3,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 13390,
+          "speed": 0.464744,
+          "turn": 0.071998,
+          "heard": 0.136826,
+          "call": 0.037007,
+          "effort": 0.631976,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 16806,
+          "speed": 0.594032,
+          "turn": 0.100216,
+          "heard": 0.071816,
+          "call": 0.008303,
+          "effort": 0.631088,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 13238,
+          "speed": 0.341199,
+          "turn": 0.097978,
+          "heard": 0.128195,
+          "call": 0.146215,
+          "effort": 0.526912,
+          "signals": 0.092914
+        },
+        {
+          "role": "clever",
+          "samples": 15186,
+          "speed": 0.313478,
+          "turn": 0.220922,
+          "heard": 0.085096,
+          "call": 0.001265,
+          "effort": 0.452705,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 11356,
+        "pressed": 560,
+        "outside": 75,
+        "inward": 243
+      },
+      "within6": 14.25,
+      "workerMs": {
+        "mean": 3.052843,
+        "p50": 3.073083,
+        "p95": 3.603792,
+        "max": 4.913458,
+        "over20": 0
+      }
+    },
+    "cover": {
+      "seed": 7,
+      "crowd": 1000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "wild",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": true,
+      "searching": 2,
+      "roaming": 286,
+      "ticks": 600,
+      "events": [
+        [
+          6.8,
+          13,
+          267,
+          13
+        ],
+        [
+          7.2,
+          17,
+          155,
+          17
+        ],
+        [
+          7.6,
+          19,
+          399,
+          19
+        ],
+        [
+          7.8,
+          1,
+          541,
+          1
+        ],
+        [
+          8,
+          9,
+          329,
+          9
+        ],
+        [
+          8.4,
+          14,
+          664,
+          14
+        ],
+        [
+          9,
+          10,
+          660,
+          10
+        ],
+        [
+          9.2,
+          12,
+          706,
+          12
+        ],
+        [
+          9.4,
+          5,
+          842,
+          5
+        ],
+        [
+          10.2,
+          0,
+          199,
+          0
+        ],
+        [
+          11.8,
+          1,
+          57,
+          541
+        ]
+      ],
+      "proxyFalls": 0,
+      "hit": 1,
+      "damage": 73,
+      "contacts": 4,
+      "reached": 4,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 13387,
+          "speed": 0.463927,
+          "turn": 0.071948,
+          "heard": 0.138315,
+          "call": 0.037025,
+          "effort": 0.632353,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 16830,
+          "speed": 0.595243,
+          "turn": 0.10066,
+          "heard": 0.072515,
+          "call": 0.008415,
+          "effort": 0.632762,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 13226,
+          "speed": 0.340213,
+          "turn": 0.097063,
+          "heard": 0.128237,
+          "call": 0.146932,
+          "effort": 0.52697,
+          "signals": 0.094057
+        },
+        {
+          "role": "clever",
+          "samples": 15177,
+          "speed": 0.313871,
+          "turn": 0.220971,
+          "heard": 0.085267,
+          "call": 0.001269,
+          "effort": 0.453079,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 11400,
+        "pressed": 591,
+        "outside": 125,
+        "inward": 234
+      },
+      "within6": 14.283333,
+      "workerMs": {
+        "mean": 3.040752,
+        "p50": 3.051291,
+        "p95": 3.689542,
+        "max": 5.42325,
+        "over20": 0
+      }
+    }
+  },
+  {
+    "active": {
+      "seed": 81,
+      "crowd": 6000,
+      "near": 23,
+      "shuffle": 0,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": false,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [],
+      "proxyFalls": 1,
+      "hit": 1,
+      "damage": 23,
+      "contacts": 3,
+      "reached": 3,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 89638,
+          "speed": 0.298845,
+          "turn": 0.010081,
+          "heard": 0.035572,
+          "call": 0.006793,
+          "effort": 0.463581,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 89640,
+          "speed": 0.439026,
+          "turn": 0.030896,
+          "heard": 0.039234,
+          "call": 0.002485,
+          "effort": 0.544836,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 89640,
+          "speed": 0.286723,
+          "turn": 0.033231,
+          "heard": 0.039252,
+          "call": 0.046349,
+          "effort": 0.413115,
+          "signals": 0.031292
+        },
+        {
+          "role": "clever",
+          "samples": 89700,
+          "speed": 0.287369,
+          "turn": 0.054915,
+          "heard": 0.040683,
+          "call": 0.000311,
+          "effort": 0.335885,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 25410,
+        "pressed": 660,
+        "outside": 152,
+        "inward": 99
+      },
+      "within6": 16.25,
+      "workerMs": {
+        "mean": 4.728098,
+        "p50": 5.862542,
+        "p95": 6.565042,
+        "max": 9.20425,
+        "over20": 0
+      }
+    },
+    "quiet": {
+      "seed": 81,
+      "crowd": 6000,
+      "near": 23,
+      "shuffle": 0,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": false,
+      "baseline": false,
+      "quiet": true,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [],
+      "proxyFalls": 0,
+      "hit": 1,
+      "damage": 20,
+      "contacts": 3,
+      "reached": 3,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 89640,
+          "speed": 0.286378,
+          "turn": 0.01002,
+          "heard": 0,
+          "call": 0.00644,
+          "effort": 0.455151,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 89640,
+          "speed": 0.428814,
+          "turn": 0.029594,
+          "heard": 0,
+          "call": 0.001977,
+          "effort": 0.538528,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 89640,
+          "speed": 0.269626,
+          "turn": 0.033148,
+          "heard": 0,
+          "call": 0.050175,
+          "effort": 0.405147,
+          "signals": 0.035286
+        },
+        {
+          "role": "clever",
+          "samples": 89700,
+          "speed": 0.266657,
+          "turn": 0.054734,
+          "heard": 0,
+          "call": 0.000285,
+          "effort": 0.326067,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 0,
+        "pressed": 0,
+        "outside": 0,
+        "inward": 0
+      },
+      "within6": 12.616667,
+      "workerMs": {
+        "mean": 4.475483,
+        "p50": 5.764583,
+        "p95": 5.963875,
+        "max": 6.782833,
+        "over20": 0
+      }
+    },
+    "moving": {
+      "seed": 7,
+      "crowd": 6000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "mixed",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [
+        [
+          4.4,
+          17,
+          507,
+          17
+        ],
+        [
+          4.8,
+          13,
+          2841,
+          13
+        ],
+        [
+          6.6,
+          19,
+          1004,
+          19
+        ],
+        [
+          7.4,
+          9,
+          1088,
+          9
+        ],
+        [
+          8.6,
+          1,
+          1564,
+          1
+        ],
+        [
+          9,
+          10,
+          2541,
+          10
+        ],
+        [
+          9.4,
+          17,
+          320,
+          507
+        ],
+        [
+          9.8,
+          12,
+          5513,
+          12
+        ],
+        [
+          10.2,
+          13,
+          5459,
+          2841
+        ],
+        [
+          11,
+          9,
+          3046,
+          1088
+        ],
+        [
+          11.2,
+          6,
+          3835,
+          6
+        ],
+        [
+          11.8,
+          19,
+          4865,
+          1004
+        ]
+      ],
+      "proxyFalls": 2,
+      "hit": 1,
+      "damage": 69,
+      "contacts": 5,
+      "reached": 5,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 89574,
+          "speed": 0.322626,
+          "turn": 0.020084,
+          "heard": 0.06085,
+          "call": 0.010688,
+          "effort": 0.488776,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 89614,
+          "speed": 0.45152,
+          "turn": 0.046061,
+          "heard": 0.058209,
+          "call": 0.003643,
+          "effort": 0.558607,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 89627,
+          "speed": 0.293112,
+          "turn": 0.049526,
+          "heard": 0.06406,
+          "call": 0.070185,
+          "effort": 0.434583,
+          "signals": 0.052462
+        },
+        {
+          "role": "clever",
+          "samples": 89770,
+          "speed": 0.295137,
+          "turn": 0.078298,
+          "heard": 0.062359,
+          "call": 0.000506,
+          "effort": 0.351761,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 41319,
+        "pressed": 528,
+        "outside": 589,
+        "inward": 229
+      },
+      "within6": 47.716667,
+      "workerMs": {
+        "mean": 5.247302,
+        "p50": 6.161083,
+        "p95": 7.306458,
+        "max": 9.197417,
+        "over20": 0
+      }
+    },
+    "moved": 3116,
+    "meanDistance": 0.36112,
+    "wild": {
+      "seed": 7,
+      "crowd": 6000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "wild",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": false,
+      "searching": 0,
+      "roaming": 0,
+      "ticks": 600,
+      "events": [
+        [
+          4.6,
+          13,
+          2841,
+          13
+        ],
+        [
+          5,
+          17,
+          507,
+          17
+        ],
+        [
+          6.6,
+          12,
+          1179,
+          12
+        ],
+        [
+          8.4,
+          1,
+          1564,
+          1
+        ],
+        [
+          9,
+          17,
+          5853,
+          507
+        ],
+        [
+          9.4,
+          13,
+          1103,
+          2841
+        ],
+        [
+          9.8,
+          12,
+          4435,
+          1179
+        ],
+        [
+          10,
+          10,
+          3201,
+          10
+        ],
+        [
+          10.2,
+          19,
+          3501,
+          19
+        ],
+        [
+          11.6,
+          4,
+          3140,
+          4
+        ],
+        [
+          11.8,
+          9,
+          2947,
+          9
+        ]
+      ],
+      "proxyFalls": 2,
+      "hit": 1,
+      "damage": 57,
+      "contacts": 3,
+      "reached": 3,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 89419,
+          "speed": 0.319492,
+          "turn": 0.024021,
+          "heard": 0.04569,
+          "call": 0.011521,
+          "effort": 0.48542,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 84938,
+          "speed": 0.443523,
+          "turn": 0.030104,
+          "heard": 0.032304,
+          "call": 0.002531,
+          "effort": 0.536488,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 94626,
+          "speed": 0.306797,
+          "turn": 0.061571,
+          "heard": 0.108186,
+          "call": 0.092618,
+          "effort": 0.463122,
+          "signals": 0.073849
+        },
+        {
+          "role": "clever",
+          "samples": 89628,
+          "speed": 0.293751,
+          "turn": 0.062051,
+          "heard": 0.042406,
+          "call": 0.000398,
+          "effort": 0.338635,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 35221,
+        "pressed": 466,
+        "outside": 954,
+        "inward": 96
+      },
+      "within6": 44.6,
+      "workerMs": {
+        "mean": 4.960974,
+        "p50": 6.107,
+        "p95": 6.844875,
+        "max": 8.015417,
+        "over20": 0
+      }
+    },
+    "cover": {
+      "seed": 7,
+      "crowd": 6000,
+      "near": 23,
+      "shuffle": 3,
+      "mix": "wild",
+      "seconds": 12,
+      "drive": true,
+      "baseline": false,
+      "quiet": false,
+      "sight": true,
+      "searching": 1,
+      "roaming": 341,
+      "ticks": 600,
+      "events": [
+        [
+          4.6,
+          13,
+          2841,
+          13
+        ],
+        [
+          5,
+          17,
+          507,
+          17
+        ],
+        [
+          6.2,
+          12,
+          1179,
+          12
+        ],
+        [
+          7.2,
+          5,
+          3130,
+          5
+        ],
+        [
+          7.4,
+          1,
+          2301,
+          1
+        ],
+        [
+          7.8,
+          9,
+          2925,
+          9
+        ],
+        [
+          8.8,
+          17,
+          5853,
+          507
+        ],
+        [
+          9,
+          13,
+          5822,
+          2841
+        ],
+        [
+          9.2,
+          12,
+          4435,
+          1179
+        ],
+        [
+          10,
+          14,
+          356,
+          14
+        ],
+        [
+          10.2,
+          10,
+          3080,
+          10
+        ]
+      ],
+      "proxyFalls": 2,
+      "hit": 1,
+      "damage": 70,
+      "contacts": 4,
+      "reached": 4,
+      "roles": [
+        {
+          "role": "aggressive",
+          "samples": 89399,
+          "speed": 0.319998,
+          "turn": 0.024339,
+          "heard": 0.045284,
+          "call": 0.011476,
+          "effort": 0.485213,
+          "signals": 0
+        },
+        {
+          "role": "fast",
+          "samples": 84992,
+          "speed": 0.445498,
+          "turn": 0.030639,
+          "heard": 0.032384,
+          "call": 0.002576,
+          "effort": 0.537062,
+          "signals": 0
+        },
+        {
+          "role": "boisterous",
+          "samples": 94596,
+          "speed": 0.306676,
+          "turn": 0.062297,
+          "heard": 0.108408,
+          "call": 0.092825,
+          "effort": 0.463263,
+          "signals": 0.074115
+        },
+        {
+          "role": "clever",
+          "samples": 89627,
+          "speed": 0.29219,
+          "turn": 0.062661,
+          "heard": 0.042192,
+          "call": 0.0004,
+          "effort": 0.338813,
+          "signals": 0
+        }
+      ],
+      "signals": {
+        "samples": 60,
+        "loud": 35139,
+        "pressed": 511,
+        "outside": 1160,
+        "inward": 153
+      },
+      "within6": 44.366667,
+      "workerMs": {
+        "mean": 5.029631,
+        "p50": 6.137583,
+        "p95": 6.981292,
+        "max": 8.616292,
+        "over20": 0
+      }
+    }
+  }
+]
