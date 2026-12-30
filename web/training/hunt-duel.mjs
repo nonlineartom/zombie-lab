@@ -38,11 +38,11 @@ function compare(pairs){
     dodging:stats(pairs.filter(p=>p.scene.dodge!==0)),
     byRig:Object.fromEntries([...new Set(pairs.map(p=>p.stock.id))].map(id=>[id,stats(pairs.filter(p=>p.stock.id===id))]))};
 }
-async function measure(tasks,lab,attack,strike,lunges){
+async function measure(tasks,lab,attack,strike,lunges,styles){
   const rows=[],batch=208;
   for(let k=0;k<tasks.length;k+=batch){
     const slice=tasks.slice(k,k+batch);
-    const data=await lab.run(slice.flatMap(t=>[t,{...t,attack},{...t,attack,strike,lunges}]));
+    const data=await lab.run(slice.flatMap(t=>[t,{...t,attack},{...t,attack,strike,lunges,styles}]));
     for(let j=0;j<slice.length;j++){
       const [stock,single,routed]=data.slice(3*j,3*j+3);
       for(const r of [stock,single,routed]){
@@ -65,9 +65,9 @@ const strike=process.env.STRIKE?JSON.parse(await readFile(process.env.STRIKE,'ut
 if(!strike)throw Error('Load a trained selector');
 const lab=pool(+(process.env.JOBS||4),true);
 try{
-  const data={specialists:Object.keys(live.lunges??{}),choiceOrder:['stock','mixed','grip','bite','none'],extendedStart:+start};
-  data.core=await measure(bank(2,+size*44).map(s=>({...s,entry:true})),lab,live.attack,strike,live.lunges);
-  data.extended=await measure(approaches(+size*52,+start,true),lab,live.attack,strike,live.lunges);
+  const data={styles:Object.fromEntries(Object.entries(live.styles??{}).map(([k,v])=>[k,v.ids])),specialists:Object.keys(live.lunges??{}),choiceOrder:['stock','mixed','grip','bite','none'],extendedStart:+start};
+  data.core=await measure(bank(2,+size*44).map(s=>({...s,entry:true})),lab,live.attack,strike,live.lunges,live.styles);
+  data.extended=await measure(approaches(+size*52,+start,true),lab,live.attack,strike,live.lunges,live.styles);
   await writeFile(out,JSON.stringify(data,rounded,2)+'\n');
   for(const r of [data.core,data.extended]){
     console.log(r.n,'trials, choices',r.choices);

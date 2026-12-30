@@ -4,6 +4,7 @@ import { Worker, parentPort, workerData } from 'node:worker_threads';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import loadMujoco from '@mujoco/mujoco';
+import {styleFor} from '../src/lunge.ts';
 import {readStrike} from '../src/strike.ts';
 import { DefensePolicy } from '../src/defense.ts';
 import { Attention } from '../src/attention.ts';
@@ -27,7 +28,7 @@ export async function experiment(all=false){
     t.fit(s,id);
     return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
+  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
     const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
     const rnd=random(seed),r=()=>rnd()*2-1;
     const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7+approach)+r()*(s.crawler?.26:.51);
@@ -35,7 +36,7 @@ export async function experiment(all=false){
     pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
     t.apply(s);fight.reset(seed,weights);
     fight.setAttack(Uint8Array.of(role),attack,strike);
-    const special=lunge??lunges?.[id];
+    const special=lunge??lunges?.[id]??styleFor(styles,id,role);
     fight.setLunges(special?[special]:undefined);
     let onset=null,decision=-1;
     if(attention)gaze.reset();

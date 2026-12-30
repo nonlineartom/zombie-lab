@@ -10,6 +10,7 @@ export interface HuntConfig {
   pincer?: readonly number[];
   stride?: readonly number[];
   trail?: readonly number[];
+  styles?:import('./lunge.ts').AttackStyles;
   lunges?: Readonly<Record<string,readonly number[]>>;
   rally?: readonly number[];
   strike?: import('./strike.ts').StrikeOptions;

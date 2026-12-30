@@ -1,7 +1,7 @@
 // A learned close-range residual over the usual locomotion nets. Grip and
 // guard are contact mechanics. Neither one advances a pose or sets a velocity.
 import { StrikeNet, readStrike, type StrikeOptions } from './strike.ts';
-import { Lunge } from './lunge.ts';
+import { Lunge,styleFor,type AttackStyles } from './lunge.ts';
 import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
@@ -78,6 +78,7 @@ export class Interaction {
   measure=counter();
   private attack?:AttackNet;
   private lunges?:(Lunge|undefined)[];
+  private styles?:(Lunge|undefined)[][];
   private roles?:Uint8Array;
   private planner?:StrikeNet;
   private experts?:(AttackNet|undefined)[];
@@ -99,8 +100,20 @@ export class Interaction {
     if(weights&&weights.length!==this.pack.sims.length)throw Error('Expected one entry per body');
     this.lunges=weights?.map((w,i)=>w?new Lunge(this.pack.sims[i],w):undefined);
   }
+  setStyles(ids:readonly string[],weights:AttackStyles){
+    if(ids.length!==this.pack.sims.length||this.roles?.length!==ids.length)throw Error('Style needs a body and persona per slot');
+    this.styles=ids.map((id,i)=>[0,1,2,3].map(role=>{
+      const w=styleFor(weights,id,role);
+      return w?new Lunge(this.pack.sims[i],w):undefined;
+    }));
+  }
+  private posture(i:number){
+    // A body-specific model always wins. Look up identity at the moment
+    // of the attack, including after a shuffle or a district handoff.
+    return this.lunges?.[i]??this.styles?.[i][this.roles![i]];
+  }
   finish(i:number,action:Float32Array){
-    return this.lunges?.[i]?.apply(action)??action;
+    return this.posture(i)?.apply(action)??action;
   }
   // A read-only snapshot of the chosen approach, never a hit claim.
   choices(){
@@ -108,12 +121,12 @@ export class Interaction {
     if(plans)for(let i=0;i<plans.length;i++){
       // An armless rig has no hand action. Only a trained head-first
       // approach can translate a plan into an attack on this body.
-      if(plans[i]>=0&&this.arms[i].every(a=>a.hand.g<0))plans[i]=this.lunges?.[i]?3:-1;
+      if(plans[i]>=0&&this.arms[i].every(a=>a.hand.g<0))plans[i]=this.posture(i)?3:-1;
     }
     return plans;
   }
   private disengage(i:number){
-    this.lunges?.[i]?.clear();
+    this.posture(i)?.clear();
     if(this.selected){
       const prior=this.selected[i];
       if(prior>=0)this.experts![prior]?.clear(i);
@@ -171,6 +184,7 @@ export class Interaction {
     this.measure=counter();this.contacts=[];this.event=null;
     for(const i of this.pack.sims.keys()){
       this.disengage(i);
+      this.styles?.[i].forEach(net=>net?.clear());
       this.arms[i]=this.arms[i].map(a=>armState(a.hand));
       this.temperament[i]=rnd()*2-1;
       this.mouthNext[i]=this.holdoff[i]=this.locked[i]=0;
@@ -201,6 +215,7 @@ export class Interaction {
     for(let k=0;k<=id;k++)v=(Math.imul(v,1664525)+1013904223)>>>0;
     this.temperament[i]=v/4294967296*2-1;
     this.disengage(i);
+    this.styles?.[i].forEach(net=>net?.clear());
     this.arms[i]=this.arms[i].map(a=>armState(a.hand));
     this.mouthNext[i]=this.holdoff[i]=this.locked[i]=0;
     this.mouthLast[i]=-1;
@@ -243,7 +258,7 @@ export class Interaction {
       }
       n++;total+=out[SPEED];
     }
-    const lunge=this.lunges?.[i]?.sense(s,this.roles?.[i]??0,dist,
+    const lunge=this.posture(i)?.sense(s,this.roles?.[i]??0,dist,
       this.contacts.some(c=>c.i===i),this.holdoff[i]>d.time,d.time-this.mouthLast[i])??1;
     return Math.exp(1.12*total/Math.max(1,n))*lunge;
   }

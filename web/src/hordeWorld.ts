@@ -198,6 +198,7 @@ export class Horde {
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
       const lunges=options.hunt.lunges;
       if(lunges)this.fight?.setLunges(this.cast.map(c=>lunges[c.id]));
+      if(options.hunt.styles)this.fight?.setStyles(this.cast.map(c=>c.id),options.hunt.styles);
       if(options.hunt.rush||options.hunt.dash)this.rush=new Rush(this.cast,options.hunt.rush,options.hunt.dash);
     }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);

@@ -1,4 +1,13 @@
 import type {Sim} from './sim.ts';
+import {personas,type Persona} from './persona.ts';
+
+export type AttackStyles=Readonly<Partial<Record<Persona,{
+  ids:readonly string[];weights:readonly number[];
+}>>>;
+export function styleFor(styles:AttackStyles|undefined,id:string,role:number){
+  const option=styles?.[personas[role]];
+  return option?.ids.includes(id)?option.weights:undefined;
+}
 
 // A hand residual cannot move a body with no hands. This separate policy
 // uses head pose, closing rate and stance. Every action goes through an
