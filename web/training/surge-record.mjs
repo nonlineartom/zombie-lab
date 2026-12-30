@@ -2,6 +2,7 @@
 // its nearest neighbours and actual changes of speed before the hit.
 import assert from 'node:assert/strict';
 import {workerData,parentPort,isMainThread} from 'node:worker_threads';
+import {WindowNet,windowChoice} from '../src/windowNet.ts';
 import {nameOf} from '../src/roster.ts';
 import {batch} from './pack-search.mjs';
 import {surgeArena} from './surge-arena.mjs';
@@ -14,14 +15,27 @@ const milli=x=>Math.round(x*1000);
 const ids=Array.from({length:26},(_,i)=>i);
 export const rolesFor=key=>key==='model'?['private','model','usual','simple','individual','transfer']:
   ['individual','simple','usual','model','private','transfer'];
-const menu=(study,primary)=>rolesFor(primary).filter(k=>k!=='transfer'||study.tune.pick.simple!=='transfer');
+const menu=(study,primary)=>study.test.rows.previous?
+  rolesFor(primary).map(k=>k==='transfer'?'previous':k):
+  rolesFor(primary).filter(k=>k!=='transfer'||study.tune.pick.simple!=='transfer');
 const up=(mask,i)=>i>=0&&!!(mask&(1<<i));
 
 export function capture(lab,t,plan,expected){
   const table={};
   let names,start,initial,roles;
+  const model=plan.model?.policy?.model;
+  const advisor=model&&new WindowNet(model);
+  const careful=windowChoice({fixed:'careful'});
   for(const [key,config] of Object.entries(plan)){
     const strides=[];
+    const offers=advisor&&config.policy?ids.map(()=>[]):undefined;
+    const choose=offers&&windowChoice(config.policy);
+    const observe=offers?(ms,i,id,x,action)=>{
+      // Record an estimate for each possible response on this map.
+      // Only one action ran. Check its unrounded choice against the worker.
+      assert.equal(choose(i,id,x),action);
+      offers[i].push([ms,action,+(x[57]>0),careful(i,id,x),...Array.from(advisor.predict(id,x),milli)]);
+    }:undefined;
     const result=lab.run({...t,...config},(h,m)=>{
       assert.equal(h.ticks,10*strides.length);
       if(h.ticks<150){strides.push(null);return}
@@ -32,7 +46,7 @@ export function capture(lab,t,plan,expected){
         return [milli(m.speed[i]),milli(m.change[i]),milli(m.advance[i]),m.near[i]];
       });
       strides.push([mask,samples]);
-    });
+    },undefined,observe);
     const {r,stats}=result;
     if(expected)assert.deepEqual(tidy(stats),expected[key],t.seed+' '+key);
     const titles=r.bodies.map(b=>nameOf(b.id));
@@ -40,7 +54,7 @@ export function capture(lab,t,plan,expected){
     roles??=r.identities;assert.deepEqual(r.identities,roles);
     initial??=result.initial;assert.deepEqual(initial,result.initial);
     start??=result.startXY.map(cm);assert.deepEqual(result.startXY.map(cm),start);
-    table[key]={roles,xy:r.route.flat().map(cm),strides,
+    table[key]={roles,xy:r.route.flat().map(cm),strides,...(offers?{offers}:{}),
       events:r.events.map(e=>[milli(e.t),e.i,e.kind,e.damage,cm(e.x),cm(e.y)])};
   }
   return {...t,names,start,routes:{[+t.guard]:table}};
@@ -89,10 +103,10 @@ export function highlight(a,b){
   }
   return best;
 }
-export function candidates(test,modes,mode,scatter,gain,quick=false){
+export function candidates(test,modes,mode,scatter,gain,quick=false,tasks=schedule(true,quick)){
   const [a,b]=modes;
   const rows=test.rows;
-  return schedule(true,quick).map((t,i)=>({...t,i})).filter(t=>t.mode===mode&&t.scatter===scatter&&
+  return tasks.map((t,i)=>({...t,i})).filter(t=>t.mode===mode&&t.scatter===scatter&&
     !t.pattern&&t.guard&&rows[b][t.i].pairs>0&&
     (rows[b][t.i].hp-rows[a][t.i].hp)*(gain?1:-1)>0).sort((x,y)=>
       rows[b][y.i].pairs-rows[b][x.i].pairs||x.seed-y.seed);
@@ -112,15 +126,14 @@ if(workerData?.type===kind){
     }));
   });
 }
-export async function record(study,workers=4){
-  const plan=verifyStudy(study);
+export async function record(study,workers=4,plan=verifyStudy(study),tasks=schedule(true,false)){
   const {test}=study;
   const primary=test.report.release??test.report.order[0];
   const modes=menu(study,primary),first=modes.slice(0,2);
   const bank=batch(import.meta.url,kind,workers,{});
   const slots=[];
   for(const mode of ['hunt','wild'])for(const scatter of [false,true])for(const gain of [true,false]){
-    slots.push({mode,scatter,gain,probes:candidates(test,modes,mode,scatter,gain)});
+    slots.push({mode,scatter,gain,probes:candidates(test,modes,mode,scatter,gain,false,tasks)});
   }
   try{
     for(let from=0;slots.some(s=>!s.pick);from+=6){
@@ -182,7 +195,7 @@ export function verifyRoute(data,expected,seconds){
   assert.deepEqual({pairs,fast,edges,elevated,opportunities},
     Object.fromEntries(['pairs','fast','edges','elevated','opportunities'].map(k=>[k,expected[k]])));
 }
-export function verifySurges(set,study){
+export function verifySurges(set,study,tasks=schedule(true,false)){
   const {test}=study;
   assert.ok(set.surge&&set.n===26&&set.entries.length===8);
   assert.equal(set.primary,test.report.release??test.report.order[0]);
@@ -190,7 +203,7 @@ export function verifySurges(set,study){
   const [a,b]=set.modes;
   for(const [j,s] of set.entries.entries()){
     const mode=j<4?'hunt':'wild',scatter=!!(j%4>=2),gain=j%2===0;
-    const i=candidates(test,set.modes,mode,scatter,gain).find(t=>t.seed===s.seed)?.i;
+    const i=candidates(test,set.modes,mode,scatter,gain,false,tasks).find(t=>t.seed===s.seed)?.i;
     assert.ok(i!=null&&s.guard&&!s.pattern&&s.mode===mode&&s.scatter===scatter);
     assert.equal(s.seconds,16);assert.equal(s.names.length,26);assert.equal(s.start.length,54);
     const table=s.routes[1];assert.deepEqual(Object.keys(table),set.modes);
