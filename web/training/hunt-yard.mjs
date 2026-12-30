@@ -16,7 +16,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -28,6 +28,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,s
     const hunt=mode==='baseline'?undefined:{
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
+      trail:['steer','blind','short'].includes(mode)?undefined:trail,
       rally:mode==='steer'||mode==='forecast'?undefined:rally,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
       steering,attack:['steer','forecast','oldhands'].includes(mode)?undefined:attack,
@@ -178,9 +179,10 @@ if(workerData?.type==='hunt-yard'){
   const stride=process.env.STRIDE?(await file(process.env.STRIDE)).weights:custom?undefined:production.stride;
   const strike=process.env.STRIKE?await file(process.env.STRIKE):custom?undefined:production.strike;
   const rally=custom?undefined:production.rally;
+  const trail=process.env.TRAIL?await file(process.env.TRAIL):custom?undefined:production.trail;
   const all=process.env.CAST==='all';
   if(all&&crowd)throw Error('The extended cast requires the yard');
-  const options={attack,crowd,rush,strike,stride,rally,all};
+  const options={attack,crowd,rush,strike,stride,rally,trail,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
     guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,

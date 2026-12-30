@@ -93,6 +93,8 @@ export class Interaction {
       new AttackNet(this.arms.length,options.bite)]:undefined;
     this.selected=options?new Int8Array(this.arms.length).fill(-1):undefined;
   }
+  // A read-only snapshot of the chosen approach, never a hit claim.
+  choices(){return this.selected?.slice()}
   private disengage(i:number){
     if(this.selected){
       const prior=this.selected[i];

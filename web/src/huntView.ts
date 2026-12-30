@@ -29,7 +29,11 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     <button id="reshuffle" title="Shuffle individual personalities on this layout (U)">Shuffle</button>
     <button id="tags" title="Show or hide individual role markers (Y)">Tags</button>
     <button id="calls" title="Listen to nearby rally calls" aria-pressed="false">Sound</button>
-  </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>`;
+  </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>
+  <div id="listening">
+    <button id="relay" title="Replay with or without responses to nearby calls (O)"></button>
+    <output id="readout" aria-live="off"></output>
+  </div>`;
   const select=panel.querySelector('select')!;
   select.add(new Option('Mixed pack','mixed'));
   personas.forEach((key,i)=>select.add(new Option(titles[i],key)));
@@ -41,6 +45,13 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.shuffle=(options.shuffle+1)>>>0;
     restart();
   };
+  const relay=button('relay'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
+  const setListening=()=>{
+    relay.setAttribute('aria-pressed',String(!options.quiet));
+    relay.textContent=options.quiet?'Relay off':'Relay on';
+  };
+  relay.onclick=()=>{options.quiet=!options.quiet;setListening();restart()};
+  setListening();
   const group=document.createElement('div');
   group.id='hunt-tags';group.setAttribute('aria-hidden','true');
   const visible=(value:boolean)=>{
@@ -76,6 +87,9 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     const tag=document.createElement('span');
     group.append(tag);return tag;
   });
+  const forecast=document.createElement('div');
+  forecast.id='forecast';forecast.hidden=true;
+  group.append(forecast);
   hud.prepend(group);hud.append(panel);
   let last=-1,caller=-1,until=0;
   const wasCalling=new Uint8Array(heads.length);
@@ -88,10 +102,11 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     const x=f.pos,p=3*binding.player;
     const dt=f.t-last;
     if(dt<0||f.t===0){caller=-1;until=0;wasCalling.fill(0);sound.hush()}
-    let voice=-1,loudest=0;
+    let voice=-1,loudest=0,calling=0,listening=0;
     for(let i=0;i<markers.length;i++){
       const role=h.roles[i],k=heads[i]*3;
       members[role].push(i);
+      calling+=+(h.call[i]>.55);listening+=+(h.heard[i]>.2);
       if(k<0)continue;
       const tag=markers[i],call=h.call[i];
       if(!group.hidden){
@@ -115,6 +130,34 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       b.disabled=!ids.length;
       b.setAttribute('aria-pressed',String(ids.includes(subject)));
     }
+    let label=calling+' calling · '+listening+' listening';
+    let colour='#cddada';
+    forecast.hidden=true;
+    if(subject>=0&&subject<h.roles.length){
+      const i=subject,event=f.fight?.event,role=h.roles[i];
+      const plan=h.plan?.[i]??-1;
+      colour=colours[role];
+      if(event&&event.i===i&&f.t-event.t<.65){
+        label={hand:'Hand hit',mouth:'Bite',parry:'Parried',shove:'Shoved',grip:'Grabbed player'}[event.kind];
+        if(event.damage>0)label+=' · −'+event.damage+' HP';
+      }else if(!h.moving[i])label='Down';
+      else if(plan>=0)label=['Reflex','Mixed attack','Grip attempt','Bite attempt'][plan];
+      else if((h.blend?.[i]??0)>.15)label='Pursuit burst';
+      else if(h.call[i]>.55)label='Calling the pack';
+      else if(h.aim&&h.aim[3*i+2]>0){
+        const a=h.aim,u=a[3*i],v=a[3*i+1];
+        const point=screen(u,v,.28);
+        label='Forecast · '+a[3*i+2].toFixed(1)+' s ahead';
+        if(!group.hidden&&point.visible&&point.x>0&&point.x<stage.width&&point.y>0&&point.y<stage.height){
+          forecast.hidden=false;
+          forecast.style.left=100*point.x/stage.width+'%';
+          forecast.style.top=100*point.y/stage.height+'%';
+        }
+      }else if(h.heard[i]>.2)label='Heard a call';
+      else label='Pursuit effort · '+Math.round(h.effort[i]*100)+'%';
+    }
+    if(status.textContent!==label)status.textContent=label;
+    status.style.color=colour;
     // The vocal synthesiser follows a rising activation, never the other
     // way around. Listen to at most one voice. Silence cannot affect the hunt.
     if(!sound.muted&&!paused&&dt>0&&last>=0&&!document.hidden){

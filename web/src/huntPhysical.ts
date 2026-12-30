@@ -1,3 +1,5 @@
+import {Trail} from './trail.ts';
+import {EscapeNet} from './escapeNet.ts';
 import {Stride} from './stride.ts';
 import {ApproachNet,ApproachSensors} from './approach.ts';
 import {HX,HY} from './arena.ts';
@@ -14,6 +16,9 @@ const unit=(v:number)=>Math.max(0,Math.min(1,v));
 
 export class PhysicalHunt extends Hunt {
   readonly stride?:Stride;
+  readonly trail?:Trail;
+  readonly aim?:Float32Array;
+  private readonly escape?:EscapeNet;
   readonly risk:Float32Array;
   private readonly sensors:ApproachSensors;
   private readonly forecast?:ApproachNet;
@@ -25,6 +30,12 @@ export class PhysicalHunt extends Hunt {
     this.flock=new SwarmFlock(n,0,blocks,half||50);
     this.risk=new Float32Array(n);
     this.sensors=new ApproachSensors(blocks,half||HX,half||HY);
+    if(config.trail){
+      if(!config.approach)throw Error('Escape forecast needs approach sensors');
+      this.escape=new EscapeNet(config.trail);
+      this.trail=new Trail(n);
+      this.aim=new Float32Array(3*n);
+    }
     if(config.stride){
       if(!config.approach)throw Error('Stride controller needs the approach forecast');
       this.stride=new Stride(n,config.stride);
@@ -38,11 +49,13 @@ export class PhysicalHunt extends Hunt {
     super.reset(seed);
   }
   override replace(i:number,id:number){
-    this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
+    this.aim?.fill(0,3*i,3*i+3);
+    this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
     super.replace(i,id);
   }
   sense(actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
     const b=this.bodies;
+    this.aim?.fill(0);
     for(let i=0;i<actors.length;i++){
       const a=actors[i],s=sims[i],r=s.pelvisR();
       b.x[i]=a.x;b.y[i]=a.y;b.vx[i]=a.vx;b.vy[i]=a.vy;
@@ -53,7 +66,7 @@ export class PhysicalHunt extends Hunt {
     if(this.neighbours)this.flock.exchange(b,this.neighbours);
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
-      if(b.floorHeight[i]>0){this.rest(i);this.stride?.clear(i);this.risk[i]=0;continue}
+      if(b.floorHeight[i]>0){this.rest(i);this.trail?.clear(i);this.stride?.clear(i);this.risk[i]=0;continue}
       this.decide(i,b,this.flock,traits[i].ranges.speed![1]);
       if(!this.forecast||actors[i].crawler)continue;
       const x=this.sensors.read(i,actors,sims[i],traits[i],p,this);
@@ -62,11 +75,23 @@ export class PhysicalHunt extends Hunt {
       this.stride?.sense(i,sims[i],x,this);
       // Only a visible crossing permits a cut-off. Commit further ahead
       // on an open approach, then return aim to the real player for contact.
-      if(!this.flock.seen[i])continue;
+      if(!this.flock.seen[i]){this.trail?.clear(i);continue}
       const r=Math.hypot(actors[i].x-p.x,actors[i].y-p.y);
       const role=this.roles[i],long=(role===3?1:role===1?.28:0)*unit((r-1.2)/2);
       const forward=y[1]+long*(y[3]-y[1]),side=y[2]+long*(y[4]-y[2]);
-      const bearing=Math.atan2(side,Math.max(.55*r,r+forward));
+      let bearing=Math.atan2(side,Math.max(.55*r,r+forward));
+      if(role===3&&this.trail&&this.escape){
+        const view=this.trail.read(i,p,this.sensors.ux,this.sensors.uy,x);
+        if(view){
+          bearing=this.escape.bearing(view,r);
+          if(r>1.86){
+            const {ux:u,uy:v}=this.sensors,{forward:f,lateral:l,seconds}=this.escape;
+            this.aim![3*i]=p.x+f*u-l*v;
+            this.aim![3*i+1]=p.y+f*v+l*u;
+            this.aim![3*i+2]=seconds;
+          }
+        }
+      }
       const lead=role===3?.93:role===1?.58:role===0?.22:0;
       this.angle[i]=(1-.34*lead)*this.angle[i]+lead*unit((r-.91)*1.4)*bearing;
     }

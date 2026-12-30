@@ -542,7 +542,9 @@ export class Horde {
       contacts:this.contacts,reached:this.reached.size,loads:this.loads,climbs:this.climbs.length,
       load:this.lastLoad,over:this.climbs.at(-1),upright:this.actors.filter(a=>a.up).length,
       novelty:this.novelty,discoveries:this.navigator.discoveries,pairs:this.pairs.size,ramp:this.crossedRamp.size,
-      hunt:this.hunt?.snapshot(),student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
+      hunt:this.hunt?{...this.hunt.snapshot(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
+        blend:this.rush?.blend.slice(),moving:Uint8Array.from(this.actors,a=>+(a.up||a.crawler))}:undefined,
+      student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
   }
   dispose(){this.fight?.dispose();this.f6.delete();this.pack.dispose()}
 }

@@ -15,6 +15,8 @@ window.Worker=class extends StandardWorker {
         const h=f.hunt;
         if(!h)continue;
         if(f.t===0)window.samples.push({roles:[...h.roles],pos:[...f.pos]});
+        if(f.t===0)window.maxHeard=0;
+        window.maxHeard=Math.max(window.maxHeard,Math.max(...h.heard));
         window.recentHunt={t:f.t,heard:Math.max(...h.heard),call:Math.max(...h.call)};
         window.highCall=Math.max(window.highCall||0,window.recentHunt.call);
       }
@@ -45,6 +47,7 @@ async function trial(q,w,h,count){
     assert.deepEqual(clear,[],'Pack controls overlap '+clear);
     await click('#roles button:last-child');
     await until('document.querySelector("[data-view=close]").getAttribute("aria-pressed")==="true"');
+    await until('document.querySelector("#readout").textContent.length>0');
     await tap('KeyY','y');
     assert.equal(await ev('document.querySelector("#tags").getAttribute("aria-pressed")'),'false');
     await click('#tags');
@@ -64,14 +67,23 @@ async function trial(q,w,h,count){
     await tap('KeyR','r');
     await until('samples.length===4&&recentHunt.t>.2');
     assert.deepEqual(await ev('samples.at(-1)'),next,'repeat should lock the current draw');
+    await tap('KeyO','o');
+    await until('samples.length===5&&recentHunt.t>1&&location.search.includes("quiet=1")');
+    assert.deepEqual(await ev('samples.at(-1)'),next,'blocking reception changed the start');
+    assert.equal(await ev('maxHeard'),0,'muted relay still active');
+    assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'false');
     if(count===23){
       const href=await ev('const a=document.querySelector("#scale a:last-child");a.addEventListener("click",e=>e.preventDefault());a.click();a.href');
       const q=new URL(href).searchParams;
-      assert.equal(q.get('crowd'),'6000');assert.equal(q.get('shuffle'),'1');
+      assert.equal(q.get('crowd'),'6000');assert.equal(q.get('shuffle'),'1');assert.ok(q.has('quiet'));
     }
+    await click('#relay');
+    await until('samples.length===6&&recentHunt.t>.3&&!location.search.includes("quiet")');
+    assert.deepEqual(await ev('samples.at(-1)'),next,'re-enabling reception changed the start');
+    assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'true');
     assert.ok(await ev('document.getElementById("load").hidden'));
     assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
-    console.log(w+'×'+h,count,'rigs, role selection, markers, calls, shuffle and replay passed');
+    console.log(w+'×'+h,count,'rigs, role selection, markers, calls, relay, shuffle and replay passed');
   }catch(error){
     console.log('Browser',await ev('document.getElementById("status")?.textContent'),page.logs.slice(-5));
     if(process.env.FAIL_SHOT)await page.shot(process.env.FAIL_SHOT);
@@ -83,3 +95,4 @@ await trial(districtHunt,1440,900,23);
 await trial(fullHunt,1366,768,26);
 await trial(yardHunt,390,844,11);
 await trial(districtHunt,390,844,23);
+if(process.env.HUNT_SCALE)await trial(districtHunt.replace('crowd=1000','crowd=6000'),1440,900,23);

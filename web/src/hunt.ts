@@ -8,6 +8,7 @@ export interface HuntConfig {
   attack?: readonly number[];
   approach?: readonly number[];
   stride?: readonly number[];
+  trail?: readonly number[];
   rally?: readonly number[];
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;

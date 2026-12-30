@@ -77,6 +77,7 @@ function preserveHunt(q:URLSearchParams){
   if(!hunt||!q.has('hunt'))return;
   q.set('hunt',hunt.mix);
   q.set('shuffle',String(hunt.shuffle));
+  if(hunt.quiet)q.set('quiet','1');else q.delete('quiet');
 }
 const requestedStrain=!hunt&&(crowd||siege&&!directTrial)&&!param.has('uniform')?readStrain(param.get('strain')):undefined;
 const strain=requestedStrain&&readyStrain(requestedStrain)?requestedStrain:undefined;
@@ -251,8 +252,7 @@ async function start(frame:Frame){
   },seed);
   if(hunt&&!filming){
     packHud=huntView(binding,stage,hunt,view.screenPoint,i=>choose('close',i),()=>{
-      param.set('hunt',hunt.mix);
-      param.set('shuffle',String(hunt.shuffle));
+      preserveHunt(param);
       void restart(seed);
     },!param.has('untagged'));
   }
@@ -325,6 +325,7 @@ function controls(){
     if(e.code==='KeyH')$('hud').hidden=!$('hud').hidden;
     if(hunt&&e.code==='KeyU')$('reshuffle').click();
     if(hunt&&e.code==='KeyY')$('tags').click();
+    if(hunt&&e.code==='KeyO')$('relay').click();
     if(e.code==='KeyN')$('new').click();
     if(e.code==='KeyR')$('again').click();
     if(e.code==='KeyI')$('info').click();
