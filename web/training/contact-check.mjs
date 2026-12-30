@@ -19,6 +19,18 @@ const load=async file=>JSON.parse(await readFile(file,'utf8'));
 const archive=async name=>load(new URL('../../evidence/hunt/'+name+'.json',import.meta.url));
 const obj=(names,f)=>Object.fromEntries(names.map((k,j)=>[k,f(k,j)]));
 const avg=rows=>obj(modes,m=>obj(fields,k=>mean(rows.map(r=>r[m][k]))));
+// Recheck the individual measurements even if the rows came from disk.
+export function sanity(r,names,arena,seconds){
+  assert.ok(names.every(k=>Number.isFinite(r[k])));
+  assert.ok(Number.isInteger(r.hp)&&r.hp>=0&&r.hp<=100);
+  assert.equal(r.hit,+(r.hp>0));assert.equal(r.hit,+(r.attackers>0));
+  assert.equal(r.multi,+(r.attackers>1));assert.ok((r.chain===0||r.chain===1)&&r.chain<=r.multi);
+  const size={ambush:4,yard:11,cast:26}[arena];
+  assert.ok(Number.isInteger(r.attackers)&&r.attackers>=0&&r.attackers<=size);
+  assert.ok(r.first>=0&&r.first<=seconds+1e-6);
+  if(!r.hit)assert.equal(r.first,seconds);
+  assert.ok(r.upright>=0&&r.upright<=1&&r.falls>=0);
+}
 export function transfers(report){
   const d=report.combined.vs;
   const tolerance={ambush:[.28,.12],yard:[1,.35],cast:[2.25,.64]};
@@ -83,7 +95,7 @@ export function tasks(arena,start,k,n){
 if(isMainThread&&import.meta.main){
   const [type,dir='results/contact-'+type,out=join(dir,'report.json')]=process.argv.slice(2);
   assert.ok(Object.hasOwn(seeds,type));
-  const smoke=!!process.env.SMOKE;
+  const smoke=!!process.env.SMOKE,readOnly=!!process.env.READ_ONLY;
   const models={},conditions={};
   if(type==='presence'||type==='together'){
     models.presence=await presenceModel();
@@ -98,28 +110,44 @@ if(isMainThread&&import.meta.main){
   const cfg={smoke,type,conditions,start:seeds[type]+(smoke?0:17),n:smoke?4:96,arenas};
   await mkdir(dir,{recursive:true});
   const setup=join(dir,'setup.json');
-  if(process.env.RESUME)assert.deepEqual(await load(setup),{...cfg,models});
+  if(readOnly||process.env.RESUME)assert.deepEqual(await load(setup),{...cfg,models});
   else await writeFile(setup,JSON.stringify({...cfg,models})+'\n',{flag:'wx'});
   const all=[],report={...cfg};
   for(const [j,arena] of arenas.entries()){
-    const lab=batch(import.meta.url,'contact-check',+(process.env.JOBS||4),{arena,models});
+    const lab=readOnly?null:batch(import.meta.url,'contact-check',+(process.env.JOBS||4),{arena,models});
     const rows=[];
     try{
       for(let k=0;k<cfg.n;k+=12){
         const path=join(dir,arena+'-'+k+'.json');
         const jobs=tasks(arena,cfg.start+j*100003,k,Math.min(12,cfg.n-k));
         let data;
-        if(process.env.RESUME)try{data=await load(path)}catch(e){if(e.code!=='ENOENT')throw e}
+        if(readOnly||process.env.RESUME)try{data=await load(path)}catch(e){if(readOnly||e.code!=='ENOENT')throw e}
         if(!data){
           data=await lab.run(jobs);
           await writeFile(path+'.tmp',JSON.stringify(data)+'\n');await rename(path+'.tmp',path);
         }
         assert.equal(data.length,jobs.length);
-        for(const [i,t] of jobs.entries())assert.deepEqual(obj(Object.keys(t),k=>data[i][k]),t);
+        for(const [i,t] of jobs.entries()){
+          const row=data[i];
+          assert.deepEqual(obj(Object.keys(t),k=>row[k]),t);
+          for(const m of modes){
+            const r=row[m];
+            sanity(r,fields,arena,t.seconds);
+            assert.equal(r.chain,+(r.follows>0));assert.equal(r.hit,+(r.hits>0));
+            assert.ok(r.hits>=r.attackers&&r.changes<=r.opportunities);
+            assert.ok(r.changed<=r.exposed);
+          }
+          if(models.clean||!row.new.changed){
+            assert.equal(row.stock.first,row.new.first);assert.equal(row.stock.hit,row.new.hit);
+          }
+          if(!row.new.changed){
+            for(const k of fields.slice(0,fields.indexOf('exposed')))assert.equal(row.stock[k],row.new[k]);
+          }
+        }
         rows.push(...data);
         console.log(type,arena,rows.length/2,'/',cfg.n,'layouts');
       }
-    }finally{await lab.close()}
+    }finally{await lab?.close()}
     report[arena]=describe(rows);all.push(...rows);
   }
   report.combined=describe(all);

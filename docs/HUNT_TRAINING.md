@@ -425,6 +425,8 @@ READ_ONLY=1 node training/reply-check.mjs ../evidence/hunt/follow-weights.json r
 
 The [narrower trial](../evidence/hunt/reply.json) passed the individual score check with a change of +0.136 [0.044, 0.240]. It missed the complete-fight damage criterion by 0.009 HP. The weights and the two-person comparison thresholds stay fixed. Run `JOBS=4 node training/contact-check.mjs reply results/contact-reply` from `web/` to measure the same reaction in full chases. This research check requires exact agreement through the first damaging contact. Neither follow-up trial is eligible for release.
 
+For these whole-pack checks, `READ_ONLY=1` on `contact-check.mjs` or `lead-yard.mjs` verifies an existing setup and all completed batches. Give it a new report path. It refuses missing batches and never exports game weights. Use `RESUME=1` to continue an interrupted run with unchanged models.
+
 ### Assigning four personalities
 
 For each of 3,600 starts, run all 24 ways of giving the four bodies one personality each. This produces 86,400 eight-second chases. Keep the complete set of choices together for training (2,400 starts), validation (400), testing (400) and transfer to the team with the giant (400). Guard is on for half of each group. The player in 60% of these trials uses the usual autopilot. The rest use the same movement and defence commands on each of the 24 runs.
