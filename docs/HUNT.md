@@ -136,6 +136,8 @@ In [6,336 fresh two-zombie fights](../evidence/hunt/follow-check.json), both att
 
 In a separate [test of 7,593 individual decisions](../evidence/hunt/follow-solo.json), the score across damage, follow-up hits, stability, role and partner outcomes rose by 0.036 [−0.011, 0.079]. This missed the release threshold, so the broad switching policy stays experimental.
 
+Against the [four-, eleven- and 26-zombie packs](../evidence/hunt/contact-follow.json), the broader rule changed at least one decision in 85.4% of chases. In 288 fresh layouts played with and without defence, mean HP lost went from 38.03 to 37.54. The difference of −0.49 [−1.92, 0.91] gives no clear evidence of an advantage in the full game.
+
 **What if a zombie changes technique only after a clean hit?** We froze the same network and tested [66 new pairings](../evidence/hunt/reply.json). The first 8,448 approaches yielded 1,541 opportunities. In the following 2.04 seconds, the same attacker hit again 86.6% of the time, up from 84.5%. The change was +2.08 percentage points [0.49, 4.00]. This excludes the triggering hit.
 
 Across 10,560 complete two-zombie fights including misses, the first hit stayed identical. At least one attacker switched techniques in 12.9% of fights. Average damage rose from 23.33 to 23.44 HP, up 0.111 [0.017, 0.202]. We had required an increase over 0.12 HP to advance. This narrower response also stays experimental.
