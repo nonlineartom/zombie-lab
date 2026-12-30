@@ -1,6 +1,6 @@
 # Zombie Lab
 
-[Project index](docs/README.md) · [Changelog](CHANGELOG.md) · [Status and limitations](STATUS.md) · [Crowd research](docs/README.md#research-outside-main)
+[Project index](docs/README.md) · [Changelog](CHANGELOG.md) · [Status and limitations](STATUS.md) · [Crowd attention research](train/attention/README.md) · [Research changelog](train/attention/CHANGELOG.md)
 
 Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animated: no motion capture, no keyframes, no scripted moves. Each one is a physical body with limited muscles and a small neural network that learned to walk, fall, get up and climb.
 

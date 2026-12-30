@@ -1,4 +1,43 @@
-# When a crowd changes its mind
+# Crowd attention research
+
+[Research changelog](CHANGELOG.md) · [Project index](../../docs/README.md) · [Original sound study](#when-a-crowd-changes-its-mind)
+
+The district crowd can weigh competing disturbances while it still sees
+the original target. Each walker keeps its pursuit role and gains its own
+susceptibility to distraction. These are opt-in research models for the
+reduced crowd. The default viewer and articulated simulation are unchanged.
+
+| Question | Try it | Measurements |
+| --- | --- | --- |
+| Why did this walker turn? | [Download Five ways to turn](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/profiles/Five_profiles.html) | [Five profiles, 10,368 runs](profiles/README.md#what-changed-in-the-crowd) |
+| Can a disturbance draw in the outskirts? | [Compare local and widespread signals](profiles/README.md#transfer-to-the-whole-district) | [108 runs with obstacles](../../evidence/hunt/attention/profiles/district.json) |
+| Which sound path redirects a local group? | [Download Moving a district](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/guidance/District_trails.html) | [3,168 measured paths](guidance/README.md#ranking-24-trails-in-a-new-district) · [192 fresh comparisons](guidance/README.md#reducing-unintended-movement) |
+| How do I run my own trial? | [Inputs and commands](guidance/README.md#compare-actual-routes) | [Integration](profiles/README.md#try-the-controller) · [Attention weights](../../evidence/hunt/attention/profiles/) · [Path weights](../../evidence/hunt/attention/guidance/advisor.json) |
+
+Open the downloaded pages in a modern browser. The replay follows 48
+individuals through competing sounds, calls and silence. The district
+view compares 24 routes in the same recorded crowd, up to 6,000 walkers.
+
+## Quick check
+
+Use Node 26 at the repository root on `research/crowd-attention`. The
+archived weights are included. No new training is needed for these checks.
+
+```sh
+node train/attention/profiles/check.mjs
+node train/attention/guidance/check.mjs
+node train/attention/guidance/choose.mjs --walkers 6000 --seed 58002 --cost 3 --measure
+```
+
+The [walker](../../web/src/crowdAttention.ts) receives local estimates,
+sight memory and nearby calls. The optional [adviser](../../web/src/trailAdvisor.ts)
+can inspect a district snapshot and rank proposed disturbances offline.
+Its forecasts never enter an individual's observations. Both studies use
+synthetic signals. Results depend on the cue timing, source assumptions,
+district geometry and evaluation horizon.
+
+## When a crowd changes its mind
+
 
 This is a headless experiment against the district crowd at 1c37a78. It adds a
 learned choice between a recent acoustic track and the original visual track.
