@@ -5,6 +5,7 @@ import { Lunge,styleFor,type AttackStyles } from './lunge.ts';
 import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
+import type { PackReach } from './packReach.ts';
 import type { Tandem } from './tandem.ts';
 
 export type Defense = {parry?:boolean; shove?:boolean; vx?:number; vy?:number} | null;
@@ -85,6 +86,7 @@ export class Interaction {
   private experts?:(AttackNet|undefined)[];
   private selected?:Int8Array;
   tandem?:Tandem;
+  reach?:PackReach;
 
   /** Optional learned corrections only. The solver, grip limits, cooldowns
    * and impact thresholds are identical in the two conditions. */
@@ -129,6 +131,7 @@ export class Interaction {
   }
   private disengage(i:number){
     this.tandem?.clear(i);
+    this.reach?.clear(i);
     this.posture(i)?.clear();
     if(this.selected){
       const prior=this.selected[i];
@@ -250,14 +253,17 @@ export class Interaction {
       const x=[1,unit((dist-.84)*1.85),unit(closing*.65),cap(1-gap*2.5),Number(!!a[j].grip),
         Number(!!a[1-j].grip),(1-j*2)*flank,this.temperament[i],2*s.ctx[j]-1];
       const sign=1-j*2;
-      const correction=attack?.run(i,j,this.roles![i],x,gap,
-        sign*((g[u+1]-py)*dx-(g[u]-px)*dy)/dist,g[u+2]-Number(d.xpos[3*this.player+2]),
-        sign*(v[s.pyV]*dx-v[s.pxV]*dy)/dist,this.holdoff[i]>d.time,d.time-a[j].last);
+      const off=sign*((g[u+1]-py)*dx-(g[u]-px)*dy)/dist,height=g[u+2]-Number(d.xpos[3*this.player+2]);
+      const slip=sign*(v[s.pyV]*dx-v[s.pxV]*dy)/dist,deflected=this.holdoff[i]>d.time,since=d.time-a[j].last;
+      const correction=attack?.run(i,j,this.roles![i],x,gap,off,height,slip,deflected,since);
+      const shared=this.reach?.sense(i,j,this.pack.sims,this.arms,this.roles![i],x,gap,
+        off,height,slip,deflected,since);
       const out=a[j].signal;
       for(let k=0;k<OUTPUTS;k++){
         let value=0;
         for(let f=0;f<INPUTS;f++)value+=x[f]*this.weights[k*INPUTS+f];
         if(correction)value+=correction[k];
+        if(shared)value+=shared[k];
         out[k]+=.36*(near*Math.tanh(value)-out[k]);
       }
       n++;total+=out[SPEED];

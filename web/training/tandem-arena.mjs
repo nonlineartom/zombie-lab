@@ -7,6 +7,7 @@ import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 import {obstacles} from '../src/arena.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
+import {PackReach,reachSize} from '../src/packReach.ts';
 import {Tandem,waitTicks} from '../src/tandem.ts';
 
 const asset=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
@@ -19,7 +20,7 @@ export async function experiment(){
   const names=assets.cast.map(a=>a.id);
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},rush,dash);
   config.traffic=config.pincer=config.timing=undefined;
-  let h,current,events,decision,selector,timing;
+  let h,current,events,decision,selector,timing,reach;
   const control=(x,i)=>{
     if(!selector)return 0;
     const option=selector(x,i,decision);
@@ -39,6 +40,7 @@ export async function experiment(){
       'The follower needs an upright gait and a working hand: '+cast[0].id);
     f.report=(...args)=>{report(...args);events.push(f.event)};
     timing=new Tandem(h.actors,obstacles,control);
+    reach=new PackReach(h.actors,obstacles,Array(reachSize).fill(0));
   }
   function scatter(rng){
     const px=-5.5+.28*rng(),py=.56*rng()-.27;
@@ -56,17 +58,22 @@ export async function experiment(){
     }
     throw Error('No clear tandem placement');
   }
-  function run({pair,seed,guard,move,roles,until=120,limit=76},policy,full=false){
+  function run({pair,seed,guard,move,roles,until=120,limit=76,shared,detail=true,gain=1},policy,full=false){
     load(pair);
     const rnd=huntRandom(seed^0x49968e3),f=h.fight;
     events=[];decision=null;selector=policy;
     f.tandem=policy?timing:undefined;
+    f.reach=shared?reach:undefined;
+    if(shared){
+      assert.equal(shared.length,reachSize);
+      reach.weights.set(shared);reach.detail=detail;reach.gain=gain;
+    }
     h.reset(seed);scatter(rnd);
     h.traits.forEach((t,i)=>t.apply(h.pack.sims[i]));h.sense();
     if(roles)h.hunt.roles.set(roles);
     const yaw=rnd()*Math.PI*2,u=Math.cos(yaw),v=Math.sin(yaw),side=rnd()<.5?-1:1;
     const pace=.42+.72*rnd(),scale=.75+.5*rnd();
-    let low=0,otherLow=0,active=0;
+    let low=0,otherLow=0,active=0,social=0;
     for(let k=0;k<(full?until:decision?decision.k+until:limit);k++){
       const t=k/(50*scale),m=move==='cross'?pace:move==='back'?-.35:
         move==='cut'?(t<.78?.56:-.63):move==='dodge'?pace*Math.cos(t*2.7):0;
@@ -75,6 +82,7 @@ export async function experiment(){
       h.tick(move==='flee'?action??{vx:0,vy:0,assist:true}:{...action,vx:u*m-v*d,vy:v*m+u*d,assist:false});
       if(full||decision){
         active++;
+        if(shared&&reach.active.some(v=>v>0))social++;
         if(!h.actors[0].up&&!h.actors[0].crawler)low++;
         if(!h.actors[1].up&&!h.actors[1].crawler)otherLow++;
       }
@@ -95,7 +103,14 @@ export async function experiment(){
       +partner,+(partner&&mine.length>0),+chain,sat(damage(hits)/40),+(low>=10),
       +scored.some(e=>e.i===0&&(e.kind==='parry'||e.kind==='shove'))];
     assert.ok(y.length===labels.length&&y.every(Number.isFinite));
-    return {decision,y,active,damage:damage(hits),low:low/Math.max(1,active),otherLow:otherLow/Math.max(1,active),
+    const details=shared||full?[0,1].map(i=>{
+      const group=hits.filter(e=>e.i===i);
+      return {hit:+!!group.length,damage:damage(group),bite:+group.some(e=>e.kind==='mouth'),
+        grip:+scored.some(e=>e.kind==='grip'&&e.i===i),repeat:+(group.length>=2),
+        blocked:+scored.some(e=>e.i===i&&(e.kind==='parry'||e.kind==='shove')),
+        early:group.length?sat(1-(group[0].t-start)/(until*.02)):0};
+    }):undefined;
+    return {decision,y,active,details,social,damage:damage(hits),low:low/Math.max(1,active),otherLow:otherLow/Math.max(1,active),
       first:hits.length?hits[0].t-start:until*.02,roles:[...h.hunt.roles],
       forces:m.maxForce,raw:{hands:m.hands,bites:m.mouths,latches:m.latches,shoves:m.shoves,parries:m.parries}};
   }
