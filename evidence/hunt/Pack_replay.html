@@ -101,6 +101,16 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 #allDraws summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:680}
 #allDraws summary:focus-visible{border-radius:10px}
 #allDraws p{margin:0 16px 10px;color:var(--mid);font-size:12px}
+#allDraws #outcome{color:var(--light);font-size:14px;margin-bottom:5px;font-weight:640}
+#breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 14px 14px}
+#breakdown section{padding:12px 14px;border-radius:8px;background:#0e191c}
+#breakdown h3{font-size:13px;color:#e0e7e6;margin:0 0 10px}
+.tally{display:grid;align-items:center;grid-template-columns:44% 1fr 24px;gap:6px;font-size:12px;color:#cdd7d6;margin:4px 0}
+.tally strong{font-weight:540;overflow-wrap:anywhere}
+.tally span{height:7px;border-radius:2px;background:#233438;overflow:hidden}
+.tally i{height:100%;display:block;border-radius:2px}
+.tally b{font:600 12px var(--mono);text-align:right}
+@media(max-width:750px){#allDraws{scroll-margin-top:135px}#breakdown{grid-template-columns:minmax(0,1fr)}#breakdown section{padding:11px}}
 #combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 14px 14px}
 .deal{display:flex;align-items:center;font-size:12px;gap:5px;padding:7px 8px;border-radius:7px;background:#172629;border:1px solid transparent}
 .deal.current{border-color:#4c766e;background:#1c3333}
@@ -144,6 +154,8 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 </section>
 <details id="allDraws" hidden>
 <summary>Compare all 24 assignments</summary>
+<p id="outcome"></p>
+<div id="breakdown"></div>
 <p id="order"></p>
 <div id="combos"></div>
 </details>
@@ -251,6 +263,27 @@ function compareDraws(){
     '. Sorted by HP lost over the full 10 seconds. Choose A or B to load a recording.';
   const draws=set.modes.map(k=>({k,damage:Math.min(100,record[k].events.reduce((s,e)=>s+e[3],0))}));
   draws.sort((a,b)=>b.damage-a.damage);
+  const hitters=[0,0,0,0],leaders=[0,0,0,0];
+  let hits=0;
+  for(const {k} of draws){
+    const run=record[k],first=run.events.find(e=>e[3]>0);
+    if(!first)continue;
+    hits++;hitters[first[1]]++;leaders[run.roles[first[1]]]++;
+  }
+  $('outcome').textContent=hits+' of '+draws.length+' packs landed a hit. The player lost '+
+    (draws[0].damage===draws.at(-1).damage?draws[0].damage:draws.at(-1).damage+'–'+draws[0].damage)+' HP.';
+  function chart(title,labels,counts,palette){
+    const group=el('section');
+    group.append(el('h3','',title));
+    counts.forEach((n,i)=>{
+      const row=el('div','tally'),rail=el('span'),bar=el('i'),label=el('strong','',labels[i]);
+      label.title=labels[i];bar.style.backgroundColor=palette[i];bar.style.width=(100*n/draws.length)+'%';
+      rail.append(bar);row.append(label,rail,el('b','',n));group.append(row);
+    });
+    return group;
+  }
+  $('breakdown').replaceChildren(chart('First hit by personality',roles,leaders,colours),
+    chart('First hit by zombie',scene.names,hitters,hitters.map(()=> '#b3c9d4')));
   for(const {k,damage} of draws){
     const row=el('div','deal'),names=[];
     record[k].roles.forEach((role,i)=>{

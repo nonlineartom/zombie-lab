@@ -4,7 +4,7 @@
 
 **[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 72 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
 
-Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see how much health the player lost in each recording and load any two side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
+Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see which bodies and personalities landed the first hit, check the range of HP lost and load any two recordings side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
 
 ## Try the same encounter twice
 

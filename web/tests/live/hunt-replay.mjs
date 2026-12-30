@@ -65,6 +65,12 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       click('#allDraws summary');
       const sorted=list().map(row=>parseInt(row.querySelector('span').textContent));
       if(sorted.length!==24||sorted.some((v,i)=>i>0&&v>sorted[i-1]))throw Error('Wrong ordering');
+      const by=document.querySelectorAll('#breakdown section');
+      if(by.length!==2)throw Error('Missing first-hit breakdown');
+      for(const group of by){
+        const counts=[...group.querySelectorAll('.tally b')].map(b=>+b.textContent);
+        if(counts.length!==4||counts.reduce((a,b)=>a+b,0)!==sorted.filter(v=>v>0).length)throw Error('Wrong totals');
+      }
       if(document.body.scrollWidth>innerWidth)throw Error('Assignment list overflow');
       list()[0].querySelector('button:last-of-type').click();
       if(document.querySelector('#allDraws').open)throw Error('List stayed open');
@@ -78,7 +84,11 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       return [set.entries.length,list().length,document.querySelectorAll('.editbar:not([hidden]) select').length];
     })()`);
     assert.deepEqual(review,[12,24,8]);
-    if(prefix)await page.shot(prefix+'swap'+w+'.jpg');
+    if(prefix){
+      await page.shot(prefix+'swap'+w+'.jpg');
+      await ev("document.querySelector('#allDraws summary').click();document.querySelector('#allDraws').scrollIntoView()");
+      await page.shot(prefix+'hitters'+w+'.jpg');
+    }
     assert.deepEqual(page.logs,[]);
     console.log('Offline replay',w,'px',r[0],'layouts');
   }finally{if(page.logs.length)console.log(page.logs.slice(0,3));await page.close()}
