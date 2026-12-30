@@ -355,6 +355,25 @@ Train both networks from scratch for 100 generations on crowds of 178 to 1,030. 
 )
 ```
 
+### Leading with either hand
+
+This [mirrored controller](../web/src/leadHand.ts) has six recurrent units per hand. It observes both wrists, contact recency, the role, a previous deflection and which hand is favoured. Its four outputs bias the shoulder and elbow requests, with the same joint limits as before. A hand already holding a grip keeps its ordinary motor commands. It has no direct control of speed, grip strength or hit scoring. Crawlers and bodies missing either hand are excluded.
+
+On each start, run the same body and personality twice, first favouring the left and then the right. Record the **first hand that causes damage** in each fight. A bite is scored separately. If both trials open with the same hand, the direction advantage is zero. Left then right earns +1, the reverse earns −1, one hand hit earns ±0.5 and two misses earn zero. The score also rewards the role's own attack style, balance and damage. A second fit trains a fixed four-number bias using the same trials.
+
+```sh
+(
+  cd web
+  export JOBS=3 PAIRS=10 REPS=16 VALID=420 EVERY=10 GENS=140
+  node training/lead-learn.mjs results/lead1
+  FIXED=1 node training/lead-learn.mjs results/lead2
+  JOBS=5 node training/lead-check.mjs
+  node training/lead-release.mjs
+)
+```
+
+Validation selects each checkpoint. A [separate comparison](../web/training/lead-check.mjs) of four motor gains on 1,008 starts picks the candidate before the test. The final 6,720 starts each run the original policy and both hand choices for both models. Every body and personality combination gets 80 test starts. Keep the direction measure separate from the simple frequency of a switch. A random disturbance can switch hands without honouring the chosen side.
+
 ### Trying a different attack on the same approach
 
 The [follow-up experiment](../web/src/follow.ts) offers a single change of hand technique. The trigger is a resolved parry, shove, damaging hit, released grip or an extended attempt without a result. A miss requires at least 1.26 seconds in reach, or 2.02 seconds if the zombie is still more than 1.1 m away. A working grip takes priority. The original joint smoothing, guard, cooldowns and damage tests remain in force. Crawlers and bodies without hands keep their normal actions.
