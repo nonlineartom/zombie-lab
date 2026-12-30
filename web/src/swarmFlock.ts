@@ -1,12 +1,14 @@
 // Local perception for the district. No motion integration, player prediction
 // or path decisions here. A packet keeps its original observation time on
 // every hop. A crowd can pass on a sighting but cannot keep it fresh by echo.
+import type { CrowdAttention } from './crowdAttention.ts';
 import type { Hunt } from './hunt.ts';
 import type { WildCrowd } from './wildCrowd.ts';
 import type { Rect } from './crowdFlow.ts';
 
 export interface FlockBodies {
   wild?:WildCrowd;
+  attention?:CrowdAttention;
   hunt?:Hunt;
   x:Float32Array; y:Float32Array; vx:Float32Array; vy:Float32Array;
   yaw:Float32Array; floorHeight:Float32Array; radius:Float32Array;
@@ -133,7 +135,7 @@ export class SwarmFlock {
   }
   // Separating axis test of a line segment against a rectangle. All hard
   // obstacles muffle social cues as well, including low district barriers.
-  private clear(x:number,y:number,dx:number,dy:number,mask=-1){
+  clear(x:number,y:number,dx:number,dy:number,mask=-1){
     for(let j=0;j<this.blocks.length;j++){
       if((mask&(1<<j))&&blocked(this.blocks[j],x,y,dx,dy))return false;
     }
@@ -234,7 +236,7 @@ export class SwarmFlock {
   private sample(i:number,px:number,py:number,b:FlockBodies){
     const {x,y,yaw,vx,vy,radius}=b;
     const wild=b.wild;
-    wild?.begin(i);b.hunt?.begin(i);
+    wild?.begin(i);b.hunt?.begin(i);b.attention?.begin(i);
     const vx0=vx[i],vy0=vy[i],r0=radius[i],stamp=this.stamp[i];
     const {priorBias,priorPressure,sent,mailTrust}=this;
     const ax=x[i],ay=y[i],h=this.bins[i],mask=this.mask[h],now=this.time;
@@ -274,6 +276,7 @@ export class SwarmFlock {
       const distance=Math.max(.01,Math.sqrt(r2));
       const closing=(tx*(vx0-vx[j])+ty*(vy0-vy[j]))/distance;
       b.hunt?.peer(i,j,w);
+      b.attention?.peer(i,j,w);
       wild?.peer(i,j,tx,ty,distance,w,closing,vx[j]-vx0,vy[j]-vy0);
       const gap=distance-r0-radius[j];
       if(wild?.fever)wild.fever.peer(i,j,gap,closing,radius[j],wild.brace[j]);

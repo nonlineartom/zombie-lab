@@ -58,6 +58,7 @@ export class Swarm {
   }
   update(dt:number,px:number,py:number,flow:CrowdFlow,pace:readonly number[]){
     const {flock:f,routes:r}=this;
+    flow.attention?.advance(dt);
     f.update(dt,px,py,flow);
     flow.waves?.hearing.update(dt,flow,f);
     // The route graph depends on scene geometry and local traffic only.
@@ -70,7 +71,7 @@ export class Swarm {
     for(let j=0;j<n;j++){
       const i=this.cursor++;
       if(this.cursor===flow.count)this.cursor=0;
-      if(flow.floorHeight[i]>.01||flow.mobility[i]<=0){this.familiar[i]=0;flow.wild?.adopt(i);flow.hunt?.rest(i);continue}
+      if(flow.floorHeight[i]>.01||flow.mobility[i]<=0){this.familiar[i]=0;flow.wild?.adopt(i);flow.hunt?.rest(i);flow.attention?.clear(i);continue}
       this.choose(i,flow,pace[flow.rig[i]]);
     }
   }
@@ -81,10 +82,15 @@ export class Swarm {
   }
   private choose(i:number,a:CrowdFlow,speed:number){
     const {flock:f,routes:r,net}=this;
-    const ax=a.x[i],ay=a.y[i],confidence=f.confidence[i];
-    let gx=f.goalX[i],gy=f.goalY[i];
+    const ax=a.x[i],ay=a.y[i],attention=a.attention;
+    // An alternate focus belongs only to this steering decision. It can
+    // never be relayed by SwarmFlock as a sighting or a target velocity.
+    const divert=attention?.decide(i,f,speed)?attention:undefined;
+    const confidence=divert?divert.confidence[i]:f.confidence[i];
+    let gx=divert?divert.goalX[i]:f.goalX[i],gy=divert?divert.goalY[i]:f.goalY[i];
     const waves=a.waves;
-    if(waves){
+    if(waves&&divert)waves.sound[i]=confidence;
+    else if(waves){
       const heard=waves.sound[i]=confidence>0?0:waves.hearing.find(ax,ay);
       if(heard>0){
         const listen=Math.min(.94,heard*1.9)*(.62+.38*waves.drive[i]);
@@ -94,13 +100,13 @@ export class Swarm {
     // Newly sampled actors may still be waiting for their first look.
     if(!confidence&&f.searchX[i]===0&&f.searchY[i]===0)return;
     const x=gx-ax,y=gy-ay,range=Math.max(.01,Math.sqrt(x*x+y*y));
-    const dx=x/range,dy=y/range,tx=f.trackX[i],ty=f.trackY[i];
+    const dx=x/range,dy=y/range,tx=divert?0:f.trackX[i],ty=divert?0:f.trackY[i];
     const b=net.obs;
     // Use the same network on both sides of an approach. Neighbours
     // influence handedness, but individual variation breaks a deadlock.
     const bias=f.bias[i]+.32*this.instinct[i],sign=bias<0?-1:1;
     b[0]=1;
-    b[1]=signed(range/12-1);b[2]=confidence*2-1;b[3]=f.seen[i]*2-1;
+    b[1]=signed(range/12-1);b[2]=confidence*2-1;b[3]=divert?-1:f.seen[i]*2-1;
     b[4]=signed((tx*dx+ty*dy)*.38);b[5]=signed((ty*dx-tx*dy)*.38)*sign;
     b[6]=f.density[i]*2-1;b[7]=f.pressure[i]*2-1;
     b[8]=f.alignX[i]*dx+f.alignY[i]*dy;b[9]=(f.alignY[i]*dx-f.alignX[i]*dy)*sign;
@@ -139,7 +145,7 @@ export class Swarm {
     }
     if(a.hunt){
       const mind=a.hunt;
-      mind.decide(i,a,f,Math.min(1.45,speed*1.68));
+      mind.decide(i,a,f,Math.min(1.45,speed*1.68),divert);
       if(waves)mind.rally?.run(i,mind,f,waves,speed);
       // At a visible goal, interpolate towards the pack's approach.
       // At blind corners stay with the route graph and follow old news.

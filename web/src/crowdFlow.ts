@@ -5,6 +5,7 @@
 import { Hunt, type HuntConfig } from './hunt.ts';
 import { travel } from './travel.ts';
 import { WildCrowd, type Strain } from './wildCrowd.ts';
+import type { CrowdAttention } from './crowdAttention.ts';
 import { Swarm } from './swarm.ts';
 import { SwarmWaves } from './swarmWaves.ts';
 import { sprintStrides } from './sprintStrides.ts';
@@ -256,6 +257,8 @@ export class CrowdFlow {
 
   readonly learned:boolean;
   readonly swarm?:Swarm;
+  readonly firstId:number;
+  attention?:CrowdAttention;
   readonly waves?:SwarmWaves;
   readonly wild?:WildCrowd;
   readonly hunt?:Hunt;
@@ -266,7 +269,7 @@ export class CrowdFlow {
     this.learned=learned;
     if(fast)this.exclusions=new Exclusions();
     if (!Number.isInteger(count) || count<0) throw Error('Invalid actor count');
-    this.count=count;
+    this.count=count;this.firstId=firstId;
     const floats=()=>new Float32Array(count);
     this.x=floats(); this.y=floats(); this.z=floats(); this.yaw=floats(); this.phase=floats();
     this.vx=floats(); this.vy=floats(); this.lastX=floats(); this.lastY=floats();
@@ -353,6 +356,7 @@ export class CrowdFlow {
     }
     this.waves?.reset(this,this.blocks,seed);
     this.swarm?.reset(seed,this);
+    this.attention?.reset(seed);
     this.wild?.reset(this,seed);
     this.hunt?.reset(seed);
     if(this.waves)this.hunt?.patches(this.waves.patch,this.waves.lone);
@@ -379,6 +383,7 @@ export class CrowdFlow {
     this.urge[i]=Math.min(1.5,this.speed[i]/PACE[this.rig[i]]);
     this.mood[i]=.3;
     this.swarm?.adopt(i);
+    this.attention?.clear(i);
     this.waves?.adopt(i);
     this.wild?.replace(i);
     this.hunt?.rest(i);

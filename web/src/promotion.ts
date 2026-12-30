@@ -481,6 +481,7 @@ export class Promotion {
       this.acceleration?.forget(j);
       f.adopt(j,disk.x,disk.y,a.vx,a.vy,disk.yaw,disk.phase);
       f.hunt?.replace(j,this.proxyIds[j]);
+      f.attention?.replace(j,this.proxyIds[j]);
       this.falls.clear(j);
       q.set(next.q,s.rootQ);v.set(next.v,s.rootV);
       (data.qfrc_applied as Float64Array).fill(0,s.rootV,s.rootV+3);

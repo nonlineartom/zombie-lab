@@ -53,27 +53,27 @@ def scenes(memory, n):
     payoff = worth * live * (1 - checked) * direct
     witness = (torch.rand(n) < (.20 + .64 * peer)).float()
     opportunity = conf * (1.12 - .77 * r + .38 * (1 - 4 * r).relu()) * (1 + .07 * seen)
-    leave = .24 + .065 * pressure + .14 * (.5 - urgency) - .19 * continuing
+    leave = .31 + .14 * pressure + .57 * (.5 - urgency) - .29 * continuing
     cost = leave + opportunity
-    appeal = (.96 * payoff + .19 * moving + .22 * level + .09) * direct
+    appeal = (.96 * payoff + .19 * moving + .33 * level + .01) * direct
     value = (appeal * recent - 1.4 * checked) * direct
     # Unheard events have a noisy demonstration of interest from one or more
     # neighbours. There is no independent corroboration in that channel.
     value += (1 - direct) * (.25 * witness + .20 * peer)
-    startle = direct * (.46 + .7 * novelty) * recent * (.29 + .92 * level)
+    startle = direct * (.14 + .76 * novelty) * recent * (.29 + .92 * level)
     excite = peer * (1 - checked * direct)
-    lead = direct * (1 - .6 * peer) * recent * (.34 + .36 * novelty + .28 * moving)
+    lead = direct * (1 - .30 * peer * (1 - continuing)) * recent * (.21 + .21 * novelty + .27 * moving)
     advantage = torch.stack([
-        .94 * value - cost - .40 * conf,
-        value + .93 * startle + .29 * excite - cost,
-        .77 * value + 1.25 * excite - cost - .06,
-        .84 * value + .79 * support * recent - cost - .40 * (1 - support),
-        value + lead + .11 * startle - cost,
+        .99 * value - cost - .32 * conf + .16 * continuing,
+        value + .86 * startle + .20 * excite - cost - .12 * continuing,
+        .73 * value + 1.31 * excite - cost - .07,
+        .91 * value + .26 * support * recent - cost - .32 * (1 - support),
+        value + lead + .035 * startle - cost + .07 * continuing,
     ], 1)
     # Marginal value of a directional call if the walker changes focus.
     # Even an empty trail can recruit others before somebody inspects it.
     help_pack = direct * recent * (1 - checked) * (.36 + .34 * level + .48 * payoff)
-    call = torch.stack([.13 * help_pack, .38 * help_pack, .26 * help_pack,
+    call = torch.stack([.13 * help_pack, .33 * help_pack, .26 * help_pack,
                         .43 * support * help_pack, 1.18 * help_pack], 1)
     return inputs, torch.cat([advantage, call], dim=1)
 

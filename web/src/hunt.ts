@@ -142,30 +142,31 @@ export class Hunt {
       this.pulse?.peer(i,j,weight,this.call[j]);
     }
   }
-  decide(i:number,b:FlockBodies,f:SwarmFlock,peak:number){
-    const dx=f.goalX[i]-b.x[i],dy=f.goalY[i]-b.y[i],r=Math.max(.05,Math.sqrt(dx*dx+dy*dy));
+  decide(i:number,b:FlockBodies,f:SwarmFlock,peak:number,focus?:FlockBodies['attention']){
+    const goal=focus??f,confidence=goal.confidence[i];
+    const dx=goal.goalX[i]-b.x[i],dy=goal.goalY[i]-b.y[i],r=Math.max(.05,Math.sqrt(dx*dx+dy*dy));
     const x=dx/r,y=dy/r,sign=this.side[i],obs=this.net.obs;
     const noise=draw(this.seed,this.identity[i],8+this.sample[i]++);
     obs[0]=signed(r/6-1);obs[1]=signed((r-1.5)*.76);
     obs[2]=signed(x*b.vx[i]+y*b.vy[i]);
     obs[3]=signed(sign*(x*b.vy[i]-y*b.vx[i]));
-    obs[4]=signed(.72*(x*f.trackX[i]+y*f.trackY[i]));
-    obs[5]=signed(.72*sign*(x*f.trackY[i]-y*f.trackX[i]));
+    obs[4]=focus?0:signed(.72*(x*f.trackX[i]+y*f.trackY[i]));
+    obs[5]=focus?0:signed(.72*sign*(x*f.trackY[i]-y*f.trackX[i]));
     obs[6]=x*f.avoidX[i]+y*f.avoidY[i];
     obs[7]=sign*(x*f.avoidY[i]-y*f.avoidX[i]);
     obs[8]=x*f.alignX[i]+y*f.alignY[i];
     obs[9]=sign*(x*f.alignY[i]-y*f.alignX[i]);
     obs[10]=clamp(f.density[i]*4.5);
-    obs[11]=this.heard[i];obs[12]=f.confidence[i];
+    obs[11]=this.heard[i];obs[12]=confidence;
     obs[13]=this.impulse[i]=signed(.88*this.impulse[i]+(noise-.5)*.83);
     obs[14]=this.bold[i];obs[15]=this.stamina[i];obs[16]=signed((peak-1)*2);
     obs[17]=this.intent[i];obs[18]=this.effort[i];
     for(let j=0;j<4;j++)obs[19+j]=+(j===this.roles[i]);
     const a=this.net.run(i);
     this.intent[i]=a[0];
-    this.angle[i]=sign*a[0]*clamp((r-.88)*.88)*f.confidence[i];
+    this.angle[i]=sign*a[0]*clamp((r-.88)*.88)*confidence;
     this.effort[i]=a[1];
-    this.call[i]=a[2]*f.confidence[i];
+    this.call[i]=a[2]*confidence;
     this.stamina[i]=clamp(this.stamina[i]+.2*(.45-.625*a[1]));
     this.pulse?.step(i,this,f,obs);
   }
