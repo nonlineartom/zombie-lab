@@ -9,7 +9,7 @@ const file=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
 const [mj,assets,student,rush,dash]=await Promise.all([loadMujoco(),loadCast(f=>file('lab/'+f),true),
   file('student.json').then(JSON.parse),file('hunt-rush.json').then(JSON.parse),file('hunt-dash.json').then(JSON.parse)]);
 const h=new Horde(mj,assets,81,undefined,true,0,true,student,true,true,{
-  hunt:liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,dash),autoDefense:true,scheduledTouch:true
+  hunt:liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,dash,'cast'),autoDefense:true,scheduledTouch:true
 });
 const {sims,data,model}=h.pack;
 try{

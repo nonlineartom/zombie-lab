@@ -2,9 +2,14 @@ import assert from 'node:assert/strict';
 import {Pincer,pincerSize} from '../src/pincer.ts';
 import {Stride,strideSize} from '../src/stride.ts';
 import {PhysicalHunt} from '../src/huntPhysical.ts';
+import {pincerWeights} from '../src/pincerWeights.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
 
 const current=liveHunt({mix:'mixed',quiet:false,shuffle:0});
+assert.equal(current.pincer,pincerWeights);
+for(const arena of ['cast','district']){
+  assert.equal(liveHunt({mix:'mixed',quiet:false,shuffle:0},undefined,undefined,arena).pincer,undefined);
+}
 const values=n=>Array.from({length:n},(_,i)=>.52*Math.sin(i*7.173));
 const stride=current.stride??values(strideSize),pincer=current.pincer??values(pincerSize);
 for(const [W,weights] of [[Pincer,pincer],[Stride,stride]]){

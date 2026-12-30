@@ -41,7 +41,7 @@ for(let k=0;k<1024;k++){
 }
 let draws=0,turnSamples=0;
 for(const [team,ids] of ambushTeams.entries()){
-  const hunt=liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,true);
+  const hunt=liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,'ambush');
   assert.equal(hunt.pincer,ambushWeights);
   const opts={hunt,autoDefense:true,scheduledTouch:true};
   const build=(assets,options)=>new Horde(mj,assets,27882999,undefined,true,0,true,student,true,true,options);

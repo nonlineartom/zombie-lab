@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {liveHunt} from '../src/huntPolicy.ts';
 const [dir='results/hunt-seeds']=process.argv.slice(2);
 const {steering,approach,attack,stride,trail,rally,strike,lunges,pincer,styles,search}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
-const {pincer:ambush}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,true);
+const {pincer:ambush}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
 const nets={ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
 for(const [id,w] of Object.entries(lunges??{}))nets['lunge-'+id]=w;
 for(const [role,model] of Object.entries(styles??{}))nets['style-'+role]=model.weights;

@@ -209,7 +209,8 @@ if(workerData?.type==='hunt-yard'){
   const n=+number, count=Math.min(n,+(process.env.JOBS||3));
   const modes=(process.env.MODES||'baseline,steer,hunt').split(',');
   const crowd=+(process.env.CROWD||0);
-  const production=liveHunt({mix:'mixed',shuffle:0,quiet:false},JSON.parse(await asset('hunt-rush.json')),undefined,process.env.CAST==='ambush');
+  const production=liveHunt({mix:'mixed',shuffle:0,quiet:false},JSON.parse(await asset('hunt-rush.json')),undefined,
+    crowd?'district':process.env.CAST==='all'?'cast':process.env.CAST==='ambush'?'ambush':'yard');
   const custom=!!process.env.ATTACK;
   const file=async p=>JSON.parse(await readFile(p,'utf8'));
   const attack=custom?(await file(process.env.ATTACK)).weights:production.attack;
