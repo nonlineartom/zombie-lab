@@ -51,8 +51,8 @@ export async function setup(neural,fixed,smoke){
   assert.deepEqual(a.checkpoints[0].validation,b.checkpoints[0].validation);
   const size=eligible.length*4;
   return {smoke,training:{neural:a,fixed:b},
-    calibration:{first:264140893,n:smoke?21:12*size},
-    test:{first:265440223,n:smoke?84:80*size}};
+    calibration:{first:smoke?264130893:264140893,n:smoke?21:12*size},
+    test:{first:smoke?265430223:265440223,n:smoke?84:80*size}};
 }
 const entries=(cfg,selections)=>models.flatMap(m=>(selections?[selections[m].gain]:gains).map(gain=>({
   name:selections?m:m+'-'+gain,gain,weights:cfg.training[m].weights})));

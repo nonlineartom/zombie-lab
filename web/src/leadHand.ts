@@ -14,6 +14,14 @@ type Hand={hand:{g:number;r:number};last:number};
 export function preference(seed:number,id:number,shuffle=0){
   return +(draw(roleSeed(seed,shuffle),id,82115)>=.5);
 }
+export type LeadModel={type:'fixed'|'neural';weights:readonly number[];gain:number};
+export function drawHands(model:LeadModel,seed:number,shuffle:number,sims:readonly Sim[],
+  arms:readonly (readonly Hand[])[],invert=false){
+  if((model.type==='fixed'?fixedSize:leadSize)!==model.weights.length)throw Error('Wrong hand model');
+  const choice=new LeadHand(sims.length,model.weights,model.gain);
+  for(let i=0;i<sims.length;i++)choice.assign(i,preference(seed,i,shuffle)^+invert,sims[i],arms[i]);
+  return choice;
+}
 export class LeadHand{
   readonly side:Int8Array;
   readonly gain:number;

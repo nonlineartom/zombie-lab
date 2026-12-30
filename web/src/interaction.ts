@@ -80,6 +80,9 @@ export class Interaction {
   private hands=0;
   private contacts:Contact[]=[];
   measure=counter();
+  // Optional read-only contact stream. More than one contact can resolve
+  // before the next animation frame, including in the same physics step.
+  onImpact?:(e:Readonly<Hit>,side:number)=>void;
   private attack?:AttackNet;
   private lunges?:(Lunge|undefined)[];
   private styles?:(Lunge|undefined)[][];
@@ -305,6 +308,7 @@ export class Interaction {
     const {i,x,y,z}=c;
     this.event={kind,i,t:this.pack.data.time,x,y,z,damage};
     this.follow?.observe(this.event);
+    this.onImpact?.(this.event,c.side);
   }
   private bind(c:Contact,a:Arm,s:Sim,t:number){
     const {xpos:x,xmat:r}=this.pack.data, b=3*c.b,m=9*c.b,p=3*this.player;

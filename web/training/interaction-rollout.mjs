@@ -28,11 +28,7 @@ export async function experiment(all=false){
     // The measurement hook keeps the side of every resolved contact,
     // even two contacts in a single solver tick. No data reach the policy.
     const record={sides:null};
-    const report=fight.report.bind(fight);
-    fight.report=(kind,c,damage)=>{
-      report(kind,c,damage);
-      record.sides?.push({kind,side:c.side,t:pack.data.time,damage:damage??0});
-    };
+    fight.onImpact=({kind,t,damage},side)=>record.sides?.push({kind,side,t,damage});
     return data[who]={id,pack,s,fight,t,record,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
   function run({who,seed,weights,defense,lead,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,balance=false,stationary=false,close=false,far=false}){

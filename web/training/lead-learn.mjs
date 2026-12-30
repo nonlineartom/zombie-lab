@@ -46,7 +46,9 @@ export function strike(lab,t,weights,side,gain=1){
   const both=+r.sides.some(e=>e.kind==='hand'&&e.side!==first);
   const {damage}=r;
   const hit=+(damage>0),bite=+(r.mouths>0),grip=+(r.latches>0),repeat=+(r.hands>=2);
-  const early=r.firstHit==null?0:cap(1-r.firstHit/4.4);
+  const time=r.sides.find(e=>e.damage)?.t;
+  assert.equal(time!==undefined,!!hit);
+  const early=time==null?0:cap(1-time/4.4);
   const shape=[.65*bite+.35*cap(damage/20),early,.68*grip+.32*cap(r.gripPull/3),
     .52*repeat+.48*hit*(r.up===1)][role];
   const power=r.meanPower,low=1-r.up,fall=+(r.up<1);
@@ -54,7 +56,7 @@ export function strike(lab,t,weights,side,gain=1){
     1.35*shape-2.4*fall-5.2*low-.11*Math.max(0,power-6);
   return {onset:r.onset,decision:r.decision,id:r.id,first,
     metrics:{hand:+!!opening,both,hit,bite,grip,repeat,early,shape,power,low,fall,value,damage,
-      firstHit:r.firstHit??t.seconds,hold:r.held}};
+      firstHit:time??t.seconds,hold:r.held}};
 }
 export function pair(a,b){
   assert.equal(a.decision,b.decision);

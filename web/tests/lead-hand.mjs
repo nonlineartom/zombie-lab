@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import {LeadHand,leadSize,preference} from '../src/leadHand.ts';
+import {variation} from '../training/lead-yard.mjs';
+import {drawHands,LeadHand,leadSize,preference} from '../src/leadHand.ts';
 import {experiment} from '../training/interaction-rollout.mjs';
 import {liveHunt} from '../src/huntPolicy.ts';
 import {startWeights,eligible,scenes,pair,strike} from '../training/lead-learn.mjs';
@@ -14,6 +15,17 @@ assert.equal(new Set(Array.from({length:40},(_,i)=>preference(704,i,2))).size,2)
 const sim={data:{time:0,geom_xpos:[.1,.2,1,.1,-.2,1],qpos:[0,0]},pxQ:0,pyQ:1,crawler:false};
 const arms=[0,1].map(g=>({hand:{g,r:.12},last:-1}));
 const weights=w.map((v,j)=>v||Math.sin(j)*.46);
+const agent={type:'neural',weights,gain:.55};
+const assign=invert=>drawHands(agent,857,3,[sim,sim,sim],[arms,arms,[arms[0],{hand:{g:-1}}]],invert);
+const a=assign(false),b=assign(true);
+assert.deepEqual(a.side,b.side.map(n=>n<0?-1:1-n));
+assert.equal(a.side[2],-1);
+const declared=(lead,hit)=>({preference:lead.side,firstHand:hit.side,opener:0,stats:{hp:5}});
+assert.equal(variation(declared(a,a),declared(b,b)).advantage,1);
+assert.equal(variation(declared(a,b),declared(b,a)).advantage,-1);
+assert.equal(variation(declared(a,b),declared(b,b)).advantage,0);
+assert.equal(variation(declared(a,a),declared(b,b)).switched,1);
+assert.throws(()=>drawHands({...agent,type:'fixed'},0,0,[sim],[arms]));
 const net=new LeadHand(2,weights);
 net.assign(0,0,sim,arms);net.assign(1,1,sim,arms);
 assert.throws(()=>net.assign(0,-1,sim,arms));
