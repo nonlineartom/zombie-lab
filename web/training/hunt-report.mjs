@@ -69,9 +69,28 @@ function motion(rows,other){
       for(let k=2;k<va.length;k+=2)d.push(Math.hypot(va[k]-vb[k],va[k+1]-vb[k+1]));
       samples.push({t,metres:mean(d),overHalf:d.filter(v=>v>.5).length/d.length});
     }
-    res.push({changed,samples});
+    const first=r=>r.events.find(e=>e.damage>0);
+    const fa=first(a),fb=first(b);
+    assert.equal(!!fa,!!a.hit);assert.equal(!!fb,!!b.hit);
+    // A miss has no first attacker. Keep it separate from a change of
+    // attacker among chases where both packs made contact.
+    const struck=r=>new Set(r.events.filter(e=>e.damage>0).map(e=>e.i));
+    const sa=struck(a),sb=struck(b);
+    const union=sa.union(sb).size;
+    res.push({changed,samples,hitPair:!!fa&&!!fb,changedHit:!!fa!==!!fb,
+      first:fa?.i!==fb?.i,kind:fa?.kind!==fb?.kind,
+      timing:Math.abs((fa?.t??a.seconds)-(fb?.t??b.seconds)),damage:Math.abs(a.damage-b.damage),
+      union,distinct:sa.symmetricDifference(sb).size});
   }
+  const both=res.filter(r=>r.hitPair),either=res.filter(r=>r.union);
+  const fraction=(list,key)=>list.length?mean(list.map(r=>+r[key])):null;
   return {n:res.length,reassigned:mean(res.map(r=>r.changed)),
+    hits:{both:both.length,onlyOne:res.filter(r=>r.changedHit).length,neither:res.length-either.length,
+      firstAttackerChangedWhenBothHit:fraction(both,'first'),
+      firstAttackKindChangedWhenBothHit:fraction(both,'kind'),
+      firstTimeMeanAbsoluteDeltaWhenBothHit:fraction(both,'timing'),
+      attackerSetDistanceWhenEitherHit:either.length?mean(either.map(r=>r.distinct/r.union)):null,
+      damageMeanAbsoluteDelta:mean(res.map(r=>r.damage))},
     samples:res[0].samples.map(({t},i)=>({t,metres:mean(res.map(r=>r.samples[i].metres)),
       overHalf:mean(res.map(r=>r.samples[i].overHalf))}))};
 }
