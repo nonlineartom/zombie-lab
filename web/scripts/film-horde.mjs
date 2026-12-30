@@ -37,6 +37,8 @@ function tick(){
 if(!Number.isInteger(count)||count<=0||count>2000)throw Error('Invalid frame count');
 const nonce=randomUUID(),profile=await mkdtemp(join(tmpdir(),'zl-film-'));
 params.set('film',nonce);
+const audit=params.has('audit')?[]:null;
+if(audit&&(!params.has('hunt')||!params.has('notes')))throw Error('Expected a labelled hunt');
 const foley=params.has('foley');
 if(foley&&(!params.has('hunt')||!params.has('notes')||params.has('node')))throw Error('Foley requires the live hunt with notes');
 const pcm=join(profile,'sound.f32'),movie=foley?join(profile,'pictures.mp4'):file;
@@ -202,6 +204,7 @@ try{
         }
         try {
           for await(const chunk of req) if(!encoder.stdin.write(chunk))await once(encoder.stdin,'drain');
+          if(audit)audit.push(JSON.parse(req.headers['x-hunt']));
           const crosses=Number(req.headers['x-crossings']);
           const contact=Number(req.headers['x-strike']),transferred=Number(req.headers['x-handoffs']);
           if(contact>lastTouch){console.log('First player impact',contact);lastTouch=contact}
@@ -236,6 +239,7 @@ try{
       '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',file],{stdio:'inherit'});
     if((await once(mux,'exit'))[0])throw Error('Audio mux failed');
   }
+  if(audit)await writeFile(file+'.json',JSON.stringify(audit)+'\n');
   impacts?.verify();
   if(world?.burst)console.log(JSON.stringify(world.burst.stats()));
   if(world?.fight)console.log(JSON.stringify(world.fight.stats()));

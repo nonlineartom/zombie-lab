@@ -85,6 +85,8 @@ MUJOCO_LOG.TXT
 /evidence/**/*.err
 /evidence/**/node_modules/
 /evidence/clips/
+!/evidence/hunt/Pack_hunt.mp4
+!/evidence/hunt/Pack_hunt.jpg
 !/evidence/cast2/*.mp4
 !/evidence/cast2/*.gif
 !/evidence/cast2/*.jpg

@@ -68,6 +68,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const {sims,data}=h.pack,f=h.fight,p=h.player;
     if(clearScatter&&!pool)assert.ok(!h.overlapAtRest(),'overlapping yard start');
     const initial=data.qpos.slice();
+    const startXY=trace?[p.x,p.y,...h.actors.flatMap(a=>[a.x,a.y])]:undefined;
     const identities=h.actors.map((_,i)=>h.hunt?.roles[i]??persona(seed,i));
     const stats=personas.map(()=>({samples:0,effort:0,call:0,heard:0,turn:0,speed:0,advance:0,
       rush:0,boost:0,lead:0,cross:0,arrivals:0,hits:0,latches:0,damage:0}));
@@ -171,7 +172,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     if(cover)row.cover=cover;
     if(choices)row.choices=choices;
     if(trace)Object.assign(row,{route,events,distances});
-    return {row,initial,pose:data.qpos.slice(),ms:elapsed/ticks};
+    return {row,initial,startXY,pose:data.qpos.slice(),ms:elapsed/ticks};
   }
   return {run,close(){for(const {h,pool} of registry.values()){pool?.dispose();h.dispose()}}};
 }

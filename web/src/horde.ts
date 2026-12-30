@@ -1146,6 +1146,8 @@ async function film(){
   const notes=import.meta.env.DEV&&hunt&&param.has('notes')?
     (await import('./huntFilm.ts')).huntFilm(binding,view.screenPoint,param):undefined;
   const drawImpacts=import.meta.env.DEV&&param.has('chain')?(await import('./impactView.ts')).showImpacts:undefined;
+  const shot=import.meta.env.DEV&&notes&&param.has('audit')?
+    (await import('./huntFilm.ts')).shotData(binding,current,param):undefined;
   const audio=import.meta.env.DEV&&notes&&param.has('foley')?
     (await import('./huntFilm.ts')).soundtrack(binding,view.screenPoint,stage.width,n,param.has('fps50')?50:25):undefined;
   const trailFilm=waves&&(param.has('pulse')||param.has('label'));
@@ -1462,6 +1464,7 @@ async function film(){
     }
     const blob=await new Promise<Blob>(resolve=>(annotated?slate:stage).toBlob(b=>resolve(b!),'image/jpeg',param.has('cine')?.985:.93));
     const res=await fetch(sink,{method:'POST',body:blob,headers:{
+      ...(shot?{'x-hunt':shot(current,i)}:{}),
       'x-crossings':String(current.climbs),'x-event':JSON.stringify(current.over??null),
       'x-strike':String(current.trial?.strike?.t??0),'x-handoffs':String(current.handoff?.count??0),
     }});

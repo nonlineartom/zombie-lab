@@ -252,6 +252,10 @@ export async function buildView(canvas:HTMLCanvasElement,bind:Binding,progress:(
       if(lowLens)desired.set(observer.x,.68,-observer.y);
       else desired.set(observer.x*.65+pb.x*.35,1.08,-observer.y*.65-pb.y*.35);
     }
+    // Inspection lens used by the local film only. Frame the pursuer and
+    // the actual player together even while they cannot see one another.
+    const paired=import.meta.env.DEV&&mode==='close'&&subject>=0&&params.has('film')&&params.has('duet');
+    if(paired)desired.lerp(point.set(pb.x,pb.z+.73,-pb.y),.5);
     if(watch.active)desired.set(watch.x,.75,-watch.y);
     const following=runner>=0&&mode==='track'&&mass&&!watch.enabled;
     if(following){
@@ -272,6 +276,7 @@ export async function buildView(canvas:HTMLCanvasElement,bind:Binding,progress:(
       if(mode==='track')dist=following?4.3:19;
     }
     if(deck&&mode==='track')dist=tripod?8.9:7.55+.43*gap;
+    if(paired)dist=4.25+.79*Math.hypot(pelvis[subject].x-pb.x,pelvis[subject].y-pb.y);
     if(watch.active)dist=watch.isolate?3.90:5.38;
     if(observer)dist=lowLens?3.5:4.65+.92*Math.hypot(observer.x-pb.x,observer.y-pb.y);
     dist*=zoom*(mode==='wide'?1:Math.max(1,Math.min(1.62,1.27/aspect)));
