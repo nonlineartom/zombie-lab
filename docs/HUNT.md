@@ -76,6 +76,18 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 
 **Can a reshuffle surprise you?** In [80 eleven-body comparisons](../evidence/hunt/ablation.json), both packs landed a hit 63 times. The first attacker changed in 20 of those, and the first-hit time shifted by 1.56 seconds on average. In another 16 only one pack hit. At 12 seconds, the same body was on average 1.91 metres away from its position in the other draw. The individual decisions remain reproducible for testing. Browser and Node runs can diverge after physical collisions.
 
+**What if all eleven keep their roles?** In [2,560 chases](../evidence/hunt/draws.json) we changed the assignments, the individual inputs to the movement network or both. Each test used identical starting poses and body traits. The numbers below count a change in the identity of the first zombie to deal damage, among comparisons where both runs landed a hit. Intervals resample complete layouts.
+
+| What changed | Mixed | Wild |
+| --- | --- | --- |
+| Individuals only, as with **Shift+U** | 147 of 537 · 27.4% [23.1, 31.6] | 133 of 535 · 24.9% [20.2, 29.5] |
+| Role assignments only | 191 of 536 · 35.6% [29.8, 41.5] | 176 of 531 · 33.1% [27.9, 38.6] |
+| Both, as with **U** | 96 of 269 · 35.7% [28.8, 42.4] | 97 of 267 · 36.3% [29.2, 43.4] |
+
+Half the 160 layouts used the evasive player. In the other half the player repeated identical movement and defence commands. With those fixed commands, changing only individual behaviour changed the first attacker in 102 of 320 Mixed comparisons and 96 of 316 Wild comparisons where both runs hit. Collisions could still push the player off the original route.
+
+With all roles fixed, exactly one run landed a hit in 10.6% of all Mixed comparisons and 11.3% of Wild comparisons. At 12 seconds a body in the same role was an average of 1.51 metres away from its position in the other Mixed run and 1.44 metres in Wild. Each single-factor change was tested with both settings of the other factor. All runs remain reproducible by seed and draw.
+
 **What happens if one zombie keeps its role?** In [800 held-out ambushes](../evidence/hunt/formation-spread.json), we ran all 24 assignments for eight seconds each. For a particular zombie with a fixed personality, six assignments remain for its teammates. Among the 400 starts with the two familiar teams, 37.3% of body and role combinations contained both hits and misses across those six runs. On the 400 starts with the unseen giant team, it was 33.6%. Changing all four roles changed which bodies damaged the player in 70.0% and 63.5% of paired comparisons respectively. This includes changes caused by collisions and the player's response.
 
 [Watch the eight-second swap](../evidence/hunt/Role_swap.mp4) or try it in the lab. [Start with the teenager calling](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=abfc), then [swap the two hoodies](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=afbc). Watch the aggressive farmer and the clever one-armed man. Neither changes role. In the first eight seconds of the first run nobody lands a hit. In the second, the farmer lands three hand strikes and the one-armed man lands another 130 ms after the last one. They deal 23 damage between them.

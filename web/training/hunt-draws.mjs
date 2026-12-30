@@ -159,7 +159,11 @@ if(isMainThread&&import.meta.main){
       console.log(rows.length/2,'/',n,'layouts',rows.length*8,'chases');
     }
   }finally{await pool.close()}
-  const report={...cfg,chases:rows.length*8,all:summarize(rows),
+  const columns=['seed','guard','scatter','pattern','mix','draw','order','first','time','attack','mask','hp'];
+  const samples=rows.flatMap(r=>modes.flatMap(m=>r[m].record.map((a,i)=>
+    [r.seed,r.guard,r.scatter,r.pattern,m,names[i],a.order,a.first,a.time,a.attack,a.mask,a.hp])));
+  assert.equal(samples.length,16*n);
+  const report={...cfg,chases:samples.length,columns,samples,all:summarize(rows),
     pilot:summarize(rows.filter(r=>!r.pattern)),commands:summarize(rows.filter(r=>r.pattern))};
   await writeFile(dest+'.tmp',JSON.stringify(report,rounded)+'\n');await rename(dest+'.tmp',dest);
   for(const mode of modes)for(const [key,t] of Object.entries(report.all[mode]))
