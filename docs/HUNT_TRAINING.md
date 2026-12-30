@@ -298,6 +298,27 @@ The continuous reach experiment gives each working hand a small recurrent networ
 )
 ```
 
+### Learning a local rush
+
+The [rhythm network](../web/src/packPulse.ts) gives each distant walker its own phase and natural pace. Neighbours within three metres exchange phase through the flock's existing visibility check. The sender's call affects the weight. Three small learned heads change the clock rate, the strength and sign of coupling and the size of the pace change. They never move bodies directly. The travel controller, collisions, physical promotions and close-range lunge take precedence.
+
+Train two versions with identical districts and target routes. One allows phase exchange. The other keeps ordinary calls and suppresses phase inputs. Each generation tests 24 perturbed policies on four routes with shared starts. The objective uses **observed ground motion**. A surge requires a speed gain over 0.20 m/s in 0.8 seconds, speed above 0.48 m/s and advance towards the target above 0.27 m/s. A lull requires a speed drop over 0.20 m/s and speed below 0.54 m/s. A cycle is a lull followed by a surge within 2.4 seconds.
+
+```sh
+(
+  cd web
+  export JOBS=2 PAIRS=12 REPS=4 VALID=24 EVERY=10 GENS=120
+  node training/pulse-learn.mjs results/pulse1
+  NO_PEERS=1 node training/pulse-learn.mjs results/pulse2
+  JOBS=3 node training/pulse-check.mjs
+  node training/pulse-release.mjs
+)
+```
+
+The independent check uses 96 fourteen-second layouts at 977 and 5,977 walkers with Mixed and Wild assignments. The other 23 places are reserved for articulated bodies and omitted from this test. The reverse and loop routes are new. Compare the trained network with the previous crowd controller, uncoupled playback of the same network, the independently fitted control, scrambled phase messages and the untrained oscillator. Scrambling preserves the local edge and call intensity but uses a phase from elsewhere.
+
+Every 0.2 seconds, pair each walker with the nearest visible neighbour from its last scan. Count the pairs where both surge. The chance rate is the product of the source and receiver surge fractions in that same frame. Subtract it before comparing policies so that a single rush across the whole map cannot earn local coordination credit. Resample complete layouts for intervals.
+
 ### Trying a different attack on the same approach
 
 The [follow-up experiment](../web/src/follow.ts) offers a single change of hand technique. The trigger is a resolved parry, shove, damaging hit, released grip or an extended attempt without a result. A miss requires at least 1.26 seconds in reach, or 2.02 seconds if the zombie is still more than 1.1 m away. A working grip takes priority. The original joint smoothing, guard, cooldowns and damage tests remain in force. Crawlers and bodies without hands keep their normal actions.

@@ -28,6 +28,15 @@ export function flow({n,seed,mix,weights,shuffle=0},mode){
   const f=new CrowdFlow(n,seed,district,true,true,true,true,n>2000?waveHalf:50,undefined,config,23);
   const m=f.hunt;
   if(mode==='free')m.pulse.coupling=0;
+  if(mode==='scramble'){
+    // Offline causal control. Keep the real local sender's weight and
+    // call intensity, but substitute a different walker's phase.
+    const shift=Math.floor(n*.44721),send=m.pulse.peer.bind(m.pulse);
+    m.pulse.peer=(i,j,w,call)=>{
+      const k=(j+shift)%n;
+      send(i,i===k?(k+1)%n:k,w,call);
+    };
+  }
   const neighbour=new Int32Array(n).fill(-1),best=new Float32Array(n);
   const begin=m.begin.bind(m),peer=m.peer.bind(m);
   m.begin=i=>{begin(i);best[i]=0;neighbour[i]=-1};
@@ -44,7 +53,7 @@ export function run(scene,mode,record=false){
   const x=f.x.slice(),y=f.y.slice(),clock=new Float32Array(4*n);
   const rising=new Uint8Array(n),slowing=new Uint8Array(n),delta=new Float32Array(n);
   const arrived=new Uint8Array(n),hold=new Uint8Array(n);
-  let samples=0,edges=0,common=0,expected=0,down=0,base=0,cov=0,rise=0,drop=0,cycle=0;
+  let triggered=0,samples=0,edges=0,common=0,expected=0,down=0,base=0,cov=0,rise=0,drop=0,cycle=0;
   let travel=0,progress=0,pressure=0,steps=0,active=0,far=0,peak=0,sync=0;
   const roles=personas.map(()=>({n:0,speed:0,rise:0,advance:0}));
   for(let tick=0;tick<seconds*30;tick++){
@@ -89,7 +98,7 @@ export function run(scene,mode,record=false){
     // of all directed nearest-neighbour pairs. An arena-wide rush on a
     // single clock contributes no local excess.
     if(count){
-      expected+=ax*ay/count;base+=bx*by/count;cov+=uv-u*v/count;
+      triggered+=ax;expected+=ax*ay/count;base+=bx*by/count;cov+=uv-u*v/count;
       edges+=count;
     }
     sync+=(elevated/n)**2;steps++;
@@ -105,6 +114,8 @@ export function run(scene,mode,record=false){
     excess:(common-expected)/edges,brakes:(down-base)/edges,coMotion:cov/edges,
     spread:Math.sqrt(Math.max(0,sync/steps-(rise/samples)**2)),rolesLinked:edges/samples,
     withinSix:arrived.reduce((s,v)=>s+v,0)/n,highSpeed:far/samples,peak};
+  if(record)Object.assign(stats,{conditional:common/Math.max(1,triggered),
+    nullConditional:expected/Math.max(1,triggered),local:(common-expected)/Math.max(1,triggered)});
   assert.ok(Object.values(stats).every(Number.isFinite));
   return {stats,roles,...(record?{start,x,y}:{})};
 }
