@@ -67,7 +67,15 @@ try{
   assert.equal(choices.length,routes.length);
   assert.deepEqual(neutralRow,{...base.row,mode:'hunt'});
   const trial=lab.run({...job,caution:profile});
-  if(weights)assert.notDeepEqual(trial.pose,base.pose);
+  // Keeping the current route for all three seconds is legal. In that
+  // case even the calibrated controller must match the untreated pose.
+  if(!trial.row.choices.slice(1).some(Boolean))assert.deepEqual(trial.pose,base.pose);
+  if(weights){
+    // Ask the same network to value forward movement with no action cost.
+    const probe=lab.run({...job,caution:{risk:0,margin:0,gain:1,push:0}});
+    assert.ok(probe.row.choices.slice(1).some(Boolean),'No traffic decision');
+    assert.notDeepEqual(probe.pose,base.pose);
+  }
   assert.deepEqual(trial.row,lab.run({...job,caution:profile}).row);
 }finally{lab.close()}
 console.log('Traffic model checked. Permutation, disappearance, neutral replay and shape passed. Error',error);

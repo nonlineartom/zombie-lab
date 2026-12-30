@@ -51,7 +51,7 @@ export function acceptable(t,b){
   return t.hit>=b.hit-.025&&t.damage>=b.damage*.9&&t.attackers>=b.attackers-.22&&
     t.upright>=b.upright+.005&&t.falls<=b.falls-.35&&t.threat>=b.threat-.04&&t.fast>=.88*b.fast;
 }
-function survivors(stats,n){
+export function survivors(stats,n){
   const b=stats[0],pool=stats.slice(1),result=[b];
   const value=(t,j)=>{
     const short=Math.max(0,.9*b.damage-t.damage)*.02+.3*Math.max(0,b.attackers-t.attackers-.2);
