@@ -1,4 +1,5 @@
-// Transfer four-body tactics to the actual eleven-body yard. Evolve a
+// Transfer four-body tactics to the eleven-body yard or the evasive
+// player's four-body ambush (ARENA=ambush). Evolve a
 // population with different specialties and spend more starts on the
 // survivors. The last round is a new yard validation set. A neutral
 // policy is present in every round, including in the selection rule.
@@ -14,12 +15,21 @@ import {random} from './interaction-rollout.mjs';
 import {patterns} from './yard-input.mjs';
 import {mean,differences,rounded} from './matched.mjs';
 
+const ambush=process.env.ARENA==='ambush';
 const zero=Array(pincerSize).fill(0);
 const keys=['pincer','threat','nearby','hit','attackers','reached','damage','upright','falls','latches'];
 const fields=(x,f)=>Object.fromEntries(x.map(k=>[k,f(k)]));
 const sat=v=>Math.min(1,Math.max(0,v));
 function metrics(r){
   const far=r.bodies.reduce((s,b)=>s+b.falls-b.fallenNear,0);
+  if(ambush){
+    // A pursuer who circles too widely can get two-sided pressure
+    // without ever catching a player. Preserve real contact and balance.
+    const sides=5.1*r.pincer+1.25*r.threat+.42*r.nearby;
+    const contact=1.32*r.hit+1.18*sat(r.damage/14)+.95*sat(r.attackers/2)+.3*sat(r.latches);
+    const balance=6.7*r.upright-.15*r.falls-.34*far;
+    return {...fields(keys,k=>r[k]),far,sides,contact,balance,score:sides+contact+balance};
+  }
   const sides=6.4*r.pincer+1.6*r.threat+.57*r.nearby+.28*sat(r.reached/4);
   const contact=.83*r.hit+.79*sat(r.damage/32)+.83*sat(r.attackers/3)+.3*sat(r.latches);
   const balance=5.6*r.upright-.046*r.falls-.079*far;
@@ -30,7 +40,7 @@ if(workerData?.type==='pack-scale'){
   const rush=JSON.parse(await readFile(new URL('../public/hunt-rush.json',import.meta.url),'utf8'));
   const base=liveHunt({mix:'mixed',quiet:false,shuffle:0},rush);
   // Training preceded the cross-body posture tests. Keep these fixed.
-  const lab=await laboratory({...base,styles:undefined,pincer:zero});
+  const lab=await laboratory({...base,styles:undefined,pincer:zero,ambush:ambush?'rotate':undefined});
   parentPort.on('message',tasks=>{
     if(!tasks){lab.close();parentPort.close();return}
     parentPort.postMessage(tasks.map(t=>metrics(lab.run(t).row)));
@@ -39,6 +49,8 @@ if(workerData?.type==='pack-scale'){
 function fixtures(n,round,seed,final){
   const rng=random(seed+round*8811);
   return Array.from({length:n},(_,i)=>{
+    if(ambush)return {seed:seed+round*100000+i*127,guard:i%2===0,
+      scatter:false,seconds:10};
     const pattern=!final&&i%4===3?patterns[(round+(i>>2))%patterns.length]:null;
     return {seed:seed+round*100000+i*127,pattern,
       scatter:!pattern&&rng()<.5,guard:((i+round+(i>>2))&1)===0,
@@ -94,10 +106,11 @@ if(isMainThread&&import.meta.main){
     await writeFile(p+'.tmp',JSON.stringify(obj)+'\n');await rename(p+'.tmp',p);
   };
   const latest=resume?await load(join(out,'latest.json')):null;
-  const schedule=small?[[9,3,3],[4,4,0]]:
+  const schedule=small?[[9,3,3],[4,4,0]]:ambush?
+    [[84,18,16],[46,36,12],[20,66,8],[10,108,5],[6,204,0]]:
     [[64,12,12],[40,20,10],[20,36,7],[8,72,4],[5,144,0]];
-  const seed=small?36290393:25401347;
-  if(latest){assert.equal(best.step,latest.start);assert.deepEqual(schedule,latest.schedule)}
+  const seed=small?36290393:ambush?31820511:25401347;
+  if(latest){assert.equal(!!latest.ambush,ambush);assert.equal(best.step,latest.start);assert.deepEqual(schedule,latest.schedule)}
   const lab=batch(import.meta.url,'pack-scale',+(process.env.JOBS||5),{});
   let parents=latest?.parents??[];
   const history=latest?.history??[];
@@ -118,6 +131,9 @@ if(isMainThread&&import.meta.main){
       const off=rows[0],b=off.summary;
       const eligible=rows.filter(({summary:a})=>a.pincer>=b.pincer&&a.hit>=b.hit-.015&&
         a.damage>=b.damage*.975&&a.upright>=b.upright-.01&&a.attackers>=b.attackers-.03);
+      if(ambush)for(let i=eligible.length-1;i>=0;i--){
+        if(eligible[i].summary.far>b.far+.084)eligible.splice(i,1);
+      }
       const winner=eligible.sort((a,b)=>b.summary.score-a.summary.score)[0];
       parents=survive?keep(rows,survive):[];
       const report={round,starts:jobs,neutral:b,selected:winner.name,
@@ -129,7 +145,7 @@ if(isMainThread&&import.meta.main){
       }
       history.push(report);
       console.log('Selection',round,winner.name,JSON.stringify(winner.summary,rounded));
-      await save('latest',{start:best.step,round,schedule,parents,history});
+      await save('latest',{ambush,start:best.step,round,schedule,parents,history});
     }
   }finally{await lab.close()}
 }
