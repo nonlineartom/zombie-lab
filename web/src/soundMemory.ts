@@ -48,6 +48,7 @@ export class SoundMemory {
   private readonly parked=new Map<number,Listener>();
   private readonly overrides=new Map<number,number>();
   private readonly live:(Episode|undefined)[];
+  private readonly boundKey:Int32Array;
   private readonly common?:number;
   private seed:number;
 
@@ -60,7 +61,7 @@ export class SoundMemory {
     this.joining=validate(options.joining??1);
     this.expected=new Float32Array(slots);this.adjustment=new Float32Array(slots);
     this.comparisons=new Uint8Array(slots);
-    this.listeners=new Array(n);this.live=new Array(slots);
+    this.listeners=new Array(n);this.live=new Array(slots);this.boundKey=new Int32Array(slots);
     for(let i=0;i<n;i++)this.replace(i,ids[i]);
   }
 
@@ -110,7 +111,7 @@ export class SoundMemory {
 
   clear(i:number){
     for(let k=i*CAPACITY;k<(i+1)*CAPACITY;k++){
-      this.live[k]=undefined;
+      this.live[k]=undefined;this.boundKey[k]=0;
       this.comparisons[k]=this.expected[k]=this.adjustment[k]=0;
     }
   }
@@ -140,7 +141,9 @@ export class SoundMemory {
     let e=this.live[k];
     // Same-key pulses and simultaneous matching sensor reports share one
     // encounter. A gap starts a fresh comparison, even with a recycled key.
-    if(!e||e.key!==r.key||time-e.last>RETAIN){
+    // Once an alias is bound it can keep moving with the original even
+    // when a later pulse travels farther than the duplicate match radius.
+    if(!e||this.boundKey[k]!==r.key||time-e.last>RETAIN){
       e=records.find(old=>time-old.last<=RETAIN&&(old.key===r.key||duplicate(r,old)));
     }
     if(!e){
@@ -153,6 +156,7 @@ export class SoundMemory {
       if(j>0){records.splice(j,1);records.unshift(e)}
       e.last=time;e.lastX=r.x;e.lastY=r.y;
     }
+    this.boundKey[k]=r.key;
     if(this.live[k]!==e){
       this.live[k]=e;this.comparisons[k]=e.count;
       this.expected[k]=this.adjustment[k]=0;

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {load,seeds,verify,sensitised,verifyRenewal} from './weights.mjs';
 import {crowd} from '../profiles/trial.mjs';
-import {matched,A,B} from './trial.mjs';
+import {matched,A,B,group} from './trial.mjs';
 import {attachAttention} from '../../../web/src/crowdAttention.ts';
 import {attachRecall,plasticity} from '../../../web/src/soundMemory.ts';
 import {RenewalNet} from '../../../web/src/renewalNet.ts';
@@ -157,3 +157,51 @@ for(const fit of seeds){
   assert.deepEqual(test.frames,matched(177,weights,{history:5},true).frames);
 }
 console.log('Personal history, feedback, lifetime, independence, identity and movement checks passed');
+
+// A second reporting key for one burst can remain bound while it moves.
+// Rapid updates from the alias must not fill six slots with one incident.
+f.reset(seed);
+read(0);
+read(0,{...reading,key:11});
+for(let i=0;i<6;i++){
+  a.advance(.4);
+  read(0,{...reading,key:11,x:4+2*(i+1)});
+}
+assert(a.reject(0,11));
+a.advance(5);
+assert.equal(m.comparisons[read(0)],1);
+
+// Identical present evidence and locations, opposite individual experience.
+// Interleave two signatures so neither a location nor a blanket cooldown
+// can explain which track wins. A third listener had no prior experience.
+for(const fit of seeds){
+  const w=sensitised(fit);
+  const {a:actor,m:mem,f:flow}=group(3,33,w,{rate:.97});
+  const event=(key,signature)=>({key,x:5,y:4,level:.9,signature});
+  for(let t=0;t<3;t++){
+    for(let i=0;i<2;i++){
+      actor.hear(i,event(t+1,A));actor.hear(i,event(t+4,B));
+      assert(actor.reject(i,i?t+4:t+1));
+      assert(actor.confirm(i,i?t+1:t+4));
+    }
+    actor.advance(8);
+  }
+  for(let i=0;i<3;i++){
+    flow.adopt(i,0,i*1.4,0,0,0,0);
+    actor.assign(i,'impulsive');actor.muted[i]=1;
+    for(let j=0;j<2;j++){
+      actor.hear(i,event(41+j,j?B:A));
+      const k=actor.tracks.find(i,41+j,24);
+      const delta=mem.score(i,k,0,0,0);
+      if(i===2)assert.equal(delta,undefined);
+      else{
+        assert.equal(mem.comparisons[k],6);
+        assert(delta[2]*(i===j?-1:1)>.7);
+      }
+    }
+  }
+  for(let j=0;j<5;j++)flow.step(.05,13,0);
+  assert.equal(actor.focus[0],42);
+  assert.equal(actor.focus[1],41);
+}
+console.log('Opposite histories at one site triggered opposite focus choices');

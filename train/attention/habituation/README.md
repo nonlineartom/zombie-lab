@@ -4,6 +4,21 @@
 
 Research only. These weights extend the [five attention profiles](../profiles/) with a personal acoustic history. They do not alter the default scene or pursuit roles.
 
+## Try a different history
+
+From the repository root on `research/crowd-attention`, run [the paired probe](probe.mjs) with Node 26. It uses archived weights and prints both counts and the ids that changed their response. Each call runs four matched crowds. The first has no prior history, the second has the requested history, the third mutes only persistent callers after the same history and the fourth gives the silent route for measuring detours.
+
+```sh
+node train/attention/habituation/probe.mjs --seed 82030 --id 21
+node train/attention/habituation/probe.mjs --seed 82030 --id 22
+node train/attention/habituation/probe.mjs --history 5 --shape fixed --reports unchecked
+node train/attention/habituation/probe.mjs --history 5 --gap 180 --sound similar
+node train/attention/habituation/probe.mjs --history 5 --sound novel --json
+node train/attention/habituation/probe.mjs --help
+```
+
+On 82030, walker 21 is an Instigator that gives up after empty checks. Walker 22 is Social and still takes the detour, but stops holding the choice when persistent callers fall quiet. The two can have a similar negative forecast while responding differently. For a reliable comparison, keep the same seed and fit when changing the history. These are matched tests, with separate starts from the uninterrupted recording above.
+
 ## Fit and verify
 
 Run from the repository root with the training Python environment (PyTorch, CPU) and Node 26.
@@ -35,9 +50,11 @@ a.hear(slot, {key: 17, x, y, level: .85, signature: [.23, .74, .31]});
 
 Use the real flow clock. Deliver a stable positive track key within a burst. A signature is a normalised triple of tone, roughness and cadence. Omit it when unavailable and the estimate relies more on place and time. The optional synthetic sensor `a.emit` accepts the same triple. Do not encode unique source IDs into the signature.
 
-Call `a.reject(slot, 17)` when this walker has evidence that the site is empty, or `a.confirm(slot, 17)` for a verified find. Leave unchecked encounters alone. Feedback needs a live local track and conflicting outcomes are refused. Repeated pulses keep their original comparison. Two simultaneous keys reporting the same signature within 1.2 m share an encounter. A source qualifies for recall after more than 2.4 s of silence. The model sees up to six past encounters, with an outer storage window of 240 s. Local calls still convey only a bearing and strength. A second-hand turn creates no acoustic record or further call.
+Call `a.reject(slot, 17)` when this walker has evidence that the site is empty, or `a.confirm(slot, 17)` for a verified find. Leave unchecked encounters alone. Feedback needs a live local track and conflicting outcomes are refused. Repeated pulses keep their original comparison. Overlapping reports with the same signature within 1.2 m share an encounter. Once matched, a second key can keep moving with it. A source qualifies for recall after more than 2.4 s of silence. The model sees up to six past encounters, with an outer storage window of 240 s. Local calls still convey only a bearing and strength. A second-hand turn creates no acoustic record or further call.
 
 Each id has a deterministic sensitivity independent of role and profile. The mixed draw has three equally likely ranges, persistent (0–.055), gradual (.27–.52) and quick (.85–1). These describe how strongly walkers use what they have seen. They are experimental distributions, not extra movement rules. Set `memory.assign(id, value)` to override sensitivity, or omit the value to return to the draw. In the recall-only model zero leaves the original policy in control. Passing `{plasticity: .96}` at attachment applies a common sensitivity. The most recent scores, comparison counts and signed corrections are available as `expected`, `comparisons` and `adjustment` indexed by live track slot.
+
+[The isolation check](check.mjs) gives two listeners different results for the same two sounds at one location. Each chooses the sound that previously paid off for that listener. A third listener receives the same signals without a history and gets no recall adjustment.
 
 A flow reset clears past observations. A new slot owner gets its own history. The detached identity cache holds at most a second cast (minimum 24) in departure order. Configure memory before the first reading. Each caller provides its own estimate, inspection and optional signature.
 
