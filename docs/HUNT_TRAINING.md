@@ -9,10 +9,12 @@ Start at the repository root on the training host. Use a fresh checkout or workt
 ```sh
 npm --prefix web ci
 npm --prefix web run sync
-(cd train && uv sync --frozen && zsh zfast/build.sh && .venv/bin/python -m hunt.check_rush)
+(cd train && uv sync --frozen && zsh zfast/build.sh && .venv/bin/python -m hunt.check_rush --exports)
 mkdir -p scratch web/results
 npm --prefix web run hunt:seeds -- results/initial
 ```
+
+The [pursuit check](../train/hunt/check_rush.py) re-exports both saved checkpoints in a temporary directory. On the Mini it reproduced the two browser policies, including the weights, input scaling and every value in 44 simulated movement examples. Only the export date and source path are excluded from the comparison. The flat-ground checkpoint contains 48,013,440 training steps and the terrain one contains 40,016,640. Exact rollout values can depend on the physics library and processor.
 
 The last command writes the game’s starting weights, including the district rhythm, the optional full-cast timing network, selected styles and special lunges. The accompanying `profiles.json` records the full-cast traffic settings, the ambush role mask and the body lists and gains for each style. It rejects a changed vector under an existing name. To continue an existing skill, choose an unused run directory and start from those weights. For example, these commands train the mixed hands for another 24 generations and start a fresh social optimiser.
 
