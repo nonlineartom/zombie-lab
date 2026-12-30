@@ -40,7 +40,8 @@ if(workerData?.type==='pack-scale'){
   const rush=JSON.parse(await readFile(new URL('../public/hunt-rush.json',import.meta.url),'utf8'));
   const base=liveHunt({mix:'mixed',quiet:false,shuffle:0},rush);
   // Training preceded the cross-body posture tests. Keep these fixed.
-  const lab=await laboratory({...base,styles:undefined,pincer:zero,ambush:ambush?'rotate':undefined});
+  const styles=workerData.options.release?base.styles:undefined;
+  const lab=await laboratory({...base,styles,pincer:zero,ambush:ambush?'rotate':undefined});
   parentPort.on('message',tasks=>{
     if(!tasks){lab.close();parentPort.close();return}
     parentPort.postMessage(tasks.map(t=>metrics(lab.run(t).row)));
