@@ -1,3 +1,4 @@
+import {SurgeGate} from './surgeGate.ts';
 import {PackTraffic} from './packTraffic.ts';
 import {Search} from './search.ts';
 import {Trail} from './trail.ts';
@@ -19,6 +20,7 @@ const unit=(v:number)=>Math.max(0,Math.min(1,v));
 
 export class PhysicalHunt extends Hunt {
   readonly pincer?:Pincer;
+  readonly surge?:SurgeGate;
   private readonly search?:Search;
   readonly stride?:Stride;
   readonly traffic?:PackTraffic;
@@ -33,6 +35,10 @@ export class PhysicalHunt extends Hunt {
   neighbours?:FlockBodies;
   constructor(n:number,config:HuntConfig,blocks:readonly Rect[],half:number) {
     super(n,config);
+    if(config.surgeGate){
+      if(!config.pulse||!config.traffic||!config.approach)throw Error('Surges need timing, traffic and approach forecasts');
+      this.surge=new SurgeGate(n,config.surgeGate);
+    }
     this.flock=new SwarmFlock(n,0,blocks,half||50);
     if(config.search||config.sight)this.search=new Search(n,blocks,half,config.search);
     this.risk=new Float32Array(n);
@@ -61,12 +67,12 @@ export class PhysicalHunt extends Hunt {
   }
   override reset(seed:number){
     this.flock.reset(seed);
-    this.traffic?.reset();
+    this.traffic?.reset();this.surge?.reset();
     super.reset(seed);
   }
   override replace(i:number,id:number,a?:Actor,yaw=0){
     this.search?.clear(i,a,yaw);
-    this.traffic?.clear(i);
+    this.traffic?.clear(i);this.surge?.clear(i);
     this.aim?.fill(0,3*i,3*i+3);
     this.pincer?.clear(i);
     this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
@@ -86,6 +92,7 @@ export class PhysicalHunt extends Hunt {
     }
   }
   sense(actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
+    if(this.surge)this.surge.enabled=false;
     const b=this.bodies;
     this.aim?.fill(0);
     for(let i=0;i<actors.length;i++){
@@ -131,6 +138,7 @@ export class PhysicalHunt extends Hunt {
       this.pincer?.sense(i,x,this,r);
     }
     this.traffic?.update(this,actors,sims,traits,p);
+    if(this.pulse)this.surge?.update(this,actors,sims,traits,p);
   }
   pace(i:number,usual:number,limit:number) {
     if(this.bodies.floorHeight[i]>0)return usual;
@@ -144,6 +152,7 @@ export class PhysicalHunt extends Hunt {
     if(this.stride)chase=Math.min(limit,chase*(1+.52*this.stride.drive[i]));
     if(this.pincer)chase=Math.min(limit,chase*(1+.34*this.pincer.drive[i]));
     const pace=chase+danger*(Math.min(chase,usual*.68)-chase);
-    return this.traffic?pace*this.traffic.throttle[i]:pace;
+    const base=this.traffic?pace*this.traffic.throttle[i]:pace;
+    return this.surge?.pace(i,base)??base;
   }
 }

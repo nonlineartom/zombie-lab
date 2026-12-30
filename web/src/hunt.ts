@@ -20,6 +20,7 @@ export interface HuntConfig {
   lunges?: Readonly<Record<string,readonly number[]>>;
   rally?: readonly number[];
   pulse?:readonly number[];
+  surgeGate?:readonly number[];
   rhythm?:boolean;
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
@@ -60,7 +61,7 @@ export class Hunt {
   constructor(count:number,config:HuntConfig,start=0,reduced=false) {
     this.config=config;
     if(config.rally)this.rally=new Rally(count,config.rally);
-    if(reduced&&config.pulse)this.oscillator=new PackPulse(count,config.pulse);
+    if((reduced||config.surgeGate)&&config.pulse)this.oscillator=new PackPulse(count,config.pulse);
     this.net=new HuntNet(count,config.steering);
     this.roles=new Uint8Array(count);
     this.identity=new Uint32Array(count);
