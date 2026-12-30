@@ -6,6 +6,7 @@ import {Worker, workerData, parentPort, isMainThread} from 'node:worker_threads'
 import {once} from 'node:events';
 import loadMujoco from '@mujoco/mujoco';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
+import {controls,patterns} from './yard-input.mjs';
 import {Promotion} from '../src/promotion.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
 import {approachWeights} from '../src/approachWeights.ts';
@@ -50,7 +51,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({weights,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false}){
+  function run({weights,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
     const {h,pool,events}=open(mode,guard);
     if(weights)h.hunt.stride.w.set(weights);
     h.reset(seed,scatter);pool?.reset(seed);
@@ -65,11 +66,12 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
     const route=[];
     let falls=0,upright=0,peak=0,travel=0,nearby=0,pincer=0,threat=0,down=0,firstTouch=null;
+    const input=pattern?controls(pattern,seed,h.spec.player):undefined;
     const ticks=Math.round(seconds*50);
     const t0=performance.now();
     for(let k=0;k<ticks;k++){
       const {x:oldX,y:oldY}=p;
-      h.tick();pool?.step();
+      h.tick(input?input(k,guard):null);pool?.step();
       travel+=Math.hypot(p.x-oldX,p.y-oldY);
       let count=0,flanked=false;
       const close=[];
@@ -130,7 +132,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     assert.ok(Math.abs(data.time-seconds)<1e-5);
     assert.equal(events.reduce((v,e)=>v+e.damage,0),m.damage);
     assert.ok(m.hands<=m.handContacts&&m.mouths<=m.mouthContacts&&m.maxForce<650.001);
-    const row={mode,seed,seconds,guard,scatter,crowd,actors:h.actors.length,
+    const row={mode,seed,seconds,guard,scatter,crowd,...(pattern?{pattern}:{}),actors:h.actors.length,
       reached:h.reached.size,contacts:h.contacts,firstTouch,hit:+(m.damage>0),firstHit:events.find(e=>e.damage>0)?.t??null,
       attackers:new Set(events.filter(e=>e.damage>0).map(e=>e.i)).size,
       damage:m.damage,hands:m.hands,bites:m.mouths,latches:m.latches,held:m.held,parries:m.parries,shoves:m.shoves,
@@ -203,7 +205,9 @@ if(workerData?.type==='hunt-yard'){
     const state=process.env.GUARD;
     if(state&&!['both','on','off'].includes(state))throw Error('Unknown defense setting');
     const guards=state==='both'?[true,false]:[state?state==='on':i%2===0];
-    return guards.map(guard=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,guard,
+    const pattern=process.env.INPUT?patterns[i%patterns.length]:null;
+    if(pattern&&crowd)throw Error('The movement commands use the yard');
+    return guards.map(guard=>({seed:+start+i*37,scatter:!pattern&&!crowd&&i%4>=2,guard,pattern,
       replay:i<+(process.env.REPLAY||0),seconds:+(process.env.SECONDS_PER||16),trace:!!process.env.TRACE}));
   }).flat();
   await writeFile(path,'');

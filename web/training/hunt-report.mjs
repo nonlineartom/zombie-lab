@@ -19,6 +19,8 @@ function summary(rows){
     s.peak=Math.max(...subset.map(r=>r.peak));
     s.byLayout=Object.fromEntries([...group(subset,r=>r.scatter?'scattered':'grouped')]
       .map(([k,q])=>[k,average(q)]));
+    if(subset[0].pattern)s.byMovement=Object.fromEntries([...group(subset,r=>r.pattern)]
+      .map(([k,q])=>[k,{n:q.length,...average(q)}]));
     const bodies=subset.flatMap(r=>r.bodies);
     s.byRig=Object.fromEntries([...group(bodies,b=>b.id)].map(([id,g])=>[id,
       {falls:mean(g.map(r=>r.falls)),far:mean(g.map(r=>r.falls-r.fallenNear)),
@@ -43,6 +45,7 @@ function describe(rows){
     assert.deepEqual(arr.map(r=>r.mode),modes);
     for(const r of arr){
       assert.equal(r.scatter,arr[0].scatter);
+      assert.equal(r.pattern,arr[0].pattern);
       assert.equal(r.actors,arr[0].actors);
       assert.equal(r.seconds,arr[0].seconds);
     }
@@ -95,7 +98,7 @@ if(new Set(rows.map(r=>r.guard)).size===2){
   }
 }
 if(rows[0].route)report.motion=fields(modes.filter(m=>m!=='hunt'),m=>motion(rows,m));
-report.columns=['seed','guard','scatter','mode',...keys];
+report.columns=['seed','guard','scatter','mode',...(rows[0].pattern?['pattern']:[]),...keys];
 report.samples=rows.map(r=>report.columns.map(k=>r[k]));
 for(const [m,r] of Object.entries(report.summary)){
   console.log(m,JSON.stringify(fields(['n','hit','damage','attackers','latches','upright','falls','farFalls','pincer','threat'],k=>r[k]),rounded));
