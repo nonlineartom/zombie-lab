@@ -19,6 +19,8 @@ Start the [local lab](../README.md#see-it-for-yourself). These links use the pre
 
 Click the simulation to give it keyboard focus. Hold **WASD** to take over from the automatic player, **Shift** to sprint, **Q** to parry or **E** to shove. Release movement to return control. Views **1–4** track the chase, follow a pursuer, look through the player's eyes or show the whole arena. Click a role repeatedly to cycle through its members. **Y** toggles tags and **H** hides the whole display.
 
+**Adaptive pack** is an optional [four-body draw](http://localhost:4173/master.html?scene=ambush&hunt=adaptive&team=1&seed=142330164). The model weighs all 24 ways of assigning the four roles using the zombies’ starting poses, traits and positions. Every combination has a chance. Once the chase starts each zombie keeps its job. Press **U** to give all four different jobs or **R** to replay the current ones.
+
 **Review an attack.** In a yard or ambush, pause with **Space** after contact. The pack panel lists the last 12 seconds of strikes, holds, parries and shoves. Use the arrows to step through them. **Follow** brings the attacker into close view. With tags on, a ring marks the physical point of contact. The label shows the solver time and the picture shows the pose at the end of that 20 ms step. If a different zombie damaged the player less than 800 ms earlier, the panel shows its name and the gap. Resuming returns to live play.
 
 **Set a specific personality.** In any fixed yard cast, follow a zombie and press one of the four coloured letters in the last row. The same layout restarts. In a balanced ambush the teammate who had that role takes the old one. In a larger group only the chosen zombie changes. Try the [farmer team with a custom draw](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726&roles=fbac&view=close&who=2). The address remembers the cast order and selected body. Pick another mix or press **U** to clear the override.
@@ -68,11 +70,19 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 
 **How often did packs pile on?** In the full cast, the number of different attackers who damaged the player rose from 3.63 to 4.10 per chase. Before health ran out, 80.9% of chases had a hit less than 0.8 seconds after another zombie's hit, up from 71.1%. [The event analysis](../evidence/hunt/assists.json) also shows that a random ordering of the same attackers at the same hit times would produce more overlaps. The increase alone cannot establish intentional teamwork.
 
+### How much does the draw matter?
+
 **Can a reshuffle surprise you?** In [80 eleven-body comparisons](../evidence/hunt/ablation.json), both packs landed a hit 63 times. The first attacker changed in 20 of those, and the first-hit time shifted by 1.56 seconds on average. In another 16 only one pack hit. At 12 seconds, the same body was on average 1.91 metres away from its position in the other draw. The individual decisions remain reproducible for testing. Browser and Node runs can diverge after physical collisions.
 
 **What happens if one zombie keeps its role?** In [800 held-out ambushes](../evidence/hunt/formation-spread.json), we ran all 24 assignments for eight seconds each. For a particular zombie with a fixed personality, six assignments remain for its teammates. Among the 400 starts with the two familiar teams, 37.3% of body and role combinations contained both hits and misses across those six runs. On the 400 starts with the unseen giant team, it was 33.6%. Changing all four roles changed which bodies damaged the player in 70.0% and 63.5% of paired comparisons respectively. This includes changes caused by collisions and the player's response.
 
 [Watch the eight-second swap](../evidence/hunt/Role_swap.mp4) or try it in the lab. [Start with the teenager calling](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=abfc), then [swap the two hoodies](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=afbc). Watch the aggressive farmer and the clever one-armed man. Neither changes role. In the first eight seconds of the first run nobody lands a hit. In the second, the farmer lands three hand strikes and the one-armed man lands another 130 ms after the last one. They deal 23 damage between them.
+
+**Can the pack choose who should do what?** We played each of 3,600 eight-second starts with all 24 assignments. Of the three networks we trained, the validation winner assessed how well each body suited each role from its build, stance and nearby space. It then scored the whole arrangement. The model left about as much variety as [18 equally likely draws](../evidence/hunt/formation-independent.json) on average. No single assignment could take more than 16% of the probability.
+
+In [900 fresh layouts](../evidence/hunt/formation-check.json) with and without defence, each method played 1,800 ten-second chases. All 24 assignments occurred. Hits went from 82.1% with the usual Mixed pack to 83.3% with Adaptive. Quick hits by different zombies went from 36.2% to 37.3%. Average HP lost went from 29.86 to 30.07, a change of +0.21 [−0.80, +1.23]. These differences could be chance. The draw passed our criteria for optional use. Mixed remains the default. This test includes five player approaches, so its hit rates are not directly comparable with the evasive-player table.
+
+### Balance and longer pursuits
 
 **What did it cost?** Ambush falls rose from 0.18 to 0.53 per chase. The full cast initially fell more too. A [neighbour-aware steering model](../evidence/hunt/traffic.json) brought full-cast falls down from 12.19 without that model to 10.75 with it on the same 256 chases. The original chase averaged 11.21. The differences in hit probability in the two larger scenes were small and uncertain.
 
@@ -94,6 +104,8 @@ With four attackers, the longest stretch without an upright zombie or crawler wi
 
 In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bodies, the hit rate went from 60.8% to 74.0%. In a separate [six-second recovery test](../evidence/hunt/recovery.json) the fraction of trials with a posture loss lasting at least 0.4 seconds rose from 4.5% to 6.2%. Cover makes evasion easier. The local map reduced [position error](../evidence/hunt/search.json), but did not reliably improve [whole-chase hits](../evidence/hunt/sight.json) over holding the last estimate.
 
+### Attacking together
+
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
 
 **Does watching another zombie’s hands help?** In [3,960 paired attacks](../evidence/hunt/reach.json), both zombies hit in 42.1% with the normal hands, 43.3% with a controller that watched nearby wrists and 43.6% with one trained from scratch using only proximity to a companion. The detailed controller missed the release threshold against the simpler model. The comparison does not establish an advantage from seeing the other hands.
@@ -101,6 +113,8 @@ In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bo
 In a [fresh comparison of the simpler hand controller](../evidence/hunt/presence-check.json) on 44 other pairings, both attackers hit on 40.3% of starts with ordinary hands and 41.4% with the new controller. In 10,560 matched approaches, average damage rose by 0.50 HP [0.26, 0.74]. The interval resamples whole body pairings. Hits within 800 ms of a teammate's strike rose from 36.8% to 37.7% of approaches.
 
 That gain did not carry over to [complete chases](../evidence/hunt/contact-presence.json). On 288 new layouts, each played with and without defence, the player lost 40.23 HP with the usual hands and 39.94 with the proximity response. The difference was −0.29 HP [−1.97, +1.29]. The share of chases with a quick second attacker went from 50.0% to 50.5%. The game keeps the existing hands.
+
+### District crowds
 
 These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.
 

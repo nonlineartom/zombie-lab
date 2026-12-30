@@ -1,3 +1,4 @@
+import {formationModel} from './formationWeights.ts';
 import {pulseWeights} from './pulseWeights.ts';
 import {searchWeights as search} from './searchWeights.ts';
 import {styleWeights as styles} from './styleWeights.ts';
@@ -22,6 +23,7 @@ export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:Hu
   return {steering,approach,attack,rush,dash,rally,trail,lunges,styles,stride,search,
     pulse:arena==='district'?pulseWeights:undefined,
     traffic:arena==='cast'?trafficModel:undefined,
+    formation:arena==='ambush'?formationModel:undefined,
     flankers:arena==='ambush'?ambushMask:undefined,
     pincer:arena==='ambush'?ambushWeights:arena==='yard'?pincerWeights:undefined,
     strike:{weights:strikeWeights,hold:holdWeights,bite:biteWeights},...settings};

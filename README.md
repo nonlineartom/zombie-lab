@@ -20,7 +20,14 @@ npm --prefix web run preview
 
 Then open the **[master lab](http://localhost:4173/master.html)**. To see how the same zombie fights with four different personalities, open the **[attack comparison](http://localhost:4173/contact.html?body=runner&seed=69437)** and click a timeline mark.
 
-Try **[Ambush](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726)** with four attackers, **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** with the original eleven, **[Full cast hunt](http://localhost:4173/master.html?scene=full-hunt)** with all 26, or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. In Ambush or either yard, **Shift+U** keeps the roles and changes how the individuals behave. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation. Try [Surges in the wide view](http://localhost:4173/master.html?scene=district&crowd=6000&view=wide&hunt=wild&surges=1). Amber strokes mark distant walkers accelerating towards you. Press **Z** to compare the same start with Surges off.
+| Hunt | What to try |
+| --- | --- |
+| [Ambush · 4](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726) | Watch three different attackers land hits within half a second. Try [Adaptive pack](http://localhost:4173/master.html?scene=ambush&hunt=adaptive&team=1&seed=142330164) to let a network weigh all 24 role assignments. |
+| [Pack hunt · 11](http://localhost:4173/master.html?scene=hunt&seed=193824393&scatter=1) | Watch who strikes first. Press **Shift+U** to keep all eleven roles and change how the individuals behave. |
+| [Full cast · 26](http://localhost:4173/master.html?scene=full-hunt&hunt=wild) | Follow a pursuer in a Wild pack. Nearby groups can share a temperament. |
+| [District · 1,000](http://localhost:4173/master.html?scene=district) | Try [6,000 with Surges](http://localhost:4173/master.html?scene=district&crowd=6000&view=wide&hunt=wild&surges=1). Amber strokes mark distant walkers accelerating towards you. **Z** switches Surges off and on. The role counts cover the 23 fully simulated bodies. |
+
+Click a role to follow a pursuer. A ring around a tag marks a rally call. **Y** hides the tags and **Sound** lets you hear the calls. Press **U** to shuffle personalities on the same layout, **R** to repeat or **N** for a new layout. **Shift+U** works in Ambush and both yards.
 
 ![A tour of the master lab](evidence/cast2/Master_lab_tour.gif)
 

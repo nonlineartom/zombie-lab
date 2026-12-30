@@ -1,3 +1,5 @@
+import {formation,deals} from './formation.ts';
+import {FormationNet} from './formationNet.ts';
 import {ambushCast,ambushLayout} from './ambush.ts';
 import {huntRandom} from './huntRandom.ts';
 import {fullStarts,yardSurface} from './fullCast.ts';
@@ -161,6 +163,8 @@ export class Horde {
   readonly half:number;
   readonly templates:number;
   readonly ambush?:number;
+  private readonly director?:FormationNet;
+  private nextDraw?:number;
   private readonly clearScatter:boolean;
   crowd:number;
   attention?:Attention;
@@ -205,6 +209,7 @@ export class Horde {
     if(options.hunt){
       if(platform)throw Error('Hunting requires a ground chase');
       this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,crowd?this.half:0);
+      if(this.ambush!==undefined&&options.hunt.formation)this.director=new FormationNet(options.hunt.formation);
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
       const lunges=options.hunt.lunges;
       if(lunges)this.fight?.setLunges(this.cast.map(c=>lunges[c.id]));
@@ -363,6 +368,23 @@ export class Horde {
     this.sense();
     this.hunt?.clusters(this.actors);
     if(!this.crowd)this.hunt?.lineup();
+    this.nextDraw=undefined;
+    if(this.director&&this.hunt?.config.mix==='adaptive'){
+      const {config,roles}=this.hunt,net=this.director;
+      const draw=(shuffle:number)=>{
+        const start=formation(this.actors,this.pack.sims,this.traits,this.rush?.capable,this.player,seed,shuffle);
+        return deals[net.pick(start,seed,shuffle)];
+      };
+      const current=config.shuffle??0;
+      if(!config.lineup)roles.set(draw(current));
+      // Precompute the next shuffle at reset, before any motion. Every
+      // accepted URL recreates its own draw even after a manual edit.
+      let next=(current+1)>>>0;
+      if(new Set(roles).size===4){
+        while(draw(next).some((r,i)=>r===roles[i]))next=(next+1)>>>0;
+      }
+      this.nextDraw=next;
+    }
     this.intents?.reset(seed,this.actors);
     this.elevation?.reset();
     this.measuring=false;
@@ -581,7 +603,7 @@ export class Horde {
       contacts:this.contacts,reached:this.reached.size,loads:this.loads,climbs:this.climbs.length,
       load:this.lastLoad,over:this.climbs.at(-1),upright:this.actors.filter(a=>a.up).length,
       novelty:this.novelty,discoveries:this.navigator.discoveries,pairs:this.pairs.size,ramp:this.crossedRamp.size,
-      hunt:this.hunt?{...this.hunt.snapshot(),search:this.hunt.observations(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
+      hunt:this.hunt?{...this.hunt.snapshot(),nextDraw:this.nextDraw,search:this.hunt.observations(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
         route:this.hunt.traffic?.choice.slice(),blend:this.rush?.blend.slice(),moving:Uint8Array.from(this.actors,a=>+(a.up||a.crawler))}:undefined,
       student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
   }

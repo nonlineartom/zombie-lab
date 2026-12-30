@@ -44,6 +44,9 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   select.add(new Option('Mixed pack','mixed'));
   if(team===undefined)select.add(new Option('Wild packs','wild'));
   else{
+    const adaptive=new Option('Adaptive pack','adaptive');
+    adaptive.title='Weight the 24 possible role assignments using the four starting poses and traits';
+    select.add(adaptive);
     const roster=document.createElement('div');
     roster.id='ambush';roster.setAttribute('aria-label','Ambush team');
     const label=document.createElement('span');
@@ -102,14 +105,19 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.mix=select.value as Temperament;options.lineup=undefined;
     showChoice();select.blur();restart();
   };
-  let current:Uint8Array|undefined;
+  let current:Uint8Array|undefined,nextDraw:number|undefined;
   const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
   if(!binding.crowd)button('reshuffle').title+=' · Hold Shift to keep roles and vary individual behaviour (Shift+U)';
   button('reshuffle').onclick=event=>{
     if(!binding.crowd&&event.shiftKey){vary();return}
     if(personas.some(k=>k===options.mix))options.mix='mixed';
-    options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle,
-      options.lineup?current:undefined);
+    if(options.mix==='adaptive'){
+      if(nextDraw===undefined||nextDraw===options.shuffle)return;
+      options.shuffle=nextDraw;nextDraw=undefined;
+    }else{
+      options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle,
+        options.lineup?current:undefined);
+    }
     options.lineup=undefined;showChoice();restart();
   };
   const relay=button('relay'),sight=button('cover-toggle'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
@@ -266,7 +274,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean,wide:boolean){
     const h=f.hunt;
     if(!h)return;
-    selected=subject;current=h.roles;
+    selected=subject;current=h.roles;nextDraw=h.nextDraw;
     const editing=!binding.crowd&&subject>=0&&subject<h.roles.length;
     edit.hidden=!editing;
     if(editing){

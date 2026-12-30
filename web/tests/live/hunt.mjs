@@ -134,13 +134,27 @@ async function trial(q,w,h,count){
     if(count===4){
       assert.ok(start.roles.every((v,i)=>next.roles[i]!==v));
       await edit();
-      assert.equal(await ev('document.querySelector("#mix").options.length'),6);
+      assert.equal(await ev('document.querySelector("#mix").options.length'),7);
       const shuffle=await ev('new URL(location.href).searchParams.get("shuffle")');
       await click('#ambush button:last-child');
       await until('location.search.includes("team=2")&&document.querySelector("#load")?.hidden&&window.recentHunt?.t>.2',60000);
       assert.equal(await ev('new URL(location.href).searchParams.get("shuffle")'),shuffle);
       assert.equal(await ev('document.querySelector("#ambush [aria-pressed=true]").textContent'),'Giant');
       assert.deepEqual(await ev('samples[0].roles'),next.roles);
+      const base=await ev('samples[0]');
+      await ev('document.querySelector("#mix").value="adaptive";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+      await until('location.search.includes("hunt=adaptive")&&samples.length===2&&recentHunt.t>.5');
+      const a=await ev('samples.at(-1)');
+      assert.deepEqual(a.pos,base.pos);assert.equal(new Set(a.roles).size,4);
+      await tap('KeyU','u');
+      await until('samples.length===3&&recentHunt.t>.4');
+      const b=await ev('samples.at(-1)');
+      assert.ok(a.roles.every((k,i)=>b.roles[i]!==k));
+      assert.deepEqual(b.pos,a.pos);
+      await tap('KeyR','r');
+      await until('samples.length===4&&recentHunt.t>.4');
+      assert.deepEqual(await ev('samples.at(-1)'),b);
+      assert.equal(await ev('document.querySelector("#mix").value'),'adaptive');
       await vary();
       assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
       console.log(w+'×'+h,'ambush, full redraw, replay and team switching passed');

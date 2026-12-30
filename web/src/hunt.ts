@@ -10,6 +10,7 @@ export interface HuntConfig {
   approach?: readonly number[];
   pincer?: readonly number[];
   flankers?:number;
+  formation?:import('./formationNet.ts').FormationModel;
   traffic?: import('./packTraffic.ts').TrafficModel;
   stride?: readonly number[];
   trail?: readonly number[];

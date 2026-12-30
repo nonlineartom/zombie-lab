@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {FormationNet,preference,formationSize} from '../src/formationNet.ts';
+import {FormationNet,preference,formationSize,independentSize} from '../src/formationNet.ts';
 import {formationInputs,deals} from '../src/formation.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 
@@ -39,6 +39,14 @@ if(import.meta.main){
   const net=new FormationNet(model);
   const x=Float32Array.from({length:4*formationInputs},()=>2*rng()-1);
   const y=x.slice();
+  const reduced={...model,independent:true};
+  const weights=w.slice(0,independentSize);
+  const small=new FormationNet({...reduced,weights});
+  const full=new FormationNet(reduced);
+  assert.deepEqual(small.predict(x),full.predict(x));
+  assert.deepEqual(small.probabilities(x),full.probabilities(x));
+  assert.throws(()=>new FormationNet({...model,weights}));
+  assert.throws(()=>new FormationNet({...reduced,weights:weights.slice(1)}));
   assert.throws(()=>net.predict(x.slice(1)));
   assert.throws(()=>net.predict(x.with(0,NaN)));
   for(const scale of [0,.2,1,2.2]){
@@ -63,6 +71,9 @@ if(import.meta.main){
   assert.equal(net.pick(x,817,6),net.pick(x,817,6));
   assert.ok(new Set(Array.from({length:64},(_,j)=>net.pick(x,817,j))).size>=12);
   assert.deepEqual(x,y);
+  const loadArchive=async file=>JSON.parse(await readFile(new URL(file+'.json',import.meta.url),'utf8'));
+  console.log('Archived formation max error',parity(
+    await loadArchive('../../evidence/hunt/formation-weights'),await loadArchive('./fixtures/formation')));
   for(const folder of process.argv.slice(2)){
     const load=async name=>JSON.parse(await readFile(join(folder,name+'.json'),'utf8'));
     console.log(folder,'max error',parity(await load('weights'),await load('formation')));

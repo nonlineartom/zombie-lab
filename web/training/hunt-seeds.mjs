@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {liveHunt} from '../src/huntPolicy.ts';
 const [dir='results/hunt-seeds']=process.argv.slice(2);
 const {steering,approach,attack,stride,trail,rally,strike,lunges,pincer,styles,search}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
-const {pincer:ambush,flankers}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
+const {pincer:ambush,flankers,formation}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
 const {traffic}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'cast');
 const {pulse}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'district');
 const nets={pulse,traffic:traffic?.weights,ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
@@ -28,6 +28,16 @@ for(const [name,weights] of Object.entries(nets)){
   console.log(name,weights.length);
 }
 await store('router',strike);
+// The browser omits the inactive joint head. Recover its original
+// parameters for an exact continuation of the PyTorch experiment.
+if(formation){
+  const path=new URL('../../evidence/hunt/formation-weights.json',import.meta.url);
+  const {name,weights,...meta}=JSON.parse(await readFile(path,'utf8'));
+  assert.equal(name,'formation');
+  assert.deepEqual({...meta,weights:weights.slice(0,formation.weights.length)},formation);
+  await store(name,{name,weights,...meta});
+  console.log(name,weights.length,'including inactive parameters');
+}
 // Keep the decisions that turn a weight vector into a live controller.
 // In particular an ambush mask of zero intentionally disables group turns.
 await store('profiles',{flankers,traffic:traffic?.profile,

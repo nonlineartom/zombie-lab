@@ -2,6 +2,10 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import loadMujoco from '@mujoco/mujoco';
 import {ambushTeams,ambushCast,ambushTeam,ambushLayout} from '../src/ambush.ts';
+import {parity} from './formation.mjs';
+import {formation,deals} from '../src/formation.ts';
+import {FormationNet} from '../src/formationNet.ts';
+import {formationModel} from '../src/formationWeights.ts';
 import {ambushWeights} from '../src/ambushWeights.ts';
 import {ambushMask} from '../src/ambushRoles.ts';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
@@ -27,6 +31,10 @@ try{
   }
   for(const h of pair){h.reset(9250283,true);assert.ok(h.startDraws>1,'known corner case must redraw')}
 }finally{pair.forEach(h=>h.dispose())}
+parity(formationModel,JSON.parse(await readFile(new URL('./fixtures/formation.json',import.meta.url),'utf8')));
+const adaptive=new URLSearchParams('team=2&hunt=adaptive');
+assert.equal(new URLSearchParams(huntLink(ambushHunt,adaptive).query).get('hunt'),'adaptive');
+assert.equal(new URLSearchParams(huntLink(yardHunt,adaptive).query).get('hunt'),'mixed');
 const q=new URLSearchParams('team=2&hunt=mostly-fast&shuffle=5&cast=all&crowd=6000');
 assert.equal(ambushTeam(q),undefined);
 const link=huntLink(ambushHunt,q),clean=new URLSearchParams(link.query);
@@ -110,6 +118,39 @@ for(const [team,ids] of ambushTeams.entries()){
     assert.deepEqual(h.pack.data.qpos,initial);
     assert.ok(draw.every((v,i)=>v!==h.hunt.roles[i]));
     assert.ok(h.hunt.pincer?.turn.every(v=>!v)??true);
+    assert.equal(h.frame().hunt.nextDraw,undefined);
+    const director=new FormationNet(formationModel);
+    const options=liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,'ambush');
+    const manual=build(assets,{...opts,hunt:options,ambush:team});
+    try{
+      hunt.mix='adaptive';
+      for(let j=0;j<64;j++){
+        const number=142330123+41*(j*3+team);
+        hunt.shuffle=j?j===1?0xffffffff:j:0;
+        h.reset(number);
+        const read=formation(h.actors,h.pack.sims,h.traits,h.rush?.capable,h.player,number,hunt.shuffle);
+        const roles=deals[director.pick(read,number,hunt.shuffle)];
+        assert.deepEqual([...h.hunt.roles],roles);
+        assert.equal(new Set(roles).size,4);
+        const {nextDraw}=h.frame().hunt;
+        assert.ok(Number.isInteger(nextDraw));
+        options.shuffle=hunt.shuffle;manual.reset(number);manual.hunt.roles.set(roles);
+        assert.deepEqual(h.pack.data.qpos,manual.pack.data.qpos);
+        if(j===0){
+          for(let i=0;i<500;i++){h.tick();manual.tick()}
+          assert.deepEqual(h.pack.data.qpos,manual.pack.data.qpos);
+          assert.deepEqual(h.fight.measure,manual.fight.measure);
+          assert.equal(h.frame().hunt.nextDraw,nextDraw);
+        }
+        h.reset(number);
+        assert.deepEqual([...h.hunt.roles],roles);
+        hunt.shuffle=nextDraw;h.reset(number);
+        assert.ok(roles.every((r,i)=>r!==h.hunt.roles[i]));
+        hunt.lineup='cbfa';h.reset(number);assert.deepEqual([...h.hunt.roles],[3,2,1,0]);
+        hunt.shuffle=h.frame().hunt.nextDraw;hunt.lineup=undefined;h.reset(number);
+        assert.ok(h.hunt.roles.every((r,i)=>r!==3-i));
+      }
+    }finally{manual.dispose()}
   }finally{h.dispose();lab.dispose()}
 }
 if(ambushWeights&&ambushMask)assert.ok(turnSamples>0);else assert.equal(turnSamples,0);

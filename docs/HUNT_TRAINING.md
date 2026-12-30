@@ -36,6 +36,7 @@ For an interrupted PPO run, use the original `zfast.ppo` command with its origin
 
 | Decision | Source | Frequency and limits |
 | --- | --- | --- |
+| Ambush roles | [Formation network](../web/src/formationNet.ts) | Optional at spawn. Predict outcomes of all 24 assignments and sample one, with a fixed probability floor and ceiling. |
 | Effort, turn and call | [Shared recurrent graph](../web/src/huntNet.ts) | 5 Hz in the physical pool. Local neighbour messages and a private state for each zombie. |
 | District surges | [Local rhythm](../web/src/packPulse.ts) | Optional for distant walkers. Nearby walkers exchange timing signals within three metres. |
 | Response to a call at distance | [Rally](../web/src/rally.ts) | Updates following the reduced crowd's observations. Compare the same seeds with reception muted. |
@@ -427,6 +428,10 @@ train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/fo
   node training/formation-release.mjs
 )
 ```
+
+The [independent scorer](../evidence/hunt/formation-independent.json) won on validation at epoch 41 and strength 1.4. Each body contributes 16 scores for each possible role. Add the four relevant contributions before predicting the outcomes of an assignment. The browser uses 2,544 parameters. The [archived model](../evidence/hunt/formation-weights.json) also retains the unused joint head for training. To continue with the same architecture, pass `--independent --init web/results/initial/formation.json` and use a fresh output folder. The [joint network](../evidence/hunt/formation-joint.json) had slightly lower validation utility. The [model without geometry](../evidence/hunt/formation-anatomy.json) selected a uniform draw.
+
+For the two [exhaustive test groups](../evidence/hunt/formation-independent.json), weighting all 24 outcomes by their predicted draw probabilities changed the expected composite score by +0.103 [0.074, 0.132] and +0.036 [0.009, 0.062] respectively. Effective variety is the exponential of the entropy of the draw. It averaged 17.92 assignments for the familiar teams and 18.47 for the giant team. In the [independent simulation](../evidence/hunt/formation-check.json), sampling one assignment changed that score by +0.085 [−0.029, +0.196]. The score weights damage, multiple attackers, approach timing, pressure, stability and other outcomes. A gain on that score is not a count of extra hits. The release check uses a minimum point estimate on the new runs alongside a positive lower bound on the exhaustive test with familiar teams.
 
 The spread report uses only the two test groups. Each start has 276 distinct unordered pairs of assignments, including 72 single swaps and 108 changes of all four roles. Convert the roles that landed hits back to body IDs before comparing sets. The report includes the change in damage capped at 35 HP, the absolute shift in first-hit time among pairs where both hit and the chance that an individual whose role stayed fixed went from hitting to missing or vice versa. The intervals use 2,500 resamples of entire starts. The six assignments per body and role also give a marginal hit rate. Changing that role also changes at least one teammate.
 

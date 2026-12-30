@@ -4,8 +4,8 @@ import {draw,roleSeed} from './persona.ts';
 const body=32,code=16,outcomes=16,roles=4,combinations=24;
 const combined=160,hidden=48,last=32;
 const linear=(width:number,n:number)=>(width+1)*n;
-export const formationSize=linear(formationInputs,body)+linear(body,code)+linear(code,roles*outcomes)+
-  linear(combined,hidden)+linear(hidden,last)+linear(last,outcomes);
+export const independentSize=linear(formationInputs,body)+linear(body,code)+linear(code,roles*outcomes);
+export const formationSize=independentSize+linear(combined,hidden)+linear(hidden,last)+linear(last,outcomes);
 const order=deals.map(a=>[0,1,2,3].map(r=>a.indexOf(r)));
 
 export interface FormationModel{
@@ -43,7 +43,10 @@ export class FormationNet{
   private readonly output=new Float32Array(outcomes*combinations);
   constructor(model:FormationModel){
     this.model=model;this.w=Float32Array.from(model.weights);
-    if(this.w.length!==formationSize||!this.w.every(Number.isFinite)||
+    // The research checkpoint includes the joint head even when disabled.
+    // A live independent scorer can omit those unused parameters.
+    const compact=model.independent&&this.w.length===independentSize;
+    if((!compact&&this.w.length!==formationSize)||!this.w.every(Number.isFinite)||
       !Number.isFinite(model.scale)||model.scale<0||model.scale>3||
       model.utility.length!==outcomes||!model.utility.every(Number.isFinite)||
       typeof model.geometry!=='boolean'||typeof model.independent!=='boolean')
