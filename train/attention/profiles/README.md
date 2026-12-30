@@ -3,7 +3,7 @@
 These are experimental crowd models. The browser loads none of these weights
 by default. Each walker retains a separate pursuit role.
 
-[Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison)
+[Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison) · [District](#transfer-to-the-whole-district)
 
 ## Rebuild the networks
 
@@ -213,3 +213,43 @@ The report used NumPy 2.5.5. The [study](study.mjs) records full per-start
 group totals locally. The [report](report.py) exports compact paired data.
 Columns ending in `.sum` and `.n` give each interval metric's numerator
 and denominator. For a difference, subtract the ratios of the two totals.
+
+## Transfer to the whole district
+
+[Timing and counts](../../../evidence/hunt/attention/profiles/district.json) cover
+108 complete 12 s runs. Use the standard patch spawn, all eight district
+obstacles and a stationary reference at the centre. A trail starts at
+(4, 4) m and runs east to (14, 4) m with radius 26 m. A second trail,
+when present, reflects it through the centre. A 500 m radius stress test
+delivers both trails to everyone. At 6.4 s the distance test uses the
+endpoint with the larger gain. Silent and disabled runs match exactly at
+the three checkpoints.
+
+| Walkers | Trails | Heard at least once | Chose a turn | Physically diverted | Mean change in distance at 12 s | Step p50 / p95 |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1,000 | Disabled | 0 | 0 | 0 | 0 m | 0.88 / 0.95 ms |
+| 1,000 | Attached, silent | 0 | 0 | 0 | 0 m | 0.88 / 0.93 ms |
+| 1,000 | One | 340 | 214 | 14 | 0.00 m | 1.10 / 1.16 ms |
+| 1,000 | Two | 529 | 379 | 22 | −0.10 m | 1.30 / 1.41 ms |
+| 1,000 | Two everywhere | 1,000 | 874 | 28 | −1.05 m | 2.26 / 2.43 ms |
+| 6,000 | Disabled | 0 | 0 | 0 | 0 m | 5.75 / 5.91 ms |
+| 6,000 | Attached, silent | 0 | 0 | 0 | 0 m | 5.82 / 6.08 ms |
+| 6,000 | One | 528 | 324 | 13 | −0.01 m | 6.19 / 6.38 ms |
+| 6,000 | Two | 834 | 580 | 31 | −0.05 m | 6.50 / 6.72 ms |
+| 6,000 | Two everywhere | 6,000 | 5,554 | 33 | −3.00 m | 14.33 / 15.05 ms |
+
+Only about 266 of 6,000 walkers had direct sight at 2 s. A central signal
+could divert some of them and simultaneously **bring the wider district
+closer**. The stress test demonstrates the cost of broadcasting everywhere.
+A high response count alone makes a misleading optimisation objective.
+
+Counts are means rounded to walkers. The one and two local trails each
+use six starts × three fits. Disabled, quiet and stress arms each use six
+starts, rotating fits where needed. Times average the per-run percentiles
+of 88 active 50 ms steps, including pulse delivery, on one Node 26.10
+process on the Apple M6. Machine load affects timing. No rendering or
+articulated simulation is included.
+
+```sh
+node train/attention/profiles/district.mjs scratch/profiles/district
+```
