@@ -6,9 +6,10 @@ import assert from 'node:assert/strict';
 import {liveHunt} from '../src/huntPolicy.ts';
 const [dir='results/hunt-seeds']=process.argv.slice(2);
 const {steering,approach,attack,stride,trail,rally,strike,lunges,pincer,styles,search}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
-const {pincer:ambush}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
+const {pincer:ambush,flankers}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
 const {traffic}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'cast');
-const nets={traffic:traffic?.weights,ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
+const {pulse}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'district');
+const nets={pulse,traffic:traffic?.weights,ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
 for(const [id,w] of Object.entries(lunges??{}))nets['lunge-'+id]=w;
 for(const [role,model] of Object.entries(styles??{}))nets['style-'+role]=model.weights;
 await mkdir(dir,{recursive:true});
@@ -27,3 +28,7 @@ for(const [name,weights] of Object.entries(nets)){
   console.log(name,weights.length);
 }
 await store('router',strike);
+// Keep the decisions that turn a weight vector into a live controller.
+// In particular an ambush mask of zero intentionally disables group turns.
+await store('profiles',{flankers,traffic:traffic?.profile,
+  styles:Object.fromEntries(Object.entries(styles??{}).map(([role,{ids,gains}])=>[role,{ids,gains}]))});

@@ -14,10 +14,11 @@ mkdir -p scratch web/results
 npm --prefix web run hunt:seeds -- results/initial
 ```
 
-The last command writes the exact live parameters, including any selected styles and special lunges. It rejects a changed vector under an existing name. To continue an existing skill, choose an unused run directory and start from those weights. For example, these commands train the mixed hands for another 24 generations and start a fresh social optimiser.
+The last command writes the game’s starting weights, including the district rhythm, selected styles and special lunges. The accompanying `profiles.json` records the full-cast traffic settings, the ambush role mask and the body lists and gains for each style. It rejects a changed vector under an existing name. To continue an existing skill, choose an unused run directory and start from those weights. For example, these commands train the mixed hands for another 24 generations and start a fresh social optimiser.
 
 ```sh
 (cd web && JOBS=4 GENS=24 SEED=793173 node training/attack-learn.mjs results/second results/initial/attack.json)
+(cd web && JOBS=4 GENS=24 REPS=4 VALID=24 node training/pulse-focus.mjs results/second-pulse results/initial/pulse.json)
 train/.venv/bin/python train/hunt/train.py scratch/second --init web/results/initial/steering.json --updates 400
 ```
 
@@ -36,6 +37,7 @@ For an interrupted PPO run, use the original `zfast.ppo` command with its origin
 | Decision | Source | Frequency and limits |
 | --- | --- | --- |
 | Effort, turn and call | [Shared recurrent graph](../web/src/huntNet.ts) | 5 Hz in the physical pool. Local neighbour messages and a private state for each zombie. |
+| District surges | [Local rhythm](../web/src/packPulse.ts) | Optional for distant walkers. Nearby walkers exchange timing signals within three metres. |
 | Response to a call at distance | [Rally](../web/src/rally.ts) | Updates following the reduced crowd's observations. Compare the same seeds with reception muted. |
 | Risk and short lead | [Approach](../web/src/approach.ts) | Observed pose, motion, clearance and nearby occupancy. Separate risk and displacement heads. |
 | Longer interception | [Trail](../web/src/trail.ts) and [branch predictor](../web/src/escapeNet.ts) | Clever pursuers remember visible motion. Breaking line of sight clears history. |
