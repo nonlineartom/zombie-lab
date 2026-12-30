@@ -528,6 +528,8 @@ node tests/closing-control.mjs
 JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-tune
 JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-test results/closing-tune/report.json
 node tests/closing-match.mjs results/closing-tune results/closing-test
+node training/closing-release.mjs results/closing ../scratch/closing results/closing-tune results/closing-test
+node training/closing-release.mjs --verify
 ```
 
 The [control check](../web/tests/closing-control.mjs) first runs an intervention, then resets the same world and follows the usual approach. It compares every position and velocity with a separate unmodified yard every 20 ms. On eight calibration starts, all 6,400 steps matched exactly, including 212 decisions and 184 combat events. These cases include both pack mixtures, both spawn styles, both defence settings and both kinds of player control.
@@ -541,6 +543,8 @@ The shorter lead gave the highest raw Clever score in calibration, 9.43 against 
 The final 800 starts are separate from training and calibration. Each compares four policies on the same spawn, traits and roles. The fourth policy samples the frozen frequencies independently at each opportunity. This checks the value of matching the choice to the situation. The actual number and mix of decisions can differ after the trajectories separate.
 
 The release criteria are set before the full test. Among 640 evasive-player starts, require a gain of at least two percentage points in Clever hit rate over the usual approach, with a positive lower bound in a paired 95% bootstrap interval. Across all 800 starts, including 160 with fixed commands, require more close pressure, no drop in mean pack damage, at most 0.07 extra falls per Clever pursuer and at most 0.55 extra falls in the whole group. Keep at least 85% of the original mean absolute steering in the first four seconds. The Clever score must beat both the fixed and random choices on average. Only the primary hit-rate comparison requires its interval to exclude zero. Report the individual outcomes and uncertainty even if the rule misses a release criterion.
+
+The selected rule passed six of seven criteria. The primary change was +1.885 percentage points [0.71, 3.07] on the 640 evasive layouts, below the pre-set two points. On the [complete test](../evidence/hunt/closing/test.json) the score rose 1.13 points [0.01, 2.25] over the usual approach. The changes against shorter lead (+0.42 [−0.94, 1.71]) and random timing (+1.17 [−0.11, 2.51]) were uncertain. Steering retained 96.4% of the baseline. The ordinary controller stays in use. The replay shows the experimental policy, with the [selected model](../evidence/hunt/closing/model.json) and [selection report](../evidence/hunt/closing/tune.json) preserved for another run.
 
 ## Recheck a release
 
