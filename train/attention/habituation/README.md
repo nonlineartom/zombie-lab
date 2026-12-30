@@ -1,5 +1,7 @@
 # Remembering a repeated disturbance
 
+[Download The sixth alarm](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/research/crowd-attention/evidence/hunt/attention/habituation/Repeat_memory.html) · [Same walkers, different histories](#matched-comparisons) · [One caller](#how-much-can-one-voice-change)
+
 Research only. These weights extend the [five attention profiles](../profiles/) with a personal acoustic history. They do not alter the default scene or pursuit roles.
 
 ## Fit and verify
@@ -116,3 +118,32 @@ python "$lab/report.py" scratch/both scratch/results --matched --changes --both
 ```
 
 In the JSON, `pooled` gives rates or per-walker means with `n` observations. `held`, `diverted` and `committed` correspond to the three tests above. `called` counts walkers emitting over 0.2 strength at least once. `paired` entries distinguish gained and lost responses by id. `changes.json` also includes raw counts for the paired transitions.
+
+## How much can one voice change?
+
+[One-caller tests](individual.mjs) start 64 additional 48-walker formations per fit and sound path. Every arm uses the same five encounters. Among persistent walkers, the one with the greatest total sampled call strength over those five encounters is selected before the sixth. That individual's movement and hearing remain enabled. Exclude it from its own audience.
+
+On the moving path, allowing just that individual to call instead of muting every call produced at least one extra sustained response in **111 of 192** paired runs. There were 170 gained and zero lost responses. For the stricter combination of a sustained choice and a detour, there was a gain in 25 runs, with 26 gains and 9 losses across individuals. The single caller is capable of recruiting a neighbour, with a smaller and less consistent effect on that neighbour's route.
+
+| Intervention on the last sound | Mean net extra sustained choices among 47 others, moving | Fixed |
+| --- | ---: | ---: |
+| One previously loud caller versus none | 0.89 | 0.09 |
+| All versus muting that caller | 0.99 | 0.19 |
+| All versus muting one random persistent walker | 0.23 | 0.01 |
+
+[Individual measurements](../../../evidence/hunt/attention/habituation/individual.json) include per-layout gains and losses averaged over starts and fits. `any` and `anyMoved` are fractions of runs with at least one gain. A run can have both a gain and a loss. The call intervention measures the whole subsequent interaction including movement and secondary responses. It cannot identify a chain of direct transmissions.
+
+## Watch the same individual
+
+Open **The sixth alarm** locally in a recent browser. Select a body on either recording or choose its id. The first two moving examples illustrate social recruitment. Packs 03 and 04 use consecutive starts. Pack 01, walker #33, is a quick-learning Social walker. It checked three empty sites. At 45.6 s its estimated return is −0.89 on both sides. With persistent callers active it holds attention and meets the detour test. Muting those callers removes both effects. Choose **One caller vs no callers** to compare the effect of a single persistent voice. Pack 03 has three more sustained choices in the single-caller arm.
+
+The [replay generator](replay.mjs) checks every position and observed decision through 42 s for equality across arms. The file contains eight recorded scenarios, each with the same first five alarms and eleven alternatives for the sixth. The first five use actual movement and local feedback. The pages need no server or network connection.
+
+```sh
+lab=train/attention/habituation
+for s in 317 593 883; do
+  node "$lab/individual.mjs" scratch/both "$s"
+done
+python "$lab/report.py" scratch/both scratch/results --individual
+node "$lab/replay.mjs" --verify
+```
