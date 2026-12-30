@@ -636,6 +636,23 @@ The [calibration results](../evidence/hunt/surges/tune.json) put the 36th update
 
 The [recorder](../web/training/surge-record.mjs) takes a gain and a loss in damage for shared versus independent timing in each combination of Mixed or Wild and grouped or scattered. It ranks layouts with the most simultaneous rushes and looks for a moment when that particular pair was absent in the solo run. It favours a rush followed by a damaging hit and requires at least four seconds remaining. It rechecks all five distinct routes on every chosen layout against the corresponding test row. Use the full results for frequencies.
 
+### Choosing whether to join a rush
+
+The first rhythm experiment increased falls. The [follow-up](../web/src/rushWindow.ts) keeps the district timing and the two gates from balance update 36. It gives the body one second to settle. When a visible approach opens beyond 1.95 m, the zombie commits for two seconds to ordinary pursuit, a softer slowdown or the original rhythm. The soft option keeps the full acceleration and 56% of the slowdown. Local traffic and fall protection still apply every 200 ms. A fall, contact, a lost sighting or entering the attack zone cancels the choice. The zombie waits out the remaining time before deciding again.
+
+The [sampler](../web/training/window-sample.mjs) assigns each response independently with probability one third at each opening. It records the next two seconds, discarding incomplete windows at the end of a chase. The input includes 58 readings and the identity of the physical rig. Nearby bodies contribute their distance and movement. The selector gets no additional timing messages. The underlying oscillator handles communication.
+
+```sh
+cd web
+JOBS=4 node training/window-sample.mjs results/rush-windows
+cd ..
+train/.venv/bin/python train/hunt/window.py web/results/rush-windows web/results/window-net
+cd web
+node tests/window-net.mjs results/window-net
+```
+
+The [PyTorch model](../train/hunt/window.py) uses the first 1,920 of 2,400 chases for fitting, 240 for checkpoint selection and the last 240 to check prediction errors. Its 64- and 40-unit layers share information across the three alternatives. The seven outputs estimate a fall, the fraction of time down, a rush, a rush alongside another zombie, an upright approach within 2.25 m, contact and displacement along the opening bearing. Movement labels use the second half of the window. Only the observed action contributes to the loss. [Browser inference](../web/src/windowNet.ts) is checked against all 21 outputs on each of 32 examples.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
