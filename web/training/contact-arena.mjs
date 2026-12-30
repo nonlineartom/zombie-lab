@@ -1,7 +1,7 @@
 import {readFile} from 'node:fs/promises';
 import {obstacles} from '../src/arena.ts';
 import {PackReach} from '../src/packReach.ts';
-import {FollowThrough} from '../src/follow.ts';
+import {FollowThrough,reasons} from '../src/follow.ts';
 import {FollowNet} from '../src/followNet.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
 import {laboratory} from './hunt-yard.mjs';
@@ -10,7 +10,7 @@ import {score} from './hunt-assists.mjs';
 // Install on reset. The two candidates never see one another's measured
 // successes and cannot alter the underlying contacts, limits or defence.
 const load=async n=>JSON.parse(await readFile(new URL('../public/hunt-'+n+'.json',import.meta.url),'utf8'));
-export async function participants(arena,{presence,follow}){
+export async function participants(arena,{presence,follow,clean=false}){
   const all=arena==='cast';
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},await load('rush'),all?await load('dash'):undefined,arena);
   const lab=await laboratory({...config,all,clearScatter:true,ambush:arena==='ambush'?'rotate':undefined});
@@ -25,7 +25,8 @@ export async function participants(arena,{presence,follow}){
         f.reach=new PackReach(h.actors,obstacles,presence.weights);
         f.reach.detail=false;
       }
-      if(selector)f.follow=new FollowThrough(h.actors,obstacles,(x,i,prior)=>{
+      if(selector)f.follow=new FollowThrough(h.actors,obstacles,(x,i,prior,reason)=>{
+        if(clean&&reasons[reason]!=='strike')return prior;
         const next=selector.choose(x,prior);
         opportunities++;changes+=+(next!==prior);
         return next;

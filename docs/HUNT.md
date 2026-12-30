@@ -72,6 +72,8 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 
 **How often did packs pile on?** In the full cast, the number of different attackers who damaged the player rose from 3.63 to 4.10 per chase. Before health ran out, 80.9% of chases had a hit less than 0.8 seconds after another zombie's hit, up from 71.1%. [The event analysis](../evidence/hunt/assists.json) also shows that a random ordering of the same attackers at the same hit times would produce more overlaps. The increase alone cannot establish intentional teamwork.
 
+The [full replay check](../web/scripts/check-hunt.mjs) on the M6 Mac mini reproduced all 25 recorded measurements to their published precision in all 4,160 chases, including the control variations. That checks reproducibility in the same simulator. A human player can move and counter differently.
+
 ### How much does the draw matter?
 
 **Can a reshuffle surprise you?** In [80 eleven-body comparisons](../evidence/hunt/ablation.json), both packs landed a hit 63 times. The first attacker changed in 20 of those, and the first-hit time shifted by 1.56 seconds on average. In another 16 only one pack hit. At 12 seconds, the same body was on average 1.91 metres away from its position in the other draw. The individual decisions remain reproducible for testing. Browser and Node runs can diverge after physical collisions.
@@ -129,6 +131,10 @@ Flipping the preference changed which hand hit first on 24.0% of starts. In 19.8
 In [6,336 fresh two-zombie fights](../evidence/hunt/follow-check.json), both attackers could react. The model changed at least one decision in 56.5% of fights. Keeping the original technique cost the player 23.44 HP on average. Asking the original attack selector again cost 22.76 HP. The new model cost 23.93 HP, up 0.48 [0.22, 0.74] compared with keeping the technique. Both zombies struck in 45.1% of fights, compared with 44.9%.
 
 In a separate [test of 7,593 individual decisions](../evidence/hunt/follow-solo.json), the score across damage, follow-up hits, stability, role and partner outcomes rose by 0.036 [−0.011, 0.079]. This missed the release threshold, so the broad switching policy stays experimental.
+
+**What if a zombie changes technique only after a clean hit?** We froze the same network and tested [66 new pairings](../evidence/hunt/reply.json). The first 8,448 approaches yielded 1,541 opportunities. In the following 2.04 seconds, the same attacker hit again 86.6% of the time, up from 84.5%. The change was +2.08 percentage points [0.49, 4.00]. This excludes the triggering hit.
+
+Across 10,560 complete two-zombie fights including misses, the first hit stayed identical. At least one attacker switched techniques in 12.9% of fights. Average damage rose from 23.33 to 23.44 HP, up 0.111 [0.017, 0.202]. We had required an increase over 0.12 HP to advance. This narrower response also stays experimental.
 
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
 

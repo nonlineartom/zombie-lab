@@ -14,7 +14,7 @@ const modes=['stock','new'];
 const fields=['hit','hp','multi','chain','triple','hits','follows','attackers','first','grips','bites','falls',
   'upright','nearby','exposed','changed','active','changes','opportunities'];
 const arenas=['ambush','yard','cast'];
-const seeds={presence:247519009,follow:254571191,together:259193209};
+const seeds={presence:247519009,follow:254571191,reply:312180611,together:259193209};
 const load=async file=>JSON.parse(await readFile(file,'utf8'));
 const archive=async name=>load(new URL('../../evidence/hunt/'+name+'.json',import.meta.url));
 const obj=(names,f)=>Object.fromEntries(names.map((k,j)=>[k,f(k,j)]));
@@ -37,6 +37,14 @@ if(workerData?.type==='contact-check'){
     const a=lab.play(t,false),b=lab.play(t,true);
     assert.deepEqual(a.initial,b.initial);
     assert.deepEqual(a.identities,b.identities);
+    if(models.clean){
+      // No change is allowed until damage has already been scored.
+      assert.equal(a.stats.hit,b.stats.hit);assert.equal(a.stats.first,b.stats.first);
+      const first=events=>events.findIndex(e=>e.damage>0);
+      const end=first(a.events)+1;
+      assert.deepEqual(a.events.slice(0,end),b.events.slice(0,end));
+      if(!end)assert.equal(b.stats.opportunities,0);
+    }
     if(!b.stats.changed){
       assert.deepEqual(a.pose,b.pose);
       assert.deepEqual(a.events,b.events);
@@ -77,13 +85,14 @@ if(isMainThread&&import.meta.main){
   assert.ok(Object.hasOwn(seeds,type));
   const smoke=!!process.env.SMOKE;
   const models={},conditions={};
-  if(type!=='follow'){
+  if(type==='presence'||type==='together'){
     models.presence=await presenceModel();
     conditions.presence=!smoke&&(await archive('presence-check')).eligible;
   }
   if(type!=='presence'){
     models.follow=await archive('follow-weights');
-    conditions.follow=!smoke&&(await archive('follow-check')).eligible;
+    if(type==='reply')models.clean=true;
+    conditions.follow=!smoke&&(await archive(type==='reply'?'reply':'follow-check')).eligible;
     assert.equal(models.follow.name,'follow');
   }
   const cfg={smoke,type,conditions,start:seeds[type]+(smoke?0:17),n:smoke?4:96,arenas};

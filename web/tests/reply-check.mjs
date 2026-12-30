@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {acceptable} from '../training/follow-check.mjs';
 import {protocol,conditional} from '../training/reply-check.mjs';
 import {labels} from '../training/tandem-arena.mjs';
 
@@ -22,4 +24,16 @@ assert.equal(t.changed,.75);assert.equal(t.delta.damage,-.25);
 assert.equal(t.interval.value.hi,1);
 assert.equal(t.interval.value.lo,-2/3);
 assert.throws(()=>conditional([[],[]]));
-console.log('Clean-hit experiment holds out 66 pairings and samples whole pairs.');
+const r=JSON.parse(await readFile(new URL('../../evidence/hunt/reply.json',import.meta.url),'utf8'));
+for(const [k,v] of Object.entries(setup))assert.deepEqual(r[k],v);
+assert.equal(r.layouts,10560);
+assert.equal(r.isolated.counts.reduce((x,y)=>x+y,0),r.isolated.n);
+assert.equal(r.groups.length,44);
+for(const group of r.groups){
+  for(const m of ['reply','rescore']){
+    assert.equal(group[m].first,group.keep.first);assert.equal(group[m].any,group.keep.any);
+  }
+}
+assert.equal(r.eligible,acceptable({margin:r.margin,test:{selected:r.isolated}},r));
+assert.ok(r.vs.keep.hp.lo>0&&r.vs.keep.hp.delta<.12&&!r.eligible);
+console.log('All 66 held-out pairings, first hits and the minimum damage gain checked.');
