@@ -497,6 +497,15 @@ For a quick test, set `SMOKE=1`, use a separate folder and request 12 trials. To
 
 Each trial lasts 16 seconds. Mixed, Wild, mostly Clever and all Clever groups supply examples. Guard is active in four runs out of five, and every seventh run has fixed player commands. Score the choice at one and two seconds against the player's actual location at each deadline. A player running towards a stationary zombie earns it no progress. Also count time close, an upright approach within 1.42 m, loss of balance in each horizon, damage by this zombie and damage by others during a window that includes a close approach. Stop crediting damage when health runs out. A new choice can occur during the second half of a scoring window. Keep all windows from one chase in the same split.
 
+Train the 8,364-parameter predictor from the repository root. The development option `--count 240` uses only a prefix of chases and excludes the evaluation split. An earlier `model.json` or `best.pt` can initialise a new run with `--init`.
+
+```sh
+train/.venv/bin/python train/hunt/closing.py web/results/closing scratch/closing
+(cd web && node tests/closing-net.mjs ../scratch/closing)
+```
+
+Split 2,400 chases into 1,800 for fitting, 300 for checkpoint selection and 300 for checking the forecasts. [The network](../train/hunt/closing.py) shares two hidden layers across four options. The last layer estimates the usual result and three changes to it. Smaller commands have smaller effects on the estimates. The nine outputs include progress in metres, time near the target, fall and hit probabilities and expected damage capped at 20 HP per window. The [browser implementation](../web/src/closingNet.ts) scores all four options from the same observations. The next step is to compare policies over entire 16-second chases, since a good forecast can still give poor advice about changing course.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
