@@ -236,6 +236,11 @@ export async function buildView(canvas:HTMLCanvasElement,bind:Binding,progress:(
       pitch=T.MathUtils.clamp(pitch+(watch.isolate?-.28:.40),.08,1.45);
     }
     // Film-only lens move. No camera data is sent to the controllers.
+    if(import.meta.env.DEV&&params.has('swapfilm')&&params.has('frames')&&mode==='track'){
+      // Establish all four bodies before following the two that connect.
+      // Use the same lens curve on both halves of the comparison.
+      dist*=1+.54*(1-T.MathUtils.smootherstep(b.t,0,3.9))+.13*T.MathUtils.smootherstep(b.t,5.5,7.5);
+    }
     if(import.meta.env.DEV&&fly!==undefined&&mass&&mode==='track'){
       const sweep=params.has('sweep');
       const t=T.MathUtils.smootherstep(fly,0,sweep?.49:.72);

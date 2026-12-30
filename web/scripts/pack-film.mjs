@@ -7,10 +7,16 @@ import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
 import {ambushHunt,yardHunt,fullHunt,districtHunt} from '../src/huntScenes.ts';
 
-const [folder='../scratch/pack-film',movie='../evidence/hunt/Pack_hunt.mp4']=process.argv.slice(2);
+const swap=process.env.ROLE_SWAP==='1';
+const [folder=swap?'../scratch/swap-film':'../scratch/pack-film',
+  movie=swap?'../evidence/hunt/Role_swap.mp4':'../evidence/hunt/Pack_hunt.mp4']=process.argv.slice(2);
 await mkdir(folder,{recursive:true});
 const work=resolve(folder),output=resolve(movie);
-const takes=[
+const side={start:0,seed:120681374,team:1,zoom:.86,pan:-.39,tilt:.2,split:true,swapfilm:true};
+const takes=swap?[
+  ['first',ambushHunt,200,{...side,roles:'abfc',caption:'Before the swap'}],
+  ['second',ambushHunt,200,{...side,roles:'afbc',caption:'After the swap'}],
+]:[
   ['open',fullHunt,150,{start:.64,caption:'Wild packs',detail:'The ring marks a call to nearby zombies.',hunt:'wild'}],
   ['ambush',ambushHunt,145,{seed:63133726,team:1,start:.04,zoom:.72,pan:.58,tilt:.11,
     caption:'Four against one',detail:'Three zombies strike in less than half a second.'}],
@@ -52,7 +58,18 @@ function audit(t){
     if(i)assert.ok(r.damage>=rows[i-1].damage);
     assert.ok(r.callers.every(j=>j>=0&&j<first.ids.length));
   }
-  switch(name){
+  if(swap){
+    assert.deepEqual(first.ids,['farmer','hoodie_teen','hoodie_premium','one_arm']);
+    assert.equal(first.hp,100);assert.equal(last.t,8);
+    if(name==='first'){
+      assert.deepEqual(first.roles,[0,2,1,3]);
+      assert.equal(last.hp,100);assert.equal(hits.length,0);
+    }else{
+      assert.deepEqual(first.roles,[0,1,2,3]);
+      assert.equal(last.hp,77);assert.equal(last.hands,4);
+      assert.deepEqual(hits.map(e=>[e.t,e.i,e.damage]),[[4.125,0,3],[4.635,0,10],[5.245,0,6],[5.375,3,4]]);
+    }
+  }else switch(name){
     case 'open':
       assert.equal(first.roles.length,26);assert.equal(new Set(first.roles).size,4);
       assert.equal(q.get('hunt'),'wild');assert.ok(rows.some(f=>f.callers.length&&f.listening));
@@ -169,7 +186,7 @@ else{
   run('ffmpeg',[...ff,'-filter_complex',filters.join(';'),'-map','[out]','-map','[sound]',
     '-codec:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p','-threads','5',
     '-codec:a','aac','-b:a','160k','-ar','48000','-movflags','+faststart',
-    '-metadata','title=Zombie Lab | Wild packs','-metadata','comment=Simulated in the browser on Apple M6',temp]);
+    '-metadata',swap?'title=Zombie Lab | Two roles swapped':'title=Zombie Lab | Wild packs','-metadata','comment=Simulated in the browser on Apple M6',temp]);
   valid(temp,frames);await rename(temp,output);
   const report={fps:25,frames,seconds:frames/25,sound:48000,splitStart:pair[0].start,
     notes:'The browser reports cumulative counts and the latest event on each captured frame. Several impacts can resolve between frames. The comparison starts from equal player and pelvis coordinates.',

@@ -1,0 +1,195 @@
+{
+  "fps": 25,
+  "frames": 200,
+  "seconds": 8,
+  "sound": 48000,
+  "splitStart": [
+    [
+      -4.705425,
+      0.112266,
+      0
+    ],
+    [
+      -5.148864,
+      2.708202,
+      1.008
+    ],
+    [
+      -7.37165,
+      1.15465,
+      0.9667
+    ],
+    [
+      -7.559983,
+      -1.024819,
+      0.9529
+    ],
+    [
+      -5.326873,
+      -3.13,
+      1.0049
+    ]
+  ],
+  "notes": "The browser reports cumulative counts and the latest event on each captured frame. Several impacts can resolve between frames. The comparison starts from equal player and pelvis coordinates.",
+  "chapters": [
+    {
+      "name": "first",
+      "query": "hunt=mixed&cast=ambush&fight=&defend=&attention=&footing=&variety=&student=&seed=120681374&view=track&zoom=0.86&frames=200&hd=&notes=&foley=&audit=&start=0&team=1&pan=-0.39&tilt=0.2&split=&swapfilm=&roles=abfc&caption=Before+the+swap",
+      "frames": 200,
+      "from": {
+        "time": 0.04,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 8,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "hoodie_teen",
+          "boisterous"
+        ],
+        [
+          "hoodie_premium",
+          "fast"
+        ],
+        [
+          "one_arm",
+          "clever"
+        ]
+      ],
+      "maxCallers": 1,
+      "maxListening": 3,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 99,
+          "t": 4,
+          "i": 0,
+          "kind": "shove",
+          "damage": 0
+        }
+      ],
+      "movieStart": 0
+    },
+    {
+      "name": "second",
+      "query": "hunt=mixed&cast=ambush&fight=&defend=&attention=&footing=&variety=&student=&seed=120681374&view=track&zoom=0.86&frames=200&hd=&notes=&foley=&audit=&start=0&team=1&pan=-0.39&tilt=0.2&split=&swapfilm=&roles=afbc&caption=After+the+swap",
+      "frames": 200,
+      "from": {
+        "time": 0.04,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 8,
+        "hp": 77,
+        "hands": 4,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 3,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "hoodie_premium",
+          "boisterous"
+        ],
+        [
+          "one_arm",
+          "clever"
+        ]
+      ],
+      "maxCallers": 1,
+      "maxListening": 3,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 87,
+          "t": 3.52,
+          "i": 0,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 103,
+          "t": 4.125,
+          "i": 0,
+          "kind": "hand",
+          "damage": 3
+        },
+        {
+          "frame": 107,
+          "t": 4.28,
+          "i": 0,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 115,
+          "t": 4.635,
+          "i": 0,
+          "kind": "hand",
+          "damage": 10
+        },
+        {
+          "frame": 128,
+          "t": 5.155,
+          "i": 3,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 131,
+          "t": 5.245,
+          "i": 0,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 134,
+          "t": 5.375,
+          "i": 3,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 143,
+          "t": 5.735,
+          "i": 3,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 0
+    }
+  ]
+}

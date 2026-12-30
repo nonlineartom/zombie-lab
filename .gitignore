@@ -86,6 +86,7 @@ MUJOCO_LOG.TXT
 /evidence/**/node_modules/
 /evidence/clips/
 !/evidence/hunt/Pack_hunt.mp4
+!/evidence/hunt/Role_swap.mp4
 !/evidence/hunt/Pack_hunt.jpg
 !/evidence/hunt/Four_attacks.jpg
 !/evidence/cast2/*.mp4

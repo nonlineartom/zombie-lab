@@ -17,7 +17,7 @@ export function huntFilm(bind:Binding,project:Screen,param:URLSearchParams){
   const slow=param.has('slow'),rate=+(param.get('rate')??1);
   const speed=slow?'½×':rate+'×';
   const panel=param.get('caption')||'Pack hunt';
-  const split=param.has('split');
+  const split=param.has('split'),swap=param.has('swapfilm');
   const sub=param.get('detail')||'A ring marks a rally call';
   const subject=Number(param.get('who')??-1);
   const second=Number(param.get('duo')??-1);
@@ -57,7 +57,7 @@ export function huntFilm(bind:Binding,project:Screen,param:URLSearchParams){
       [.78,'#070f1200'],[.915,'#070f127e'],[1,'#070f12ed']] as const)shade.addColorStop(t,c);
     pen.fillStyle=shade;pen.fillRect(0,0,1440,floor);
     const left=split?360:0,right=1440-left;
-    const header=split?131:157;
+    const header=swap?166:split?131:157;
     pen.font='550 22px system-ui';
     const titleWidth=Math.max(pen.measureText(sub).width,panel.length*22,515);
     // At district scale the physical pool can occupy a few pixels.
@@ -124,6 +124,11 @@ export function huntFilm(bind:Binding,project:Screen,param:URLSearchParams){
         pen.strokeStyle=colours[3];pen.lineWidth=3;pen.strokeRect(-9,-9,18,18);pen.restore();
       }
     }
+    if(swap){
+      const matte=pen.createLinearGradient(0,0,0,208);
+      matte.addColorStop(0,'#09141ae6');matte.addColorStop(.63,'#09141a99');matte.addColorStop(1,'#09141a00');
+      pen.fillStyle=matte;pen.fillRect(left,0,right-left,208);
+    }
     pen.shadowColor='#03090ccc';pen.shadowBlur=6;pen.shadowOffsetY=1;
     // Keep the footage open in the middle. Context and the legend live
     // at the edges so that hand and mouth contacts stay readable.
@@ -140,7 +145,19 @@ export function huntFilm(bind:Binding,project:Screen,param:URLSearchParams){
       type(fight.hp+' HP',rightEdge,86,25,780,paper,'right');
       pen.fillStyle='#526266';pen.fillRect(rightEdge-109,109,109,4);
       pen.fillStyle=amber;pen.fillRect(rightEdge-109,109,1.09*fight.hp,4);
-      type(sub,left+40,floor-46,23,630,paper);
+      if(swap){
+        const participant=(x:number,y:number,i:number,label:string)=>{
+          const role=brain.roles[i];
+          badge(x,y,role,27,false);
+          type(label,x+23,y+1,22,670,paper);
+        };
+        participant(left+53,136,1,'Teen · '+titles[brain.roles[1]]);
+        participant(left+353,136,2,'Adult · '+titles[brain.roles[2]]);
+        participant(left+53,floor-43,0,'Farmer');
+        participant(left+211,floor-43,3,'One-armed man');
+        type(fight.hands+(fight.hands===1?' hit':' hits')+'    /    '+fight.damage+' damage',
+          rightEdge,floor-42,22,750,fight.damage?amber:paper,'right');
+      }else type(sub,left+40,floor-46,23,630,paper);
       pen.fillStyle='#071011';pen.fillRect(left,0,2,floor);pen.fillRect(right-2,0,2,floor);
       pen.restore();
       return;
