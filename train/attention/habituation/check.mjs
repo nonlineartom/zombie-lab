@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import {load,seeds,verify} from './weights.mjs';
+import {load,seeds,verify,sensitised,verifyRenewal} from './weights.mjs';
 import {crowd} from '../profiles/trial.mjs';
 import {matched,A,B} from './trial.mjs';
 import {attachAttention} from '../../../web/src/crowdAttention.ts';
 import {attachRecall,plasticity} from '../../../web/src/soundMemory.ts';
+import {RenewalNet} from '../../../web/src/renewalNet.ts';
 import {HISTORY} from '../../../web/src/recallNet.ts';
 
 const seed=721,d=load(317),f=crowd(6,seed,[],50,30);
@@ -71,7 +72,7 @@ assert.equal(score(read()),0);
 m.assign(30);
 assert.equal(m.rate[0],Math.fround(plasticity(seed,30)));
 
-// No history from an evicted track, an inaudible reading or a peer cue.
+// Refuse feedback for dropped reports, inaudible readings and peer cues.
 for(const key of [1,2,3])read(3,{...reading,key,x:key*3});
 a.hear(3,{...reading,key:4,level:.2});
 assert(!a.reject(3,4));
@@ -83,6 +84,8 @@ assert.equal(score(read(5),5),0);
 
 for(const fit of seeds){
   const weights=load(fit);
+  const both=sensitised(fit);
+  console.log(verifyRenewal(both.renewal));
   console.log(verify(weights.recall));
   const c=crowd(3,seed),b=attachAttention(c,weights.attention,seed);
   const z=attachRecall(b,weights.recall,seed,{plasticity:.96});
@@ -113,6 +116,42 @@ for(const fit of seeds){
     assert.deepEqual(trial.mid,baseline.mid);
   }
   const test=matched(177,weights,{history:5},true);
+  assert.deepEqual(matched(177,both,{},true).frames,baseline.frames);
+  const suppressed=matched(177,{...both,excitement:0,joining:0},{history:5},true);
+  assert.deepEqual(suppressed.frames,test.frames);
+  const extra=matched(177,both,{history:5},true);
+  assert.notDeepEqual(extra.frames,test.frames);
+  assert.deepEqual(extra.frames,matched(177,both,{history:5,sameKey:true},true).frames);
+  for(const x of extra.rows){
+    assert(x.rate===test.rows[x.id].rate&&x.profile===test.rows[x.id].profile);
+  }
+  const s=new RenewalNet(both.renewal);
+  function estimate(sound,age){
+    s.begin();
+    for(let j=0;j<5;j++)
+      s.accumulate(new Float32Array([1,...sound.map((v,i)=>Math.abs(v-A[i])),.01,Math.sqrt((age+j*8)/240)]));
+    return s.probability();
+  }
+  const p=estimate(A,4);
+  assert(p>.69&&estimate(B,4)<.06&&estimate(A,170)<.07);
+  const heardOnly=s.score(p,.8,0,0,.85,.7,.99,0)[0];
+  assert(heardOnly>.5);
+  // Inspecting a site should suppress the learned incentive, relative
+  // to that listener's initial excitement. Fit error can leave a residual.
+  const residual=s.score(p,.8,0,0,.85,.7,.99,1)[0];
+  assert(Math.abs(residual)<.15*heardOnly);
+  console.log('Fraction of approach incentive after inspection',residual/heardOnly);
+  assert(s.score(p,0,0,1,.85,.7,.99,0)[0]===0);
+  assert(s.score(p,0,.9,1,.85,.7,.99,0)[0]>.35);
+  const u=attachRecall(b,weights.recall,seed,{renewal:s});
+  const before=u.affinity.slice();
+  assert.throws(()=>u.setMotivation(0,NaN));
+  assert.deepEqual(u.affinity,before);
+  u.setMotivation(0,1);assert(u.affinity.every(v=>v===0));
+  u.setMotivation(1,1);assert.deepEqual(u.affinity,before);
+  b.replace(1,128);b.replace(0,1);
+  assert.equal(u.affinity[0],before[1]);
+  c.reset(seed);assert.deepEqual(u.affinity,before);
   assert.notDeepEqual(test.mid,baseline.mid);
   assert.deepEqual(test.frames,matched(177,weights,{history:5,sameKey:true},true).frames);
   assert.deepEqual(test.frames,matched(177,weights,{history:5},true).frames);

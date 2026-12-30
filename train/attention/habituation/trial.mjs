@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import {crowd,N,rng,onset,cutoff} from '../profiles/trial.mjs';
 import {attachAttention} from '../../../web/src/crowdAttention.ts';
 import {attachRecall} from '../../../web/src/soundMemory.ts';
+import {RenewalNet} from '../../../web/src/renewalNet.ts';
 import {profiles} from '../../../web/src/attentionModel.ts';
 
 export const A=[.23,.74,.31],B=[.81,.22,.88],near=[.26,.69,.33];
@@ -13,7 +14,10 @@ export const band=x=>bands[x<.1?0:x<.7?1:2];
 export function group(n,seed,weights,options={},blocks=[],half=50){
   const f=crowd(n,seed,blocks,half);
   const a=attachAttention(f,weights.attention,seed);
-  const m=options.legacy?undefined:attachRecall(a,weights.recall,seed,{plasticity:options.rate});
+  const m=options.legacy?undefined:attachRecall(a,weights.recall,seed,{
+    plasticity:options.rate,renewal:weights.renewal?new RenewalNet(weights.renewal):undefined,
+    excitement:weights.excitement,joining:weights.joining
+  });
   const leaders=new Uint8Array(n);
   for(let i=0;i<n;i++){
     leaders[i]=+(a.profile[i]===4);
@@ -51,7 +55,7 @@ export function movement(row,now,quiet,tx,ty,ex,ey){
 export function matched(seed,weights,opt={},record=false){
   const {f,a,m,leaders}=group(N,seed,weights,opt);
   const rand=rng(seed*139487+400),side=seed%2?1:-1;
-  const tx=13,ex=1+2*rand(),ey=6.1+1.7*rand(),length=8+2*rand(),sx=ex+length;
+  const tx=13,ex=1+2*rand(),ey=6.1+1.7*rand(),length=(8+2*rand())*(opt.fixed?0:1),sx=ex+length;
   const rows=[],frames=[],hears=new Uint8Array(N);
   const key=101,count=opt.history??0;
   let clock=0;

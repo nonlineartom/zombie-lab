@@ -1,15 +1,18 @@
 import type { CrowdAttention } from './crowdAttention.ts';
 import { CAPACITY, RETAIN, type Reading, type SoundSignature } from './attentionTracks.ts';
 import { HISTORY, WIDTH, RecallNet } from './recallNet.ts';
+import type { RenewalNet } from './renewalNet.ts';
 import { draw } from './persona.ts';
 
 type Episode={
   key:number; x:number; y:number; signature?:SoundSignature;
   last:number; lastX:number; lastY:number; result:-1|0|1;
-  count:number; summary?:Float32Array;
+  count:number; summary?:Float32Array; renewal?:number;
 };
 type Listener={id:number; records:Episode[]};
-export type RecallOptions={plasticity?:number};
+export type RecallOptions={
+  plasticity?:number; renewal?:RenewalNet; excitement?:number; joining?:number;
+};
 
 function validate(x:number){
   if(!Number.isFinite(x)||x<0||x>1)throw Error('Invalid sound plasticity');
@@ -34,6 +37,10 @@ function duplicate(r:Reading,e:Episode){
 export class SoundMemory {
   readonly rate:Float32Array;
   readonly expected:Float32Array;
+  readonly affinity:Float32Array;
+  private readonly renewal?:RenewalNet;
+  private excitement:number;
+  private joining:number;
   readonly adjustment:Float32Array;
   readonly comparisons:Uint8Array;
   private readonly net:RecallNet;
@@ -48,7 +55,9 @@ export class SoundMemory {
     this.net=net;this.seed=seed;
     if(options.plasticity!==undefined)this.common=validate(options.plasticity);
     const n=ids.length,slots=CAPACITY*n;
-    this.rate=new Float32Array(n);
+    this.rate=new Float32Array(n);this.affinity=new Float32Array(n);
+    this.renewal=options.renewal;this.excitement=validate(options.excitement??1);
+    this.joining=validate(options.joining??1);
     this.expected=new Float32Array(slots);this.adjustment=new Float32Array(slots);
     this.comparisons=new Uint8Array(slots);
     this.listeners=new Array(n);this.live=new Array(slots);
@@ -59,19 +68,29 @@ export class SoundMemory {
     this.seed=seed;this.parked.clear();
     for(let i=0;i<this.listeners.length;i++){
       this.listeners[i].records.length=0;this.clear(i);
-      this.rate[i]=this.sensitivity(this.listeners[i].id);
+      this.deal(i,this.listeners[i].id);
     }
   }
 
-  private sensitivity(id:number){
-    return this.overrides.get(id)??this.common??plasticity(this.seed,id);
+  private deal(i:number,id:number){
+    const rate=this.rate[i]=this.overrides.get(id)??this.common??plasticity(this.seed,id);
+    // A skewed distribution leaves a small excitable tail, concentrated
+    // among those who put little weight on earlier failures.
+    this.affinity[i]=this.renewal?this.excitement*draw(this.seed,id,191)**1.6*(1-rate)**6:0;
+  }
+
+  // Change one or both rewards without rewriting personal observations.
+  setMotivation(excitement:number,joining:number){
+    validate(excitement);validate(joining);
+    this.excitement=excitement;this.joining=joining;
+    for(let i=0;i<this.listeners.length;i++)this.deal(i,this.listeners[i].id);
   }
 
   assign(id:number,value?:number){
     if(value===undefined)this.overrides.delete(id);
     else this.overrides.set(id,validate(value));
     const i=this.listeners.findIndex(entry=>entry.id===id);
-    if(i>=0)this.rate[i]=this.sensitivity(id);
+    if(i>=0)this.deal(i,id);
   }
 
   replace(i:number,id:number){
@@ -86,7 +105,7 @@ export class SoundMemory {
         this.parked.delete(this.parked.keys().next().value!);
     }
     this.listeners[i]=next??{id,records:[]};
-    this.rate[i]=this.sensitivity(id);
+    this.deal(i,id);
   }
 
   clear(i:number){
@@ -99,6 +118,7 @@ export class SoundMemory {
   private encode(r:Reading,records:Episode[],time:number){
     let count=0,summary:Float32Array|undefined;
     const a=r.signature,x=this.net.comparison;
+    this.renewal?.begin();
     for(const e of records){
       const age=time-e.last;
       if(age<=RETAIN)continue;
@@ -109,9 +129,10 @@ export class SoundMemory {
       x[4]=Math.min(1,Math.hypot(r.x-e.x,r.y-e.y)/20);
       x[5]=Math.sqrt(age/240);x[6]=+(e.result===-1);x[7]=+(e.result===1);
       this.net.accumulate(summary??=new Float32Array(WIDTH));
+      this.renewal?.accumulate(x);
       count++;
     }
-    return {count,summary};
+    return {count,summary,renewal:count?this.renewal?.probability():undefined};
   }
 
   hear(i:number,k:number,r:Reading,time:number){
@@ -145,10 +166,15 @@ export class SoundMemory {
     return true;
   }
 
-  score(i:number,k:number,calls:number,social:number,support:number){
-    const z=this.live[k]?.summary;
+  score(i:number,k:number,calls:number,social:number,support:number,features?:Float32Array){
+    const episode=this.live[k],z=episode?.summary;
     if(!z)return;
     const output=this.net.score(z,this.rate[i],calls,social,support);
+    if(this.renewal&&episode.renewal!==undefined&&features){
+      const extra=this.renewal.score(episode.renewal,this.affinity[i],calls,social*this.joining,
+        features[5],features[4],features[2],features[3]);
+      output[0]+=extra[0];output[1]+=extra[1];
+    }
     this.expected[k]=output[2];this.adjustment[k]=output[0];
     return output;
   }

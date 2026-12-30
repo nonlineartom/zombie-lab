@@ -35,6 +35,32 @@ Use the real flow clock. Deliver a stable positive track key within a burst. A s
 
 Call `a.reject(slot, 17)` when this walker has evidence that the site is empty, or `a.confirm(slot, 17)` for a verified find. Leave unchecked encounters alone. Feedback needs a live local track and conflicting outcomes are refused. Repeated pulses keep their original comparison. Two simultaneous keys reporting the same signature within 1.2 m share an encounter. A source qualifies for recall after more than 2.4 s of silence. The model sees up to six past encounters, with an outer storage window of 240 s. Local calls still convey only a bearing and strength. A second-hand turn creates no acoustic record or further call.
 
-Each id has a deterministic sensitivity independent of role and profile. The mixed draw has three equally likely ranges, persistent (0–.055), gradual (.27–.52) and quick (.85–1). These describe how strongly walkers use what they have seen. They are experimental distributions, not extra movement rules. Set `memory.assign(id, value)` to override sensitivity, or omit the value to return to the draw. Setting zero leaves the original policy in control. Passing `{plasticity: .96}` at attachment applies a common sensitivity. The most recent scores, comparison counts and signed corrections are available as `expected`, `comparisons` and `adjustment` indexed by live track slot.
+Each id has a deterministic sensitivity independent of role and profile. The mixed draw has three equally likely ranges, persistent (0–.055), gradual (.27–.52) and quick (.85–1). These describe how strongly walkers use what they have seen. They are experimental distributions, not extra movement rules. Set `memory.assign(id, value)` to override sensitivity, or omit the value to return to the draw. In the recall-only model zero leaves the original policy in control. Passing `{plasticity: .96}` at attachment applies a common sensitivity. The most recent scores, comparison counts and signed corrections are available as `expected`, `comparisons` and `adjustment` indexed by live track slot.
 
 A flow reset clears past observations. A new slot owner gets its own history. The detached identity cache holds at most a second cast (minimum 24) in departure order. Configure memory before the first reading. Each caller provides its own estimate, inspection and optional signature.
+
+## Excitement at a familiar sound
+
+A second optional [network](sensitisation.py) learns how likely a related sound is to recur soon. The more recent matching encounters in the generator, the higher the chance of another burst. This prediction is separate from a judgement of whether it will lead to a find. The pair encoder uses only differences in sound, place and time. A second head estimates the benefit of a recurring stimulus from the current level, motion coherence, recency, inspection evidence and nearby calls.
+
+```ts
+import {RenewalNet} from './renewalNet.ts';
+
+// Use this form at attachment to enable both models.
+const memory = attachRecall(a, recallWeights, seed, {
+  renewal: new RenewalNet(renewalWeights),
+  excitement: 1,
+  joining: 1
+});
+memory.setMotivation(1, 0); // Keep intrinsic excitement, remove extra reward for joining.
+```
+
+The reward for familiarity is a design choice. A skewed random draw concentrates this preference among a few walkers who discount past failures. The extra incentive to join is proportional to an actual aligned call and the listener's social affinity. A walker can therefore expect the site to be empty and still follow its neighbours. `excitement` and `joining` are common multipliers in [0, 1]. Setting both to zero recovers the recall-only controller. With this model attached, zero plasticity alone still permits excitement.
+
+All three renewal fits used 4,800 batches of 640 examples. The same holdout and shuffled-history *procedure* is applied to a separate set of 32,768 histories. The output is an approximation. At full inspection the tested response retained 9.9–10.6% of its initial incentive. The complete controller dropped the direct track within 0.4 s in all 60 induced rejection tests. These stress tests give every walker the report at once, which is deliberately different from local inspection during free movement.
+
+```sh
+python train/attention/habituation/sensitisation.py scratch/recall
+node train/attention/habituation/check.mjs
+node train/attention/habituation/rejection.mjs
+```

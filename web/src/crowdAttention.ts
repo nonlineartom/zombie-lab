@@ -205,7 +205,7 @@ export class CrowdAttention {
     const y=this.net.score(),p=this.profile[i],q=this.second[i],w=this.blend[i];
     const x=this.net.input;
     const memory=slot<0?undefined:this.recall?.score(i,slot,x[8],
-      (p===2?1-w:0)+(q===2?w:0),x[9]);
+      (p===2?1-w:0)+(q===2?w:0),x[9],x);
     const advantage=y[p]+w*(y[q]-y[p])+(memory?.[0]??0);
     if(advantage<=this.margin[i])return;
     this.margin[i]=advantage;this.focus[i]=key;

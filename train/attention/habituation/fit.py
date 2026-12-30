@@ -15,7 +15,7 @@ CONTEXT = ["plasticity", "calls", "social", "support"]
 OUTPUT = ["investigateDelta", "signalDelta", "expectedReturn"]
 
 
-def examples(n):
+def examples(n, *, renewal=False):
     """A source can disappear, change location or be replaced during a pause.
 
     The generator knows which episodes belong to a still-active source.
@@ -73,6 +73,12 @@ def examples(n):
     call = 1.03 * (1-.47*support)
     utility = torch.stack([check, call], 1)
     target = torch.cat([outcome, utility], 1)
+    if renewal:
+        # Repetitive sources are more likely to return soon. Expose the
+        # simulated next-arrival probability only to the training loss.
+        density = (related * torch.exp(-ages/36)).sum(1)
+        chance = (1-torch.exp(-.54*density**1.55)) * torch.exp(-last/70)
+        return pair[:, :, :6], mask.float(), chance
     return pair, mask.float(), context, target
 
 
