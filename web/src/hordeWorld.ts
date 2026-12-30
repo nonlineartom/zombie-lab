@@ -196,6 +196,8 @@ export class Horde {
       if(platform)throw Error('Hunting requires a ground chase');
       this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,crowd?this.half:0);
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
+      const lunges=options.hunt.lunges;
+      if(lunges)this.fight?.setLunges(this.cast.map(c=>lunges[c.id]));
       if(options.hunt.rush)this.rush=new Rush(this.cast,options.hunt.rush);
     }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);
@@ -505,6 +507,7 @@ export class Horde {
       if(this.fight)action=this.fight.modulate(i,action);
       if(this.attention)action=this.attention.modulate(i,action);
       if(this.footing)action=this.footing.modulate(i,action);
+      if(this.fight&&this.hunt)action=this.fight.finish(i,action);
       if(this.extraMotors?.i===i)action=this.extraMotors.act(action);
       if(this.engaged&&this.surge?.index===i){
         action=this.surge.act(p,action,this.actors[i],this.player,this.reflex?.effort,this.reflex?.recover,this.reflex?.turn);

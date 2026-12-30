@@ -27,7 +27,7 @@ export async function experiment(all=false){
     t.fit(s,id);
     return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,attack,strike,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
+  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
     const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
     const rnd=random(seed),r=()=>rnd()*2-1;
     const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7+approach)+r()*(s.crawler?.26:.51);
@@ -35,11 +35,13 @@ export async function experiment(all=false){
     pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
     t.apply(s);fight.reset(seed,weights);
     fight.setAttack(Uint8Array.of(role),attack,strike);
+    const special=lunge??lunges?.[id];
+    fight.setLunges(special?[special]:undefined);
     let onset=null,decision=-1;
     if(attention)gaze.reset();
     const ux=stationary?0:r()*.20-.06,uy=stationary?0:r()*.42;
     const urge=new SpeedRequest(rnd);
-    let near=99,handGap=99,held=false,up=0,hitSpeed=0,maxClosing=0,power=0,
+    let mouthApproach=0,near=99,handGap=99,held=false,up=0,hitSpeed=0,maxClosing=0,power=0,
       playerAccel=0,pull=0,gripIn=0,velocityAtReach=0,nearTime=NaN,meanPower=0,
       front=0,contactTime=0,claw=0,blow=null,defended=false;
     const frames=[],events=[];
@@ -57,7 +59,7 @@ export async function experiment(all=false){
       const speed=urge.next(Math.min(t.ranges.speed[1],t.values.speed*x*pace),t.values.lurch,.02);
       const raw=brain.act(s.observe(speed));
       const act=fight.modulate(0,raw);
-      s.setAction(s.stir(attention?gaze.modulate(0,act):act,rnd));
+      s.setAction(s.stir(fight.finish(0,attention?gaze.modulate(0,act):act),rnd));
       let input=null;
       const p=s.playerXY(),q=s.pelvisPos();
       const gap=Math.hypot(p[0]-q[0],p[1]-q[1]);
@@ -71,6 +73,14 @@ export async function experiment(all=false){
       }
       const face=dir(head,...p)-pack.model.geom_size[3*head]-.22;
       near=Math.min(near,face);
+      if(probe&&face<.5){
+        const x=p[0]-d.geom_xpos[3*head],y=p[1]-d.geom_xpos[3*head+1];
+        const z=d.geom_xpos[3*head+2]-d.xpos[3*s.playerBody+2],r=Math.max(.01,Math.hypot(x,y));
+        const b=9*s.geomBody[head],m=d.xmat;
+        const straight=(x*m[b]+y*m[b+3])/r,tilt=(x*m[b+2]+y*m[b+5])/r;
+        const quality=Math.max(0,straight-.64*Math.abs(tilt+.25)-Math.max(0,.18-z,z-1.65));
+        mouthApproach=Math.max(mouthApproach,quality*Math.min(1,1-2*face));
+      }
       if(defense==='learned'){
         if(!fight.buttonHeld)input=guard.choose([{touching:fight.contacts.length>0}]);
       }else if(defense&&!defended){
@@ -102,7 +112,7 @@ export async function experiment(all=false){
     }
     assert.equal(s.warningCount(),0);
     assert.ok(d.qpos.every(Number.isFinite)&&d.qvel.every(Number.isFinite));
-    const out={who,id,seed,role,...(entry?{onset}:{}),...(strike?{decision}:{}),firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
+    const out={who,id,seed,role,...(probe?{mouthApproach}:{}),...(entry?{onset}:{}),...(strike?{decision}:{}),firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
       hitSpeed,maxClosing,delta:maxClosing-velocityAtReach,front,claw,pull,power,meanPower:meanPower/ticks,
       gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{})};
     return out;

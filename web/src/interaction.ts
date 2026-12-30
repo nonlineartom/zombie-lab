@@ -1,6 +1,7 @@
 // A learned close-range residual over the usual locomotion nets. Grip and
 // guard are contact mechanics. Neither one advances a pose or sets a velocity.
 import { StrikeNet, readStrike, type StrikeOptions } from './strike.ts';
+import { Lunge } from './lunge.ts';
 import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
@@ -76,6 +77,7 @@ export class Interaction {
   private contacts:Contact[]=[];
   measure=counter();
   private attack?:AttackNet;
+  private lunges?:(Lunge|undefined)[];
   private roles?:Uint8Array;
   private planner?:StrikeNet;
   private experts?:(AttackNet|undefined)[];
@@ -93,9 +95,25 @@ export class Interaction {
       new AttackNet(this.arms.length,options.bite)]:undefined;
     this.selected=options?new Int8Array(this.arms.length).fill(-1):undefined;
   }
+  setLunges(weights?:readonly (readonly number[]|undefined)[]){
+    if(weights&&weights.length!==this.pack.sims.length)throw Error('Expected one entry per body');
+    this.lunges=weights?.map((w,i)=>w?new Lunge(this.pack.sims[i],w):undefined);
+  }
+  finish(i:number,action:Float32Array){
+    return this.lunges?.[i]?.apply(action)??action;
+  }
   // A read-only snapshot of the chosen approach, never a hit claim.
-  choices(){return this.selected?.slice()}
+  choices(){
+    const plans=this.selected?.slice();
+    if(plans)for(let i=0;i<plans.length;i++){
+      // An armless rig has no hand action. Only a trained head-first
+      // approach can translate a plan into an attack on this body.
+      if(plans[i]>=0&&this.arms[i].every(a=>a.hand.g<0))plans[i]=this.lunges?.[i]?3:-1;
+    }
+    return plans;
+  }
   private disengage(i:number){
+    this.lunges?.[i]?.clear();
     if(this.selected){
       const prior=this.selected[i];
       if(prior>=0)this.experts![prior]?.clear(i);
@@ -225,7 +243,9 @@ export class Interaction {
       }
       n++;total+=out[SPEED];
     }
-    return Math.exp(1.12*total/Math.max(1,n));
+    const lunge=this.lunges?.[i]?.sense(s,this.roles?.[i]??0,dist,
+      this.contacts.some(c=>c.i===i),this.holdoff[i]>d.time,d.time-this.mouthLast[i])??1;
+    return Math.exp(1.12*total/Math.max(1,n))*lunge;
   }
   modulate(i:number,action:Float32Array){
     if(!this.weights.length)return action;
