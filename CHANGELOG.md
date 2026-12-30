@@ -3,7 +3,7 @@
 [Project index](docs/README.md) · [Detailed status](STATUS.md) · [Commit history](https://github.com/nonlineartom/zombie-lab/commits/main/)
 
 These dated milestones describe `main`. [Research in progress](docs/README.md#research-outside-main)
-has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/CHANGELOG.md)
+has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/46b0bd7040310cc7db37c0c89d2c1295c3c68ac5/train/attention/CHANGELOG.md)
 for experimental weights, trials and replays. Dates group related work across commits.
 
 ## 30 December 2026
@@ -19,6 +19,9 @@ for experimental weights, trials and replays. Dates group related work across co
 
 **Evidence and reproducibility**
 
+- Linked [the repeated sound study](docs/README.md#research-outside-main)
+  and **The sixth alarm** replay. Personal sound memories and the optional
+  excitement model remain on the research branch.
 - Indexed the [attention and sound-path experiments](docs/README.md#research-outside-main)
   with pinned results and two offline recordings. The default district
   behaviour and model selection on `main` remain unchanged.
