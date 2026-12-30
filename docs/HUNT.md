@@ -130,6 +130,8 @@ In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bo
 
 Flipping the preference changed which hand hit first on 24.0% of starts. In 19.8% both runs led with the requested side. In 4.2% both led with the opposite side. Average damage dropped from 11.67 to 11.39 per approach, a change of −0.28 [−0.42, −0.14]. Grips fell from 34.1% to 33.1%.
 
+In [2,160 full chases](../evidence/hunt/lead-yard.json), reversing everyone's preference changed at least one zombie's first damaging hand in 40.3% of comparisons. This counts a switch only if that zombie hit with a hand in both runs. Across all three arenas, average HP lost changed by +0.54 [−0.80, 1.80] against the usual hands. In the eleven-body yard, the share of chases with any damage dropped from 92.9% to 88.5%. In Ambush the player lost 0.55 fewer HP on average. The model missed our pack criteria, so it remains confined to the individual attack viewer.
+
 **Does changing technique mid-attack help?** We found 53,268 chances to react to a miss, a block, a strike or a released grip. We replayed each approach with four different continuations. The strongest validation model used the zombie's opening pose, current pose and recent contacts. It didn’t need to see another attacker's wrists.
 
 In [6,336 fresh two-zombie fights](../evidence/hunt/follow-check.json), both attackers could react. The model changed at least one decision in 56.5% of fights. Keeping the original technique cost the player 23.44 HP on average. Asking the original attack selector again cost 22.76 HP. The new model cost 23.93 HP, up 0.48 [0.22, 0.74] compared with keeping the technique. Both zombies struck in 45.1% of fights, compared with 44.9%.

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {sanity,transfers} from '../training/contact-check.mjs';
 import {transferable,variation} from '../training/lead-yard.mjs';
 
@@ -33,4 +34,15 @@ sample.ambush.intervals.hp.delta=-.3;
 assert.equal(transfers(sample),false);assert.equal(transferable(sample),false);
 sample.ambush.intervals.hp.delta=0;sample.yard.intervals.hit.delta=-.03;
 assert.equal(transfers(sample),false);assert.equal(transferable(sample),false);
+const archive=async name=>JSON.parse(await readFile(new URL('../../evidence/hunt/'+name+'.json',import.meta.url),'utf8'));
+const lead=await archive('lead-yard');
+assert.equal(lead.combined.layouts,360);
+assert.equal(lead.individual,(await archive('lead')).eligible);
+assert.equal(lead.eligible,lead.individual&&transferable(lead));
+assert.ok(lead.individual&&!lead.eligible);
+for(const policy of ['presence','follow']){
+  const result=await archive('contact-'+policy);
+  assert.equal(result.combined.layouts,288);
+  assert.equal(result.eligible,Object.values(result.conditions).every(Boolean)&&transfers(result));
+}
 console.log('Pack transfer thresholds, excluded hands and cached measurements passed.');
