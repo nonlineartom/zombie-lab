@@ -14,7 +14,7 @@ mkdir -p scratch web/results
 npm --prefix web run hunt:seeds -- results/initial
 ```
 
-The last command writes the game’s starting weights, including the district rhythm, selected styles and special lunges. The accompanying `profiles.json` records the full-cast traffic settings, the ambush role mask and the body lists and gains for each style. It rejects a changed vector under an existing name. To continue an existing skill, choose an unused run directory and start from those weights. For example, these commands train the mixed hands for another 24 generations and start a fresh social optimiser.
+The last command writes the game’s starting weights, including the district rhythm, the optional full-cast timing network, selected styles and special lunges. The accompanying `profiles.json` records the full-cast traffic settings, the ambush role mask and the body lists and gains for each style. It rejects a changed vector under an existing name. To continue an existing skill, choose an unused run directory and start from those weights. For example, these commands train the mixed hands for another 24 generations and start a fresh social optimiser.
 
 ```sh
 (cd web && JOBS=4 GENS=24 SEED=793173 node training/attack-learn.mjs results/second results/initial/attack.json)
@@ -39,6 +39,7 @@ For an interrupted PPO run, use the original `zfast.ppo` command with its origin
 | Ambush roles | [Formation network](../web/src/formationNet.ts) | Optional at spawn. Predict outcomes of all 24 assignments and sample one, with a fixed probability floor and ceiling. |
 | Effort, turn and call | [Shared recurrent graph](../web/src/huntNet.ts) | 5 Hz in the physical pool. Local neighbour messages and a private state for each zombie. |
 | District surges | [Local rhythm](../web/src/packPulse.ts) | Optional for distant walkers. Nearby walkers exchange timing signals within three metres. |
+| Full-cast Surges | [Strength](../web/src/surgeGate.ts), [pace selector](../web/src/windowNet.ts) and [timing](../web/src/rushWindow.ts) | Optional. Consider a pace for two seconds at a time. Recheck visibility, distance, balance and contact every 200 ms. |
 | Response to a call at distance | [Rally](../web/src/rally.ts) | Updates following the reduced crowd's observations. Compare the same seeds with reception muted. |
 | Risk and short lead | [Approach](../web/src/approach.ts) | Observed pose, motion, clearance and nearby occupancy. Separate risk and displacement heads. |
 | Longer interception | [Trail](../web/src/trail.ts) and [branch predictor](../web/src/escapeNet.ts) | Clever pursuers remember visible motion. Breaking line of sight clears history. |
@@ -669,7 +670,21 @@ The [test scores](../evidence/hunt/windows/scores.json) compare the network to t
 
 In this randomised test, the player came within reach of an upright zombie on 23.8% of ordinary decisions, 25.2% of softened responses and 24.5% of full responses. The corresponding contact rates were 3.0%, 3.1% and 3.0%. A faster approach can finish just outside touching distance.
 
-To continue from these weights, pass `--init evidence/hunt/windows/model.json` to the Python command with a new output folder. The saved input scaling and body order matter. Keep any subsequent training and selection separate from the test starts.
+For another round on fresh layouts, run the following from the repository root. The last sampler argument is a round number. Omitting it or using zero reproduces the original layouts. Each positive number reserves its own block of 2,400 seeds. Repeating a number in the same folder resumes that sample. Use the same count and the same code when resuming.
+
+```sh
+npm --prefix web run hunt:seeds -- results/initial
+(cd train && .venv/bin/python -m hunt.check_window ../web/results/initial/rush-window.json)
+(cd web && JOBS=4 node training/window-sample.mjs results/round-1 2400 1)
+train/.venv/bin/python train/hunt/window.py web/results/round-1 web/results/round-1-net --init web/results/initial/rush-window.json
+(cd web && node tests/window-net.mjs results/round-1-net)
+```
+
+The export preserves the predictor, input scaling, rig order and gates in `rush-window.json`. The [warm start check](../train/hunt/check_window.py) compares the restored parameters, scaling and 672 predictions with the release. The sampler uses the published gates. The trainer checks that they match before fitting. `surge-gate.json` contains the strength weights separately. `rush-policy.json` gives the rule the game applies to the forecasts. The optimiser starts fresh. The published [model](../evidence/hunt/windows/model.json) is another valid starting point for this version.
+
+For a quick test, replace 2400 with 80, choose a separate round number and pass `--limit 80 --epochs 2` to Python. Use a fresh output folder for each fit. These runs leave the game untouched. The study and export commands below reproduce the original study and check its exact split. Reserve fresh calibration and test layouts before selecting a new model.
+
+The Mini checked this round trip with round 27. The first 80 layouts gave 6,965 decisions. Loading the game’s weights reproduced all 672 reference outputs exactly in PyTorch before training. After two updates through the data, browser inference matched the new forecasts to within 0.00000024. That short run tested continuation only. The game still uses the 2,400-layout fit.
 
 The [choice study](../web/training/window-study.mjs) tests seven combinations of the expected benefit, the cost of falling and the minimum gain that justifies changing pace. Some require an upright neighbour within three metres. Five fixed rules cover full or softened swings, the same pair of choices with a nearby runner required and a cautious version that also checks the existing fall forecasts. All twelve keep the learned phase and strength models. The two reference runs use ordinary pursuit and the earlier continuous response.
 

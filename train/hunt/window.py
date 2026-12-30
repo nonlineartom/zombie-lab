@@ -138,6 +138,23 @@ def write(path, value):
     tmp.replace(path)
 
 
+def restore(net, previous, roster, gates):
+    """Recover the trained layers and their input transform before fitting."""
+    if (previous['name'] != 'rush-window' or previous['roster'] != roster
+            or previous['heads'] != HEADS or previous['gates'] != gates):
+        raise ValueError('Initial rush network does not match the recorded bodies, heads or gates')
+    center, gain, w = (torch.tensor(previous[k], dtype=torch.float32)
+                       for k in ('center', 'gain', 'weights'))
+    if (center.shape != net.center.shape or gain.shape != net.gain.shape
+            or w.shape != (sum(v.numel() for v in net.parameters()),)
+            or not all(torch.isfinite(v).all() for v in (center, gain, w))
+            or not (gain > 0).all()):
+        raise ValueError('Invalid initial rush weights or input scaling')
+    net.center.copy_(center)
+    net.gain.copy_(gain)
+    nn.utils.vector_to_parameters(w, net.parameters())
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('data', type=Path)
@@ -153,13 +170,7 @@ def main():
     cfg, roster, (train, val, test) = read(args.data, args.limit)
     net = Window(train)
     if args.init:
-        previous = json.loads(args.init.read_text())
-        assert previous['roster'] == roster and previous['heads'] == HEADS
-        net.center.copy_(torch.tensor(previous['center']))
-        net.gain.copy_(torch.tensor(previous['gain']))
-        w = torch.tensor(previous['weights'])
-        assert w.numel() == sum(v.numel() for v in net.parameters()) and torch.isfinite(w).all()
-        nn.utils.vector_to_parameters(w, net.parameters())
+        restore(net, json.loads(args.init.read_text()), roster, cfg['weights'])
     opt = torch.optim.AdamW(net.parameters(), lr=.004, weight_decay=.012)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, args.epochs, eta_min=.00022)
     best, history = float('inf'), []

@@ -16,7 +16,17 @@ const kind='rush-window';
 export const labels=['body','action','fall','down','rush','linked','advance','reach','touch'];
 export const features=windowInputs+labels.length;
 export const firstTraining=791241103,sampleCount=2400;
-export const exercise=i=>layout(i,firstTraining,17);
+// Round zero reproduces the published study. Later rounds use separate
+// blocks above the original training, calibration and test ranges. Reserve
+// a whole block even for a short dry run, so a later extension is stable.
+export function roundSeed(round){
+  if(!Number.isSafeInteger(round)||round<0)throw Error('Expected a nonnegative training round');
+  if(!round)return firstTraining;
+  const start=1_200_000_000+(round-1)*59*sampleCount;
+  if(start+59*(sampleCount-1)>0x7fffffff)throw Error('Training round exceeds the seed range');
+  return start;
+}
+export const exercise=(i,round=0)=>layout(i,roundSeed(round),17);
 export async function initialGates(){
   const path=new URL('../../evidence/hunt/surges/',import.meta.url);
   const {saved}=await read(new URL('fit.json',path));
@@ -75,12 +85,12 @@ const exists=async path=>access(path).then(()=>true,e=>{if(e.code==='ENOENT')ret
 const file=(folder,i)=>join(folder,'trial-'+String(i).padStart(4,'0')+'.f32');
 if(workerData?.type===kind){
   const lab=await surgeArena();
-  const {weights,folder}=workerData.options;
+  const {weights,folder,round}=workerData.options;
   parentPort.on('message',async jobs=>{
     if(!jobs){lab.close();parentPort.close();return}
     const out=[];
     for(const i of jobs){
-      const dest=file(folder,i),t=exercise(i);
+      const dest=file(folder,i),t=exercise(i,round);
       if(await exists(dest)){
         const bytes=await readFile(dest);
         assert.ok(bytes.length>0&&bytes.length%(features*4)===0);
@@ -97,17 +107,18 @@ if(workerData?.type===kind){
     parentPort.postMessage(out);
   });
 }
-export async function sample(folder,n,workers){
+export async function sample(folder,n,workers,round=0){
+  const first=roundSeed(round);
   assert.ok(n>0&&Number.isInteger(n)&&n<=sampleCount);
   await mkdir(folder,{recursive:true});
   const weights=await initialGates();
-  const spec={n,weights,firstTraining,windowSteps,pulseChoices,windowInputs,labels,pulseWeights,
-    layouts:Array.from({length:n},(_,i)=>exercise(i))};
+  const spec={n,weights,firstTraining:first,windowSteps,pulseChoices,windowInputs,labels,pulseWeights,
+    layouts:Array.from({length:n},(_,i)=>exercise(i,round))};
   const root=join(folder,'setup.json');
   if(await exists(root))assert.deepEqual(await read(root),spec);else await save(root,spec);
   const rosterFile=join(folder,'bodies.json');
   let roster=await exists(rosterFile)?await read(rosterFile):undefined;
-  const bank=batch(import.meta.url,kind,workers,{weights,folder});
+  const bank=batch(import.meta.url,kind,workers,{weights,folder,round});
   let records=0;
   try{
     const b=Math.max(workers*2,8);
@@ -125,13 +136,13 @@ export async function sample(folder,n,workers){
     }
     if(!roster){
       const lab=await surgeArena();
-      try{roster=roll(lab,exercise(0),weights).roster;await save(rosterFile,roster)}finally{lab.close()}
+      try{roster=roll(lab,exercise(0,round),weights).roster;await save(rosterFile,roster)}finally{lab.close()}
     }
     await save(join(folder,'manifest.json'),{...spec,roster,records});
     return records;
   }finally{await bank.close()}
 }
 if(isMainThread&&import.meta.main){
-  const [out='results/rush-windows',n=sampleCount]=process.argv.slice(2);
-  await sample(out,+n,+(process.env.JOBS||6));
+  const [out='results/rush-windows',n=sampleCount,round=0]=process.argv.slice(2);
+  await sample(out,+n,+(process.env.JOBS||6),+round);
 }

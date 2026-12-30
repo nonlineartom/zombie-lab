@@ -7,9 +7,9 @@ import {liveHunt} from '../src/huntPolicy.ts';
 const [dir='results/hunt-seeds']=process.argv.slice(2);
 const {steering,approach,attack,stride,trail,rally,strike,lunges,pincer,styles,search}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
 const {pincer:ambush,flankers,formation}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'ambush');
-const {traffic}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'cast');
+const {traffic,surgeGate,rushPolicy}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'cast');
 const {pulse}=liveHunt({mix:'mixed',shuffle:0,quiet:false},undefined,undefined,'district');
-const nets={pulse,traffic:traffic?.weights,ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
+const nets={pulse,'surge-gate':surgeGate,traffic:traffic?.weights,ambush,steering,approach,attack,rally,trail,stride,pincer,search,hold:strike.hold,bite:strike.bite,strike:strike.weights};
 for(const [id,w] of Object.entries(lunges??{}))nets['lunge-'+id]=w;
 for(const [role,model] of Object.entries(styles??{}))nets['style-'+role]=model.weights;
 await mkdir(dir,{recursive:true});
@@ -28,6 +28,17 @@ for(const [name,weights] of Object.entries(nets)){
   console.log(name,weights.length);
 }
 await store('router',strike);
+// Keep scaling, body order and the amplitude gates with the predictor.
+// They are inputs to a warm start just as much as the layer parameters.
+if(rushPolicy){
+  if('model' in rushPolicy){
+    const {model,rule}=rushPolicy;
+    assert.deepEqual(model.gates,surgeGate);
+    await store(model.name,model);
+    await store('rush-policy',{model:model.name,rule});
+    console.log(model.name,model.weights.length,'including the input scaling and roster');
+  }else await store('rush-policy',rushPolicy);
+}
 // The browser omits the inactive joint head. Recover its original
 // parameters for an exact continuation of the PyTorch experiment.
 if(formation){
