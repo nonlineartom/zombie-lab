@@ -60,7 +60,11 @@ export async function checkpoint(folder,detail,smoke=false){
   assert.deepEqual(best,await load('step-'+best.step));
   assert.ok(trials.every(r=>r.validation.reward<=last.best+.000001));
   const history=trials.map(({step,validation})=>({step,validation}));
-  return {cfg,step:best.step,history,weights:best.weights};
+  // A zero update can win. Still test the strongest trained alternative
+  // to quantify why it was kept out. Never overturn that validation loss.
+  const bestTrained=history.slice(1).sort((a,b)=>b.validation.reward-a.validation.reward)[0];
+  const chosen=best.step?best:await load('step-'+bestTrained.step);
+  return {cfg,step:chosen.step,selected:best.step,history,weights:chosen.weights};
 }
 
 if(import.meta.main&&isMainThread){
@@ -91,8 +95,8 @@ if(import.meta.main&&isMainThread){
       return {n:q.length,...avg(q,['hit','early','damage','grip','bite','repeat','blocked'])};
     });
   });
-  const eligible=!smoke&&accepted(summary);
-  const out={n,start,teams,detail:detail.step,presence:presence.step,seconds:3.7,layouts:all.length,
+  const eligible=!smoke&&detail.selected!==0&&accepted(summary);
+  const out={n,start,teams,detail:detail.step,presence:presence.step,selected:[detail.selected,presence.selected],seconds:3.7,layouts:all.length,
     summary,vs,roles,eligible,groups,guarded:summarize(all.filter(t=>t.guard)),open:summarize(all.filter(t=>!t.guard)),
     moves:obj(moves,m=>summarize(all.filter(t=>t.move===m)))};
   await writeFile(dest,JSON.stringify(out,rounded)+'\n');
