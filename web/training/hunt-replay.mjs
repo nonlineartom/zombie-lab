@@ -95,6 +95,11 @@ const choices=JSON.parse(await readFile(join(folder,'closing-record.json'),'utf8
 const checked=JSON.parse(await readFile(new URL('../../evidence/hunt/closing/test.json',import.meta.url),'utf8'));
 verifyReplay(choices,checked.rows,checked.selection);
 sets.push(choices);
+const pace=JSON.parse(await readFile(join(folder,'cut-record.json'),'utf8'));
+const splitTest=JSON.parse(await readFile(new URL('../../evidence/hunt/cut/test.json',import.meta.url),'utf8'));
+assert.equal(choices.split,undefined);assert.equal(pace.split,true);
+verifyReplay(pace,splitTest.rows,splitTest.selection);
+sets.push(pace);
 const data={sets,obstacles,hx:HX,hy:HY};
 const raw=JSON.stringify(data).replaceAll('<','\\u003c');
 const source=await readFile(new URL('./hunt-replay.html',import.meta.url),'utf8');

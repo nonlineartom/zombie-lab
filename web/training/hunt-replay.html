@@ -98,7 +98,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 #play{font-size:12px;width:67px}#reset{width:30px;font-size:16px}.clock{margin-right:auto;font-size:12px}
 .logs{grid-template-columns:minmax(0,1fr)}.logs .head{padding-block:10px}.subtitle{font-size:12px}
 .note{font-size:10px;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 5px}}
-@media(max-width:390px){.rack.single label:not(:first-child) select{font-size:11px;padding-inline:2px}#reset{display:none}.clock{font-size:11px}#play{width:58px}.controls{gap:5px}.legend{font-size:9px}.legend span{gap:2px}}
+@media(max-width:390px){.rack.single label:not(:first-child) select{font-size:11px;padding-inline:2px}#reset{display:none}.legend{font-size:9px}.legend span{gap:2px}}
 #tip,#singleTip{margin:-2px 0 12px;color:#b9d5d2;font-size:13px}
 #singleTip strong{color:#fff}
 #take{margin:1px 0 14px}
@@ -152,7 +152,12 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 #forecasts h3 button{min-height:31px;width:32px;padding:4px;font-size:14px}
 #forecasts h3 button:first-of-type{margin-left:auto}
 @media(max-width:750px){#forecasts{scroll-margin-top:136px}}
-@media(max-width:390px){#speed{max-width:50px}#paths,#zoom{padding-inline:4px}}
+@media(max-width:410px){
+  #speed{max-width:50px}#paths,#zoom{padding-inline:4px}
+  .clock{font-size:11px}#play{width:58px;padding-inline:2px}
+  .controls{gap:4px}
+}
+@media(max-width:350px){.clock b{display:none}}
 #forecasts section div{font-size:12px;color:#a6c7c7}
 #forecasts table{border-collapse:collapse;width:100%;margin-top:10px;font:500 12px var(--mono);text-align:right;color:#bed0ce;white-space:nowrap}
 #forecasts thead{color:#99aaa9}
@@ -160,6 +165,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 #forecasts th:first-child{text-align:left}
 #forecasts td,#forecasts th{padding:6px}
 #forecasts tbody tr{border-top:1px solid #283538}
+#forecasts tr.newPace{border-top:2px solid #47605e}
 #forecasts .tried{background:#2f2841;color:#eadbff}
 #forecasts .tried th:before{content:'› ';color:#d8baff}
 @media(max-width:1040px){
@@ -207,7 +213,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 </section>
 <details id="forecasts" hidden>
 <summary>What did the network expect?</summary>
-<p>Each map shows the last decision by the zombie you follow. The <strong>highlight</strong> marks the move it actually tried. Only Learned timing follows the recommendation. Each comparison uses the view from that map at that instant.</p>
+<p>Each map shows the last decision by the zombie you follow. The <strong>highlight</strong> marks the move it actually tried. <span id="sourceNote">Only Learned timing follows the recommendation.</span> Each comparison uses the view from that map at that instant.</p>
 <div class="panes"><section id="optionsA"></section><section id="optionsB"></section></div>
 <p>These are estimates over the next two seconds. <strong>Gain</strong> measures how far its own movement brings it towards the player's future position. <strong>Reach</strong> is the chance of getting within 1.42 m in balance. <strong>Fall</strong> and <strong>Hit</strong> estimate loss of balance and damaging contact. The network also weighs early progress, time close, expected damage, nearby attacks and the cost of changing pace.</p>
 </details>
@@ -240,6 +246,7 @@ const roles=['Aggressive','Fast','Boisterous','Clever','Original'];
 const types={mouth:'Bite',hand:'Hand hit',parry:'Parry',grip:'Grab',shove:'Shove'};
 const methods={
   usual:['Usual approach','Clever pursuers follow their normal forecast.'],
+  previous:['Earlier timing','The first model can change the lead only when it accelerates.'],
   learned:['Learned timing','A network chooses when to accelerate and how far to lead the player.'],
   fixed:['Fixed choice','Every opening gets the same response.'],
   random:['Random timing','Choices are drawn at the rates measured during calibration, regardless of the situation.'],
@@ -444,7 +451,8 @@ function load(){
     if(!p.buttons.length)p.list.append(el('p','empty','No contacts were recorded in this run.'));
   }
   compareDraws();
-  $('meaning').textContent=set.closing?
+  $('meaning').textContent=set.split?
+    'Pace and lead compares two networks on a matched start. Every eligible Clever walker can adjust its approach. The later network can change the lead without a burst, or use an intermediate stride on any line. Four examples show a hit gained by the featured zombie and four show a hit lost compared with Earlier timing. Each opens on a move the earlier network could not choose.':set.closing?
     'All 26 roles and starting poses stay fixed. Every eligible Clever walker can change course. An opening allows up to one second of quicker pursuit, with the same lead, a shorter lead or a wider turn. The fixed choice repeats the same response at every opening. Random timing uses the frequencies measured in separate chases. Four examples show the featured zombie gaining a hit with learned timing and four show it losing one.':set.single?
     'For each of the 26 bodies we chose a start and two roles that illustrate a change in who struck the player. These examples favour large differences. The other two roles and both defence settings are available on the same layout.':
     set.edit?'Each assignment gives one zombie each personality. Changing a role shows a different recording at the same point in time. Only the assigned personalities change between recordings.':panels.map(p=>methods[p.key][1]).join(' ');
@@ -500,7 +508,16 @@ function layout(index){
 }
 function change(index){
   set=sets[index];$('set').selectedIndex=index;
-  if(set.closing)methods.fixed[0]=({short:'Shorter lead',wide:'Wider turn',press:'Faster stride'})[set.fixed];
+  if(set.closing){
+    tactics=set.split?splitTactics:basicTactics;
+    methods.learned[0]=set.split?'Split timing':'Learned timing';
+    methods.fixed[0]=({short:'Shorter lead',wide:'Wider turn',press:'Faster stride',
+      arc:'Usual · wide',trim:'Usual · short',medium:'Medium · same',
+      mediumShort:'Medium · short',mediumWide:'Medium · wide'})[set.fixed];
+    $('sourceNote').textContent=set.split?
+      'The nine-choice model scores both sides. Split timing follows its recommendation. Earlier timing can change its lead only at full burst. Each row gives the pace, then the lead.':
+      'Only Learned timing follows the recommendation.';
+  }
   $('sceneType').textContent=set.single?'Edit role for':'Start';
   $('set').closest('.rack').classList.toggle('single',!!(set.single||set.closing));
   $('scene').setAttribute('aria-label',set.single?'Change one zombie':'Layout');
@@ -511,7 +528,10 @@ function change(index){
 function follow(i){focus=i;$('follow').value=String(i);paint()}
 // Forecast made at a decision, frozen until another choice or its
 // predicted time. Both maps retain their own sighting and pilot path.
-const tactics=['Usual line','Same line, faster','Shorter lead','Wider turn'];
+const basicTactics=['Usual line','Same line, faster','Shorter lead','Wider turn'];
+const splitTactics=['Usual · same','Burst · same','Burst · short','Burst · wide',
+  'Usual · short','Usual · wide','Medium · same','Medium · short','Medium · wide'];
+let tactics=basicTactics;
 function jumpChoice(panel,d){
   const row=panel.data.steps[focus]?.filter(s=>d<0?s[0]<Math.round(t*1000):s[0]>Math.round(t*1000));
   const step=row?.at(d<0?-1:0);
@@ -533,17 +553,21 @@ function explain(p,pick){
     return;
   }
   const [ms,choice,,,,best,output]=pick;
-  box.append(el('div','',scene.names[focus]+' at '+(ms/1000).toFixed(2)+' s · Network pick · '+tactics[best]));
+  box.append(el('div','',scene.names[focus]+' at '+(ms/1000).toFixed(2)+' s · '+(set.split?'Split pick':'Network pick')+' · '+tactics[best]));
   const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody();
   table.setAttribute('aria-label',label+' forecasts for '+scene.names[focus]);
-  for(const title of ['Move','Gain','Reach','Fall','Hit']){
+  for(const title of [set.split?'Pace · lead':'Move','Gain','Reach','Fall','Hit']){
     const cell=el('th','',title);cell.scope='col';head.append(cell);
   }
-  for(const [j,[gain,...probs]] of output.entries()){
+  const order=set.split?[0,4,5,6,7,8,1,2,3]:[0,1,2,3];
+  for(const j of order){
+    const [gain,...probs]=output[j];
     const row=body.insertRow(),cell=el('th','',tactics[j]);
+    row.dataset.action=String(j);
+    if(set.split&&(j===6||j===1))row.classList.add('newPace');
     cell.scope='row';row.append(cell);
     if(j===choice){
-      row.className='tried';cell.setAttribute('aria-label','Tried '+tactics[j]);
+      row.classList.add('tried');cell.setAttribute('aria-label','Tried '+tactics[j]);
     }
     row.insertCell().textContent=(gain/100).toFixed(2)+' m';
     for(const value of probs)row.insertCell().textContent=value===0?'<0.1%':value===1000?'>99.9%':(value/10).toFixed(1)+'%';
@@ -727,7 +751,7 @@ function paint(){
       p.count.hidden=!!set.closing&&focus>=0;p.strike.hidden=!p.count.hidden;
       p.strike.disabled=p.when==null;
       const stamp=p.when==null?'':(p.when/1000).toFixed(3)+' s';
-      p.strike.textContent=stamp?'First hit · '+stamp+' ↗':'No hit this run';
+      p.strike.textContent=stamp?'First hit · '+stamp+' ↗':'No HP taken';
       p.strike.title=focus<0?'':stamp?'Jump to the first hit by '+scene.names[focus]+' on map '+p.side:scene.names[focus]+' dealt no damage while the player had HP';
       p.strike.setAttribute('aria-label',p.strike.title+(stamp?' at '+stamp:''));
     }
@@ -773,7 +797,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',paint);
 choices($('set'),sets.map((s,i)=>[i,s.n+'  ·  '+s.title]));
-const first=location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
+const first=location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#pace'?sets.findIndex(s=>s.split):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
 change(Math.max(0,first));
 </script>
 </body>

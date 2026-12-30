@@ -53,7 +53,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[106,w,w]);
+    assert.deepEqual(r,[114,w,w]);
     const review=await ev(`(()=>{
       change(sets.findIndex(s=>s.edit));
       const click=s=>document.querySelector(s).click();
@@ -142,71 +142,96 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
     })()`);
     assert.equal(single[0],26);assert.equal(single[1],208);assert.ok(single[2]>0);
     if(prefix)await page.shot(prefix+'one'+w+'.jpg');
-    const closing=await ev(`(()=>{
-      change(sets.findIndex(s=>s.closing));
-      $('forecasts').querySelector('summary').click();
-      if($('forecasts').hidden||!$('forecasts').open)throw Error('Missing forecasts');
-      let jumps=0,gains=0,switches=0;
-      for(let j=0;j<set.entries.length;j++){
-        layout(j);gains+=+scene.gain;
-        if(focus!==scene.who||!$('guard').disabled||!guarded)throw Error('Wrong Clever setup');
-        if($('forecastTip').hidden||!$('take').hidden||!$('allDraws').hidden)throw Error('Wrong trial controls');
-        if(!panels[1].mark||Math.round(t*1000)!==scene.at)throw Error('Opening decision');
-        for(const key of set.modes){
-          const p=panels[1];
-          if(p.key!==key){p.select.value=key;p.select.onchange()}
-          if(p.key!==key||p.key===panels[0].key||p.strip.hidden)throw Error('Policy swap');
-          let left=100,first;
-          for(const [at,i,,dmg] of p.data.events){
-            if(left<=0)break;
-            if(i===focus&&dmg){first=at;break}
-            left-=dmg;
+    for(const split of [false,true]){
+      const closing=await ev(`(()=>{
+        const split=${split};
+        const compare=sets.findIndex(s=>s.closing&&!!s.split===split);
+        change(compare);
+        $('forecasts').querySelector('summary').click();
+        if($('forecasts').hidden||!$('forecasts').open)throw Error('Missing forecasts');
+        let jumps=0,gains=0,switches=0;
+        for(let j=0;j<set.entries.length;j++){
+          layout(j);gains+=+scene.gain;
+          if(focus!==scene.who||!$('guard').disabled||!guarded)throw Error('Wrong Clever setup');
+          if(panels[0].key!==(split?'previous':'usual')||panels[1].key!=='learned')throw Error('Wrong pair');
+          if(split&&!panels[1].data.steps[focus].some(a=>a[0]===scene.at&&a[1]>=4))throw Error('Missing new move');
+          if($('forecastTip').hidden||!$('take').hidden||!$('allDraws').hidden)throw Error('Wrong trial controls');
+          if(!panels[1].mark||Math.round(t*1000)!==scene.at)throw Error('Opening decision');
+          for(const key of set.modes){
+            const p=panels[1];
+            if(p.key!==key){p.select.value=key;p.select.onchange()}
+            if(p.key!==key||p.key===panels[0].key||p.strip.hidden)throw Error('Policy swap');
+            let left=100,first;
+            for(const [at,i,,dmg] of p.data.events){
+              if(left<=0)break;
+              if(i===focus&&dmg){first=at;break}
+              left-=dmg;
+            }
+            if(p.strike.hidden||p.strike.disabled!==(first==null))throw Error('Wrong first hit');
+            if(first!=null){
+              const before=focus;
+              p.strike.click();
+              if(t!==first/1000||focus!==before||!p.credit[focus])throw Error('First hit jump');
+            }
+            switches++;
+            t=0;paint();
+            const steps=p.data.steps[focus];
+            for(const [ms,k,x,y,,best,values] of steps){
+              if(ms)(j%2?p.next:p.nextEstimate).click();
+              if(Math.round(t*1000)!==ms||!p.choice.textContent.includes(tactics[k]))throw Error('Decision seek');
+              if(!p.mark||Math.abs(p.mark[0]*100-x)>.001||Math.abs(p.mark[1]*100-y)>.001)throw Error('Wrong target');
+              const info=$('optionsB'),tried=info.querySelector('.tried');
+              if(!tried||+tried.dataset.action!==k||!info.textContent.includes((split?'Split pick':'Network pick')+' · '+tactics[best]))throw Error('Advice mismatch');
+              const order=[...info.querySelectorAll('tbody tr')].map(tr=>+tr.dataset.action);
+              if(order.join()!==(split?'0,4,5,6,7,8,1,2,3':'0,1,2,3'))throw Error('Wrong pace order');
+              const value=values[k][3];
+              const shown=value===0?'<0.1%':value===1000?'>99.9%':(value/10).toFixed(1)+'%';
+              if(tried.cells[4].textContent!==shown)throw Error('Hit prediction');
+              if(info.scrollWidth>info.clientWidth)throw Error('Forecast width');
+              if(document.body.scrollWidth>innerWidth)throw Error('Prediction panel too wide');
+              jumps++;
+            }
+            if(!p.next.disabled)throw Error('Past last decision');
+            t=scene.seconds;paint();
+            for(const [ms] of steps.slice().reverse()){
+              (j%2?p.prevEstimate:p.prev).click();
+              if(Math.round(t*1000)!==ms)throw Error('Back through choices');
+            }
+            if(!p.prev.disabled)throw Error('Before first decision');
           }
-          if(p.strike.hidden||p.strike.disabled!==(first==null))throw Error('Wrong first hit');
-          if(first!=null){
-            const before=focus;
-            p.strike.click();
-            if(t!==first/1000||focus!==before||!p.credit[focus])throw Error('First hit jump');
-          }
-          switches++;
-          t=0;paint();
-          const steps=p.data.steps[focus];
-          for(const [ms,k,x,y,,best,values] of steps){
-            if(ms)(j%2?p.next:p.nextEstimate).click();
-            if(Math.round(t*1000)!==ms||!p.choice.textContent.includes(tactics[k]))throw Error('Decision seek');
-            if(!p.mark||Math.abs(p.mark[0]*100-x)>.001||Math.abs(p.mark[1]*100-y)>.001)throw Error('Wrong target');
-            const info=$('optionsB'),tried=info.querySelector('.tried');
-            if(!tried||tried.rowIndex!==k+1||!info.textContent.includes('Network pick · '+tactics[best]))throw Error('Advice mismatch');
-            const value=values[k][3];
-            const shown=value===0?'<0.1%':value===1000?'>99.9%':(value/10).toFixed(1)+'%';
-            if(tried.cells[4].textContent!==shown)throw Error('Hit prediction');
-            if(info.scrollWidth>info.clientWidth)throw Error('Forecast width');
-            if(document.body.scrollWidth>innerWidth)throw Error('Prediction panel too wide');
-            jumps++;
-          }
-          if(!p.next.disabled)throw Error('Past last decision');
-          t=scene.seconds;paint();
-          for(const [ms] of steps.slice().reverse()){
-            (j%2?p.prevEstimate:p.prev).click();
-            if(Math.round(t*1000)!==ms)throw Error('Back through choices');
-          }
-          if(!p.prev.disabled)throw Error('Before first decision');
+          follow(-1);
+          if(panels.some(p=>p.mark||!p.strike.hidden||p.count.hidden||!p.prev.disabled||!p.next.disabled))throw Error('Stale choice');
+          if($('forecasts').querySelector('table'))throw Error('Stale forecast');
+          $('backTo').click();
+          if(focus!==scene.who||Math.round(t*1000)!==scene.at)throw Error('Lost featured body');
+          if(document.body.scrollWidth>innerWidth)throw Error('Decision panel too wide');
         }
-        follow(-1);
-        if(panels.some(p=>p.mark||!p.strike.hidden||p.count.hidden||!p.prev.disabled||!p.next.disabled))throw Error('Stale choice');
-        if($('forecasts').querySelector('table'))throw Error('Stale forecast');
-        $('backTo').click();
-        if(focus!==scene.who||Math.round(t*1000)!==scene.at)throw Error('Lost featured body');
-        if(document.body.scrollWidth>innerWidth)throw Error('Decision panel too wide');
+        change(0);
+        if(!$('forecasts').hidden||$('forecasts').open)throw Error('Forecasts stayed open');
+        if(!$('forecastTip').hidden||panels.some(p=>p.mark||!p.strip.hidden))throw Error('Choice persisted outside experiment');
+        change(compare);document.documentElement.scrollTop=0;
+        return [set.entries.length,gains,switches,jumps];
+      })()`);
+      assert.deepEqual(closing.slice(0,3),[8,4,split?40:32]);assert.ok(closing[3]>0);
+      if(prefix)await page.shot(prefix+(split?'pace':'closing')+w+'.jpg');
+    }
+    if(w===340){
+      for(const width of [320,340,351,390,391,400,410,411,425]){
+        await page.send('Emulation.setDeviceMetricsOverride',{width,height:h,deviceScaleFactor:1,mobile:false});
+        const steady=await ev(`(()=>{
+          const state=ms=>{
+            t=ms/1000;paint();
+            if(!playing)toggle();
+            const play=$('play'),paths=$('paths');
+            const same=paths.offsetTop===play.offsetTop&&play.offsetHeight===paths.offsetHeight;
+            pause();
+            return same&&document.body.scrollWidth<=innerWidth;
+          };
+          return state(9995)&&state(10000)&&state(15900);
+        })()`);
+        assert.ok(steady,'Playback controls moved at '+width+' px');
       }
-      change(0);
-      if(!$('forecasts').hidden||$('forecasts').open)throw Error('Forecasts stayed open');
-      if(!$('forecastTip').hidden||panels.some(p=>p.mark||!p.strip.hidden))throw Error('Choice persisted outside experiment');
-      change(sets.findIndex(s=>s.closing));document.documentElement.scrollTop=0;
-      return [set.entries.length,gains,switches,jumps];
-    })()`);
-    assert.deepEqual(closing.slice(0,3),[8,4,32]);assert.ok(closing[3]>0);
-    if(prefix)await page.shot(prefix+'closing'+w+'.jpg');
+    }
     assert.deepEqual(page.logs,[]);
     console.log('Offline replay',w,'px',r[0],'layouts');
   }finally{if(page.logs.length)console.log(page.logs.slice(0,3));await page.close()}
