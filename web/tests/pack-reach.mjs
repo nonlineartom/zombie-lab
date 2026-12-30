@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {PackReach,reachSize} from '../src/packReach.ts';
+import {readFile} from 'node:fs/promises';
 import {huntRandom} from '../src/huntRandom.ts';
 import {experiment} from '../training/tandem-arena.mjs';
 import {measure,neutral,scenarios} from '../training/reach-learn.mjs';
@@ -41,6 +42,19 @@ const e=scene();e.arms[1][0].grip=false;assert.notDeepEqual(e.read(),first);
 const f=scene(),g=scene();f.net.detail=g.net.detail=false;
 g.actors[1].y*=-1;g.arms[1][0].grip=false;
 assert.deepEqual(f.read(),g.read());
+// Load both archived checkpoints. Hidden neighbour details cannot
+// affect the independently trained proximity-only response.
+const archive=await Promise.all(['shared','presence'].map(async name=>{
+  const p=JSON.parse(await readFile(new URL('../../evidence/hunt/reach-'+name+'.json',import.meta.url),'utf8'));
+  assert.equal(p.detail,name==='shared');
+  assert.equal(p.weights.length,reachSize);
+  assert.ok(p.weights.every(Number.isFinite));
+  const a=scene(),b=scene();
+  for(const {net} of [a,b]){net.weights.set(p.weights);net.detail=p.detail}
+  b.arms[1][0].grip=false;b.arms[1][1].grip=false;
+  if(p.detail)assert.notDeepEqual(a.read(),b.read());else assert.deepEqual(a.read(),b.read());
+  return p;
+}));
 const validation=scenarios(true,0,528);
 const held=new Set(validation.map(r=>r.pair.slice().sort().join()));
 assert.equal(held.size,22);
@@ -54,6 +68,10 @@ try{
     assert.deepEqual(x,{...z,social:0});
     assert.deepEqual(y,play(weights));
     assert.ok(Object.values(measure(y)).every(Number.isFinite));
+    if(t.seed%3===0)for(const {weights,detail} of archive){
+      const archived=()=>lab.run({...t,shared:weights,detail},undefined,true);
+      assert.deepEqual(archived(),archived());
+    }
     changed+=+(y.damage!==x.damage||y.first!==x.first||y.low!==x.low);
   }
   assert.ok(changed>0);
