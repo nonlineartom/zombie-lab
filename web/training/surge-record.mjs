@@ -69,7 +69,9 @@ export function highlight(a,b){
     if(e[3]&&!hits.has(e[1]))hits.set(e[1],e);
     hp+=e[3];
   }
-  for(let k=15;k<b.strides.length-2;k++){
+  // A marked approach must leave a full four seconds to watch for a
+  // hit, including the final 200 ms sample at the end of the chase.
+  for(let k=15;k+20<b.strides.length;k++){
     const at=k*200;
     if(dealt(a,at)>=100||dealt(b,at)>=100)break;
     for(const who of ids){
