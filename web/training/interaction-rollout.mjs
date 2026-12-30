@@ -26,7 +26,7 @@ export async function experiment(all=false){
     t.fit(s,id);
     return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,stationary=false,close=false,far=false}){
+  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,balance=false,stationary=false,close=false,far=false}){
     const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
     const rnd=random(seed),r=()=>rnd()*2-1;
     const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7+approach)+r()*(s.crawler?.26:.51);
@@ -44,6 +44,7 @@ export async function experiment(all=false){
       playerAccel=0,pull=0,gripIn=0,velocityAtReach=0,nearTime=NaN,meanPower=0,
       front=0,contactTime=0,claw=0,blow=null,defended=false;
     const frames=[],events=[];
+    let streak=0,longest=0,losses=0,outside=0,returned=0,firstLow=null;
     const handIds=['l_hand','r_hand'].map(n=>mj.mj_name2id(pack.model,5,n+s.suffix)).filter(n=>n>=0);
     const head=mj.mj_name2id(pack.model,5,'head'+s.suffix);
     const d=pack.data,c=spec.player.walk_force_cap,ticks=Math.round(seconds*50);
@@ -101,7 +102,14 @@ export async function experiment(all=false){
         if(fight.contacts.length)contactTime+=spec.physics_dt;
         if(d.xfrc_applied.some(x=>x!==0)||d.qfrc_applied.some(x=>x!==0))throw Error('Force leaked');
       }
-      if(s.posture().up)up++;
+      if(s.posture().up){
+        up++;
+        if(streak){returned++;streak=0}
+      }else if(balance){
+        if(!streak){losses++;firstLow??=d.time}
+        longest=Math.max(longest,++streak);
+        outside+=+(gap>1.86);
+      }
       const work=s.effort().power;
       meanPower+=work;power=Math.max(power,work);
       playerAccel=Math.max(playerAccel,Math.hypot(d.qvel[s.pxV]-ux,d.qvel[s.pyV]-uy));
@@ -113,7 +121,9 @@ export async function experiment(all=false){
     assert.ok(d.qpos.every(Number.isFinite)&&d.qvel.every(Number.isFinite));
     const out={who,id,seed,role,...(probe?{mouthApproach}:{}),...(entry?{onset}:{}),...(strike?{decision}:{}),firstHit:events.find(e=>e.damage>0)?.t??null,...fight.measure,near,handGap,playerAccel,contactTime,up:up/ticks,finished:s.posture().up,
       hitSpeed,maxClosing,delta:maxClosing-velocityAtReach,front,claw,pull,power,meanPower:meanPower/ticks,
-      gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{})};
+      gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{}),
+      ...(balance?{balance:{losses,returned,longest:longest*.02,low:(ticks-up)*.02,
+        firstLow,away:outside*.02,endStreak:streak*.02}}:{})};
     return out;
   }
   return {run,close:()=>data.forEach(({fight,pack})=>{fight.dispose();pack.dispose()})};
