@@ -50,6 +50,8 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 
 In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bodies, the hit rate went from 60.8% to 74.0%. In a separate [six-second recovery test](../evidence/hunt/recovery.json) the fraction of trials with a posture loss lasting at least 0.4 seconds rose from 4.5% to 6.2%. Cover makes evasion easier. The local map reduced [position error](../evidence/hunt/search.json), but did not reliably improve [whole-chase hits](../evidence/hunt/sight.json) over holding the last estimate.
 
+**Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
+
 These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.
 
 See the [training guide](HUNT_TRAINING.md) for checkpoints, training commands, evaluation splits and the controls for each network. The [film log](../evidence/hunt/Pack_hunt.mp4.json) records the browser events behind the captions.

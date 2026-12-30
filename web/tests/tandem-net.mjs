@@ -43,6 +43,11 @@ if(import.meta.main){
   if(folder){
     const get=async file=>JSON.parse(await readFile(join(folder,file+'.json'),'utf8'));
     console.log('Tandem parity error',parity(await get('weights'),await get('tandem')));
+  }else{
+    const load=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
+    const checkpoint=await load('../../evidence/hunt/tandem-weights.json');
+    const sample=await load('./fixtures/tandem.json');
+    console.log('Tandem parity error',parity(checkpoint,sample));
   }
   console.log('Timing head, costs and role sensitivity passed',timingSize);
 }
