@@ -8,6 +8,38 @@ pressure off a location without drawing the rest of the district inward.
 
 [Ranking results](#ranking-24-trails-in-a-new-district) · [Cautious setting](#reducing-unintended-movement) · [Rebuild](#rebuild)
 
+## Compare actual routes
+
+[Download the district viewer](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/research/crowd-attention/evidence/hunt/attention/guidance/District_trails.html)
+and open it in a modern browser. It contains 144 measured routes, the
+first three test layouts at each crowd size. Start **58002** makes the
+trade-off especially visible. Compare the trained and cautious advisers,
+then pick any point on the chart to inspect a different route. Start
+**58001** shows both advisers picking the same path.
+
+For a new layout run the [command-line experiment](choose.mjs) at the
+repository root with Node 26. It writes JSON to standard output.
+
+```sh
+node train/attention/guidance/choose.mjs --walkers 6000 --seed 58002 --cost 3 --measure
+node train/attention/guidance/choose.mjs --walkers 1000 --seed 773004 --mix 3,2,1,2,3 --signals body --measure
+node train/attention/guidance/choose.mjs --help
+```
+
+The first command selects trail 4, with 72 physical diversions and 8
+initially unsighted walkers drawn inward. For new experiments, supply
+`--paths proposals.json` with an array of trail objects or use the seeded
+set of 24. Add `--all` to print the full ranking. A nonpositive best score
+recommends silence. `--measure` still tests the best available path against
+silence so the prediction can be checked. Profile weights follow the
+[attention order](../profiles/README.md#try-the-controller). The adviser
+was fitted with balanced profiles and directional calls. Alternative
+mixes and sensing modes are exploratory.
+
+Rebuild the recording with `node train/attention/guidance/district.mjs`
+or add `--verify` to compare the output without rewriting the file.
+Each route must reproduce its saved score and both counts before export.
+
 ## What the model sees
 
 [TrailAdvisor](../../../web/src/trailAdvisor.ts) is a read-only tool for

@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving a district · Zombie Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#101617;--panel:#161f20;--ink:#ebf0eb;--muted:#aabdb8;--edge:#364946;--lime:#dafa87;--blue:#76d9ff;--peach:#ff976d;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1350px;margin:0 auto;padding:24px clamp(12px,3.4vw,48px) 32px}
+header,.row,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}header{align-items:end;justify-content:space-between;margin-bottom:18px}
+h1,h2,p{margin:0}h1{letter-spacing:-.04em;font-size:clamp(26px,3.1vw,42px);font-weight:540;line-height:1.09}h2{font-size:17px;font-weight:550;letter-spacing:-.018em}
+.unit,.kicker{display:block;font:11px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.kicker:before{content:"";background:repeating-linear-gradient(-62deg,var(--lime) 0 3px,transparent 3px 6px);width:26px;height:13px}.kicker b{color:var(--lime)}
+.small,details,.legend{font-size:13px;color:var(--muted)}
+label{font-size:13px;color:var(--muted)}select{max-width:100%;padding:9px 12px;border:1px solid #425550;border-radius:7px;font:14px system-ui;color:var(--ink);background:var(--panel);cursor:pointer}
+select:hover{background:#243534}select:focus-visible,input:focus-visible{outline:2px solid var(--lime);outline-offset:2px}input{vertical-align:middle;accent-color:var(--lime);margin:0 5px 0 0}
+label .unit{margin-bottom:5px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 349px;gap:24px;align-items:start}
+.field{border:1px solid var(--edge);overflow:hidden;background:#111b1b;border-radius:13px;min-width:0}
+.bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--panel);padding:12px 15px}
+.bar h2{font-size:15px}
+canvas{display:block;width:100%}#map{height:clamp(450px,65vh,720px)}
+.legend{padding:12px 15px;background:var(--panel);border-top:1px solid var(--edge);gap:8px 19px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--col)}
+aside{display:flex;flex-direction:column;gap:16px;min-width:0}
+aside section+section{border-top:1px solid var(--edge);padding-top:14px}
+.full{width:100%}#method{font-size:16px}
+#reason{margin-top:9px;min-height:40px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:6px 0 10px}
+.stats strong{font:500 38px/1.15 system-ui;letter-spacing:-.05em;display:block}
+.stats p{font-size:14px}
+.positive{color:var(--blue)}.inward{color:var(--peach)}
+#plot{height:202px;cursor:crosshair;touch-action:manipulation}
+#candidate{font:13px var(--mono);min-width:70px;padding:7px 10px}
+.between{justify-content:space-between}
+#comparison,#geometry{margin-top:6px}
+details{border-top:1px solid var(--edge);margin-top:18px;padding:14px 0;max-width:980px}
+summary{cursor:pointer;color:var(--ink)}details p{margin-top:9px}
+#loading{color:var(--lime)}
+@media(max-width:1040px){.layout{grid-template-columns:minmax(0,1fr) 295px;gap:16px}main{padding:18px}.legend{font-size:12px;padding:10px;gap:5px 12px}#map{height:clamp(415px,56vh,590px)}}
+@media(max-width:810px){.layout{display:block}#map{height:auto;aspect-ratio:1.2}aside{margin-top:17px;display:grid;grid-template-columns:1fr 1fr;gap:12px}aside section+section{padding-top:0;border:0}aside section:last-child{grid-column:1/-1;border-top:1px solid var(--edge);padding-top:15px}#plot{height:240px}}
+@media(max-width:560px){main{padding:14px 11px}#map{aspect-ratio:1}.kicker{font-size:10px}header{gap:12px;margin-bottom:12px}header .row{gap:9px;width:100%}header .row label{flex:1}select{width:100%;min-height:42px}aside{display:flex;gap:14px}aside section+section{border-top:1px solid var(--edge);padding-top:14px}.bar{padding:9px 10px}.bar h2{font-size:13px}#candidate{width:auto}#plot{height:212px}.stats strong{font-size:34px}.legend{gap:6px 11px}}
+@media(pointer:coarse){select{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker"><b>Zombie Lab</b> / Crowd research</div><h1>Moving a district</h1></div>
+<div class="row">
+<label><span class="unit">Walkers</span><select id="size"><option value="6000">6,000</option><option value="1000">1,000</option></select></label>
+<label><span class="unit">Start</span><select id="seed"></select></label>
+</div>
+</header>
+<p id="loading" role="status">Loading the measured positions…</p>
+<div id="lab" hidden>
+<div class="layout">
+<div class="field">
+<div class="bar"><h2>One sound trail · 6.4 s</h2><label><input type="checkbox" id="zoom" checked>Local view</label></div>
+<canvas id="map" role="img" aria-label="Recorded district movement. The bright arrow shows the sound path. Segments connect each highlighted walker to its position in silence."></canvas>
+<div class="legend">
+<span><i style="--col:var(--blue)"></i>Diverted</span>
+<span><i style="--col:var(--peach)"></i>Drawn inward</span>
+<span><i style="--col:#839894"></i>Other walkers</span>
+<span style="color:var(--lime)">➜ &nbsp;Sound trail</span>
+</div></div>
+<aside>
+<section><label><span class="unit">How to choose the trail</span>
+<select id="method" class="full">
+<option value="standard">Trained adviser</option>
+<option value="careful">Cautious adviser</option>
+<option value="radial">Geometric rule</option>
+<option value="exposure">Most exposure</option>
+<option value="measured">Best measured score</option>
+<option value="manual">Inspect a trail</option>
+</select></label>
+<p id="reason" class="small"></p>
+</section>
+<section><div class="unit">Observed in this start</div>
+<div class="stats" aria-live="polite">
+<p><strong id="away" class="positive"></strong>diverted at 6.4 s</p>
+<p><strong id="closer" class="inward"></strong>drawn in at 8 s</p>
+</div>
+<p id="summary" class="small"></p>
+<p id="comparison" class="small"></p>
+</section>
+<section>
+<div class="row between"><h2>24 possible trails</h2><select id="candidate" aria-label="View trail number"></select></div>
+<canvas id="plot" role="img" aria-label="Candidate outcomes. Horizontal position indicates walkers drawn inward and vertical position indicates diversions. Choose a trail with the selector."></canvas>
+<p class="small">Choose a dot to inspect its route. Upper left means more diversions and less inward pull.</p>
+<p class="small" id="geometry"></p>
+</section>
+</aside>
+</div>
+<details class="small"><summary>What counts as a diversion?</summary>
+<p>The map shows recorded positions at 6.4 seconds. The plus sign marks the original sighting. The green arrow shows eleven sound pulses over four seconds. The dashed footprint shows nominal range before attenuation and obstructions. Each short line joins a walker to its own position in silence.</p>
+<p>Blue walkers moved at least 1 m closer to the endpoint and at least 0.5 m farther from the sighting than in silence. Orange marks walkers without sight at the start who ended up at least 0.5 m closer to the centre at 8 s. They are marked at their 6.4 s positions for comparison. A walker meeting both tests has a blue dot with an orange ring.</p>
+<p>The standard score adds the extra distance from the centre for walkers who initially had sight, then deducts any movement inward among the rest. The cautious selector triples that deduction when ranking paths. The scores shown always use the standard definition for comparison. The best measured choice uses hindsight and cannot be selected from a live snapshot.</p>
+<p>The displayed layouts are the first three test starts at each district size. Their outcomes can differ substantially from the study means. All 144 candidate paths were measured before this page was built. Choosing a route only loads its records.</p>
+</details></div>
+<noscript>This viewer needs JavaScript enabled.</noscript>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const lime='#dafa87',blue='#76d9ff',orange='#ff976d',ink='#d8e2de',hint='#aabdb8';
+const methods={
+  standard:'Choose the best predicted balance of outward movement and inward pull.',
+  careful:'Triple the cost of drawing walkers inward before comparing the paths.',
+  radial:'Weight outward direction by estimated sound level at three points along the trail.',
+  exposure:'Maximise sound reaching the group that already has sight.',
+  measured:'Use the highest actual score after simulating all 24 options.',
+  manual:'Choose any of the measured paths in this start.'
+};
+let data,scene,item,selected,points=[];
+function setup(id){
+  const el=$(id),d=Math.min(2,devicePixelRatio||1);
+  const w=el.clientWidth,h=el.clientHeight;
+  el.width=Math.round(w*d);el.height=Math.round(h*d);
+  const ctx=el.getContext('2d');
+  ctx.setTransform(d,0,0,d,0,0);
+  ctx.lineJoin='round';ctx.lineCap='round';
+  return {ctx,w,h};
+}
+function stroke(c,x,y,u,v,col,sw=1){
+  c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=col;c.lineWidth=sw;c.stroke();
+}
+function dot(c,x,y,r,col,fill=true,sw=1){
+  c.beginPath();c.arc(x,y,r,0,2*Math.PI);
+  if(fill){c.fillStyle=col;c.fill()}else{c.strokeStyle=col;c.lineWidth=sw;c.stroke()}
+}
+function label(c,t,x,y,align='left',col=hint){
+  c.font='11px ui-monospace,Menlo,monospace';c.fillStyle=col;c.textAlign=align;c.fillText(t,x,y);
+}
+function map(){
+  const {ctx:c,w,h}=setup('map');
+  const p=item.proposal,zoom=$('zoom').checked;
+  const span=zoom?Math.min(46,Math.max(29,Math.hypot(p.endX,p.endY)/2+p.radius+5)):scene.half;
+  const k=Math.min(w-18,h-18)/(2*span);
+  const cx=zoom?p.endX/2:0,cy=zoom?p.endY/2:0;
+  const X=x=>w/2+(x-cx)*k,Y=y=>h/2-(y-cy)*k;
+  const n=scene.n,base=scene.base;
+  c.fillStyle='#101819';c.fillRect(0,0,w,h);
+  c.fillStyle='#131f20';c.fillRect(X(-scene.half),Y(scene.half),scene.half*2*k,scene.half*2*k);
+  const spacing=zoom?5:10;
+  for(let j=-80;j<=80;j+=spacing){
+    stroke(c,X(j),Y(-scene.half),X(j),Y(scene.half),'#20302f');
+    stroke(c,X(-scene.half),Y(j),X(scene.half),Y(j),'#20302f');
+  }
+  for(const b of data.district){
+    c.fillStyle='#384947';c.fillRect(X(b.x-b.w/2),Y(b.y+b.d/2),b.w*k,b.d*k);
+  }
+  const x=X(p.x),y=Y(p.y),u=X(p.endX),v=Y(p.endY);
+  const a=Math.atan2(v-y,u-x),r=p.radius*k;
+  c.save();
+  c.beginPath();c.arc(x,y,r,a+Math.PI/2,a+Math.PI*1.5);
+  c.arc(u,v,r,a-Math.PI/2,a+Math.PI/2);c.closePath();
+  c.setLineDash([4,6]);c.strokeStyle='#b7d57487';c.lineWidth=1;c.stroke();
+  c.fillStyle='#c9fc7110';c.fill();c.restore();
+  const changed=new Map(),flags=[];
+  for(let j=0;j<item.points.length;j+=4){
+    const i=item.points[j],flag=item.points[j+3];
+    changed.set(i,j);if(flag)flags.push(i);
+  }
+  const rad=Math.max(1.85,Math.min(3.3,k*.36));
+  for(let i=0;i<n;i++){
+    const j=changed.get(i);if(j!==undefined&&item.points[j+3])continue;
+    const x=X((base[i]+(j!==undefined?item.points[j+1]:0))/100);
+    const y=Y((base[i+n]+(j!==undefined?item.points[j+2]:0))/100);
+    if(x<0||x>w||y<0||y>h)continue;
+    const size=Math.max(1,Math.min(2.8,k*.32));c.fillStyle=zoom?'#7e9591':'#728a86';
+    c.fillRect(x-size*.5,y-size*.5,size,size);
+  }
+  for(const i of flags){
+    const j=changed.get(i),flag=item.points[j+3];
+    const x=X(base[i]/100),y=Y(base[i+n]/100);
+    const u=x+k*item.points[j+1]/100,v=y-k*item.points[j+2]/100;
+    const colour=flag&1?blue:orange;
+    stroke(c,x,y,u,v,colour+'82',1.1);dot(c,u,v,rad,colour);
+    if(flag===3)dot(c,u,v,rad+1.2,orange,false,1.2);
+  }
+  dot(c,X(0),Y(0),9,'#101819c9');dot(c,X(0),Y(0),9,ink,false);
+  stroke(c,X(0)-13,Y(0),X(0)+13,Y(0),ink,1.4);
+  stroke(c,X(0),Y(0)-13,X(0),Y(0)+13,ink,1.4);
+  stroke(c,x,y,u,v,'#111b1b',4);stroke(c,x,y,u,v,lime,1.5);
+  for(let j=0;j<10;j++)dot(c,x+(u-x)*j/10,y+(v-y)*j/10,j===0?3:1.8,lime);
+  c.save();c.translate(u,v);c.rotate(a);c.beginPath();
+  c.moveTo(6,0);c.lineTo(-6,5);c.lineTo(-4,0);c.lineTo(-6,-5);c.closePath();c.fillStyle=lime;c.fill();c.restore();
+  const dist=zoom?5:10;
+  c.fillStyle='#101819df';c.fillRect(5,h-36,dist*k+64,31);
+  stroke(c,15,h-19,15+k*dist,h-19,ink,1.5);
+  label(c,dist+' m',23+k*dist,h-15,'left',ink);
+}
+function plot(){
+  const {ctx:c,w,h}=setup('plot'),rows=scene.stats.map(s=>s.row);
+  const limit=m=>Math.ceil(Math.max(4,...rows.map(s=>s[m]))/10)*10;
+  const xmax=limit('outside'),ymax=limit('physical');
+  const X=x=>34+(w-51)*x/xmax,Y=y=>h-39-(h-70)*y/ymax;
+  for(let i=0;i<3;i++){
+    const x=X(xmax*i/2),y=Y(ymax*i/2);
+    stroke(c,x,Y(0),x,Y(ymax),'#364745');
+    stroke(c,X(0),y,X(xmax),y,'#364745');
+    label(c,String(xmax*i/2),x,h-21,'center');
+    label(c,String(ymax*i/2),X(0)-9,y+4,'right');
+  }
+  label(c,'Diverted',X(0),16,'left',blue);
+  label(c,'Drawn inward',X(xmax),h-3,'right',orange);
+  points=rows.map((r,i)=>[X(r.outside),Y(r.physical),i]);
+  for(const [x,y,i] of points)if(i!==selected)dot(c,x,y,3.8,'#97afa9c9');
+  const [x,y]=points[selected];
+  dot(c,x,y,7.8,lime,false,1.4);dot(c,x,y,4.7,lime);
+}
+function update(){
+  const method=$('method').value;
+  const score=s=>({standard:s.row.forecast,careful:s.predGain-3*s.predIn,
+    radial:s.row.radial,exposure:s.row.exposure,measured:s.row.value})[method];
+  selected=method==='manual'?Number($('candidate').value):scene.stats.reduce(
+    (i,s,j)=>score(s)>score(scene.stats[i])?j:i,0);
+  $('candidate').value=selected;
+  item=scene.stats[selected];const r=item.row;
+  $('reason').textContent=methods[method];
+  $('away').textContent=r.physical;$('closer').textContent=r.outside;
+  $('summary').textContent=r.visibleTurns+' of the '+r.seen+' walkers with sight at onset diverted. '+r.heard+' walkers heard at least one pulse.';
+  $('comparison').textContent='Standard score · '+r.forecast.toFixed(1)+' m predicted, '+r.value.toFixed(1)+' m measured.';
+  $('geometry').textContent='Trail '+(selected+1)+' · Radius '+item.proposal.radius+' m · '+Math.hypot(
+    item.proposal.endX-item.proposal.x,item.proposal.endY-item.proposal.y).toFixed(1)+' m long';
+  map();plot();
+}
+function loadStart(){
+  scene=data.scenes.find(s=>s.seed===+$('seed').value);
+  update();
+}
+function size(j=0){
+  $('seed').replaceChildren();
+  for(const s of data.scenes)if(s.n===+$('size').value)$('seed').add(new Option(String(s.seed),s.seed));
+  $('seed').selectedIndex=j;loadStart();
+}
+async function ready(){
+  const bytes=Uint8Array.from(atob('__DISTRICT_DATA__'),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  data=await new Response(stream).json();
+  for(let i=1;i<=24;i++)$('candidate').add(new Option('Trail '+i,i-1));
+  $('size').onchange=()=>size();$('seed').onchange=loadStart;
+  $('candidate').onchange=()=>{$('method').value='manual';update()};
+  $('method').onchange=update;$('zoom').onchange=map;
+  $('plot').onclick=e=>{
+    const r=$('plot').getBoundingClientRect();let best=27,id=-1;
+    for(const [x,y,i] of points){
+      const d=Math.hypot(x-e.clientX+r.left,y-e.clientY+r.top);
+      if(d<best){best=d;id=i}
+    }
+    if(id>=0){$('candidate').value=id;$('method').value='manual';update()}
+  };
+  $('loading').hidden=true;$('lab').hidden=false;size(1);
+  new ResizeObserver(map).observe($('map'));new ResizeObserver(plot).observe($('plot'));
+}
+ready().catch(e=>{$('loading').hidden=false;$('loading').textContent='Recording unavailable. '+e.message});
+</script>
+</body>
+</html>

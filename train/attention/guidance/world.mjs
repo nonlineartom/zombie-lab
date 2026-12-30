@@ -9,9 +9,9 @@ import {seeds,weights} from '../profiles/weights.mjs';
 const models=seeds.map(s=>weights(s));
 export const reference={x:0,y:0};
 export const at=160;
-export function scenario(seed,n,fit=seed%3,ref=reference){
-  const flow=crowd(n,seed,district,n===6000?waveHalf:50);
-  attachAttention(flow,models[fit],seed);
+export function scenario(seed,n,fit=seed%3,ref=reference,options={}){
+  const flow=crowd(n,seed,district,n>3000?waveHalf:50);
+  attachAttention(flow,models[fit],seed,options);
   for(let t=0;t<onset;t++)flow.step(.05,ref.x,ref.y);
   return flow;
 }
