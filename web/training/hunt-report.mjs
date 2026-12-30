@@ -1,0 +1,103 @@
+// Summaries and paired intervals. If both defense settings are present,
+// average the two differences for each seed before resampling layouts.
+import {readFile,writeFile} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {summarize} from './hunt-yard.mjs';
+import {differences,mean,rounded} from './matched.mjs';
+
+const keys=['hit','damage','reached','contacts','attackers','hands','bites','latches','held','parries','shoves',
+  'upright','falls','nearby','pincer','threat','travel','timeToHit','timeToTouch','farFalls','multi'];
+const group=(rows,key)=>Map.groupBy(rows,key);
+const fields=(xs,fn)=>Object.fromEntries(xs.map(k=>[k,fn(k)]));
+const average=rows=>fields(keys,k=>mean(rows.map(r=>r[k])));
+function summary(rows){
+  const out=summarize(rows);
+  for(const [mode,s] of Object.entries(out)){
+    const subset=rows.filter(r=>r.mode===mode);
+    Object.assign(s,average(subset));
+    s.peak=Math.max(...subset.map(r=>r.peak));
+    s.byLayout=Object.fromEntries([...group(subset,r=>r.scatter?'scattered':'grouped')]
+      .map(([k,q])=>[k,average(q)]));
+    const bodies=subset.flatMap(r=>r.bodies);
+    s.byRig=Object.fromEntries([...group(bodies,b=>b.id)].map(([id,g])=>[id,
+      {falls:mean(g.map(r=>r.falls)),far:mean(g.map(r=>r.falls-r.fallenNear)),
+        pressure:mean(g.map(r=>r.pressure))/(rows[0].seconds*50)}]));
+  }
+  return out;
+}
+function paired(rows,one,two,match=r=>r.mode){
+  const groups=group(rows,r=>r.seed);
+  const deltas=Array.from(groups.values(),arr=>{
+    const a=arr.filter(r=>match(r)===one),b=arr.filter(r=>match(r)===two);
+    assert.ok(a.length&&a.length===b.length);
+    const before=average(b),after=average(a);
+    return fields(keys,k=>after[k]-before[k]);
+  });
+  return {layouts:deltas.length,interval:differences(deltas,fields(keys,k=>r=>r[k]))};
+}
+function describe(rows){
+  const modes=[...new Set(rows.map(r=>r.mode))];
+  const layout=group(rows,r=>r.seed+'/'+r.guard);
+  for(const arr of layout.values()){
+    assert.deepEqual(arr.map(r=>r.mode),modes);
+    for(const r of arr){
+      assert.equal(r.scatter,arr[0].scatter);
+      assert.equal(r.actors,arr[0].actors);
+      assert.equal(r.seconds,arr[0].seconds);
+    }
+  }
+  return {summary:summary(rows),huntMinus:fields(modes.filter(m=>m!=='hunt'),m=>paired(rows,'hunt',m))};
+}
+// Route comparisons are always on the same map with identical start poses.
+// The moving player will also react to changed threats via its usual policy.
+function motion(rows,other){
+  const groups=group(rows,r=>r.seed+'/'+r.guard),res=[];
+  for(const arr of groups.values()){
+    const a=arr.find(r=>r.mode==='hunt'),b=arr.find(r=>r.mode===other);
+    assert.ok(a&&b&&a.route.length===b.route.length);
+    const changed=a.identities.filter((v,i)=>v!==b.identities[i]).length;
+    if(other!=='shuffle')assert.equal(changed,0);
+    const samples=[];
+    for(const t of [1,3,6,12,16]){
+      if(t>a.seconds)continue;
+      const i=t*5-1,va=a.route[i],vb=b.route[i],d=[];
+      assert.equal(va.length,2*(a.actors+1));
+      for(let k=2;k<va.length;k+=2)d.push(Math.hypot(va[k]-vb[k],va[k+1]-vb[k+1]));
+      samples.push({t,metres:mean(d),overHalf:d.filter(v=>v>.5).length/d.length});
+    }
+    res.push({changed,samples});
+  }
+  return {n:res.length,reassigned:mean(res.map(r=>r.changed)),
+    samples:res[0].samples.map(({t},i)=>({t,metres:mean(res.map(r=>r.samples[i].metres)),
+      overHalf:mean(res.map(r=>r.samples[i].overHalf))}))};
+}
+
+const [input,output]=process.argv.slice(2);
+const rows=(await readFile(input,'utf8')).trim().split('\n').map(JSON.parse);
+const modes=[...new Set(rows.map(r=>r.mode))];
+assert.ok(modes.includes('hunt'));
+for(const r of rows){
+  r.timeToHit=r.firstHit??r.seconds;
+  r.timeToTouch=r.firstTouch??r.seconds;
+  r.multi=+(r.attackers>1);
+  r.farFalls=r.bodies.reduce((n,b)=>n+b.falls-b.fallenNear,0);
+  if(!r.guard)assert.equal(r.shoves+r.parries,0);
+}
+const report={actors:rows[0].actors,seconds:rows[0].seconds,layouts:new Set(rows.map(r=>r.seed)).size,
+  modes,...describe(rows)};
+if(new Set(rows.map(r=>r.guard)).size===2){
+  const same=Array.from(group(rows,r=>r.seed).values()).every(arr=>arr.length===modes.length*2);
+  if(same){
+    report.defense=fields(modes,m=>paired(rows.filter(r=>r.mode===m),true,false,r=>r.guard));
+    report.guarded=describe(rows.filter(r=>r.guard));
+    report.open=describe(rows.filter(r=>!r.guard));
+  }
+}
+if(rows[0].route)report.motion=fields(modes.filter(m=>m!=='hunt'),m=>motion(rows,m));
+report.columns=['seed','guard','scatter','mode',...keys];
+report.samples=rows.map(r=>report.columns.map(k=>r[k]));
+for(const [m,r] of Object.entries(report.summary)){
+  console.log(m,JSON.stringify(fields(['n','hit','damage','attackers','latches','upright','falls','farFalls','pincer','threat'],k=>r[k]),rounded));
+}
+console.log('Layouts',report.layouts,'guarded pairs',!!report.guarded);
+await writeFile(output,JSON.stringify(report,rounded)+'\n');

@@ -16,7 +16,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,lunges,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -28,6 +28,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,s
     const hunt=mode==='baseline'?undefined:{
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
+      lunges:['steer','forecast','oldhands','fixed','withoutLunges'].includes(mode)?undefined:lunges,
       trail:['steer','blind','short'].includes(mode)?undefined:trail,
       rally:mode==='steer'||mode==='forecast'?undefined:rally,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
@@ -163,6 +164,13 @@ if(workerData?.type==='hunt-yard'){
     for(const job of jobs){
       const batch=modes.map(mode=>lab.run({...job,mode}));
       for(const b of batch)assert.deepEqual(b.initial,batch[0].initial,'unequal starts');
+      if(job.replay){
+        for(const [j,mode] of modes.entries()){
+          const check=lab.run({...job,mode});
+          assert.deepEqual(check.pose,batch[j].pose,'pose did not replay');
+          assert.deepEqual(check.row,batch[j].row,'events did not replay');
+        }
+      }
       parentPort.postMessage(batch.map(b=>b.row));
     }
   }finally{lab.close()}
@@ -182,11 +190,16 @@ if(workerData?.type==='hunt-yard'){
   const trail=process.env.TRAIL?await file(process.env.TRAIL):custom?undefined:production.trail;
   const all=process.env.CAST==='all';
   if(all&&crowd)throw Error('The extended cast requires the yard');
-  const options={attack,crowd,rush,strike,stride,rally,trail,all};
+  const lunges=custom?undefined:production.lunges;
+  const options={attack,crowd,rush,strike,stride,rally,trail,lunges,all};
   const rows=[];
-  const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
-    guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,
-    seconds:+(process.env.SECONDS_PER||16),trace:!!process.env.TRACE}));
+  const jobs=Array.from({length:n},(_,i)=>{
+    const state=process.env.GUARD;
+    if(state&&!['both','on','off'].includes(state))throw Error('Unknown defense setting');
+    const guards=state==='both'?[true,false]:[state?state==='on':i%2===0];
+    return guards.map(guard=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,guard,
+      replay:i<+(process.env.REPLAY||0),seconds:+(process.env.SECONDS_PER||16),trace:!!process.env.TRACE}));
+  }).flat();
   await writeFile(path,'');
   const workers=Array.from({length:count},(_,i)=>new Worker(new URL(import.meta.url),
     {workerData:{type:'hunt-yard',modes,options,jobs:jobs.filter((_,j)=>j%count===i)}}));
@@ -200,7 +213,7 @@ if(workerData?.type==='hunt-yard'){
   for(const [code] of codes)assert.equal(code,0);
   await writing;
   assert.equal(rows.length,jobs.length*modes.length);
-  rows.sort((a,b)=>a.seed-b.seed||modes.indexOf(a.mode)-modes.indexOf(b.mode));
+  rows.sort((a,b)=>a.seed-b.seed||+b.guard-+a.guard||modes.indexOf(a.mode)-modes.indexOf(b.mode));
   await writeFile(path,rows.map(json).join('\n')+'\n');
   console.log(json(summarize(rows)));
 }
