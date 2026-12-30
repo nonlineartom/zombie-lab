@@ -17,7 +17,7 @@ assert.equal(winner.weights.length,zeros.length);
 assert.equal(+winner.validation.reward.toFixed(6),
   Math.max(...history.filter(r=>r.validation).map(r=>r.validation.reward)));
 const stride=process.env.STRIDE?JSON.parse(await readFile(process.env.STRIDE,'utf8')).weights:undefined;
-const lab=batch(new URL('pincer-learn.mjs',import.meta.url),'pincer',+(process.env.JOBS||4),{stride});
+const lab=batch(new URL('pincer-learn.mjs',import.meta.url),'pincer',+(process.env.JOBS||4),{stride,release:!!process.env.RELEASE});
 const rows=[];
 try{
   const starts=scenes(+number,+first,0,true);

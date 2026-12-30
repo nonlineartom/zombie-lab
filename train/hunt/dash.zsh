@@ -12,7 +12,7 @@ exec .venv/bin/python -u -c 'from zfast import ppo; import numpy; numpy.random.s
   --run "$name" --threads ${THREADS:-4} --torch-threads 1 --device mps \
   --envs ${ENVS:-1020} --seed 91513 --steps ${STEPS:-40000000} --save-every 4000000 --keep 1 \
   --bodies riot_officer,bride,chef,old_woman,runner \
-  --init runs/keep/cast2_people5.pt --terrain 1 --tlev .25 \
+  --init "${INIT:-runs/keep/cast2_people5.pt}" --terrain 1 --tlev .25 \
   --level 0 --level-chr 0 --reset-std .113 --std-min .056 \
   --lr .00021 --lr-max .00044 --ent 0 --kl .01 \
   --env '{"assist":0,"p_fallen":0.12,"p_crowd":0.27,"charge":0.31,"p_walkin":0.55,"chr_p":0.75,"chr_cmd":1,"lurch":0.22,"episode_s":12,"c_quick":8,"air_target":0.37,"ds_pay":0.75,"w_step":6,"w_up":1.8,"c_lift":0.8,"track_sigma":0.46,"push_scale":0.46,"super_walk":6.1,"t_flat":0.80,"t_loose":0.06,"t_event":0.04,"t_tough":0.12,"t_high":0.35,"t_tilt":0.16}' \

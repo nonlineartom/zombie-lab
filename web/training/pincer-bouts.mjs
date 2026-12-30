@@ -16,7 +16,7 @@ const groups=[
 ];
 const cap=v=>Math.max(0,Math.min(1,v));
 export const zeros=Array(pincerSize).fill(0);
-export async function packs({stride}){
+export async function packs({stride,release=false}){
   const [mj,assets,student,rush]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f)),asset('student.json').then(JSON.parse),
     asset('hunt-rush.json').then(JSON.parse),
@@ -27,6 +27,9 @@ export async function packs({stride}){
     const cast=groups[group].map(id=>assets.cast.find(c=>c.id===id));
     const current=liveHunt({shuffle:0,quiet:false,mix:'mixed'},rush);
     const hunt={...current,stride:stride??current.stride,pincer:zeros};
+    // The original search precedes posture specialisation. Freeze that
+    // exact setup when replaying, even in newer checkouts.
+    if(!release){hunt.styles=undefined;hunt.lunges=undefined}
     const h=new Horde(mj,{...assets,cast},0,undefined,true,0,true,[student],true,true,
       {hunt,autoDefense:true,scheduledTouch:true});
     const f=h.fight,hitters=new Set(),original=f.report.bind(f);
