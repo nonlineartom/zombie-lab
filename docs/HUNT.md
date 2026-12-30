@@ -227,6 +227,10 @@ In the first [26-body timing test](../evidence/hunt/surges/test.json), the Mini 
 
 Sharing added 11.59 percentage points [10.92, 12.24] with learned strengths. The effect persisted after accounting for the overall level of activity on each frame. It changed the first attacker on 472 of 953 starts where both versions landed a hit. Shared timing cost the player 1.23 HP less than ordinary pursuit [−3.16, +0.79 for the change in damage]. Both shared versions added more falls than our limit of 0.65 per pack. These versions are available in the replay only.
 
+**Do they reach the player together?** The Mini [repeated all 6,000 chases](../evidence/hunt/surges/attacks.json) and followed each observed pair for four seconds. With learned strength and solo timing, at least one member of a pair dealt damage on 272 of the 1,000 starts. With shared timing it happened on 399, up 12.7 percentage points [9.0, 16.5]. Both members hit after the same observation on 61 and 81 starts respectively. The interval for that change includes zero [−0.2, +4.0 points].
+
+A paired runner landed the first hit on 86 starts with solo timing and 157 with sharing. Damage from paired runners in those four seconds rose from 3.61 to 6.42 HP per layout. Other damage fell from 47.68 to 44.81 HP. Shared timing produced more opportunities to observe a pair. The counts tell us who hit after a rush, without establishing how much damage the rush caused.
+
 [Watch the two runs at half speed](../evidence/hunt/Yard_surges.mp4) or pick start **7** in **Yard surges**. The [film log](../evidence/hunt/Yard_surges.json) records the camera settings, both identities and every contact in the clip. At 11 seconds the teenager in a hoodie and the knuckle brute rush together. They strike at 12.790 and 12.865 seconds, 75 ms apart. Neither lands a hit in the solo run. The next start shows the opposite outcome for the pack. Total damage drops from 16 to 3 HP.
 
 ### District crowds
