@@ -3,22 +3,23 @@ import {closingInputs,closingChoices} from './closingStep.ts';
 // Shared base, change of pace, turn magnitude and turn direction. These
 // are contrasts for *one* observation. The decoder reconstructs the four
 // possible outcomes before choosing a stride.
-const first=64,last=40,heads=9,raw=4*heads;
-export const closingSize=2*closingInputs+(closingInputs+1)*first+(first+1)*last+(last+1)*raw;
+const first=64,last=40,heads=9;
+export const modelSize=(contrasts:number)=>2*closingInputs+(closingInputs+1)*first+(first+1)*last+(last+1)*heads*contrasts;
+export const closingSize=modelSize(4);
 export type ClosingProfile={fall:number;cost:number;caution:number};
 export const closingHeads=['early','advance','close','ready','stumble','fall','hit','hp','assist'] as const;
-const sigmoid=(x:number)=>1/(1+Math.exp(-x));
+export const sigmoid=(x:number)=>1/(1+Math.exp(-x));
 
-export class ClosingNet {
+export class ApproachEncoder {
   private readonly w:Float32Array;
   private readonly z=new Float32Array(closingInputs);
   private readonly a=new Float32Array(first);
   private readonly b=new Float32Array(last);
-  private readonly logits=new Float32Array(raw);
-  private readonly out=new Float32Array(closingChoices.length*heads);
-  constructor(weights:readonly number[]){
+  private readonly logits:Float32Array;
+  protected constructor(weights:readonly number[],contrasts:number){
+    this.logits=new Float32Array(heads*contrasts);
     this.w=Float32Array.from(weights);
-    if(this.w.length!==closingSize||!this.w.every(Number.isFinite))throw Error('Invalid closing model');
+    if(this.w.length!==modelSize(contrasts)||!this.w.every(Number.isFinite))throw Error('Invalid closing model');
   }
   private layer(x:Float32Array,y:Float32Array,k:number,linear=false){
     const bias=k+y.length*x.length;
@@ -29,13 +30,22 @@ export class ClosingNet {
     }
     return bias+y.length;
   }
-  predict(x:Float32Array){
+  protected encode(x:Float32Array){
     if(x.length!==closingInputs)throw Error('Wrong closing inputs');
-    const {z,a,b,w,logits:r,out}=this;
+    const {z,a,b,w,logits:r}=this;
     for(let j=0;j<x.length;j++)z[j]=Math.max(-5,Math.min(5,(x[j]-w[j])*w[j+closingInputs]));
     const k=this.layer(z,a,2*closingInputs);
     const j=this.layer(a,b,k);
     this.layer(b,r,j,true);
+    return r;
+  }
+}
+
+export class ClosingNet extends ApproachEncoder {
+  private readonly out=new Float32Array(closingChoices.length*heads);
+  constructor(weights:readonly number[]){super(weights,4)}
+  predict(x:Float32Array){
+    const r=this.encode(x),out=this.out;
     const gain=x[51],turn=gain*(.32+.68*Math.min(1,3*Math.abs(x[20])));
     for(let j=0;j<heads;j++){
       const pace=r[j]+gain*r[j+heads],curve=r[j+2*heads],delta=r[j+3*heads];
