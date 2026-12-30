@@ -1,3 +1,4 @@
+import {PackTraffic} from './packTraffic.ts';
 import {Search} from './search.ts';
 import {Trail} from './trail.ts';
 import {EscapeNet} from './escapeNet.ts';
@@ -20,6 +21,7 @@ export class PhysicalHunt extends Hunt {
   readonly pincer?:Pincer;
   private readonly search?:Search;
   readonly stride?:Stride;
+  readonly traffic?:PackTraffic;
   readonly trail?:Trail;
   readonly aim?:Float32Array;
   private readonly escape?:EscapeNet;
@@ -49,16 +51,22 @@ export class PhysicalHunt extends Hunt {
       if(!config.approach)throw Error('Stride controller needs the approach forecast');
       this.stride=new Stride(n,config.stride);
     }
+    if(config.traffic){
+      if(!config.approach)throw Error('Traffic decisions need the approach forecast');
+      this.traffic=new PackTraffic(n,blocks,half||HX,half||HY,config.traffic);
+    }
     if(config.approach)this.forecast=new ApproachNet(config.approach);
     const f=()=>new Float32Array(n);
     this.bodies={x:f(),y:f(),vx:f(),vy:f(),radius:f(),floorHeight:f(),yaw:f(),hunt:this};
   }
   override reset(seed:number){
     this.flock.reset(seed);
+    this.traffic?.reset();
     super.reset(seed);
   }
   override replace(i:number,id:number,a?:Actor,yaw=0){
     this.search?.clear(i,a,yaw);
+    this.traffic?.clear(i);
     this.aim?.fill(0,3*i,3*i+3);
     this.pincer?.clear(i);
     this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
@@ -122,6 +130,7 @@ export class PhysicalHunt extends Hunt {
       this.angle[i]=(1-.34*lead)*this.angle[i]+lead*unit((r-.91)*1.4)*bearing;
       this.pincer?.sense(i,x,this,r);
     }
+    this.traffic?.update(this,actors,sims,traits,p);
   }
   pace(i:number,usual:number,limit:number) {
     if(this.bodies.floorHeight[i]>0)return usual;
@@ -134,6 +143,7 @@ export class PhysicalHunt extends Hunt {
     let chase=this.roles[i]===1?Math.min(limit,desire*1.19):desire;
     if(this.stride)chase=Math.min(limit,chase*(1+.52*this.stride.drive[i]));
     if(this.pincer)chase=Math.min(limit,chase*(1+.34*this.pincer.drive[i]));
-    return chase+danger*(Math.min(chase,usual*.68)-chase);
+    const pace=chase+danger*(Math.min(chase,usual*.68)-chase);
+    return this.traffic?pace*this.traffic.throttle[i]:pace;
   }
 }

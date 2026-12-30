@@ -190,6 +190,9 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
         const a=h.aim,u=a[3*i],v=a[3*i+1];
         label='Forecast · '+a[3*i+2].toFixed(1)+' s ahead';
         mark(u,v,.28);
+      }else if(h.route?.[i]){
+        const route=h.route[i];
+        label=route===1?'Checking pace':route===2?'Pushing through':route<5?'Changing course':'Braking into turn';
       }else if(h.heard[i]>.2)label='Heard a call';
       else label='Pursuit effort · '+Math.round(h.effort[i]*100)+'%';
     }

@@ -1,5 +1,6 @@
 import {searchWeights as search} from './searchWeights.ts';
 import {styleWeights as styles} from './styleWeights.ts';
+import {trafficModel} from './trafficWeights.ts';
 import {pincerWeights} from './pincerWeights.ts';
 import {ambushWeights} from './ambushWeights.ts';
 import {strideWeights as stride} from './strideWeights.ts';
@@ -17,6 +18,7 @@ export type HuntArena='yard'|'ambush'|'cast'|'district';
 // Keep all model data inside the worker. UI messages carry only the draw.
 export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:HuntConfig['dash'],arena:HuntArena='yard'):HuntConfig{
   return {steering,approach,attack,rush,dash,rally,trail,lunges,styles,stride,search,
+    traffic:arena==='cast'?trafficModel:undefined,
     pincer:arena==='ambush'?ambushWeights:arena==='yard'?pincerWeights:undefined,
     strike:{weights:strikeWeights,hold:holdWeights,bite:biteWeights},...settings};
 }
