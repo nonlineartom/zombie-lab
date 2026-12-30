@@ -15,9 +15,10 @@ export class PackAcceleration{
     this.valid.fill(0);this.rising.fill(0);this.cursor=0;
   }
   forget(i:number){this.valid[i]=this.rising[i]=0}
-  sample(x:ArrayLike<number>,y:ArrayLike<number>,px:number,py:number){
+  sample(x:ArrayLike<number>,y:ArrayLike<number>,px:number,py:number,down?:ArrayLike<number>){
     const n=this.valid.length,k=this.cursor*n;
     for(let i=0;i<n;i++){
+      if(down&&down[i]>=0){this.forget(i);continue}
       const old=this.valid[i];
       if(old){
         const ax=this.x[i],ay=this.y[i],vx=5*(x[i]-ax),vy=5*(y[i]-ay);

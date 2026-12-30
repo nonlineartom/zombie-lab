@@ -1,6 +1,7 @@
 // Optional capacity trial. A fixed set of solver slots can serve different
 // off-screen members of the same rig. Neither the HUD nor a camera cuts the
 // trajectory of a character. A slot number is NOT a persistent character ID.
+import { PackAcceleration } from './packAcceleration.ts';
 import type { MjData } from '@mujoco/mujoco';
 import type { Horde } from './hordeWorld.ts';
 import { CrowdFlow, type NearBody } from './crowdFlow.ts';
@@ -21,7 +22,7 @@ export interface PromotionFrame {
    * 3 grounded. Used for observation only. */
   signals?:Uint8Array<ArrayBuffer>;
   /** Bottom two bits are the controller, bit two records a solved
-   * pressure contact, bit three marks a rally call. Display only. */
+   * pressure contact, bit three a call and bit four a measured rush. Display only. */
   traces?:Uint8Array<ArrayBuffer>;
   shoves?:ShoveReading;
   /** Optional walk-to-run mix, one unsigned normalized byte per proxy. */
@@ -169,6 +170,7 @@ function entering(f:CrowdFlow,j:number,loop:Loop){
 // strict gain threshold holds the slot if no clear improvement is possible.
 const HIDE=1.8,NEAR=6,FAR=5.5,MIN=2.6,GAIN=2.1; // metres
 export class Promotion {
+  private acceleration?:PackAcceleration;
   private h:Horde;
   readonly flow:CrowdFlow;
   readonly falls:Knockdowns;
@@ -244,6 +246,7 @@ export class Promotion {
   }
   private resetSlots() {
     this.unload();this.shoves?.reset();
+    this.acceleration=this.flow.hunt?.pulse?new PackAcceleration(this.flow.count):undefined;
     if(this.family&&this.flow.wild){
       this.family.set(this.flow.wild.type,this.ids.length);
       for(let i=0;i<this.ids.length;i++)this.family[i]=this.flow.wild.type[i%this.flow.count];
@@ -346,7 +349,8 @@ export class Promotion {
       for(let i=0;i<n;i++){
         const k=tags?.[i]??0;
         traces[i]=(colours?colours[k]:k)|((compression[i]>.004||impact[i]>.32)?4:0)
-          |(f.hunt&&f.hunt.call[i]>.55?8:0);
+          |(f.hunt&&f.hunt.call[i]>.55?8:0)
+          |(this.acceleration?.rising[i]&&f.knockdown[i]<0?16:0);
       }
     }
     return {packed,signals,traces,shoves:this.shoves?.read(),run,down,stepping,falls:this.falls.total,ids:this.ids.slice(),count:this.count,slot:this.event?.slot??-1,steer:this.steer,steps:this.steps};
@@ -372,6 +376,7 @@ export class Promotion {
       this.supports?.step(this.flow,this.near);
       this.steer+=(performance.now()-before-this.steer)*(this.steps?.075:1);
       this.steps++;
+      if(this.steps%6===0)this.acceleration?.sample(this.flow.x,this.flow.y,p.x,p.y,this.flow.knockdown);
     }
     if(h.ticks%10===0){
       if(this.view&&this.previous)this.consider();
@@ -473,6 +478,7 @@ export class Promotion {
       // actual draw with the identity, even on a later return trip.
       const outgoing=h.hunt?.roles[i],incoming=f.hunt?.roles[j];
       this.shoves?.forget(j);
+      this.acceleration?.forget(j);
       f.adopt(j,disk.x,disk.y,a.vx,a.vy,disk.yaw,disk.phase);
       f.hunt?.replace(j,this.proxyIds[j]);
       this.falls.clear(j);

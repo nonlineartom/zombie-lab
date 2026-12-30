@@ -23,9 +23,11 @@ export async function districtLab(){
     loadCast(f=>readFile(file('lab/'+f),'utf8')),readFile(file('promotion.bin')),
     json('student.json'),json('specialists.json'),json('hunt-rush.json')]);
   const bank=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);
-  return function run({crowd=1000,near=23,seconds=12,seed=81,shuffle=0,quiet=false,drive=false,sight=false,baseline=false,mix='mixed'}){
-    const settings={shuffle,quiet,mix,sight};
+  return function run({crowd=1000,near=23,seconds=12,seed=81,shuffle=0,quiet=false,drive=false,sight=false,baseline=false,mix='mixed',
+    rhythm=false,weights,observe}){
+    const settings={shuffle,quiet,mix,sight,rhythm};
     const hunt=baseline?undefined:liveHunt(settings,rush,undefined,'district');
+    if(hunt&&weights)hunt.pulse=weights;
     const h=new Horde(mj,assets,seed,undefined,true,crowd,true,[student,...specialists],true,true,
       {hunt,autoDefense:true,travel:true,swarm:true,waves:true,expanded:crowd>=3000,
         near,scheduledTouch:true,treads:true});
@@ -54,6 +56,7 @@ export async function districtLab(){
     try{
       h.reset(seed);pool.reset(seed);
       check();
+      if(rhythm)assert.ok(b.pulse&&!a.pulse);
       const initial=f.x.slice(),initialY=f.y.slice(),start=h.pack.data.qpos.slice();
       for(let k=0;k<steps;k++){
         const p=h.player;
@@ -67,6 +70,7 @@ export async function districtLab(){
         const snapshot=h.frame(),packet=pool.frame();
         if(k>=50)timings.push(performance.now()-t);
         last=packet;
+        observe?.({packet,f,p,transfer:pool.event});
         if(pool.event){
           const {slot,proxy,inId,outId,at}=pool.event;
           assert.equal(pool.ids[slot],inId);
@@ -74,6 +78,8 @@ export async function districtLab(){
           if(hunt){
             assert.equal(a.call[slot]+a.heard[slot]+b.call[proxy]+b.heard[proxy],0);
             assert.equal(h.rush?.blend[slot]??0,0);
+            assert.equal(packet.traces[proxy]&16,0);
+            if(rhythm)assert.equal(b.pulse.pace[proxy],1);
             assert.equal(h.fight.selected?.[slot]??-1,-1);
             if(sight)assert.equal(a.observation(slot)?.kind,2,'previous sighting survived a swap');
           }
@@ -124,6 +130,10 @@ export async function districtLab(){
       h.reset(seed);pool.reset(seed);check();
       assert.deepEqual(f.x,initial);assert.deepEqual(f.y,initialY);
       assert.deepEqual(h.pack.data.qpos,start);
+      if(rhythm){
+        assert.ok(b.pulse.pace.every(x=>x===1));
+        assert.ok(pool.frame().traces.every(x=>!(x&16)));
+      }
       if(hunt)assert.ok([...a.call,...b.call,...a.outside,...b.outside].every(x=>x===0),'stale calls');
       return result;
     }finally{pool.dispose();h.dispose()}

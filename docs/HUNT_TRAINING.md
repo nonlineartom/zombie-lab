@@ -355,6 +355,8 @@ Train both networks from scratch for 100 generations on crowds of 178 to 1,030. 
 )
 ```
 
+To test in the full worker, supply the selected checkpoint, for example `cd web` then `node training/pulse-district.mjs results/focus-streets.json 1000,6000 12 results/focus1/step-90.json`. The [district check](../web/training/pulse-district.mjs) also runs the same start with no rhythm, once with the camera fixed and once with a moving player, a Wild draw and transfers. It reconstructs the acceleration marks directly from six positions per walker. The first and last 0.2-second segments give speeds 0.8 seconds apart. A mark requires a gain over 0.2 m/s, a current speed above 0.48 m/s and an approach speed over 0.27 m/s. Falling or changing identities invalidates a walker's previous measurements.
+
 ### Leading with either hand
 
 This [mirrored controller](../web/src/leadHand.ts) has six recurrent units per hand. It observes both wrists, contact recency, the role, a previous deflection and which hand is favoured. Its four outputs bias the shoulder and elbow requests, with the same joint limits as before. A hand already holding a grip keeps its ordinary motor commands. It has no direct control of speed, grip strength or hit scoring. Crawlers and bodies missing either hand are excluded.
