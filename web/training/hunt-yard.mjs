@@ -55,7 +55,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({weights,flank,caution,mask,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
+  function run({weights,flank,caution,mask,beforeTick,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
     const team=ambush==='rotate'?seed%3:ambush;
     const {h,pool,events}=open(mode,guard,team);
     if(team!==undefined&&mode==='shuffle')h.hunt.config.shuffle=ambushShuffle(seed,0);
@@ -64,6 +64,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     if(caution)h.hunt.traffic.use(caution);
     if(mask!==undefined)h.hunt.pincer.setRoles(mask);
     h.reset(seed,scatter);pool?.reset(seed);
+    beforeTick?.(h);
     events.length=0;
     const {sims,data}=h.pack,f=h.fight,p=h.player;
     if(clearScatter&&!pool)assert.ok(!h.overlapAtRest(),'overlapping yard start');
