@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five ways to turn · Zombie Lab</title>
+<style>
+:root{color-scheme:dark;--ink:#e9ede8;--muted:#acb9b7;--fine:#384542;--bg:#101617;--surface:#161f20;--high:#dafa87;--blue:#94d3ff;--orange:#ffb57f;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1370px;padding:22px clamp(12px,3.2vw,52px) 32px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(26px,3.1vw,42px);font-weight:550;line-height:1.1;letter-spacing:-.045em}
+h2{font-size:17px;font-weight:550;letter-spacing:-.02em}
+.small,.small p{font-size:13px;color:var(--muted);line-height:1.43}
+.kicker,.unit{font:11px/1.35 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.kicker{display:flex;gap:11px;align-items:center;margin-bottom:12px}
+.kicker strong{font-weight:600;color:var(--high)}
+.kicker:before{content:"";background:repeating-linear-gradient(-62deg,var(--high) 0 3px,transparent 3px 6px);width:26px;height:13px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.between{justify-content:space-between}
+header{display:flex;align-items:end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:16px}
+button,select{font:inherit;line-height:1.2;color:var(--ink);background:var(--surface);border:1px solid #41514e;border-radius:7px;min-height:39px;padding:8px 12px;cursor:pointer}
+button:hover,select:hover{background:#253231}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--high);outline-offset:2px}
+select{max-width:100%;font-size:14px}
+label{font-size:13px;color:var(--muted)}
+label .unit{display:block;margin-bottom:6px}
+input{accent-color:var(--high);cursor:pointer}
+input[type=checkbox]{width:16px;height:16px;margin:0;vertical-align:middle}
+.controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap}
+.controls label{min-width:0}
+#case{min-width:210px}
+#status{color:var(--high)}
+#app[hidden], [hidden]{display:none!important}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:22px;align-items:start}
+.field{min-width:0;background:#121b1c;border:1px solid var(--fine);border-radius:14px;overflow:hidden}
+.maphead{padding:12px 17px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--fine);background:var(--surface)}
+#state{font-weight:500;font-size:14px}
+#map{width:100%;height:clamp(410px,59vh,690px);display:block;touch-action:manipulation;cursor:crosshair}
+.playback{padding:14px 16px 13px;border-top:1px solid var(--fine);background:var(--surface)}
+.timeline{display:grid;grid-template-columns:86px 1fr 60px;align-items:center;gap:14px}
+#play{background:var(--high);border-color:var(--high);color:#142012;font-weight:600}
+#play:hover{background:#ebffb8}
+#time{font:14px var(--mono);text-align:right}
+#seek{margin:0;width:100%;display:block;min-width:0}
+.track{position:relative;padding:1px 0 15px;min-width:0}
+.track .timeLabel{position:absolute;bottom:-3px;transform:translateX(-50%);font:10px var(--mono);color:var(--muted);white-space:nowrap}
+.tools{padding-top:11px;margin-top:9px;border-top:1px solid #2e3b3a;gap:8px}
+.tools button,.tools select{font-size:13px;min-height:34px;padding:5px 9px}
+#overlay{display:flex;align-items:center;gap:7px}
+aside{display:flex;flex-direction:column;gap:16px;padding-top:4px;min-width:0}
+section{min-width:0}
+aside section+section{border-top:1px solid var(--fine);padding-top:15px}
+#description{margin-top:7px;min-height:55px}
+#result{margin:9px 0 4px;font-size:22px;line-height:1.25;font-weight:500;letter-spacing:-.04em}
+#result b{font-weight:550;color:var(--high)}
+#now{margin:3px 0 9px}
+#profiles{display:grid;gap:3px}
+.profile{display:grid;grid-template-columns:13px 88px 1fr 53px;gap:8px;align-items:center;padding:7px;min-height:34px;border-color:transparent;background:transparent;font-size:13px;text-align:left}
+.profile[aria-pressed=true]{background:#2a3736;border-color:var(--tone)}
+.profile:disabled{opacity:.5;cursor:default}.profile:hover{background:#202e2e}
+.profile i{width:10px;height:10px;border-radius:50%;background:var(--tone)}
+.profile .bar{height:5px;background:#303e3d;border-radius:2px;overflow:hidden}
+.profile .bar i{display:block;border-radius:0;height:100%;width:0}
+.profile .num{font:12px var(--mono);text-align:right}
+#detail p{margin-top:6px}
+#body{padding:6px 8px;min-height:34px;font-size:13px}
+#sample{display:flex;justify-content:space-between;align-items:center;gap:5px}
+#who{font-weight:560;font-size:17px}
+#trace{display:flex;gap:1px;height:14px;margin:10px 0 6px;position:relative}
+#trace span{flex:1;background:var(--fine)}
+#trace i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+#legend{margin-top:6px;font-size:12px}
+.meta{margin:15px 0 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+details{margin-top:14px;padding:13px 0 8px;border-top:1px solid var(--fine);max-width:960px}
+summary{cursor:pointer;color:var(--ink)}
+details p{margin:8px 0}
+#rotation{min-height:34px;font-size:13px}
+@media(min-width:1540px){#map{height:650px}}
+@media(max-width:970px){.stage{grid-template-columns:minmax(0,1fr) 263px;gap:15px}.profile{grid-template-columns:10px 84px 1fr 50px;gap:6px}main{padding:18px}.maphead{padding:10px 12px}}
+@media(max-width:800px){.stage{display:block}aside{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:15px}aside section+section{padding-top:0;border:none}aside section:last-child{grid-column:1/-1}.field{border-radius:10px}#map{height:auto;aspect-ratio:1.23}#description{min-height:0}.playback{padding:12px}.timeline{gap:9px;grid-template-columns:76px 1fr 55px}}
+@media(max-width:560px){main{padding:14px 11px}aside{display:flex}aside section+section{border-top:1px solid var(--fine);padding-top:12px}.kicker{font-size:10px;margin-bottom:8px}header{gap:12px}.controls{width:100%;display:grid;grid-template-columns:1fr 96px;gap:7px}select,#case{width:100%;min-width:0;font-size:14px;padding:8px}#map{aspect-ratio:1.03}.tools{gap:5px}.tools select{width:auto}.row{gap:8px}.tools button,.tools select{font-size:12px;padding:5px 7px}#overlay{font-size:12px}.maphead{gap:6px}.profile{min-height:40px}#body,#rotation{width:auto}#body{max-width:56%}.meta{font-size:12px}.maphead .unit{font-size:10px}#state{font-size:13px}.playback{padding:10px}.timeline{grid-template-columns:65px 1fr 50px;gap:6px}#time{font-size:12px}.track .timeLabel{font-size:9px}#play{padding:7px}}
+@media(pointer:coarse){button,select,.tools button,.tools select,.profile,#body,#rotation{min-height:44px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><div class="kicker"><strong>Zombie Lab</strong> / Crowd research</div><h1>Five ways to turn</h1></div>
+<div class="controls">
+<label><span class="unit">Disturbance</span><select id="case">
+<option value="split">Two opposing trails</option>
+<option value="moving">One moving trail</option>
+<option value="solo">One trail, no calls</option>
+<option value="partial">Only Instigators hear</option>
+<option value="muted">Instigators muted</option>
+<option value="facing">Callers’ body direction</option>
+<option value="leaders">Impulsive callers</option>
+<option value="fixed">Repeated point</option>
+<option value="shuffled">Scrambled trail</option>
+<option value="weak">Weaker trail</option>
+<option value="duplicate">Same sensor twice</option>
+<option value="corroborated">Two sensors agree</option>
+<option value="reject">Empty site reported</option>
+<option value="renewed">After a quiet gap</option>
+<option value="late">Delayed second trail</option>
+<option value="silent">Silence</option>
+</select></label>
+<label><span class="unit">Start</span><select id="start"></select></label>
+</div>
+</header>
+<div id="status" role="status">Unpacking the recorded movements…</div>
+<div id="app" hidden>
+<div class="stage">
+<div class="field">
+<div class="maphead"><span id="state"></span><label id="overlay"><input type="checkbox" id="ghost" checked> Silent positions</label></div>
+<canvas id="map" role="img" aria-label="Positions, headings and recent tracks of 48 walkers, with the sighting at right. Select a walker from the list to follow its movement."></canvas>
+<div class="playback">
+<div class="timeline"><button id="play">Play</button>
+<div class="track"><input id="seek" aria-label="Time in seconds" type="range" min="0" max="12" step=".01" value="6.4">
+<span class="timeLabel" style="left:16.67%">2 s</span><span class="timeLabel" style="left:53.33%">6.4 s</span><span class="timeLabel" style="left:95%">12 s</span></div>
+<output id="time" for="seek">6.4 s</output></div>
+<div class="row between tools">
+<div class="row"><button id="onset">Cue onset</button><button id="score">Measure</button><button id="end">Recovery</button></div>
+<select id="pace" aria-label="Playback speed"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+</div></div>
+</div>
+<aside>
+<section>
+<div class="unit">Displacement at 6.4 s</div>
+<div id="result" aria-live="polite"></div><p class="small" id="description"></p>
+</section>
+<section>
+<div class="row between"><h2>Attention now</h2><select id="rotation" aria-label="Rotate all attention profiles" hidden>
+<option value="0">Original draw</option><option value="1">Rotation 1</option><option value="2">Rotation 2</option><option value="3">Rotation 3</option><option value="4">Rotation 4</option></select></div>
+<p id="now" class="small"></p>
+<div id="profiles"></div>
+<p class="small" id="legend">Choose a profile to highlight its walkers.</p>
+</section>
+<section id="detail">
+<div id="sample"><h2>Follow one</h2><select id="body" aria-label="Walker to follow"></select></div>
+<p id="who"></p><p id="action" class="small"></p>
+<div id="trace" aria-label="Selected focus over twelve seconds"></div>
+<div class="small" id="key"></div>
+<p id="distance" class="small"></p>
+</section>
+</aside>
+</div>
+<div class="meta small"><span id="meta"></span><span>48 walkers · 20 Hz motion · 5 Hz observations</span></div>
+<details class="small"><summary>How to read the study</summary>
+<p>A triangle points along the walker’s heading. Its colour identifies the attention profile. A ring marks a response to a disturbance or a neighbour. A grey dot shows the same walker at the same time in silence. Select a walker to compare both paths.</p>
+<p>The displacement test at 6.4 s requires at least 1 m closer to a trail endpoint and at least 0.5 m farther from the sighting than in silence. The opposing trails also require a sideways change of at least 0.75 m in the matching direction. The delayed trail uses the first endpoint for the count.</p>
+<p>Try the same start with <b>Only Instigators hear</b> and <b>Instigators muted</b>. The individuals and the sound are the same. Only the new directional calls change. On <b>One moving trail</b>, rotate profiles to give the selected walker each attention style while preserving its pursuit role. Its neighbours rotate too.</p>
+<p>This is recorded evidence from six consecutive held-out starts. Synthetic cues are shown in a common orientation, with mirrored trials reflected. Positions are sampled every 0.2 s and interpolated for playback. Counts use the original solver precision. A cue ending does not erase a walker’s short-term memory.</p>
+</details>
+</div>
+<noscript>This recording needs JavaScript enabled.</noscript>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const map=$('map'),ctx=map.getContext('2d'),ton=['#eac898','#ff8c71','#74d5e7','#bd9cff','#dbfa86'];
+const tint=['#82918e','#95d6ff','#ffbe84','#deff90'];
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const notes={
+  split:'Two trails move in opposite lanes. The counts show how many walkers physically moved toward each side.',
+  moving:'A coherent trail competes with direct sight. Rotate the five profiles to compare the same bodies.',
+  solo:'The same trail reaches every listener. The extra directional calls are switched off.',
+  partial:'Only Instigators hear the disturbance. A Social walker can turn by watching a nearby caller.',
+  muted:'The same Instigators hear the trail. Their directional calls are muted. Physical contact and movement still spread.',
+  leaders:'The same listeners now have Impulsive profiles. Their neighbours keep the original draw.',
+  facing:'Only Instigators hear the trail. Their neighbours see the caller’s body direction and the learned intensity.',
+  fixed:'One endpoint repeats eleven times. Watch initial interest wear off as the point stays put.',
+  shuffled:'The moving trail’s observations arrive in scrambled order. The endpoint is unchanged.',
+  duplicate:'Two tracks follow the same path and come from one sensor. Repetition gives no independent support.',
+  corroborated:'Two independent sensors report nearby positions. Compare Suspicious walkers with Same sensor twice.',
+  reject:'At 3.6 s each listener receives an explicit empty-site observation. The pulses keep arriving.',
+  renewed:'The point is reported empty. After a quiet gap the same source begins again at 9 s.',
+  late:'The second trail starts at 3.8 s. The displacement count uses the first trail.',
+  weak:'The moving trail has the same timing and position, with lower intensity.',
+  silent:'No external disturbance arrives. These are the reference positions for the other trials.'
+};
+let data,scene,arm,base,mode,second=6.4,selected=-1,highlight=-1,running=false,then=0;
+let nextFrame=0;
+let width=1,height=1,scale=1,left=0,topY=0;
+const X=x=>left+x*scale,Y=y=>topY-y*scale;
+const ease=(a,b,t)=>a+(b-a)*t;
+function at(run,i,t){
+  const k=Math.min(60,Math.floor(t*5+1e-7)),u=t*5-k;
+  const a=run.frames[k][i],b=run.frames[Math.min(60,k+1)][i];
+  const delta=(b[6]-a[6])/100;
+  return [ease(a[0],b[0],u)/100,ease(a[1],b[1],u)/100,a[2],a[3],a[4],a[5],
+    a[6]/100+Math.atan2(Math.sin(delta),Math.cos(delta))*u,a[7]];
+}
+function resize(){
+  const ratio=Math.min(2,devicePixelRatio||1);
+  width=map.clientWidth;height=map.clientHeight;
+  map.width=Math.round(width*ratio);map.height=Math.round(height*ratio);
+  ctx.setTransform(ratio,0,0,ratio,0,0);
+  scale=Math.min((width-32)/23,(height-30)/19);
+  left=width/2-4.5*scale;topY=height/2;
+  paint();
+}
+function line(x,y,u,v,color,size=1){
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke();
+}
+function circle(x,y,r,color,fill=false,size=1){
+  ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);
+  if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=size;ctx.stroke()}
+}
+function label(str,x,y,align='left',color='#adbfbb'){
+  ctx.fillStyle=color;ctx.font=(width<440?'11':'12')+'px ui-monospace,Menlo,monospace';
+  ctx.textAlign=align;ctx.fillText(str,x,y);
+}
+function path(run,i,colour,tail,lineWidth){
+  const t0=Math.max(0,second-tail),first=at(run,i,t0),last=at(run,i,second);
+  ctx.beginPath();ctx.moveTo(X(first[0]),Y(first[1]));
+  for(let j=Math.floor(5*t0)+1;j<=Math.floor(5*second);j++){
+    const pt=run.frames[j][i];
+    ctx.lineTo(X(pt[0]/100),Y(pt[1]/100));
+  }
+  ctx.lineTo(X(last[0]),Y(last[1]));ctx.strokeStyle=colour;ctx.lineWidth=lineWidth;ctx.stroke();
+}
+function pulse(key){
+  const events=arm.events.filter(e=>e[1]===key&&e[0]<=second*20+1e-4);
+  if(!events.length)return;
+  const same=mode==='duplicate'||mode==='corroborated';
+  if(key===2&&same)return;
+  const last=events.at(-1),age=second-last[0]/20;
+  const x=X(last[2]),y=Y(last[3]),c=tint[key];
+  ctx.globalAlpha=age>.42 ? .45 : 1;
+  let prior=null;
+  for(const e of events){
+    const sx=X(e[2]),sy=Y(e[3]);
+    if(prior&&mode!=='shuffled'&&e[0]-prior[0]<=8)
+      line(X(prior[2]),Y(prior[3]),sx,sy,c+'96',1.5);
+    circle(sx,sy,1.7,c,true);prior=e;
+  }
+  if(age<.4){
+    ctx.globalAlpha=.75*(1-age/.4);circle(x,y,8+age*scale*1.7,c,false,1.7);
+    ctx.globalAlpha=1;
+  }
+  circle(x,y,7,c);circle(x,y,3.2,c,true);
+  const text=same?'A × 2':key===1?'A':'B';
+  const ty=y+(key===1?-21:23);
+  label(text,x,Math.max(14,Math.min(height-5,ty)),'center',c);
+  ctx.globalAlpha=1;
+}
+function paint(){
+  if(!arm||!width)return;
+  ctx.clearRect(0,0,width,height);ctx.lineJoin='round';ctx.lineCap='round';
+  ctx.fillStyle='#10191a';ctx.fillRect(0,0,width,height);
+  for(let x=-40;x<=40;x+=2)line(X(x),0,X(x),height,'#20302f');
+  for(let y=-40;y<=40;y+=2)line(0,Y(y),width,Y(y),'#20302f');
+  const target=X(13);
+  circle(target,Y(0),scale*1.8,'#38433a',false,1);
+  circle(target,Y(0),10,'#dde6e3');
+  line(target-15,Y(0),target+15,Y(0),'#dde6e3',1.4);
+  line(target,Y(0)-15,target,Y(0)+15,'#dde6e3',1.4);
+  label('Sight',Math.min(target,width-22),Y(0)-24,'center','#d5e0d9');
+  line(16,height-18,16+scale*2,height-18,'#8fa19c',1.5);
+  line(16,height-21,16,height-15,'#8fa19c');line(16+scale*2,height-21,16+scale*2,height-15,'#8fa19c');
+  label('2 m',16+scale*2+7,height-14);
+  pulse(1);pulse(2);
+  const radius=Math.max(3.3,Math.min(6.4,scale*.237));
+  for(let i=0;i<48;i++){
+    const active=highlight<0||highlight===arm.types[i]||selected===i;
+    const colour=ton[arm.types[i]],m=at(arm,i,second),b=at(base,i,second);
+    if($('ghost').checked&&mode!=='silent'&&active){
+      const lng=Math.hypot(m[0]-b[0],m[1]-b[1]);
+      if(lng>.14){
+        if(selected===i){
+          ctx.setLineDash([3,4]);path(base,i,'#bdc9c6',12,1.6);ctx.setLineDash([]);
+          line(X(m[0]),Y(m[1]),X(b[0]),Y(b[1]),'#edf5ee99');
+        }
+        circle(X(b[0]),Y(b[1]),selected===i?4:2.4,selected===i?'#e2ebe7':'#677974',true);
+      }
+    }
+    if(active)path(arm,i,colour+(selected===i?'e6':'68'),selected===i?12:2.4,selected===i?2.2:1.5);
+  }
+  for(let step=0;step<=48;step++){
+    if(step===selected||(step===48&&selected<0))continue;
+    const i=step===48?selected:step,point=at(arm,i,second);
+    const x=X(point[0]),y=Y(point[1]),angle=-point[6],c=ton[arm.types[i]];
+    const active=highlight<0||highlight===arm.types[i]||selected===i;
+    ctx.globalAlpha=active?1:.16;
+    const r=radius*(i===selected?1.25:1);
+    if(point[2])circle(x,y,r+2,tint[point[2]===-1?3:point[2]],false,1.1);
+    if(i===selected){circle(x,y,r+5.5,'#fff',false,1.6)}
+    ctx.save();ctx.translate(x,y);ctx.rotate(angle);
+    ctx.beginPath();ctx.moveTo(r*1.35,0);ctx.lineTo(-r,r*.92);
+    ctx.lineTo(-r*.52,0);ctx.lineTo(-r,-r*.92);ctx.closePath();
+    ctx.fillStyle=c;ctx.strokeStyle='#0b1112';ctx.lineWidth=.85;ctx.fill();ctx.stroke();
+    ctx.restore();
+  }
+  ctx.globalAlpha=1;
+}
+const buttons=[],ribbon=[];
+function show(){
+  const t=Math.min(60,Math.floor(second*5+1e-7));
+  const frame=arm.frames[t];
+  const active=frame.filter(p=>p[2]!==0).length,peers=frame.filter(p=>p[2]===-1).length;
+  $('time').textContent=second.toFixed(1)+' s';
+  $('seek').value=String(second);
+  $('state').textContent=mode==='silent'?'No external cue':second<2?'Before the cue':
+    (mode==='renewed'&&second>=9&&second<11)?'Source returns':
+    (mode==='reject'||mode==='renewed')&&second>=3.6&&second<6.4?'Empty site confirmed':
+    (mode==='late'&&second>=3.8&&second<8.2)?'Second source active':
+    second<6.4?(mode==='split'?'Two trails active':'Cue active'):'After the cue';
+  $('now').textContent=active+' following a cue or turn · '+peers+' via neighbours';
+  for(const [k,b] of buttons.entries()){
+    let on=0,total=0;
+    for(let i=0;i<48;i++)if(arm.types[i]===k){
+      total++;on+=+(frame[i][2]!==0);
+    }
+    b.disabled=total===0;
+    b.querySelector('.bar i').style.width=(100*on/Math.max(1,total))+'%';
+    b.querySelector('.num').textContent=on+' / '+total;
+    b.setAttribute('aria-pressed',String(highlight===k));
+  }
+  const m=at(arm,selected,second),b=at(base,selected,second);
+  const delta=Math.hypot(m[0]-13,m[1])-Math.hypot(b[0]-13,b[1]);
+  const p=arm.types[selected];
+  $('who').textContent=cap(data.profiles[p])+' · '+cap(data.roles[scene.roles[selected]]);
+  $('who').style.color=ton[p];
+  const isDuplicate=mode==='duplicate'||mode==='corroborated';
+  const current=m[2]===-1?'Following a neighbour':m[2]===0?'Original focus':
+    'Following '+(isDuplicate?'the report':m[2]===1?'trail A':'trail B');
+  $('action').textContent=current+' · '+(m[3]?'sight retained':'out of sight')+
+    (mode==='silent'||second<2?'':arm.heard[selected]?' · heard directly':' · did not hear');
+  $('distance').textContent=Math.abs(delta)<.005?'Same distance from the sighting as in silence.':
+    Math.abs(delta).toFixed(2)+' m '+(delta>0?'farther from':'closer to')+' the sighting than in silence.';
+  $('needle').style.left=Math.min(99.8,100*second/12)+'%';
+  paint();
+}
+function select(id){
+  selected=id;$('body').value=String(id);
+  if(highlight>=0&&arm.types[selected]!==highlight)highlight=-1;
+  ribbon.forEach((e,k)=>{
+    const key=arm.frames[k][id][2];
+    e.style.background=tint[key===-1?3:key];
+  });
+  show();
+}
+function refresh(){
+  scene=data.starts[+$('start').value];mode=$('case').value;
+  $('rotation').hidden=mode!=='moving';
+  const variant=mode==='moving'&&+$('rotation').value?mode+$('rotation').value:mode;
+  arm=scene.runs[variant];base=scene.runs.silent;
+  const a=arm.outcomes.filter(x=>x===1).length,b=arm.outcomes.filter(x=>x===2).length;
+  $('result').innerHTML=mode==='split'?'<b>'+a+'</b> toward A · <b>'+b+'</b> toward B':
+    mode==='silent'?'Reference run':'<b>'+a+' of 48</b> diverted';
+  $('description').textContent=notes[mode];
+  $('meta').textContent='Start '+scene.seed+' · Fit '+scene.fit+' · Recorded on the M6 Mac mini';
+  $('ghost').disabled=mode==='silent';
+  $('body').replaceChildren();
+  for(let i=0;i<48;i++)$('body').add(new Option('#'+String(i+1).padStart(2,'0')+' '+cap(data.profiles[arm.types[i]]),i));
+  highlight=-1;
+  if(selected<0)selected=arm.outcomes.findIndex((x,i)=>x>0&&arm.types[i]===2);
+  if(selected<0)selected=0;
+  select(selected);
+}
+function pause(){
+  running=false;cancelAnimationFrame(nextFrame);$('play').textContent=second>=12?'Replay':'Play';
+}
+function tick(t){
+  if(!running)return;
+  second=Math.min(12,second+Math.min(.075,(t-then)/1000)*Number($('pace').value));then=t;
+  show();
+  if(second<12)nextFrame=requestAnimationFrame(tick);else pause();
+}
+function seek(t){
+  second=t;pause();show();
+}
+function ready(){
+  for(const [k,s] of data.starts.entries())$('start').add(new Option(String(s.seed),k));
+  for(const [k,name] of data.profiles.entries()){
+    const b=document.createElement('button');
+    b.className='profile';b.style.setProperty('--tone',ton[k]);
+    b.innerHTML='<i></i><span>'+cap(name)+'</span><span class="bar"><i></i></span><span class="num"></span>';
+    b.onclick=()=>{
+      highlight=highlight===k?-1:k;
+      if(highlight===-1||arm.types[selected]===k)show();
+      else select(arm.types.findIndex(p=>p===k));
+    };
+    $('profiles').appendChild(b);buttons.push(b);
+  }
+  for(let k=0;k<60;k++){
+    const e=document.createElement('span');
+    $('trace').appendChild(e);ribbon.push(e);
+  }
+  const needle=document.createElement('i');needle.id='needle';$('trace').appendChild(needle);
+  $('key').innerHTML=['Original','A','B','Peer'].map((key,i)=>'<span style="color:'+tint[i]+'">■</span> '+key).join(' &nbsp; ');
+  for(const id of ['start','case','rotation'])$(id).onchange=refresh;
+  $('play').onclick=()=>{
+    if(running){pause();return}
+    if(second>=12)second=0;
+    then=performance.now();running=true;$('play').textContent='Pause';nextFrame=requestAnimationFrame(tick);
+  };
+  $('seek').oninput=()=>seek(Number($('seek').value));
+  $('onset').onclick=()=>seek(2);
+  $('score').onclick=()=>seek(6.4);
+  $('end').onclick=()=>seek(12);
+  $('ghost').onchange=paint;
+  $('body').onchange=()=>select(+$('body').value);
+  map.onclick=event=>{
+    const rect=map.getBoundingClientRect(),x=event.clientX-rect.left,y=event.clientY-rect.top;
+    let best=24,who=-1;
+    for(let i=0;i<48;i++){
+      const p=at(arm,i,second),d=Math.hypot(X(p[0])-x,Y(p[1])-y);
+      if(d<best){best=d;who=i}
+    }
+    if(who>=0)select(who);
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+  $('app').hidden=false;$('status').hidden=true;
+  refresh();resize();new ResizeObserver(resize).observe(map);
+}
+async function load(){
+  const bytes=Uint8Array.from(atob('__RECORDS__'),c=>c.charCodeAt(0));
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+  data=await new Response(stream).json();
+  ready();
+}
+load().catch(error=>{
+  $('status').hidden=false;
+  $('status').textContent='Cannot open the recording in this browser. '+error.message;
+});
+</script>
+</body>
+</html>

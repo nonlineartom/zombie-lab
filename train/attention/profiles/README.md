@@ -5,6 +5,18 @@ by default. Each walker retains a separate pursuit role.
 
 [Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison) · [District](#transfer-to-the-whole-district)
 
+[Download the offline replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/research/crowd-attention/evidence/hunt/attention/profiles/Five_profiles.html)
+and open it in a modern browser. On start **92002**, compare **Only
+Instigators hear** (12 of 48 diverted) with **Instigators muted** (4 of 48).
+In **One moving trail**, select any individual and rotate the profiles.
+The grey dot shows where the same walker was in silence. The six starts
+are consecutive from 92001, cycling the three fits. The replay begins
+paused at the measurement. No simulation or network access is needed.
+
+Rebuild with `node train/attention/profiles/replay.mjs`. Append `--verify`
+to compare against the archived file. The [generator](replay.mjs) embeds
+120 recordings in the [offline viewer](replay.html).
+
 ## Rebuild the networks
 
 Run from the repository root. The recorded fits used Python 3.12, PyTorch
