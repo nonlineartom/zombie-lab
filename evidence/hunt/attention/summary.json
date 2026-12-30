@@ -1,0 +1,387 @@
+{
+  "near": {
+    "starts": 80,
+    "observers": 11520,
+    "offset": 25700,
+    "tx": 8,
+    "lateral": 0,
+    "conditions": {
+      "fixed": {
+        "diverted": 599,
+        "chosenWhileVisible": 594,
+        "sawAtEveryDecision": 496,
+        "percent": 5.1997,
+        "percentBySeed": [
+          4.8177,
+          5.8854,
+          4.8958
+        ],
+        "extraDistanceAt11s": 0.1064,
+        "anyVisibleChoicePercent": 21.684,
+        "oneSecondVisiblePercent": 9.4792,
+        "meanSwitches": 0.3989,
+        "movingMinusThisPoints": 2.7083,
+        "paired95Points": [
+          1.8227,
+          3.594
+        ]
+      },
+      "shuffled": {
+        "diverted": 46,
+        "chosenWhileVisible": 43,
+        "sawAtEveryDecision": 43,
+        "percent": 0.3993,
+        "percentBySeed": [
+          0.4688,
+          0.5469,
+          0.1823
+        ],
+        "extraDistanceAt11s": 0.0129,
+        "anyVisibleChoicePercent": 14.6528,
+        "oneSecondVisiblePercent": 0.2431,
+        "meanSwitches": 0.4681,
+        "movingMinusThisPoints": 7.5087,
+        "paired95Points": [
+          6.571,
+          8.4809
+        ]
+      },
+      "moving": {
+        "diverted": 911,
+        "chosenWhileVisible": 911,
+        "sawAtEveryDecision": 458,
+        "percent": 7.908,
+        "percentBySeed": [
+          8.2292,
+          8.3854,
+          7.1094
+        ],
+        "extraDistanceAt11s": 0.2304,
+        "anyVisibleChoicePercent": 35.1128,
+        "oneSecondVisiblePercent": 25.6858,
+        "meanSwitches": 0.5602,
+        "movingMinusThisPoints": 0.0,
+        "paired95Points": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "middle": {
+    "starts": 80,
+    "observers": 11520,
+    "offset": 25700,
+    "tx": 10.5,
+    "lateral": 0,
+    "conditions": {
+      "fixed": {
+        "diverted": 1318,
+        "chosenWhileVisible": 1309,
+        "sawAtEveryDecision": 1028,
+        "percent": 11.441,
+        "percentBySeed": [
+          10.7812,
+          12.1875,
+          11.3542
+        ],
+        "extraDistanceAt11s": 0.3271,
+        "anyVisibleChoicePercent": 39.4444,
+        "oneSecondVisiblePercent": 22.3177,
+        "meanSwitches": 0.6751,
+        "movingMinusThisPoints": 7.6649,
+        "paired95Points": [
+          6.5712,
+          8.776
+        ]
+      },
+      "shuffled": {
+        "diverted": 325,
+        "chosenWhileVisible": 323,
+        "sawAtEveryDecision": 316,
+        "percent": 2.8212,
+        "percentBySeed": [
+          3.75,
+          3.2812,
+          1.4323
+        ],
+        "extraDistanceAt11s": 0.0634,
+        "anyVisibleChoicePercent": 34.3576,
+        "oneSecondVisiblePercent": 3.2031,
+        "meanSwitches": 1.3284,
+        "movingMinusThisPoints": 16.2847,
+        "paired95Points": [
+          14.9653,
+          17.5957
+        ]
+      },
+      "moving": {
+        "diverted": 2201,
+        "chosenWhileVisible": 2201,
+        "sawAtEveryDecision": 1242,
+        "percent": 19.1059,
+        "percentBySeed": [
+          19.2969,
+          19.6875,
+          18.3333
+        ],
+        "extraDistanceAt11s": 0.6005,
+        "anyVisibleChoicePercent": 57.5955,
+        "oneSecondVisiblePercent": 48.0556,
+        "meanSwitches": 0.9316,
+        "movingMinusThisPoints": 0.0,
+        "paired95Points": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "far": {
+    "starts": 80,
+    "observers": 11520,
+    "offset": 25700,
+    "tx": 13,
+    "lateral": 0,
+    "conditions": {
+      "fixed": {
+        "diverted": 2617,
+        "chosenWhileVisible": 2608,
+        "sawAtEveryDecision": 1983,
+        "percent": 22.717,
+        "percentBySeed": [
+          21.6406,
+          24.1406,
+          22.3698
+        ],
+        "extraDistanceAt11s": 0.7469,
+        "anyVisibleChoicePercent": 60.9549,
+        "oneSecondVisiblePercent": 38.3854,
+        "meanSwitches": 0.8881,
+        "movingMinusThisPoints": 11.5365,
+        "paired95Points": [
+          10.026,
+          13.0382
+        ]
+      },
+      "shuffled": {
+        "diverted": 1048,
+        "chosenWhileVisible": 1033,
+        "sawAtEveryDecision": 998,
+        "percent": 9.0972,
+        "percentBySeed": [
+          10.651,
+          10.8333,
+          5.8073
+        ],
+        "extraDistanceAt11s": 0.218,
+        "anyVisibleChoicePercent": 59.974,
+        "oneSecondVisiblePercent": 14.3056,
+        "meanSwitches": 2.4856,
+        "movingMinusThisPoints": 25.1563,
+        "paired95Points": [
+          23.7326,
+          26.5538
+        ]
+      },
+      "moving": {
+        "diverted": 3946,
+        "chosenWhileVisible": 3945,
+        "sawAtEveryDecision": 2348,
+        "percent": 34.2535,
+        "percentBySeed": [
+          34.1406,
+          34.8958,
+          33.724
+        ],
+        "extraDistanceAt11s": 1.176,
+        "anyVisibleChoicePercent": 76.5799,
+        "oneSecondVisiblePercent": 69.7135,
+        "meanSwitches": 1.1542,
+        "movingMinusThisPoints": 0.0,
+        "paired95Points": [
+          0.0,
+          0.0
+        ]
+      },
+      "latestOnly": {
+        "diverted": 1710,
+        "chosenWhileVisible": 1707,
+        "sawAtEveryDecision": 1035,
+        "percent": 14.8438,
+        "percentBySeed": [
+          15.5208,
+          15.5729,
+          13.4375
+        ],
+        "extraDistanceAt11s": 0.5496,
+        "anyVisibleChoicePercent": 47.9948,
+        "oneSecondVisiblePercent": 40.9549,
+        "meanSwitches": 0.6766,
+        "movingMinusThisPoints": 19.4097,
+        "paired95Points": [
+          18.3941,
+          20.434
+        ]
+      },
+      "noTraffic": {
+        "diverted": 3743,
+        "chosenWhileVisible": 3743,
+        "sawAtEveryDecision": 2200,
+        "percent": 32.4913,
+        "percentBySeed": [
+          33.5417,
+          32.1354,
+          31.7969
+        ],
+        "extraDistanceAt11s": 1.1488,
+        "anyVisibleChoicePercent": 75.1128,
+        "oneSecondVisiblePercent": 69.566,
+        "meanSwitches": 1.0136,
+        "movingMinusThisPoints": 1.7622,
+        "paired95Points": [
+          1.0938,
+          2.4566
+        ]
+      }
+    }
+  },
+  "across": {
+    "starts": 80,
+    "observers": 11520,
+    "offset": 51600,
+    "tx": 13,
+    "lateral": 1.1,
+    "conditions": {
+      "fixed": {
+        "diverted": 1160,
+        "chosenWhileVisible": 1153,
+        "sawAtEveryDecision": 939,
+        "percent": 10.0694,
+        "percentBySeed": [
+          9.1667,
+          11.0417,
+          10.0
+        ],
+        "extraDistanceAt11s": 0.124,
+        "anyVisibleChoicePercent": 60.6337,
+        "oneSecondVisiblePercent": 37.9774,
+        "meanSwitches": 1.0353,
+        "movingMinusThisPoints": 4.0104,
+        "paired95Points": [
+          3.0467,
+          5.0087
+        ]
+      },
+      "shuffled": {
+        "diverted": 297,
+        "chosenWhileVisible": 293,
+        "sawAtEveryDecision": 283,
+        "percent": 2.5781,
+        "percentBySeed": [
+          2.7865,
+          3.3594,
+          1.5885
+        ],
+        "extraDistanceAt11s": -0.0114,
+        "anyVisibleChoicePercent": 61.2934,
+        "oneSecondVisiblePercent": 12.908,
+        "meanSwitches": 2.5431,
+        "movingMinusThisPoints": 11.5017,
+        "paired95Points": [
+          10.3906,
+          12.6302
+        ]
+      },
+      "moving": {
+        "diverted": 1622,
+        "chosenWhileVisible": 1622,
+        "sawAtEveryDecision": 969,
+        "percent": 14.0799,
+        "percentBySeed": [
+          14.2188,
+          14.4792,
+          13.5417
+        ],
+        "extraDistanceAt11s": 0.3156,
+        "anyVisibleChoicePercent": 82.5521,
+        "oneSecondVisiblePercent": 76.4062,
+        "meanSwitches": 1.2109,
+        "movingMinusThisPoints": 0.0,
+        "paired95Points": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "away": {
+    "starts": 80,
+    "observers": 11520,
+    "offset": 51600,
+    "tx": 13,
+    "lateral": -1.1,
+    "conditions": {
+      "fixed": {
+        "diverted": 3747,
+        "chosenWhileVisible": 3727,
+        "sawAtEveryDecision": 2191,
+        "percent": 32.526,
+        "percentBySeed": [
+          31.3802,
+          33.9583,
+          32.2396
+        ],
+        "extraDistanceAt11s": 1.4109,
+        "anyVisibleChoicePercent": 58.6372,
+        "oneSecondVisiblePercent": 37.066,
+        "meanSwitches": 0.8068,
+        "movingMinusThisPoints": 14.7483,
+        "paired95Points": [
+          13.4028,
+          16.1372
+        ]
+      },
+      "shuffled": {
+        "diverted": 2184,
+        "chosenWhileVisible": 2163,
+        "sawAtEveryDecision": 1907,
+        "percent": 18.9583,
+        "percentBySeed": [
+          22.2917,
+          21.0417,
+          13.5417
+        ],
+        "extraDistanceAt11s": 0.6315,
+        "anyVisibleChoicePercent": 57.3524,
+        "oneSecondVisiblePercent": 18.9757,
+        "meanSwitches": 2.3678,
+        "movingMinusThisPoints": 28.316,
+        "paired95Points": [
+          27.1615,
+          29.4878
+        ]
+      },
+      "moving": {
+        "diverted": 5446,
+        "chosenWhileVisible": 5440,
+        "sawAtEveryDecision": 2400,
+        "percent": 47.2743,
+        "percentBySeed": [
+          47.2917,
+          47.8906,
+          46.6406
+        ],
+        "extraDistanceAt11s": 2.1617,
+        "anyVisibleChoicePercent": 73.3941,
+        "oneSecondVisiblePercent": 66.3802,
+        "meanSwitches": 1.0549,
+        "movingMinusThisPoints": 0.0,
+        "paired95Points": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+}
