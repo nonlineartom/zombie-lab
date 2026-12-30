@@ -53,7 +53,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[98,w,w]);
+    assert.deepEqual(r,[106,w,w]);
     const review=await ev(`(()=>{
       change(sets.findIndex(s=>s.edit));
       const click=s=>document.querySelector(s).click();
@@ -142,6 +142,71 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
     })()`);
     assert.equal(single[0],26);assert.equal(single[1],208);assert.ok(single[2]>0);
     if(prefix)await page.shot(prefix+'one'+w+'.jpg');
+    const closing=await ev(`(()=>{
+      change(sets.findIndex(s=>s.closing));
+      $('forecasts').querySelector('summary').click();
+      if($('forecasts').hidden||!$('forecasts').open)throw Error('Missing forecasts');
+      let jumps=0,gains=0,switches=0;
+      for(let j=0;j<set.entries.length;j++){
+        layout(j);gains+=+scene.gain;
+        if(focus!==scene.who||!$('guard').disabled||!guarded)throw Error('Wrong Clever setup');
+        if($('forecastTip').hidden||!$('take').hidden||!$('allDraws').hidden)throw Error('Wrong trial controls');
+        if(!panels[1].mark||Math.round(t*1000)!==scene.at)throw Error('Opening decision');
+        for(const key of set.modes){
+          const p=panels[1];
+          if(p.key!==key){p.select.value=key;p.select.onchange()}
+          if(p.key!==key||p.key===panels[0].key||p.strip.hidden)throw Error('Policy swap');
+          let left=100,first;
+          for(const [at,i,,dmg] of p.data.events){
+            if(left<=0)break;
+            if(i===focus&&dmg){first=at;break}
+            left-=dmg;
+          }
+          if(p.strike.hidden||p.strike.disabled!==(first==null))throw Error('Wrong first hit');
+          if(first!=null){
+            const before=focus;
+            p.strike.click();
+            if(t!==first/1000||focus!==before||!p.credit[focus])throw Error('First hit jump');
+          }
+          switches++;
+          t=0;paint();
+          const steps=p.data.steps[focus];
+          for(const [ms,k,x,y,,best,values] of steps){
+            if(ms)(j%2?p.next:p.nextEstimate).click();
+            if(Math.round(t*1000)!==ms||!p.choice.textContent.includes(tactics[k]))throw Error('Decision seek');
+            if(!p.mark||Math.abs(p.mark[0]*100-x)>.001||Math.abs(p.mark[1]*100-y)>.001)throw Error('Wrong target');
+            const info=$('optionsB'),tried=info.querySelector('.tried');
+            if(!tried||tried.rowIndex!==k+1||!info.textContent.includes('Network pick · '+tactics[best]))throw Error('Advice mismatch');
+            const value=values[k][3];
+            const shown=value===0?'<0.1%':value===1000?'>99.9%':(value/10).toFixed(1)+'%';
+            if(tried.cells[4].textContent!==shown)throw Error('Hit prediction');
+            if(info.scrollWidth>info.clientWidth)throw Error('Forecast width');
+            if(document.body.scrollWidth>innerWidth)throw Error('Prediction panel too wide');
+            jumps++;
+          }
+          if(!p.next.disabled)throw Error('Past last decision');
+          t=scene.seconds;paint();
+          for(const [ms] of steps.slice().reverse()){
+            (j%2?p.prevEstimate:p.prev).click();
+            if(Math.round(t*1000)!==ms)throw Error('Back through choices');
+          }
+          if(!p.prev.disabled)throw Error('Before first decision');
+        }
+        follow(-1);
+        if(panels.some(p=>p.mark||!p.strike.hidden||p.count.hidden||!p.prev.disabled||!p.next.disabled))throw Error('Stale choice');
+        if($('forecasts').querySelector('table'))throw Error('Stale forecast');
+        $('backTo').click();
+        if(focus!==scene.who||Math.round(t*1000)!==scene.at)throw Error('Lost featured body');
+        if(document.body.scrollWidth>innerWidth)throw Error('Decision panel too wide');
+      }
+      change(0);
+      if(!$('forecasts').hidden||$('forecasts').open)throw Error('Forecasts stayed open');
+      if(!$('forecastTip').hidden||panels.some(p=>p.mark||!p.strip.hidden))throw Error('Choice persisted outside experiment');
+      change(sets.findIndex(s=>s.closing));document.documentElement.scrollTop=0;
+      return [set.entries.length,gains,switches,jumps];
+    })()`);
+    assert.deepEqual(closing.slice(0,3),[8,4,32]);assert.ok(closing[3]>0);
+    if(prefix)await page.shot(prefix+'closing'+w+'.jpg');
     assert.deepEqual(page.logs,[]);
     console.log('Offline replay',w,'px',r[0],'layouts');
   }finally{if(page.logs.length)console.log(page.logs.slice(0,3));await page.close()}

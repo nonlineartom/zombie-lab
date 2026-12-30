@@ -2,13 +2,17 @@
 
 [![A farmer, a fast runner, a caller and a flanker converge on the player](../evidence/hunt/Pack_hunt.jpg)](../evidence/hunt/Pack_hunt.mp4)
 
-**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 98 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 106 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
 
 Choose **Edit one role** to change a single zombie in a group of 26. Pick a body, set a role above each map and press Play. Under the maps, select a teammate whose damage changed to follow them on both sides. Each example was chosen for a visible difference. The [full experiment](../evidence/hunt/edit.json) covers all 416 starts.
 
 Try the office worker with defence on. To play it live, [follow him in the yard](http://localhost:4173/master.html?scene=full-hunt&seed=327219535&view=close&who=0) and choose a role under his name. When he is Aggressive, the man in a hoodie and the office worker hit at 5.080 and 5.085 seconds. When he is Boisterous, Two heads lands the first hit at 10.400. Make him Fast and he gets there himself at 4.195.
 
 Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see which bodies and personalities landed the first hit, check the range of HP lost and load any two recordings side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
+
+Choose **Clever choices** to follow a zombie deciding when to speed up. The diamond shows its forecast of the player's position. Use the arrows below either map to step through its decisions. **First hit** jumps to that zombie's first damaging contact while the player had health left. **Find** returns to the featured decision.
+
+Open **What did the network expect?** below the playback bar. The highlighted row is the move that zombie took. The network estimates all four alternatives from that same position, even on a map where it has no control. It updates the estimates only when a new decision is possible. Once the two chases diverge, their forecasts can be based on different positions and times. All 26 roles and starting poses match. The eight examples include four gains and four misses by the featured zombie. The [full test](../evidence/hunt/closing/test.json) covers all 800 layouts.
 
 **[Download the crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html)** and open it in Chrome. Pick 977 or 5,977 distant walkers. Click a dot to follow that individual in two recordings. Orange marks a measured rush towards the player. Mint marks a walker surging alongside its nearest visible neighbour. Switch either map between the original pace, a shared rhythm, individual rhythms or scrambled signals. The **Shared rhythm** recording uses the model behind the district's Surges option. The 23 fully simulated bodies are excluded.
 
@@ -119,6 +123,21 @@ During the first four seconds, Fast closed at 0.49 m/s from its own motion, comp
 **Can the pack choose who should do what?** We played each of 3,600 eight-second starts with all 24 assignments. Of the three networks we trained, the validation winner assessed how well each body suited each role from its build, stance and nearby space. It then scored the whole arrangement. The model left about as much variety as [18 equally likely draws](../evidence/hunt/formation-independent.json) on average. No single assignment could take more than 16% of the probability.
 
 In [900 fresh layouts](../evidence/hunt/formation-check.json) with and without defence, each method played 1,800 ten-second chases. All 24 assignments occurred. Hits went from 82.1% with the usual Mixed pack to 83.3% with Adaptive. Quick hits by different zombies went from 36.2% to 37.3%. Average HP lost went from 29.86 to 30.07, a change of +0.21 [−0.80, +1.23]. These differences could be chance. The draw passed our criteria for optional use. Mixed remains the default. This test includes five player approaches, so its hit rates are not directly comparable with the evasive-player table.
+
+### When should Clever close in?
+
+We trained a [second approach model](HUNT_TRAINING.md#choosing-when-to-close-the-gap) to choose the ordinary pursuit or a burst with the same, shorter or wider lead. The test gave every eligible Clever zombie in the yard the same rule for 16 seconds. Average the share of Clever bodies that damage the player on each layout, including those that never get an opening. Pack damage counts at most 100 HP.
+
+| Approach | Clever hit rate against an evasive player | Close time per Clever body | Falls per Clever body | Steering in first 4 s | HP lost by player |
+| --- | --- | --- | --- | --- | --- |
+| Usual | 11.40% | 1.46 s | 0.354 | 0.182 rad | 54.58 |
+| Learned timing | 13.29% | 1.69 s | 0.401 | 0.175 rad | 55.72 |
+| Shorter lead at every opening | 14.29% | 1.86 s | 0.488 | 0.138 rad | 55.08 |
+| Same mix at random | 12.14% | 1.54 s | 0.388 | 0.178 rad | 53.97 |
+
+The hit column covers 640 evasive-player layouts. The others cover [all 800 layouts](../evidence/hunt/closing/test.json), including 160 with repeated player commands. Learned timing improved the evasive-player hit rate by 1.885 percentage points [0.71, 3.07]. The change in pack damage across all starts was +1.14 HP [−0.80, +3.23]. Clever landed the opening hit in 24.25% of runs, up from 18.38%. Total falls across all 26 bodies rose by 0.45 [0.11, 0.78] per chase.
+
+**This version stays in the replay.** It missed the two-point hit improvement we set before testing. The shorter lead produced more hits but gave up about a quarter of the original turning angle. To see both outcomes of learned timing, open **Clever choices**. In the first example the Chef shortens the lead at 4.20 s and hits at 8.070 s. In the second, Big head loses a hit that would have landed at 8.725 s. All Clever walkers can change their approach, so other zombies' decisions can contribute to either result.
 
 ### Balance and longer pursuits
 

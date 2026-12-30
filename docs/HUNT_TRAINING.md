@@ -581,11 +581,14 @@ done
 node training/hunt-assists.mjs results results/assists.json
 node training/formation-record.mjs results/formation-record.json
 JOBS=4 node training/hunt-edit-record.mjs
+JOBS=4 node training/closing-record.mjs ../evidence/hunt/closing/model.json ../evidence/hunt/closing/tune.json ../evidence/hunt/closing/test.json
 node training/hunt-replay.mjs results results/Pack_replay.html
 npm run test:hunt:replay -- results/Pack_replay.html
 ```
 
 The reports are named [yard](../evidence/hunt/yard.json), [cast](../evidence/hunt/cast.json), [ambush](../evidence/hunt/ambush.json), [sight](../evidence/hunt/sight.json), [inputs](../evidence/hunt/inputs.json) and [ablation](../evidence/hunt/ablation.json) in the repository. The assist report counts a hit once when a different zombie struck in the preceding 800 ms. The first 100 HP include the killing blow, capped at the health left. For the random-order comparison, keep the hit times and each attacker's hit count. For each window, compute the exact probability that drawing without replacement includes more than one attacker. Similar timing can arise from proximity alone.
+
+The [Clever recorder](../web/training/closing-record.mjs) takes a win and a loss from each combination of Mixed or Wild and grouped or scattered, all with automatic defence and the evasive player. It scans by seed for a Clever body that received a new instruction and changed its hit status. Each layout appears once. Record the ordinary line, the selected policy, the selected fixed intervention and the frequency-matched random control. Compare the decision counts, which bodies hit and damage totals against the test. The tables in the replay give the predicted gain rounded to a centimetre and three probabilities rounded to a tenth of a percentage point. Decisions use the full outputs. A different option on a map is a forecast. Only the highlighted move actually ran from that position.
 
 The [draw comparison](../web/training/hunt-draws.mjs) crosses the role order with the draw that supplies initial stamina, boldness, a favoured side and the sequence of impulses. On each layout take draws 0 and 1 and then use each draw with the other draw's role order. This uses the same settings as an explicit role order in a game link. Check that all four starts have identical poses and body traits. Repeat for Mixed and Wild with both defence settings. Eighty of the 160 layouts use an evasive player. The other 80 repeat one of five fixed input sequences. Every run lasts 12 seconds.
 
