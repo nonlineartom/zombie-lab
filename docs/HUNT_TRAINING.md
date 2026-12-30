@@ -560,6 +560,22 @@ train/.venv/bin/python train/hunt/cut.py web/results/cut scratch/cut --verify
 
 For a short pipeline check, use `SPLIT=1 SMOKE=1` with 32 chases and a separate folder. `RESUME=1` checks the exact action map and setup before reusing any completed files. `--init` accepts a nine-action checkpoint or export, while `--start` can replace the original four-action model.
 
+Each new approach can use a normal stride, a medium burst or a full burst with the current, shorter or wider lead. The [decoder](../web/src/cutNet.ts) uses the same two-second score as the four-choice predictor. Each of five profiles sets a price for accelerating and for changing the lead. Only the acceleration price depends on the predicted risk of falling during a burst. Keeping the ordinary pace can still have a fall cost in the underlying score. Farther from the player, changing the lead costs more. This leaves room to aim ahead on long interceptions.
+
+```sh
+cd web
+node tests/cut-net.mjs ../scratch/cut
+SPLIT=1 JOBS=8 node training/closing-match.mjs ../scratch/cut/model.json results/cut-tune
+SPLIT=1 JOBS=8 node training/closing-match.mjs ../scratch/cut/model.json results/cut-test results/cut-tune/report.json
+SPLIT=1 node tests/closing-match.mjs results/cut-tune results/cut-test
+SPLIT=1 node training/closing-release.mjs results/cut ../scratch/cut results/cut-tune results/cut-test
+SPLIT=1 node training/closing-release.mjs --verify
+```
+
+The [matched comparison](../web/training/closing-match.mjs) uses 240 calibration layouts. Compare all nine fixed actions and five forecast profiles using the earlier selection formula. Freeze the best profile, the strongest of the eight fixed changes and the observed choice frequencies. On 1,600 new starts, play the ordinary chase, the new selection, the fixed change, independent choices at the calibration frequencies and the earlier four-option `wait` rule. The last comparison shows how much the added options matter against an already trained alternative. The five runs on a layout use the same draw, poses, roles and initial player settings.
+
+Keep the seven release criteria from the first test. The two-point hit-rate improvement and positive lower confidence bound apply to 1,280 evasive-player starts. The other checks include 320 layouts with fixed player commands. The test and calibration seeds are separate from each other, both training sets, the previous comparisons and a 96-layout development run. The final check recomputes selection, choice frequencies, paired intervals and release criteria from the archived rows.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

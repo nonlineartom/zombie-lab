@@ -7,6 +7,8 @@ import {isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {closingLab} from './closing-lab.mjs';
 import {closingChoices} from '../src/closingStep.ts';
 import {ClosingNet,closingPick} from '../src/closingNet.ts';
+import {cutChoices,cutMoves} from '../src/cutMoves.ts';
+import {CutNet,cutPick} from '../src/cutNet.ts';
 import {draw,letters} from '../src/persona.ts';
 import {batch} from './pack-search.mjs';
 import {patterns} from './yard-input.mjs';
@@ -18,8 +20,23 @@ export const profiles={
   wait:{fall:5,cost:.07,caution:2.4},
   alert:{fall:3.8,cost:.017,caution:2.5},
 };
-const controls=closingChoices.slice(1);
-const names=Object.keys(profiles);
+export const cutProfiles={
+  balanced:{fall:5,change:.07,caution:2.4,turn:.013,far:.06},
+  steer:{fall:5.4,change:.08,caution:2.4,turn:.001,far:.04},
+  burst:{fall:3.8,change:.048,caution:1.6,turn:.012,far:.086},
+  careful:{fall:6.2,change:.096,caution:3.2,turn:.007,far:.05},
+  near:{fall:4.6,change:.06,caution:1.5,turn:.002,far:.11},
+};
+const ordinary={rules:profiles,choices:closingChoices,count:[160,800],first:[351617513,366128753]};
+export const splitStudy={rules:cutProfiles,choices:cutChoices,moves:cutMoves,count:[240,1600],
+  first:[437211891,478815941],previous:'wait'};
+
+function methods(study,selection){
+  if(!selection)return [...study.choices,...Object.keys(study.rules)];
+  const list=['hold',selection.learned,selection.fixed,'random'];
+  if(study.previous)list.push('previous');
+  return list;
+}
 const load=path=>readFile(path,'utf8').then(JSON.parse);
 const obj=(items,fn)=>Object.fromEntries(items.map((a,j)=>[a,fn(a,j)]));
 const average=(a,fn)=>mean(a.map(fn));
@@ -28,12 +45,13 @@ const copy=x=>JSON.parse(JSON.stringify(x,rounded));
 const bits=x=>x.toString(2).replaceAll('0','').length;
 const fields=['hit','hp','first','near','fall','turn','speed','advance','pack','teamFalls','rush','score'];
 
-export function schedule(test,smoke=false){
-  const count=smoke?8:test?800:160;
+export function schedule(test,smoke=false,study=ordinary){
+  const count=smoke?8:study.count[+test];
   return Array.from({length:count},(_,j)=>{
     const command=Math.floor(j/16)%5===4;
-    const first=smoke?(test?337612891:337410673):test?366128753:351617513;
-    return {seed:first+j*53,mode:j&1?'wild':'hunt',scatter:!!(j&2),guard:!!(j&12),
+    const offset=study===ordinary?0:2000000;
+    const first=smoke?(test?337612891:337410673)+offset:study.first[+test];
+    return {seed:first+j*(study===ordinary?53:67),mode:j&1?'wild':'hunt',scatter:!!(j&2),guard:!!(j&12),
       pattern:command?patterns[(Math.floor(j/80)+j%16)%patterns.length]:null,seconds:smoke?4:16};
   });
 }
@@ -66,20 +84,25 @@ export function deal(frequency,u){
 }
 
 if(workerData?.type==='closing-match'){
-  const {weights,options,selection,first}=workerData.options;
-  const net=new ClosingNet(weights);
-  const lab=await closingLab();
+  const {weights,options,selection,first,split,prior}=workerData.options;
+  const {moves,choices,rules,previous}=split?splitStudy:ordinary;
+  const net=split?new CutNet(weights):new ClosingNet(weights);
+  const old=prior?new ClosingNet(prior):null;
+  const lab=await closingLab(moves);
   function compare(t){
     let initial,roles,traits,ids;
     const outcomes={};
     function play(key){
-      const profile=profiles[key];
+      const profile=rules[key];
       let turn=0,speed=0,advance=0,px=0,py=0;
       const x=new Float64Array(26),y=new Float64Array(26);
-      const chosen=[0,0,0,0],sequence=new Uint32Array(26);
+      const chosen=choices.map(()=>0),sequence=new Uint32Array(26);
       const choose=(i,v)=>{
-        const action=profile?closingPick(net.predict(v),profile):
-          key==='random'?deal(selection.frequency,draw(t.seed^0x4517a19,i,sequence[i]++)):closingChoices.indexOf(key);
+        let action;
+        if(profile)action=split?cutPick(net.predict(v),v,profile):closingPick(net.predict(v),profile);
+        else if(key==='previous')action=closingPick(old.predict(v),profiles[previous]);
+        else if(key==='random')action=deal(selection.frequency,draw(t.seed^0x4517a19,i,sequence[i]++));
+        else action=choices.indexOf(key);
         chosen[action]++;return action;
       };
       const beforeTick=h=>{
@@ -115,7 +138,7 @@ if(workerData?.type==='closing-match'){
     for(const k of options){
       const {run,result}=play(k);
       outcomes[k]=result;
-      if(t.seed===first&&profiles[k])check={k,run,result};
+      if(t.seed===first&&rules[k])check={k,run,result};
     }
     if(check){
       const {run,result}=play(check.k);
@@ -133,14 +156,15 @@ if(workerData?.type==='closing-match'){
 function summarize(rows,options){
   const totals=obj(options,k=>{
     const cases=rows.map(r=>r.outcomes[k]);
-    const chosen=closingChoices.map((_,i)=>sum(cases.map(t=>t.chosen[i])));
+    const chosen=cases[0].chosen.map((_,i)=>sum(cases.map(t=>t.chosen[i])));
     return {...obj(fields,f=>average(cases,t=>t[f])),chosen,
       changed:cases.filter(t=>sum(t.chosen)>t.chosen[0]).length};
   });
   return {n:rows.length,totals};
 }
-export function select(rows){
-  const {totals}=summarize(rows,[...closingChoices,...names]);
+export function select(rows,study=ordinary){
+  const names=Object.keys(study.rules),controls=study.choices.slice(1);
+  const {totals}=summarize(rows,methods(study,null));
   const base=totals.hold;
   const utility=k=>{
     const t=totals[k];
@@ -171,10 +195,10 @@ export function gate(all,pilot,selection){
     fixed:all.advantage[selection.fixed].score.delta>0,
   };
 }
-export function report(rows,smoke,selection=null){
-  const test=!!selection;
-  const options=test?['hold',selection.learned,selection.fixed,'random']:[...closingChoices,...names];
-  const tasks=schedule(test,smoke);
+export function report(rows,smoke,selection=null,study=ordinary){
+  const test=!!selection,{choices,rules}=study;
+  const options=methods(study,selection);
+  const tasks=schedule(test,smoke,study);
   assert.equal(rows.length,tasks.length);
   for(const [j,r] of rows.entries()){
     const {roles,outcomes,...layout}=r;
@@ -187,15 +211,16 @@ export function report(rows,smoke,selection=null){
       assert.ok(Math.abs(bits(t.mask)/bits(mask)-t.hit)<1e-6);
       assert.ok(t.pack<=100&&t.hp*bits(mask)<=t.pack+.00002&&t.hp>=0);
       assert.ok(Math.abs(t.score-score(t))<.0001&&Math.abs(t.advance)<=t.speed+.00001);
-      assert.ok(t.chosen.length===4&&t.chosen.every(v=>Number.isInteger(v)&&v>=0));
-      if(closingChoices.includes(k))assert.equal(t.chosen[closingChoices.indexOf(k)],sum(t.chosen));
+      assert.ok(t.chosen.length===choices.length&&t.chosen.every(v=>Number.isInteger(v)&&v>=0));
+      if(choices.includes(k))assert.equal(t.chosen[choices.indexOf(k)],sum(t.chosen));
+      if(k==='previous')assert.ok(t.chosen.slice(4).every(v=>v===0));
     }
   }
-  if(!test)return {smoke,profiles,selection:select(rows),all:summarize(rows,options)};
+  if(!test)return {smoke,profiles:rules,selection:select(rows,study),all:summarize(rows,options)};
   const all=evaluate(rows,selection,options),pilot=evaluate(rows.filter(t=>!t.pattern),selection,options);
   const commands=smoke?null:evaluate(rows.filter(t=>t.pattern),selection,options);
   const criteria=gate(all,pilot,selection);
-  return {smoke,profiles,selection,all,pilot,commands,criteria,passed:!smoke&&Object.values(criteria).every(Boolean)};
+  return {smoke,profiles:rules,selection,all,pilot,commands,criteria,passed:!smoke&&Object.values(criteria).every(Boolean)};
 }
 
 if(isMainThread&&import.meta.main){
@@ -203,24 +228,33 @@ if(isMainThread&&import.meta.main){
   if(!dir)throw Error('Expected model.json output-folder [tuning-report.json]');
   const smoke=!!process.env.SMOKE,jobs=+(process.env.JOBS||4),test=!!trial;
   const {weights}=await load(model);
-  new ClosingNet(weights);
-  const tasks=schedule(test,smoke);
+  const split=process.env.SPLIT==='1',study=split?splitStudy:ordinary;
+  if(split)new CutNet(weights);else new ClosingNet(weights);
+  const tasks=schedule(test,smoke,study);
   let selection=null;
   if(test){
     const {rows,...summary}=await load(trial);
-    assert.deepEqual(copy(report(rows,smoke)),summary);
-    selection=select(rows);
+    assert.deepEqual(copy(report(rows,smoke,null,study)),summary);
+    selection=select(rows,study);
     const stored=await load(join(dirname(trial),'setup.json'));
     assert.deepEqual(stored.weights,weights);
   }
-  const options=test?['hold',selection.learned,selection.fixed,'random']:[...closingChoices,...names];
-  const setup={smoke,weights,tasks,profiles,options,selection};
+  const options=methods(study,selection);
+  const setup={smoke,weights,tasks,profiles:study.rules,options,selection};
+  if(split){
+    setup.moves=study.moves;
+    if(test){
+      const old=await load(new URL('../../evidence/hunt/closing/model.json',import.meta.url));
+      setup.prior=old.weights;
+      setup.previous=profiles[study.previous];
+    }
+  }
   await mkdir(dir,{recursive:true});
   const file=join(dir,'setup.json');
   if(process.env.RESUME||process.env.READ_ONLY)assert.deepEqual(await load(file),setup);
   else await writeFile(file,JSON.stringify(setup)+'\n',{flag:'wx'});
   const pool=process.env.READ_ONLY?null:
-    batch(import.meta.url,'closing-match',jobs,{options,selection,weights,first:tasks[0].seed});
+    batch(import.meta.url,'closing-match',jobs,{options,selection,weights,split,prior:setup.prior,first:tasks[0].seed});
   const rows=[];
   try{
     for(let j=0;j<tasks.length;j+=8){
@@ -238,7 +272,7 @@ if(isMainThread&&import.meta.main){
       console.log(test?'Check':'Tune',rows.length,'/',tasks.length);
     }
   }finally{await pool?.close()}
-  const out=report(rows,smoke,selection),dest=join(dir,'report.json');
+  const out=report(rows,smoke,selection,study),dest=join(dir,'report.json');
   await writeFile(dest+'.tmp',JSON.stringify({...out,rows},rounded)+'\n');
   await rename(dest+'.tmp',dest);
   for(const k of options)console.log(k,JSON.stringify(out.all.totals[k],rounded));

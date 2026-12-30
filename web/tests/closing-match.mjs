@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {join} from 'node:path';
-import {schedule,deal,damage,gate,select,report,score} from '../training/closing-match.mjs';
+import {schedule,deal,damage,gate,select,report,score,splitStudy} from '../training/closing-match.mjs';
 import {rounded} from '../training/matched.mjs';
 
-const tune=schedule(false),check=schedule(true);
-assert.equal(new Set([...check,...tune].map(t=>t.seed)).size,960);
+const cut=process.env.SPLIT==='1'?splitStudy:undefined;
+const tune=schedule(false,false,cut),check=schedule(true,false,cut);
+assert.equal(new Set([...check,...tune].map(t=>t.seed)).size,cut?1840:960);
 for(const jobs of [tune,check]){
   assert.equal(jobs.filter(t=>t.pattern).length,jobs.length/5);
   assert.equal(jobs.filter(t=>t.guard).length,jobs.length*.75);
@@ -38,13 +39,13 @@ assert.equal(misses.hit,false);assert.equal(misses.balance,false);assert.equal(m
 
 async function checkReport(file,selection){
   const {rows,...published}=JSON.parse(await readFile(file,'utf8'));
-  const rebuilt=report(rows,published.smoke,selection);
+  const rebuilt=report(rows,published.smoke,selection,cut);
   assert.deepEqual(JSON.parse(JSON.stringify(rebuilt,rounded)),published);
   console.log(file,rows.length,'layouts and all reported comparisons reproduced.');
   return rows;
 }
 if(process.argv[2]){
   const first=await checkReport(join(process.argv[2],'report.json'),null);
-  await checkReport(join(process.argv[3],'report.json'),select(first));
+  await checkReport(join(process.argv[3],'report.json'),select(first,cut));
 }
 console.log('Clever selection, paired starts, same-mix control and damage accounting passed.');
