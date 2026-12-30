@@ -3,7 +3,8 @@
 [Project index](docs/README.md) · [Detailed status](STATUS.md) · [Commit history](https://github.com/nonlineartom/zombie-lab/commits/main/)
 
 These dated milestones describe `main`. [Research in progress](docs/README.md#research-outside-main)
-has separate models and measurements. Dates group related work across commits.
+has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/CHANGELOG.md)
+for experimental weights, trials and replays. Dates group related work across commits.
 
 ## 30 December 2026
 
@@ -18,6 +19,9 @@ has separate models and measurements. Dates group related work across commits.
 
 **Evidence and reproducibility**
 
+- Indexed the [attention and sound-path experiments](docs/README.md#research-outside-main)
+  with pinned results and two offline recordings. The default district
+  behaviour and model selection on `main` remain unchanged.
 - Added [matched role draws](evidence/hunt/Eight_draws.html) and
   [the contact audit](evidence/hunt/windows/attacks.json) across 9,600 timing chases.
   The two alternative Clever timing models remain [replay comparisons](docs/README.md#models-checkpoints-and-training).
