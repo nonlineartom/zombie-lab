@@ -3,6 +3,8 @@
 These are experimental crowd models. The browser loads none of these weights
 by default. Each walker retains a separate pursuit role.
 
+[Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison)
+
 ## Rebuild the networks
 
 Run from the repository root. The recorded fits used Python 3.12, PyTorch
@@ -111,3 +113,103 @@ decisions, displacements, hearing and later recovery separate.
 Check transfer to 1,000 and 6,000 reduced walkers with district obstacles.
 Time the complete headless simulation including sensing and motion. Do not
 infer browser frame rates or articulated performance from those runs.
+
+## What changed in the crowd
+
+The [frozen controller](https://github.com/nonlineartom/zombie-lab/commit/ce5cfd06c98f30ddab25441bb99efa8a733cc763)
+was evaluated on 128 fresh starts, the same starts for all three fits.
+Each of 10,368 runs lasted 12 seconds in the reduced district solver.
+In the open formation the 48 walkers begin facing the original target
+13 m east of centre. Eleven observations at 0.4 s intervals from 2 to 6 s
+trace a moving source 8–10 m across the formation, about 7 m to one side.
+The formation, movement path, hearing errors and side vary with the seed.
+
+| Cue | Physically diverted at 6.4 s | Mean extra distance from target at 12 s |
+| --- | ---: | ---: |
+| Moving trail | 31.0% | 1.01 m |
+| Same trail with the new signals off | 17.9% | 0.56 m |
+| Same trail at lower level | 20.7% | 0.67 m |
+| Endpoint repeated | 10.2% | 0.28 m |
+| Same positions in scrambled order | 1.5% | 0.05 m |
+| Moving trail corroborated by an independent sensor | 44.7% | 1.49 m |
+| Moving trail with the target at 8 m | 13.9% | 0.21 m |
+| Moving trail with target crossing toward it | 12.6% | 0.12 m |
+
+The moving trail led the repeated point by 20.8 percentage points (paired
+95% interval 19.6–22.0). For the moving trail, 29.0% both selected a cue
+and met the displacement thresholds. The remaining 2.0% moved enough
+through crowd interaction alone. All walkers had dropped the alternate
+focus by 12 s in this case. The extra distance measures the detour.
+
+Two equally loud trails on opposite sides sent at least three walkers
+toward **each** side in 96.6% of runs (93.8–98.7%). Both groups formed
+in the same solver. When the second source began 1.8 s later, 44.7%
+of Impulsive walkers considered both, yet only 2.9% met the physical
+test for the second side at 8.2 s. A change of attention can be brief.
+
+### Same bodies, different responses
+
+In five rotations of the moving trial, every identity carried each
+attention profile once. Its pursuit role and starting pose stayed fixed.
+All other walkers rotated too, so the results include changes in neighbours.
+
+| Profile | Switched by 2.2 s | Held for at least 1 s | Physically diverted |
+| --- | ---: | ---: | ---: |
+| Obsessive | 0.0% | 3.4% | 6.2% |
+| Impulsive | 74.0% | 86.0% | 46.1% |
+| Social | 10.5% | 89.4% | 46.7% |
+| Suspicious | 0.0% | 0.8% | 5.2% |
+| Instigator | 50.5% | 94.9% | 51.4% |
+
+The Impulsive first response ranged from 73.4% to 75.0% across the four
+pursuit roles. The Obsessive first response was zero for all four.
+For Suspicious walkers, two tracks from one sensor produced 1.1%
+sustained turns. Declaring a genuinely independent origin for the second
+reading raised this to 75.4%. The simulation supplies that provenance.
+The model cannot establish independence from raw audio.
+
+### Who hears whom
+
+Only the 9 or 10 Instigators heard each pulse in this test.
+The other walkers received no acoustic position. With directional calls,
+8.8% of all nonlisteners diverted. With the same callers muted, 1.2%
+did (difference 7.6 percentage points, 6.8–8.4). Using the caller’s
+body facing reduced the rate to 4.5%. Scrambling the trail left a small
+0.3 percentage point effect of calls on nonlisteners.
+
+Among Social walkers in this test, 28.4% diverted with the calls, 1.1%
+with muted callers and 1.0% when the same listeners were assigned
+Impulsive profiles instead. Only the muted comparison isolates transmission.
+The reassignment also changes how the original listeners move.
+
+When a repeated point was explicitly reported empty to each walker at 3.6 s,
+the share of decisions still following it during 4.4–6.4 s dropped from
+7.1% to zero. After three seconds of silence the same key could elicit
+interest again. This is a controlled test of negative observations and
+bounded memory. An external sensor must supply the inspection.
+
+[Summary, role breakdown and paired intervals](../../../evidence/hunt/attention/profiles/summary.json)
+· [Per-start numerators and denominators](../../../evidence/hunt/attention/profiles/pairs.csv)
+
+The intervals use 10,000 paired bootstrap resamples of whole starts,
+conditional on the trained models and synthetic cue environment. They
+describe these starts. They do not measure uncertainty in the training
+prior. The earlier [48-walker study](../README.md) uses different hearing,
+objectives and starts. Its headline percentage is not a matched baseline.
+
+### Reproduce the comparison
+
+```sh
+for fit in 661 947 1511
+do
+  node train/attention/profiles/study.mjs "$fit" scratch/profiles/held
+done
+python train/attention/profiles/report.py scratch/profiles/held scratch/profiles/report
+cmp scratch/profiles/report/summary.json evidence/hunt/attention/profiles/summary.json
+cmp scratch/profiles/report/pairs.csv evidence/hunt/attention/profiles/pairs.csv
+```
+
+The report used NumPy 2.5.5. The [study](study.mjs) records full per-start
+group totals locally. The [report](report.py) exports compact paired data.
+Columns ending in `.sum` and `.n` give each interval metric's numerator
+and denominator. For a difference, subtract the ratios of the two totals.

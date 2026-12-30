@@ -1,0 +1,1631 @@
+{
+  "firstStart": 92001,
+  "lastStart": 92128,
+  "fits": [
+    661,
+    947,
+    1511
+  ],
+  "conditions": [
+    "silent",
+    "moving",
+    "fixed",
+    "shuffled",
+    "duplicate",
+    "corroborated",
+    "reject",
+    "split",
+    "partial",
+    "muted",
+    "facing",
+    "solo",
+    "near",
+    "nearSilent",
+    "late",
+    "leaders",
+    "renewed",
+    "weak",
+    "cross",
+    "crossSilent",
+    "weakPartial",
+    "partialNoise",
+    "mutedNoise"
+  ],
+  "rotations": 5,
+  "crowdRuns": 10368,
+  "units": "fractions, counts of changes per walker, metres for remaining",
+  "intervals": {
+    "moving.diverted": {
+      "mean": 0.310167,
+      "low": 0.297743,
+      "high": 0.3227,
+      "byFit": [
+        0.311523,
+        0.313639,
+        0.305339
+      ]
+    },
+    "fixed.diverted": {
+      "mean": 0.102431,
+      "low": 0.094076,
+      "high": 0.11122,
+      "byFit": [
+        0.097493,
+        0.111003,
+        0.098796
+      ]
+    },
+    "shuffled.diverted": {
+      "mean": 0.01492,
+      "low": 0.012153,
+      "high": 0.017849,
+      "byFit": [
+        0.014486,
+        0.015951,
+        0.014323
+      ]
+    },
+    "moving.diverted minus fixed.diverted": {
+      "mean": 0.207737,
+      "low": 0.196125,
+      "high": 0.219564,
+      "byFit": [
+        0.21403,
+        0.202637,
+        0.206543
+      ]
+    },
+    "moving.diverted minus shuffled.diverted": {
+      "mean": 0.295247,
+      "low": 0.282823,
+      "high": 0.307727,
+      "byFit": [
+        0.297038,
+        0.297689,
+        0.291016
+      ]
+    },
+    "moving.diverted minus solo.diverted": {
+      "mean": 0.131619,
+      "low": 0.123101,
+      "high": 0.140245,
+      "byFit": [
+        0.134928,
+        0.131185,
+        0.128743
+      ]
+    },
+    "moving.diverted minus near.diverted": {
+      "mean": 0.171332,
+      "low": 0.160536,
+      "high": 0.182671,
+      "byFit": [
+        0.165527,
+        0.175456,
+        0.173014
+      ]
+    },
+    "moving.diverted minus weak.diverted": {
+      "mean": 0.102702,
+      "low": 0.093913,
+      "high": 0.111601,
+      "byFit": [
+        0.104004,
+        0.103353,
+        0.100749
+      ]
+    },
+    "moving.diverted minus cross.diverted": {
+      "mean": 0.184353,
+      "low": 0.174805,
+      "high": 0.193902,
+      "byFit": [
+        0.184408,
+        0.186523,
+        0.182129
+      ]
+    },
+    "moving.remaining": {
+      "mean": 1.005459,
+      "low": 0.960498,
+      "high": 1.051091,
+      "byFit": [
+        0.996995,
+        1.026058,
+        0.993323
+      ]
+    },
+    "moving.sight minus moving.baselineSight": {
+      "mean": 0.0,
+      "low": 0.0,
+      "high": 0.0,
+      "byFit": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "rotated/impulsive.first minus rotated/instigator.first": {
+      "mean": 0.235569,
+      "low": 0.225694,
+      "high": 0.24566,
+      "byFit": [
+        0.249674,
+        0.238444,
+        0.218587
+      ]
+    },
+    "rotated/impulsive.first minus rotated/obsessive.first": {
+      "mean": 0.740451,
+      "low": 0.727376,
+      "high": 0.753364,
+      "byFit": [
+        0.74235,
+        0.736003,
+        0.743001
+      ]
+    },
+    "rotated/impulsive.diverted minus rotated/obsessive.diverted": {
+      "mean": 0.398438,
+      "low": 0.385091,
+      "high": 0.411892,
+      "byFit": [
+        0.400391,
+        0.403809,
+        0.391113
+      ]
+    },
+    "moving/social.held minus solo/social.held": {
+      "mean": 0.879705,
+      "low": 0.859978,
+      "high": 0.898551,
+      "byFit": [
+        0.883797,
+        0.873977,
+        0.881342
+      ]
+    },
+    "corroborated/suspicious.held minus duplicate/suspicious.held": {
+      "mean": 0.743507,
+      "low": 0.722132,
+      "high": 0.764565,
+      "byFit": [
+        0.697992,
+        0.794378,
+        0.738153
+      ]
+    },
+    "corroborated/suspicious.diverted minus duplicate/suspicious.diverted": {
+      "mean": 0.38822,
+      "low": 0.357845,
+      "high": 0.41866,
+      "byFit": [
+        0.363052,
+        0.42249,
+        0.379116
+      ]
+    },
+    "partial/social.diverted minus muted/social.diverted": {
+      "mean": 0.272777,
+      "low": 0.245743,
+      "high": 0.301251,
+      "byFit": [
+        0.270867,
+        0.283142,
+        0.264321
+      ]
+    },
+    "partial/social.diverted minus leaders/social.diverted": {
+      "mean": 0.274414,
+      "low": 0.246803,
+      "high": 0.303777,
+      "byFit": [
+        0.274141,
+        0.283142,
+        0.265957
+      ]
+    },
+    "partial/unheard.diverted minus muted/unheard.diverted": {
+      "mean": 0.075961,
+      "low": 0.068163,
+      "high": 0.084015,
+      "byFit": [
+        0.075622,
+        0.078679,
+        0.073583
+      ]
+    },
+    "facing/unheard.diverted minus muted/unheard.diverted": {
+      "mean": 0.032953,
+      "low": 0.02771,
+      "high": 0.03854,
+      "byFit": [
+        0.033225,
+        0.03404,
+        0.031594
+      ]
+    },
+    "partialNoise/unheard.diverted minus mutedNoise/unheard.diverted": {
+      "mean": 0.002854,
+      "low": 0.001494,
+      "high": 0.004346,
+      "byFit": [
+        0.002446,
+        0.003465,
+        0.00265
+      ]
+    },
+    "partial/unheard.diverted minus partialNoise/unheard.diverted": {
+      "mean": 0.083775,
+      "low": 0.074971,
+      "high": 0.092695,
+      "byFit": [
+        0.083775,
+        0.085813,
+        0.081737
+      ]
+    },
+    "reject.late minus fixed.late": {
+      "mean": -0.071457,
+      "low": -0.078516,
+      "high": -0.064599,
+      "byFit": [
+        -0.063298,
+        -0.079671,
+        -0.071403
+      ]
+    },
+    "reject.diverted minus fixed.diverted": {
+      "mean": -0.034342,
+      "low": -0.039605,
+      "high": -0.029297,
+      "byFit": [
+        -0.029948,
+        -0.0389,
+        -0.03418
+      ]
+    },
+    "renewed.renewed minus reject.renewed": {
+      "mean": 0.22857,
+      "low": 0.218369,
+      "high": 0.238934,
+      "byFit": [
+        0.226725,
+        0.227214,
+        0.231771
+      ]
+    },
+    "split.split": {
+      "mean": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "byFit": [
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "split.bothGroups": {
+      "mean": 0.966146,
+      "low": 0.9375,
+      "high": 0.986979,
+      "byFit": [
+        0.960938,
+        0.976562,
+        0.960938
+      ]
+    },
+    "late/impulsive.both minus late/instigator.both": {
+      "mean": 0.447195,
+      "low": 0.426809,
+      "high": 0.46749,
+      "byFit": [
+        0.470297,
+        0.364686,
+        0.506601
+      ]
+    },
+    "late/impulsive.switchedSide minus moving/impulsive.switchedSide": {
+      "mean": 0.00495,
+      "low": 0.000548,
+      "high": 0.009893,
+      "byFit": [
+        0.004125,
+        0.004125,
+        0.006601
+      ]
+    }
+  },
+  "mixed": {
+    "moving": {
+      "first": 0.261719,
+      "ever": 0.579156,
+      "held": 0.548448,
+      "visible": 0.579156,
+      "diverted": 0.310167,
+      "engagedDiverted": 0.289876,
+      "driftOnly": 0.020291,
+      "switches": 0.547797,
+      "repeatedSwitch": 0.04145,
+      "late": 0.520996,
+      "sent": 0.228948,
+      "remaining": 1.005459,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "fixed": {
+      "first": 0.33827,
+      "ever": 0.432671,
+      "held": 0.163032,
+      "visible": 0.432671,
+      "diverted": 0.102431,
+      "engagedDiverted": 0.094238,
+      "driftOnly": 0.008192,
+      "switches": 0.477105,
+      "repeatedSwitch": 0.005208,
+      "late": 0.071457,
+      "sent": 0.059431,
+      "remaining": 0.283096,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "shuffled": {
+      "first": 0.319282,
+      "ever": 0.40663,
+      "held": 0.014974,
+      "visible": 0.40663,
+      "diverted": 0.01492,
+      "engagedDiverted": 0.012695,
+      "driftOnly": 0.002224,
+      "switches": 0.51237,
+      "repeatedSwitch": 0.010362,
+      "late": 0.00395,
+      "sent": 0.023711,
+      "remaining": 0.049797,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "duplicate": {
+      "first": 0.262316,
+      "ever": 0.580729,
+      "held": 0.549154,
+      "visible": 0.580729,
+      "diverted": 0.311361,
+      "engagedDiverted": 0.290744,
+      "driftOnly": 0.020616,
+      "switches": 0.568197,
+      "repeatedSwitch": 0.043566,
+      "late": 0.521739,
+      "sent": 0.229573,
+      "remaining": 1.004737,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "corroborated": {
+      "first": 0.516439,
+      "ever": 0.771647,
+      "held": 0.750977,
+      "visible": 0.771647,
+      "diverted": 0.44694,
+      "engagedDiverted": 0.426541,
+      "driftOnly": 0.020399,
+      "switches": 0.527452,
+      "repeatedSwitch": 0.04324,
+      "late": 0.720774,
+      "sent": 0.315148,
+      "remaining": 1.487187,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "reject": {
+      "first": 0.33827,
+      "ever": 0.431098,
+      "held": 0.160211,
+      "visible": 0.431098,
+      "diverted": 0.068088,
+      "engagedDiverted": 0.06174,
+      "driftOnly": 0.006348,
+      "switches": 0.525228,
+      "repeatedSwitch": 0.000651,
+      "late": 0.0,
+      "sent": 0.037253,
+      "remaining": 0.16022,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "split": {
+      "first": 0.287218,
+      "ever": 0.598416,
+      "held": 0.566732,
+      "visible": 0.598416,
+      "diverted": 0.167155,
+      "engagedDiverted": 0.160319,
+      "driftOnly": 0.006836,
+      "switches": 0.604221,
+      "repeatedSwitch": 0.055447,
+      "late": 0.540164,
+      "sent": 0.243063,
+      "remaining": 1.148169,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "partial": {
+      "first": 0.104492,
+      "ever": 0.339138,
+      "held": 0.3227,
+      "visible": 0.339138,
+      "diverted": 0.160536,
+      "engagedDiverted": 0.146918,
+      "driftOnly": 0.013618,
+      "switches": 0.303385,
+      "repeatedSwitch": 0.012099,
+      "late": 0.298861,
+      "sent": 0.154349,
+      "remaining": 0.533646,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "muted": {
+      "first": 0.099881,
+      "ever": 0.197917,
+      "held": 0.196506,
+      "visible": 0.197917,
+      "diverted": 0.099067,
+      "engagedDiverted": 0.089735,
+      "driftOnly": 0.009332,
+      "switches": 0.107585,
+      "repeatedSwitch": 0.000109,
+      "late": 0.191298,
+      "sent": 0.156964,
+      "remaining": 0.340914,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "facing": {
+      "first": 0.105089,
+      "ever": 0.340549,
+      "held": 0.31901,
+      "visible": 0.340549,
+      "diverted": 0.126302,
+      "engagedDiverted": 0.116319,
+      "driftOnly": 0.009983,
+      "switches": 0.321126,
+      "repeatedSwitch": 0.01454,
+      "late": 0.293571,
+      "sent": 0.156444,
+      "remaining": 0.441055,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "solo": {
+      "first": 0.239692,
+      "ever": 0.385796,
+      "held": 0.337511,
+      "visible": 0.385796,
+      "diverted": 0.178548,
+      "engagedDiverted": 0.164334,
+      "driftOnly": 0.014214,
+      "switches": 0.57373,
+      "repeatedSwitch": 0.063531,
+      "late": 0.312478,
+      "sent": 0.191039,
+      "remaining": 0.563627,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "near": {
+      "first": 0.089735,
+      "ever": 0.394314,
+      "held": 0.330024,
+      "visible": 0.394314,
+      "diverted": 0.138835,
+      "engagedDiverted": 0.133789,
+      "driftOnly": 0.005046,
+      "switches": 0.684191,
+      "repeatedSwitch": 0.069607,
+      "late": 0.292567,
+      "sent": 0.134083,
+      "remaining": 0.212164,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "late": {
+      "first": 0.261719,
+      "ever": 0.580566,
+      "held": 0.548394,
+      "visible": 0.580566,
+      "diverted": 0.303602,
+      "engagedDiverted": 0.283637,
+      "driftOnly": 0.019965,
+      "switches": 0.71365,
+      "repeatedSwitch": 0.058051,
+      "late": 0.520312,
+      "sent": 0.229195,
+      "remaining": 0.996779,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "leaders": {
+      "first": 0.140896,
+      "ever": 0.187717,
+      "held": 0.138672,
+      "visible": 0.187717,
+      "diverted": 0.06429,
+      "engagedDiverted": 0.059245,
+      "driftOnly": 0.005046,
+      "switches": 0.442546,
+      "repeatedSwitch": 0.062229,
+      "late": 0.116488,
+      "sent": 0.034073,
+      "remaining": 0.175807,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "renewed": {
+      "first": 0.33827,
+      "ever": 0.431098,
+      "held": 0.160211,
+      "visible": 0.431098,
+      "diverted": 0.068088,
+      "engagedDiverted": 0.06174,
+      "driftOnly": 0.006348,
+      "switches": 0.525228,
+      "repeatedSwitch": 0.000651,
+      "late": 0.0,
+      "sent": 0.037253,
+      "remaining": 0.284096,
+      "sight": 0.997179,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.22857
+    },
+    "weak": {
+      "first": 0.097765,
+      "ever": 0.454481,
+      "held": 0.419,
+      "visible": 0.454481,
+      "diverted": 0.207465,
+      "engagedDiverted": 0.194607,
+      "driftOnly": 0.012858,
+      "switches": 0.540907,
+      "repeatedSwitch": 0.03673,
+      "late": 0.38603,
+      "sent": 0.152107,
+      "remaining": 0.666352,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "cross": {
+      "first": 0.261882,
+      "ever": 0.587348,
+      "held": 0.556966,
+      "visible": 0.587348,
+      "diverted": 0.125814,
+      "engagedDiverted": 0.119575,
+      "driftOnly": 0.006239,
+      "switches": 0.56174,
+      "repeatedSwitch": 0.04145,
+      "late": 0.533241,
+      "sent": 0.231893,
+      "remaining": 0.119948,
+      "sight": 0.999349,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 0.998861,
+      "renewed": 0.0
+    },
+    "weakPartial": {
+      "first": 0.056912,
+      "ever": 0.2889,
+      "held": 0.269368,
+      "visible": 0.2889,
+      "diverted": 0.121039,
+      "engagedDiverted": 0.111382,
+      "driftOnly": 0.009657,
+      "switches": 0.304959,
+      "repeatedSwitch": 0.012424,
+      "late": 0.248584,
+      "sent": 0.112859,
+      "remaining": 0.409965,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "partialNoise": {
+      "first": 0.131565,
+      "ever": 0.185059,
+      "held": 0.014377,
+      "visible": 0.185059,
+      "diverted": 0.008464,
+      "engagedDiverted": 0.006999,
+      "driftOnly": 0.001465,
+      "switches": 0.236274,
+      "repeatedSwitch": 0.000597,
+      "late": 0.004015,
+      "sent": 0.016275,
+      "remaining": 0.026151,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    },
+    "mutedNoise": {
+      "first": 0.125651,
+      "ever": 0.125651,
+      "held": 0.010417,
+      "visible": 0.125651,
+      "diverted": 0.005588,
+      "engagedDiverted": 0.004612,
+      "driftOnly": 0.000977,
+      "switches": 0.122504,
+      "repeatedSwitch": 0.0,
+      "late": 0.003532,
+      "sent": 0.016547,
+      "remaining": 0.019282,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0,
+      "baselineSight": 1.0,
+      "renewed": 0.0
+    }
+  },
+  "rotated": {
+    "rotated/obsessive": {
+      "first": 0.0,
+      "ever": 0.041667,
+      "held": 0.03418,
+      "visible": 0.041667,
+      "diverted": 0.062391,
+      "engagedDiverted": 0.012804,
+      "driftOnly": 0.049588,
+      "switches": 0.041667,
+      "repeatedSwitch": 0.0,
+      "late": 0.033279,
+      "sent": 0.002678,
+      "remaining": 0.218266,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0
+    },
+    "rotated/impulsive": {
+      "first": 0.740451,
+      "ever": 0.964464,
+      "held": 0.860189,
+      "visible": 0.964464,
+      "diverted": 0.460829,
+      "engagedDiverted": 0.460775,
+      "driftOnly": 5.4e-05,
+      "switches": 1.17079,
+      "repeatedSwitch": 0.161296,
+      "late": 0.772081,
+      "sent": 0.211702,
+      "remaining": 1.387534,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0
+    },
+    "rotated/social": {
+      "first": 0.104926,
+      "ever": 0.927355,
+      "held": 0.894043,
+      "visible": 0.927355,
+      "diverted": 0.467068,
+      "engagedDiverted": 0.46696,
+      "driftOnly": 0.000109,
+      "switches": 1.050293,
+      "repeatedSwitch": 0.057183,
+      "late": 0.851004,
+      "sent": 0.167381,
+      "remaining": 1.492792,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0
+    },
+    "rotated/suspicious": {
+      "first": 0.0,
+      "ever": 0.01123,
+      "held": 0.007975,
+      "visible": 0.01123,
+      "diverted": 0.051975,
+      "engagedDiverted": 0.003472,
+      "driftOnly": 0.048503,
+      "switches": 0.011339,
+      "repeatedSwitch": 0.0,
+      "late": 0.00804,
+      "sent": 0.000263,
+      "remaining": 0.183048,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0
+    },
+    "rotated/instigator": {
+      "first": 0.504883,
+      "ever": 0.956706,
+      "held": 0.949436,
+      "visible": 0.956706,
+      "diverted": 0.513997,
+      "engagedDiverted": 0.512099,
+      "driftOnly": 0.001899,
+      "switches": 0.485948,
+      "repeatedSwitch": 0.000434,
+      "late": 0.931538,
+      "sent": 0.760505,
+      "remaining": 1.702756,
+      "sight": 1.0,
+      "memory": 1.0,
+      "cleared": 1.0
+    }
+  },
+  "crossed": {
+    "role/aggressive/obsessive": {
+      "first": 0.0,
+      "held": 0.03238,
+      "diverted": 0.051009
+    },
+    "role/aggressive/impulsive": {
+      "first": 0.733866,
+      "held": 0.851187,
+      "diverted": 0.486361
+    },
+    "role/aggressive/social": {
+      "first": 0.103792,
+      "held": 0.880018,
+      "diverted": 0.483256
+    },
+    "role/aggressive/suspicious": {
+      "first": 0.0,
+      "held": 0.007984,
+      "diverted": 0.043247
+    },
+    "role/aggressive/instigator": {
+      "first": 0.491905,
+      "held": 0.946773,
+      "diverted": 0.540918
+    },
+    "role/fast/obsessive": {
+      "first": 0.0,
+      "held": 0.036684,
+      "diverted": 0.070187
+    },
+    "role/fast/impulsive": {
+      "first": 0.737277,
+      "held": 0.85581,
+      "diverted": 0.483885
+    },
+    "role/fast/social": {
+      "first": 0.107294,
+      "held": 0.885072,
+      "diverted": 0.495971
+    },
+    "role/fast/suspicious": {
+      "first": 0.0,
+      "held": 0.005513,
+      "diverted": 0.04983
+    },
+    "role/fast/instigator": {
+      "first": 0.519296,
+      "held": 0.947837,
+      "diverted": 0.54877
+    },
+    "role/boisterous/obsessive": {
+      "first": 0.0,
+      "held": 0.035053,
+      "diverted": 0.065752
+    },
+    "role/boisterous/impulsive": {
+      "first": 0.74091,
+      "held": 0.873503,
+      "diverted": 0.437622
+    },
+    "role/boisterous/social": {
+      "first": 0.103854,
+      "held": 0.912258,
+      "diverted": 0.441541
+    },
+    "role/boisterous/suspicious": {
+      "first": 0.0,
+      "held": 0.008491,
+      "diverted": 0.057043
+    },
+    "role/boisterous/instigator": {
+      "first": 0.494666,
+      "held": 0.956455,
+      "diverted": 0.487481
+    },
+    "role/clever/obsessive": {
+      "first": 0.0,
+      "held": 0.03251,
+      "diverted": 0.062202
+    },
+    "role/clever/impulsive": {
+      "first": 0.749675,
+      "held": 0.860208,
+      "diverted": 0.435414
+    },
+    "role/clever/social": {
+      "first": 0.104681,
+      "held": 0.898786,
+      "diverted": 0.447117
+    },
+    "role/clever/suspicious": {
+      "first": 0.0,
+      "held": 0.00997,
+      "diverted": 0.057651
+    },
+    "role/clever/instigator": {
+      "first": 0.513004,
+      "held": 0.946684,
+      "diverted": 0.478544
+    }
+  },
+  "partialHearing": {
+    "partial/unheard": {
+      "ever": 0.181411,
+      "peer": 0.181411,
+      "held": 0.161979,
+      "diverted": 0.087648,
+      "sent": 0.0,
+      "remaining": 0.299803
+    },
+    "partial/audible": {
+      "ever": 0.96419,
+      "peer": 0.0,
+      "held": 0.959612,
+      "diverted": 0.449381,
+      "sent": 0.766009,
+      "remaining": 1.460331
+    },
+    "partial/social": {
+      "ever": 0.724495,
+      "peer": 0.724495,
+      "held": 0.646481,
+      "diverted": 0.284233,
+      "sent": 0.0,
+      "remaining": 0.812341
+    },
+    "muted/unheard": {
+      "ever": 0.0,
+      "peer": 0.0,
+      "held": 0.0,
+      "diverted": 0.011686,
+      "sent": 0.0,
+      "remaining": 0.06933
+    },
+    "muted/audible": {
+      "ever": 0.982229,
+      "peer": 0.0,
+      "held": 0.975229,
+      "diverted": 0.445342,
+      "sent": 0.778987,
+      "remaining": 1.417161
+    },
+    "muted/social": {
+      "ever": 0.0,
+      "peer": 0.0,
+      "held": 0.0,
+      "diverted": 0.011457,
+      "sent": 0.0,
+      "remaining": 0.033322
+    },
+    "facing/unheard": {
+      "ever": 0.179712,
+      "peer": 0.179712,
+      "held": 0.153893,
+      "diverted": 0.044639,
+      "sent": 0.0,
+      "remaining": 0.188829
+    },
+    "facing/audible": {
+      "ever": 0.977921,
+      "peer": 0.0,
+      "held": 0.973344,
+      "diverted": 0.449919,
+      "sent": 0.776407,
+      "remaining": 1.440584
+    },
+    "facing/social": {
+      "ever": 0.718221,
+      "peer": 0.718221,
+      "held": 0.615112,
+      "diverted": 0.129023,
+      "sent": 0.0,
+      "remaining": 0.423757
+    },
+    "leaders/unheard": {
+      "ever": 0.007678,
+      "peer": 0.007678,
+      "held": 0.003397,
+      "diverted": 0.006794,
+      "sent": 0.0,
+      "remaining": 0.024679
+    },
+    "leaders/audible": {
+      "ever": 0.901185,
+      "peer": 0.0,
+      "held": 0.674744,
+      "diverted": 0.292138,
+      "sent": 0.1691,
+      "remaining": 0.774706
+    },
+    "leaders/social": {
+      "ever": 0.030824,
+      "peer": 0.030824,
+      "held": 0.013639,
+      "diverted": 0.00982,
+      "sent": 0.0,
+      "remaining": -0.001822
+    },
+    "weakPartial/unheard": {
+      "ever": 0.14506,
+      "peer": 0.14506,
+      "held": 0.122095,
+      "diverted": 0.056054,
+      "sent": 0.0,
+      "remaining": 0.211599
+    },
+    "weakPartial/audible": {
+      "ever": 0.858912,
+      "peer": 0.0,
+      "held": 0.852989,
+      "diverted": 0.378568,
+      "sent": 0.560103,
+      "remaining": 1.19606
+    },
+    "weakPartial/social": {
+      "ever": 0.579651,
+      "peer": 0.579651,
+      "held": 0.487452,
+      "diverted": 0.179214,
+      "sent": 0.0,
+      "remaining": 0.520884
+    },
+    "partialNoise/unheard": {
+      "ever": 0.080038,
+      "peer": 0.080038,
+      "held": 0.004077,
+      "diverted": 0.003873,
+      "sent": 0.0,
+      "remaining": 0.016283
+    },
+    "partialNoise/audible": {
+      "ever": 0.601239,
+      "peer": 0.0,
+      "held": 0.055197,
+      "diverted": 0.026656,
+      "sent": 0.08077,
+      "remaining": 0.065257
+    },
+    "partialNoise/social": {
+      "ever": 0.32024,
+      "peer": 0.32024,
+      "held": 0.016367,
+      "diverted": 0.009547,
+      "sent": 0.0,
+      "remaining": 0.034147
+    },
+    "mutedNoise/unheard": {
+      "ever": 0.0,
+      "peer": 0.0,
+      "held": 0.0,
+      "diverted": 0.001019,
+      "sent": 0.0,
+      "remaining": 0.006078
+    },
+    "mutedNoise/audible": {
+      "ever": 0.623586,
+      "peer": 0.0,
+      "held": 0.051696,
+      "diverted": 0.023694,
+      "sent": 0.082122,
+      "remaining": 0.071605
+    },
+    "mutedNoise/social": {
+      "ever": 0.0,
+      "peer": 0.0,
+      "held": 0.0,
+      "diverted": 0.0,
+      "sent": 0.0,
+      "remaining": 0.002595
+    }
+  },
+  "byProfile": {
+    "moving/obsessive": {
+      "first": 0.0,
+      "held": 0.037761,
+      "diverted": 0.06194,
+      "late": 0.036892,
+      "both": 0.0,
+      "switchedSide": 0.015485,
+      "renewed": 0.0
+    },
+    "moving/impulsive": {
+      "first": 0.748075,
+      "held": 0.862486,
+      "diverted": 0.473597,
+      "late": 0.780336,
+      "both": 0.0,
+      "switchedSide": 0.023927,
+      "renewed": 0.0
+    },
+    "moving/social": {
+      "first": 0.08647,
+      "held": 0.892253,
+      "diverted": 0.477087,
+      "late": 0.854037,
+      "both": 0.0,
+      "switchedSide": 0.021277,
+      "renewed": 0.0
+    },
+    "moving/suspicious": {
+      "first": 0.0,
+      "held": 0.01071,
+      "diverted": 0.05328,
+      "late": 0.010977,
+      "both": 0.0,
+      "switchedSide": 0.012851,
+      "renewed": 0.0
+    },
+    "moving/instigator": {
+      "first": 0.481152,
+      "held": 0.948573,
+      "diverted": 0.489768,
+      "late": 0.931072,
+      "both": 0.0,
+      "switchedSide": 0.025848,
+      "renewed": 0.0
+    },
+    "fixed/obsessive": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.022277,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.01304,
+      "renewed": 0.0
+    },
+    "fixed/impulsive": {
+      "first": 0.902365,
+      "held": 0.264301,
+      "diverted": 0.163091,
+      "late": 0.071672,
+      "both": 0.0,
+      "switchedSide": 0.027503,
+      "renewed": 0.0
+    },
+    "fixed/social": {
+      "first": 0.150573,
+      "held": 0.283142,
+      "diverted": 0.146754,
+      "late": 0.112821,
+      "both": 0.0,
+      "switchedSide": 0.021822,
+      "renewed": 0.0
+    },
+    "fixed/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.014993,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.01178,
+      "renewed": 0.0
+    },
+    "fixed/instigator": {
+      "first": 0.646742,
+      "held": 0.270867,
+      "diverted": 0.166667,
+      "late": 0.173102,
+      "both": 0.0,
+      "switchedSide": 0.026387,
+      "renewed": 0.0
+    },
+    "shuffled/obsessive": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.004075,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.00815,
+      "renewed": 0.0
+    },
+    "shuffled/impulsive": {
+      "first": 0.889164,
+      "held": 0.009076,
+      "diverted": 0.028603,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.011551,
+      "renewed": 0.0
+    },
+    "shuffled/social": {
+      "first": 0.121658,
+      "held": 0.010911,
+      "diverted": 0.010638,
+      "late": 0.001364,
+      "both": 0.0,
+      "switchedSide": 0.018549,
+      "renewed": 0.0
+    },
+    "shuffled/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.00241,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.01071,
+      "renewed": 0.0
+    },
+    "shuffled/instigator": {
+      "first": 0.593969,
+      "held": 0.054658,
+      "diverted": 0.029079,
+      "late": 0.018255,
+      "both": 0.0,
+      "switchedSide": 0.016694,
+      "renewed": 0.0
+    },
+    "duplicate/obsessive": {
+      "first": 0.0,
+      "held": 0.037761,
+      "diverted": 0.062483,
+      "late": 0.036892,
+      "both": 0.0,
+      "switchedSide": 0.017115,
+      "renewed": 0.0
+    },
+    "duplicate/impulsive": {
+      "first": 0.749725,
+      "held": 0.863861,
+      "diverted": 0.474422,
+      "late": 0.780996,
+      "both": 0.117987,
+      "switchedSide": 0.022552,
+      "renewed": 0.0
+    },
+    "duplicate/social": {
+      "first": 0.087016,
+      "held": 0.892526,
+      "diverted": 0.478178,
+      "late": 0.85581,
+      "both": 0.091926,
+      "switchedSide": 0.020731,
+      "renewed": 0.0
+    },
+    "duplicate/suspicious": {
+      "first": 0.0,
+      "held": 0.01071,
+      "diverted": 0.054618,
+      "late": 0.011031,
+      "both": 0.0,
+      "switchedSide": 0.013655,
+      "renewed": 0.0
+    },
+    "duplicate/instigator": {
+      "first": 0.48196,
+      "held": 0.950458,
+      "diverted": 0.491922,
+      "late": 0.93231,
+      "both": 0.0,
+      "switchedSide": 0.026656,
+      "renewed": 0.0
+    },
+    "corroborated/obsessive": {
+      "first": 0.000815,
+      "held": 0.103233,
+      "diverted": 0.130943,
+      "late": 0.102146,
+      "both": 0.0,
+      "switchedSide": 0.015485,
+      "renewed": 0.0
+    },
+    "corroborated/impulsive": {
+      "first": 0.990374,
+      "held": 0.959296,
+      "diverted": 0.542354,
+      "late": 0.872305,
+      "both": 0.106711,
+      "switchedSide": 0.022552,
+      "renewed": 0.0
+    },
+    "corroborated/social": {
+      "first": 0.300873,
+      "held": 0.957447,
+      "diverted": 0.569831,
+      "late": 0.926487,
+      "both": 0.070376,
+      "switchedSide": 0.026732,
+      "renewed": 0.0
+    },
+    "corroborated/suspicious": {
+      "first": 0.407764,
+      "held": 0.754217,
+      "diverted": 0.442838,
+      "late": 0.737028,
+      "both": 0.032129,
+      "switchedSide": 0.015261,
+      "renewed": 0.0
+    },
+    "corroborated/instigator": {
+      "first": 0.885568,
+      "held": 0.98196,
+      "diverted": 0.549542,
+      "late": 0.966155,
+      "both": 0.0,
+      "switchedSide": 0.023425,
+      "renewed": 0.0
+    },
+    "reject/obsessive": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.016843,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.01141,
+      "renewed": 0.0
+    },
+    "reject/impulsive": {
+      "first": 0.902365,
+      "held": 0.264301,
+      "diverted": 0.121837,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.027778,
+      "renewed": 0.0
+    },
+    "reject/social": {
+      "first": 0.150573,
+      "held": 0.268958,
+      "diverted": 0.090835,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.024004,
+      "renewed": 0.0
+    },
+    "reject/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.010442,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.014726,
+      "renewed": 0.0
+    },
+    "reject/instigator": {
+      "first": 0.646742,
+      "held": 0.270867,
+      "diverted": 0.101777,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.028002,
+      "renewed": 0.0
+    },
+    "split/obsessive": {
+      "first": 0.0,
+      "held": 0.05705,
+      "diverted": 0.024178,
+      "late": 0.056506,
+      "both": 0.0,
+      "switchedSide": 0.048356,
+      "renewed": 0.0
+    },
+    "split/impulsive": {
+      "first": 0.818757,
+      "held": 0.90264,
+      "diverted": 0.264301,
+      "late": 0.832921,
+      "both": 0.038504,
+      "switchedSide": 0.310781,
+      "renewed": 0.0
+    },
+    "split/social": {
+      "first": 0.09138,
+      "held": 0.880797,
+      "diverted": 0.250682,
+      "late": 0.82916,
+      "both": 0.110747,
+      "switchedSide": 0.317239,
+      "renewed": 0.0
+    },
+    "split/suspicious": {
+      "first": 0.0,
+      "held": 0.018742,
+      "diverted": 0.025435,
+      "late": 0.018635,
+      "both": 0.0,
+      "switchedSide": 0.058902,
+      "renewed": 0.0
+    },
+    "split/instigator": {
+      "first": 0.533656,
+      "held": 0.984114,
+      "diverted": 0.273829,
+      "late": 0.972132,
+      "both": 0.001077,
+      "switchedSide": 0.35972,
+      "renewed": 0.0
+    },
+    "solo/obsessive": {
+      "first": 0.0,
+      "held": 0.031242,
+      "diverted": 0.033143,
+      "late": 0.030535,
+      "both": 0.0,
+      "switchedSide": 0.011138,
+      "renewed": 0.0
+    },
+    "solo/impulsive": {
+      "first": 0.709021,
+      "held": 0.661166,
+      "diverted": 0.331133,
+      "late": 0.557838,
+      "both": 0.0,
+      "switchedSide": 0.014301,
+      "renewed": 0.0
+    },
+    "solo/social": {
+      "first": 0.0,
+      "held": 0.012548,
+      "diverted": 0.026459,
+      "late": 0.013066,
+      "both": 0.0,
+      "switchedSide": 0.013912,
+      "renewed": 0.0
+    },
+    "solo/suspicious": {
+      "first": 0.0,
+      "held": 0.008568,
+      "diverted": 0.023293,
+      "late": 0.007979,
+      "both": 0.0,
+      "switchedSide": 0.015261,
+      "renewed": 0.0
+    },
+    "solo/instigator": {
+      "first": 0.495423,
+      "held": 0.975767,
+      "diverted": 0.479537,
+      "late": 0.953473,
+      "both": 0.0,
+      "switchedSide": 0.025848,
+      "renewed": 0.0
+    },
+    "near/obsessive": {
+      "first": 0.0,
+      "held": 0.000272,
+      "diverted": 0.011953,
+      "late": 0.000435,
+      "both": 0.0,
+      "switchedSide": 0.00326,
+      "renewed": 0.0
+    },
+    "near/impulsive": {
+      "first": 0.30033,
+      "held": 0.411716,
+      "diverted": 0.185369,
+      "late": 0.354923,
+      "both": 0.0,
+      "switchedSide": 0.001925,
+      "renewed": 0.0
+    },
+    "near/social": {
+      "first": 0.007638,
+      "held": 0.626568,
+      "diverted": 0.243863,
+      "late": 0.537261,
+      "both": 0.0,
+      "switchedSide": 0.001364,
+      "renewed": 0.0
+    },
+    "near/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.009906,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.003748,
+      "renewed": 0.0
+    },
+    "near/instigator": {
+      "first": 0.14378,
+      "held": 0.616047,
+      "diverted": 0.245019,
+      "late": 0.573748,
+      "both": 0.0,
+      "switchedSide": 0.001346,
+      "renewed": 0.0
+    },
+    "late/obsessive": {
+      "first": 0.0,
+      "held": 0.038033,
+      "diverted": 0.05868,
+      "late": 0.036512,
+      "both": 0.0,
+      "switchedSide": 0.01304,
+      "renewed": 0.0
+    },
+    "late/impulsive": {
+      "first": 0.748075,
+      "held": 0.863311,
+      "diverted": 0.45407,
+      "late": 0.779593,
+      "both": 0.447195,
+      "switchedSide": 0.028878,
+      "renewed": 0.0
+    },
+    "late/social": {
+      "first": 0.08647,
+      "held": 0.891162,
+      "diverted": 0.471631,
+      "late": 0.851991,
+      "both": 0.003546,
+      "switchedSide": 0.02264,
+      "renewed": 0.0
+    },
+    "late/suspicious": {
+      "first": 0.0,
+      "held": 0.010442,
+      "diverted": 0.05328,
+      "late": 0.010656,
+      "both": 0.0,
+      "switchedSide": 0.012584,
+      "renewed": 0.0
+    },
+    "late/instigator": {
+      "first": 0.481152,
+      "held": 0.948573,
+      "diverted": 0.484922,
+      "late": 0.931125,
+      "both": 0.0,
+      "switchedSide": 0.02504,
+      "renewed": 0.0
+    },
+    "renewed/obsessive": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.016843,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.01141,
+      "renewed": 0.0
+    },
+    "renewed/impulsive": {
+      "first": 0.902365,
+      "held": 0.264301,
+      "diverted": 0.121837,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.027778,
+      "renewed": 0.588284
+    },
+    "renewed/social": {
+      "first": 0.150573,
+      "held": 0.268958,
+      "diverted": 0.090835,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.024004,
+      "renewed": 0.211129
+    },
+    "renewed/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.010442,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.014726,
+      "renewed": 0.0
+    },
+    "renewed/instigator": {
+      "first": 0.646742,
+      "held": 0.270867,
+      "diverted": 0.101777,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.028002,
+      "renewed": 0.350027
+    },
+    "weak/obsessive": {
+      "first": 0.0,
+      "held": 0.001902,
+      "diverted": 0.031242,
+      "late": 0.001902,
+      "both": 0.0,
+      "switchedSide": 0.00978,
+      "renewed": 0.0
+    },
+    "weak/impulsive": {
+      "first": 0.20077,
+      "held": 0.509076,
+      "diverted": 0.240924,
+      "late": 0.42445,
+      "both": 0.0,
+      "switchedSide": 0.015127,
+      "renewed": 0.0
+    },
+    "weak/social": {
+      "first": 0.015821,
+      "held": 0.749591,
+      "diverted": 0.345881,
+      "late": 0.691271,
+      "both": 0.0,
+      "switchedSide": 0.015276,
+      "renewed": 0.0
+    },
+    "weak/suspicious": {
+      "first": 0.0,
+      "held": 0.0,
+      "diverted": 0.025435,
+      "late": 0.0,
+      "both": 0.0,
+      "switchedSide": 0.012316,
+      "renewed": 0.0
+    },
+    "weak/instigator": {
+      "first": 0.273021,
+      "held": 0.839257,
+      "diverted": 0.3958,
+      "late": 0.816047,
+      "both": 0.0,
+      "switchedSide": 0.019386,
+      "renewed": 0.0
+    }
+  },
+  "twoSides": {
+    "split": {
+      "towardA": 0.161947,
+      "towardB": 0.156521,
+      "both": 0.029839,
+      "split": 1.0,
+      "bothGroups": 0.966146
+    }
+  }
+}
