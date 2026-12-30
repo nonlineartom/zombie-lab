@@ -63,7 +63,7 @@ async function collect({out,n,start,first,jobs,stride}){
     if(registry.has(small))return registry.get(small);
     const cast=small?[0,1,5,8].map(i=>assets.cast[i]):assets.cast;
     const h=new Horde(mj,{...assets,cast},0,undefined,true,0,true,[student],true,true,
-      {hunt:{steering,approach,attack,rush,stride},autoDefense:true,scheduledTouch:true});
+      {clearScatter:false,hunt:{steering,approach,attack,rush,stride},autoDefense:true,scheduledTouch:true});
     const history=new Trail(cast.length),mind=h.hunt,sensors=mind.sensors;
     const read=sensors.read.bind(sensors);
     const samples=[];

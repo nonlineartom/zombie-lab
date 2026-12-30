@@ -47,6 +47,12 @@ try{
     assert.ok(value);
     assert.equal(url.searchParams.get(field),value);
   }
+  await ev('document.querySelector("[data-scene=ambush]").click()');
+  await loaded('ambush',4);
+  assert.equal((await full()).searchParams.get('cast'),'ambush');
+  await toggle('#ambush button:nth-of-type(2)','team=1');
+  await loaded('ambush',4);
+  assert.equal((await full()).searchParams.get('team'),'1');
   await ev('document.querySelector("[data-scene=full-hunt]").click()');
   await loaded('full-hunt',26);
   assert.equal((await full()).searchParams.get('cast'),'all');
@@ -74,5 +80,5 @@ try{
   await until('document.querySelector("#load")?.hidden&&document.querySelector("#mix")?.value==="wild"',60000);
   assert.equal(await ev('new URL(location.href).searchParams.get("who")'),url.searchParams.get('who'));
   assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'false');
-  console.log('Master, all three hunts, full-screen link and reload passed',want);
+  console.log('Master, all four hunts, full-screen link and reload passed',want);
 }finally{await page.close()}

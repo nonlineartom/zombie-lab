@@ -8,12 +8,9 @@ import {liveHunt} from '../src/huntPolicy.ts';
 import {random} from './interaction-rollout.mjs';
 import {pincerSize} from '../src/pincer.ts';
 
+import {ambushCast,ambushLayout} from '../src/ambush.ts';
+
 const asset=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
-const groups=[
-  ['office_worker','nurse','lanky_stalker','builder'],
-  ['farmer','hoodie_teen','hoodie_premium','one_arm'],
-  ['mutant_arm','bloated_giant','nurse','office_worker'],
-];
 const cap=v=>Math.max(0,Math.min(1,v));
 export const zeros=Array(pincerSize).fill(0);
 export async function packs({stride,release=false}){
@@ -24,7 +21,7 @@ export async function packs({stride,release=false}){
   const worlds=new Map();
   function get(group){
     if(worlds.has(group))return worlds.get(group);
-    const cast=groups[group].map(id=>assets.cast.find(c=>c.id===id));
+    const cast=ambushCast(assets.cast,group);
     const current=liveHunt({shuffle:0,quiet:false,mix:'mixed'},rush);
     const hunt={...current,stride:stride??current.stride,pincer:zeros};
     // The original search precedes posture specialisation. Freeze that
@@ -45,26 +42,10 @@ export async function packs({stride,release=false}){
     const {h,hitters}=get(group);
     const rng=random(seed^0x53637b),p=h.player,actors=h.actors;
     h.hunt.pincer.w.set(weights);h.reset(seed);
-    const px=-4.83+.41*rng(),py=-.24+.6*rng(),side=rng()<.5?-1:1;
-    // Reject overlapping starts before the clock runs. Randomise the
-    // centre and the wings so role, anatomy and starting slot can differ.
-    for(let attempt=0;;attempt++){
-      if(attempt>64)throw Error('Bad start '+seed);
-      const spread=.76+rng()*.43,phase=(rng()-.5)*.25;
-      const spawns=[-1.2,-.4,.4,1.2].map((v,j)=>{
-        const a=v*spread+phase+(rng()-.5)*.2;
-        const r=2.55+rng()*1.1+((j&1)&&spread<.93?.55:0);
-        const x=px-r*Math.cos(a),y=Math.max(-3.13,py+r*Math.sin(a));
-        return {x,y,yaw:Math.atan2(py-y,px-x)+(rng()-.5)*.45};
-      });
-      if(spawns.some((s,j)=>spawns.slice(0,j).some(q=>Math.hypot(s.x-q.x,s.y-q.y)<1.38)))continue;
-      for(let i=3;i>0;i--){
-        const j=Math.floor((i+1)*rng());
-        [spawns[i],spawns[j]]=[spawns[j],spawns[i]];
-      }
-      h.pack.reset(px,py,spawns);
-      if(!h.overlapAtRest())break;
-    }
+    const {side}=ambushLayout(rng,(x,y,spawns)=>{
+      h.pack.reset(x,y,spawns);
+      return !h.overlapAtRest();
+    });
     h.traits.forEach((t,i)=>t.apply(h.pack.sims[i]));h.sense();
     const tempo=1.25+.75*rng(),speed=(.72+.74*rng())*side;
     const was=actors.map(a=>a.up),f=h.fight;

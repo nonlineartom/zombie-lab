@@ -11,20 +11,20 @@ import {Promotion} from '../src/promotion.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
 import {approachWeights} from '../src/approachWeights.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
-import {blend,persona,personas} from '../src/persona.ts';
+import {ambushShuffle,blend,persona,personas} from '../src/persona.ts';
 
 const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
   ]);
   const registry=new Map();
-  const open=(mode,guard)=>{
-    const key=mode+'/'+guard;
+  const open=(mode,guard,team)=>{
+    const key=mode+'/'+guard+'/'+team;
     if(registry.has(key))return registry.get(key);
     const hunt=mode==='baseline'?undefined:{
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
@@ -41,7 +41,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
       shuffle:mode==='shuffle'?1:0,mix:blend(mode),
     };
     const h=new Horde(mj,assets,0,undefined,true,crowd,true,[student,...extra],true,true,
-      {hunt,autoDefense:guard,travel:!!crowd,swarm:!!crowd,waves:!!crowd,expanded:crowd>=3000,
+      {hunt,ambush:team,clearScatter,autoDefense:guard,travel:!!crowd,swarm:!!crowd,waves:!!crowd,expanded:crowd>=3000,
        near,scheduledTouch:true,treads:!!crowd});
     const pool=bank?new Promotion(h,bank.buffer.slice(bank.byteOffset,bank.byteOffset+bank.byteLength),true):undefined;
     const events=[];
@@ -52,12 +52,15 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     return registry.get(key);
   };
   function run({weights,flank,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
-    const {h,pool,events}=open(mode,guard);
+    const team=ambush==='rotate'?seed%3:ambush;
+    const {h,pool,events}=open(mode,guard,team);
+    if(team!==undefined&&mode==='shuffle')h.hunt.config.shuffle=ambushShuffle(seed,0);
     if(weights)h.hunt.stride.w.set(weights);
     if(flank)h.hunt.pincer.w.set(flank);
     h.reset(seed,scatter);pool?.reset(seed);
     events.length=0;
     const {sims,data}=h.pack,f=h.fight,p=h.player;
+    if(clearScatter&&!pool)assert.ok(!h.overlapAtRest(),'overlapping yard start');
     const initial=data.qpos.slice();
     const identities=h.actors.map((_,i)=>h.hunt?.roles[i]??persona(seed,i));
     const stats=personas.map(()=>({samples:0,effort:0,call:0,heard:0,turn:0,speed:0,advance:0,
@@ -133,7 +136,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     assert.ok(Math.abs(data.time-seconds)<1e-5);
     assert.equal(events.reduce((v,e)=>v+e.damage,0),m.damage);
     assert.ok(m.hands<=m.handContacts&&m.mouths<=m.mouthContacts&&m.maxForce<650.001);
-    const row={mode,seed,seconds,guard,scatter,crowd,...(pattern?{pattern}:{}),actors:h.actors.length,
+    const row={mode,seed,seconds,guard,scatter,crowd,...(team!==undefined?{team}:{}),...(pattern?{pattern}:{}),actors:h.actors.length,
       reached:h.reached.size,contacts:h.contacts,firstTouch,hit:+(m.damage>0),firstHit:events.find(e=>e.damage>0)?.t??null,
       attackers:new Set(events.filter(e=>e.damage>0).map(e=>e.i)).size,
       damage:m.damage,hands:m.hands,bites:m.mouths,latches:m.latches,held:m.held,parries:m.parries,shoves:m.shoves,
@@ -185,7 +188,7 @@ if(workerData?.type==='hunt-yard'){
   const n=+number, count=Math.min(n,+(process.env.JOBS||3));
   const modes=(process.env.MODES||'baseline,steer,hunt').split(',');
   const crowd=+(process.env.CROWD||0);
-  const production=liveHunt({mix:'mixed',shuffle:0,quiet:false},JSON.parse(await asset('hunt-rush.json')));
+  const production=liveHunt({mix:'mixed',shuffle:0,quiet:false},JSON.parse(await asset('hunt-rush.json')),undefined,process.env.CAST==='ambush');
   const custom=!!process.env.ATTACK;
   const file=async p=>JSON.parse(await readFile(p,'utf8'));
   const attack=custom?(await file(process.env.ATTACK)).weights:production.attack;
@@ -195,12 +198,13 @@ if(workerData?.type==='hunt-yard'){
   const rally=custom?undefined:production.rally;
   const trail=process.env.TRAIL?await file(process.env.TRAIL):custom?undefined:production.trail;
   const all=process.env.CAST==='all';
-  if(all&&crowd)throw Error('The extended cast requires the yard');
+  const ambush=process.env.CAST==='ambush'?(process.env.TEAM?Number(process.env.TEAM):'rotate'):undefined;
+  if((all||ambush!==undefined)&&crowd)throw Error('This cast requires the yard');
   const lunges=custom?undefined:production.lunges;
   const pincer=process.env.PINCER?(await file(process.env.PINCER)).weights:custom?undefined:production.pincer;
   const dash=process.env.DASH?await file(process.env.DASH):custom||!all?undefined:JSON.parse(await asset('hunt-dash.json'));
   const styles=custom?undefined:production.styles;
-  const options={attack,crowd,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all};
+  const options={attack,crowd,ambush,clearScatter:!custom,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>{
     const state=process.env.GUARD;
@@ -208,7 +212,7 @@ if(workerData?.type==='hunt-yard'){
     const guards=state==='both'?[true,false]:[state?state==='on':i%2===0];
     const pattern=process.env.INPUT?patterns[i%patterns.length]:null;
     if(pattern&&crowd)throw Error('The movement commands use the yard');
-    return guards.map(guard=>({seed:+start+i*37,scatter:!pattern&&!crowd&&i%4>=2,guard,pattern,
+    return guards.map(guard=>({seed:+start+i*37,scatter:!pattern&&!crowd&&ambush===undefined&&i%4>=2,guard,pattern,
       replay:i<+(process.env.REPLAY||0),seconds:+(process.env.SECONDS_PER||16),trace:!!process.env.TRACE}));
   }).flat();
   await writeFile(path,'');

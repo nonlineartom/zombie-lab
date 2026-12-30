@@ -1,5 +1,5 @@
 import {huntLink} from './huntLink.ts';
-import {yardHunt,districtHunt,fullHunt} from './huntScenes.ts';
+import {yardHunt,districtHunt,fullHunt,ambushHunt} from './huntScenes.ts';
 // The master lab: every zombie, every kind of ground and the crowd scenes on one page. The stage is the real solo or horde page in a frame, so nothing here
 // can drift from what it shows. The address keeps the choice: ?zombie=runner&ground=blocks&hard=0.6&seed=3 or ?scene=wild.
 import { nameOf, type Manifest } from './roster.ts';
@@ -8,6 +8,7 @@ interface Card { id: string; kg: number; m: number; motors: number; terrain: boo
 const GROUND: [string, string][] = [['flat', 'Flat'], ['broken', 'Broken slabs'], ['blocks', 'Blocks'], ['rubble', 'Rubble'], ['walls', 'Low walls'], ['mixed', 'Everything']];
 const SCENES: { id: string; name: string; what: string; q: string }[] = [
   { id: 'hunt', name: 'Pack hunt', what: 'Eleven pursuers. Shuffle their personalities or follow a runner, caller or flanker.', q: yardHunt },
+  { id: 'ambush', name: 'Ambush', what: 'Four zombies start close together. Follow a different personality on each run or switch teams.', q: ambushHunt },
   { id: 'full-hunt', name: 'Full cast hunt', what: 'All 26 bodies share the yard, from the half crawler to the stilt walker.', q: fullHunt },
   { id: 'district', name: 'District hunt', what: 'Calls spread through the streets. Switch to first person to meet new attackers as you move.', q: districtHunt },
   { id: 'eleven', name: 'Eleven in pursuit', what: 'The first cast hunts one player across the yard.', q: 'fight&defend&attention&footing&variety&student&seed=972&view=close' },

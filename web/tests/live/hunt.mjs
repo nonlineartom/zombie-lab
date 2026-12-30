@@ -2,7 +2,7 @@
 // CHROME=... HUNT_URL=http://127.0.0.1:4173 node tests/live/hunt.mjs
 import assert from 'node:assert/strict';
 import {open} from './chrome.mjs';
-import {yardHunt,districtHunt,fullHunt} from '../../src/huntScenes.ts';
+import {yardHunt,districtHunt,fullHunt,ambushHunt} from '../../src/huntScenes.ts';
 const base=process.env.HUNT_URL||'http://127.0.0.1:4173';
 const events=`
 window.samples=[];
@@ -60,7 +60,8 @@ async function trial(q,w,h,count){
     await click('#calls');
     assert.equal(await ev('document.querySelector("#calls").getAttribute("aria-pressed")'),'false');
     await tap('KeyU','u');
-    await until('samples.length===3&&recentHunt.t>.3&&location.search.includes("shuffle=1")');
+    await until('samples.length===3&&recentHunt.t>.3&&location.search.includes("shuffle=")');
+    if(count!==4)assert.equal(await ev('new URL(location.href).searchParams.get("shuffle")'),'1');
     const next=await ev('samples.at(-1)');
     assert.deepEqual(start.pos,next.pos,'shuffling roles changed spawn');
     assert.notDeepEqual(start.roles,next.roles);
@@ -81,6 +82,19 @@ async function trial(q,w,h,count){
     await until('samples.length===6&&recentHunt.t>.3&&!location.search.includes("quiet")');
     assert.deepEqual(await ev('samples.at(-1)'),next,'re-enabling reception changed the start');
     assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'true');
+    if(count===4){
+      assert.ok(start.roles.every((v,i)=>next.roles[i]!==v));
+      assert.equal(await ev('document.querySelector("#mix").options.length'),5);
+      const shuffle=await ev('new URL(location.href).searchParams.get("shuffle")');
+      await click('#ambush button:last-child');
+      await until('location.search.includes("team=2")&&document.querySelector("#load")?.hidden&&window.recentHunt?.t>.2',60000);
+      assert.equal(await ev('new URL(location.href).searchParams.get("shuffle")'),shuffle);
+      assert.equal(await ev('document.querySelector("#ambush [aria-pressed=true]").textContent'),'Giant');
+      assert.deepEqual(await ev('samples[0].roles'),next.roles);
+      assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
+      console.log(w+'×'+h,'ambush, full redraw, replay and team switching passed');
+      return;
+    }
     await ev('document.querySelector("#mix").value="wild";document.querySelector("#mix").dispatchEvent(new Event("change"))');
     await until('samples.length===7&&recentHunt.t>.3&&location.search.includes("hunt=wild")');
     const wild=await ev('samples.at(-1)');
@@ -114,6 +128,8 @@ async function trial(q,w,h,count){
     throw error;
   }finally{await page.close()}
 }
+await trial(ambushHunt,1280,720,4);
+await trial(ambushHunt,390,844,4);
 await trial(yardHunt,1280,720,11);
 await trial(districtHunt,1440,900,23);
 await trial(fullHunt,1366,768,26);

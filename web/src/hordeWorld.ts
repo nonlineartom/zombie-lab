@@ -1,3 +1,5 @@
+import {ambushCast,ambushLayout} from './ambush.ts';
+import {huntRandom} from './huntRandom.ts';
 import {fullStarts,yardSurface} from './fullCast.ts';
 import {Rush} from './rush.ts';
 // Shared by the worker, offline camera and Node tests. The only outputs of navigation
@@ -35,7 +37,7 @@ import { TeenSurge, rearStart, type SprintPolicy } from './teenSurge.ts';
 import { RaisedReach, type ReachLayer } from './raisedReach.ts';
 import { SurgeMeter } from './surgeMeter.ts';
 import { PackIntent } from './packIntent.ts';
-export interface HordeOptions { hunt?:HuntConfig; reserve?:boolean; senseFeet?:boolean; climb?:ReachLayer[]; reflex?:number[]; sprint?:SprintPolicy; siege?:boolean; strain?:Strain; autoDefense?:boolean; travel?:boolean; swarm?:boolean; waves?:boolean; expanded?:boolean; near?:number; pressure?:number[]; scheduledTouch?:boolean; settledBodies?:string; treads?:boolean }
+export interface HordeOptions { hunt?:HuntConfig; ambush?:number; clearScatter?:boolean; reserve?:boolean; senseFeet?:boolean; climb?:ReachLayer[]; reflex?:number[]; sprint?:SprintPolicy; siege?:boolean; strain?:Strain; autoDefense?:boolean; travel?:boolean; swarm?:boolean; waves?:boolean; expanded?:boolean; near?:number; pressure?:number[]; scheduledTouch?:boolean; settledBodies?:string; treads?:boolean }
 // Cumulative worker timings, in ms. Read only on demand to keep the live
 // simulation and the training harness free of clock calls during normal use.
 export interface TickTotals { ticks:number; worker:number; neural:number; solve:number; crowd:number; over:number }
@@ -158,6 +160,8 @@ export class Horde {
   readonly strain?:Strain;
   readonly half:number;
   readonly templates:number;
+  readonly ambush?:number;
+  private readonly clearScatter:boolean;
   crowd:number;
   attention?:Attention;
   student?:StudentSelector;
@@ -173,6 +177,12 @@ export class Horde {
     this.strain=this.waves?options.strain:undefined;
     this.half=this.waves&&options.expanded?waveHalf:50;
     this.variety=variety&&!platform&&!crowd;
+    this.clearScatter=options.clearScatter??(options.ambush!==undefined||!!options.hunt);
+    if(options.ambush!==undefined){
+      if(platform||crowd)throw Error('Ambush requires the yard');
+      this.ambush=options.ambush;
+      assets={...assets,cast:ambushCast(assets.cast,options.ambush)};
+    }
     this.templates=assets.cast.length;
     this.cast=assets.cast; this.spec=assets.spec;
     const budget=physicalBudget(crowd,options.near);
@@ -325,9 +335,23 @@ export class Horde {
       const [a,b]=starts[id],x=a+(rand()-.5)*.28,y=b+(rand()-.5)*.27;
       return {x,y,yaw:Math.atan2(py-y,px-x)+(rand()-.5)*.28,z:groundZ(x,y)};
     });
+    this.startDraws=1;
     if(disperse){
-      const setup=scatter(this.cast.map(z=>z.id),rand);
-      this.pack.reset(setup.player.x,setup.player.y,setup.spawns);
+      this.startDraws=0;
+      // A radius can miss an outstretched arm against a barrier. Check
+      // the actual resting geoms. Never resolve overlaps by adding force.
+      do{
+        if(++this.startDraws>32)throw Error('No clear scattered start');
+        const setup=scatter(this.cast.map(z=>z.id),rand);
+        this.pack.reset(setup.player.x,setup.player.y,setup.spawns);
+      }while(this.clearScatter&&this.overlapAtRest());
+    }else if(this.ambush!==undefined){
+      // Draw the normal lane first, as in the training arena, to keep the
+      // gait and trait RNG streams identical for a given body and seed.
+      this.startDraws=ambushLayout(huntRandom(seed^0x53637b),(x,y,slots)=>{
+        this.pack.reset(x,y,slots);
+        return !this.overlapAtRest();
+      }).draws;
     }else this.pack.reset(px,py,spawns);
     }
     this.urges=this.traits.map((t,i)=>{

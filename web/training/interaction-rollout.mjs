@@ -13,10 +13,8 @@ import { Pack } from '../src/pack.ts';
 import { loadCast } from '../src/hordeWorld.ts';
 import { createFastPolicy } from '../src/fastPolicy.ts';
 import { Traits, SpeedRequest } from '../src/traits.ts';
-export function random(seed){
-  let v=seed>>>0;
-  return ()=>{v=(v+0x6D2B79F5)|0;let a=Math.imul(v^(v>>>15),v|1);a^=a+Math.imul(a^(a>>>7),a|61);return ((a^(a>>>14))>>>0)/4294967296};
-}
+import {huntRandom as random} from '../src/huntRandom.ts';
+export {random};
 export async function experiment(all=false){
   const [mj,{cast,spec,manifest}]=await Promise.all([loadMujoco(),loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'),all)]);
   const data=[];

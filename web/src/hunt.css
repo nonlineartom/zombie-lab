@@ -4,6 +4,10 @@
 #hunt>div{display:flex;gap:3px}
 #hunt select,#hunt button{font:600 12px/1.2 system-ui;padding:0 7px;height:28px}
 #hunt select{min-width:0;flex:1;color:#fff;background:#283538;border:1px solid var(--stroke);border-radius:5px;cursor:pointer}
+#hunt #ambush{border-top:1px solid var(--stroke);margin-top:4px;padding-top:4px}
+#hunt #ambush span{align-self:center;padding:0 5px;font:600 11px system-ui;color:#bac9ca}
+#hunt #ambush button{flex:1;height:24px}
+#hunt #ambush button[aria-pressed=true]{color:#101718;background:var(--hot)}
 #hunt #roles{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--stroke);padding-top:4px;margin-top:5px}
 #roles button{display:flex;align-items:center;gap:7px;text-align:left}
 #roles button[aria-pressed=true]{background:color-mix(in srgb,var(--role) 18%,transparent);color:var(--role)}
@@ -33,6 +37,6 @@
  #roles output{display:none}
 }
 @media(max-height:480px){
- #hunt #roles,#hunt #listening{display:none}
+ #hunt #roles,#hunt #listening,#hunt #ambush{display:none}
  #hud:has(#hunt) aside{display:none}
 }

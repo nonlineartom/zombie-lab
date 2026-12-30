@@ -18,7 +18,7 @@ async function collect({out,n,first,jobs,start}) {
   const [mj,assets,student]=await Promise.all([loadMujoco(),loadCast(f=>file('lab/'+f)),file('student.json').then(JSON.parse)]);
   const sensors=new ApproachSensors(obstacles,HX,HY);
   const h=new Horde(mj,assets,0,undefined,true,0,true,student,true,true,
-    {hunt:{steering},scheduledTouch:true,autoDefense:true});
+    {clearScatter:false,hunt:{steering},scheduledTouch:true,autoDefense:true});
   const mind=h.hunt, sense=mind.sense.bind(mind), pace=mind.pace.bind(mind), guard=h.defense;
   let rows=[],scales;
   mind.pace=(i,usual,limit)=>pace(i,usual,limit)*scales[i];

@@ -1,3 +1,4 @@
+import {ambushTeam} from './ambush.ts';
 import {physicalBudgets} from './physicalBudget.ts';
 import {blend} from './persona.ts';
 
@@ -6,7 +7,10 @@ import {blend} from './persona.ts';
 export function huntLink(defaults:string,q:URLSearchParams){
   const base=new URLSearchParams(defaults);
   if(!base.has('hunt'))throw Error('Expected a pack scene');
-  if(q.has('hunt'))base.set('hunt',blend(q.get('hunt')));
+  const four=ambushTeam(base)!==undefined;
+  const team=q.get('team');
+  if(four&&(team==='1'||team==='2'))base.set('team',team);
+  if(q.has('hunt'))base.set('hunt',blend(q.get('hunt'),four));
   for(const key of ['seed','shuffle']){
     const value=q.get(key);
     if(value!==null&&/^\d{1,10}$/.test(value))base.set(key,String(+value>>>0));

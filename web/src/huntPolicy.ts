@@ -1,3 +1,4 @@
+import {ambushWeights} from './ambushWeights.ts';
 import {strideWeights as stride} from './strideWeights.ts';
 import {lungeWeights as lunges} from './lungeWeights.ts';
 import {strikeWeights,holdWeights,biteWeights} from './strikeWeights.ts';
@@ -10,7 +11,8 @@ import type {HuntConfig} from './hunt.ts';
 import type {HuntSettings} from './huntView.ts';
 
 // Keep all model data inside the worker. UI messages carry only the draw.
-export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:HuntConfig['dash']):HuntConfig{
+export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:HuntConfig['dash'],ambush=false):HuntConfig{
   return {steering,approach,attack,rush,dash,rally,trail,lunges,stride,
+    pincer:ambush?ambushWeights:undefined,
     strike:{weights:strikeWeights,hold:holdWeights,bite:biteWeights},...settings};
 }

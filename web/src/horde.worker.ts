@@ -16,7 +16,7 @@ let h:Horde;
 let pool:Promotion|undefined;
 let cost:TickTotals|undefined;
 interface Request {
-  hunt?:HuntSettings;allCast?:boolean;
+  hunt?:HuntSettings;allCast?:boolean;ambush?:number;
   profile?:boolean;
   ramp?:string;bare?:boolean;
   handoff?:boolean;camera?:PromotionCamera;dense?:boolean;footing?:boolean;attention?:boolean;
@@ -111,7 +111,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
         ]);
         const student=r.student?[...(family?[family]:[]),...(Array.isArray(extra)?extra:[])]:undefined;
         const pressure=trial&&r.pressure&&!r.raw&&!r.lift?(await (await fetch(new URL(r.brace?'../brace.json':'../pressure.json',r.base))).json()).weights:undefined;
-        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{hunt:r.hunt?liveHunt(r.hunt,rush,dash):undefined,sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
+        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{ambush:r.ambush,hunt:r.hunt?liveHunt(r.hunt,rush,dash,r.ambush!==undefined):undefined,sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
         if(r.crowd){
           const bank=await fetch(new URL('../promotion.bin',r.base));
           if(!bank.ok)throw Error('Missing promotion.bin');

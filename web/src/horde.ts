@@ -1,4 +1,5 @@
-import {yardHunt,districtHunt,fullHunt} from './huntScenes.ts';
+import {ambushTeam} from './ambush.ts';
+import {yardHunt,districtHunt,fullHunt,ambushHunt} from './huntScenes.ts';
 import {huntSettings,huntView,colours,roleName} from './huntView.ts';
 import './hunt.css';
 import { packCard } from './packCard.ts';
@@ -71,6 +72,7 @@ let recorded:Frame[]|undefined,playhead=0;
 const crowd=!platform&&param.has('crowd')?Math.max(22,Math.min(6000,Number(param.get('crowd'))|0)):0;
 const near=physicalBudget(crowd,Number(param.get('near')));
 const hunt=!platform?huntSettings(param):undefined;
+const ambush=hunt?ambushTeam(param):undefined;
 const allCast=!!hunt&&!crowd&&param.get('cast')==='all';
 let packHud:ReturnType<typeof huntView>|undefined;
 function preserveHunt(q:URLSearchParams){
@@ -93,7 +95,7 @@ const handoff=!!crowd&&param.has('handoff');
 const specialists=!platform&&param.has('specialists');
 if(specialists&&!crowd&&!param.has('full'))param.set('student','1');
 const teamName=strain?names[strain]:directTrial?'Direct':'Packs';
-const modeLabel=allCast?'Full cast hunt':hunt?(crowd?'District hunt · '+crowd.toLocaleString('en-GB'):'Pack hunt'):surge?(profile==='tuck'?'Tuck through · ':'Teen sprint · ')+teamName:catchHand?'Hand catch · '+teamName:transfer||carry?'Weight transfer · '+teamName:clutch?'Teen step · '+teamName:siege?'Pile-up · '+teamName:activeGroup?'Live climb':bank?'Uneven slope':ramp?'Body ramp':platform?'Platform':crowd?(strain?(strain==='draw'||strain==='mix'?'':'Wild · ')+names[strain]+' · ':waves?'Packs · ':swarm?'Swarm · ':'Crowd · ')+crowd.toLocaleString('en-GB'):combined?'Full chase':fight?'Contact':param.has('footing')?'Footing':'Horde';
+const modeLabel=ambush!==undefined?'Ambush':allCast?'Full cast hunt':hunt?(crowd?'District hunt · '+crowd.toLocaleString('en-GB'):'Pack hunt'):surge?(profile==='tuck'?'Tuck through · ':'Teen sprint · ')+teamName:catchHand?'Hand catch · '+teamName:transfer||carry?'Weight transfer · '+teamName:clutch?'Teen step · '+teamName:siege?'Pile-up · '+teamName:activeGroup?'Live climb':bank?'Uneven slope':ramp?'Body ramp':platform?'Platform':crowd?(strain?(strain==='draw'||strain==='mix'?'':'Wild · ')+names[strain]+' · ':waves?'Packs · ':swarm?'Swarm · ':'Crowd · ')+crowd.toLocaleString('en-GB'):combined?'Full chase':fight?'Contact':param.has('footing')?'Footing':'Horde';
 document.title='Zombie Lab · '+modeLabel;
 document.querySelectorAll('.sub').forEach(el=>el.textContent='02  /  '+modeLabel);
 let fps=0,frames=0,lastSample=0;
@@ -206,7 +208,7 @@ void (async()=>{
     if(!Object.hasOwn(fixtures,ramp))throw Error('Unknown body ramp experiment');
     if(!param.has('seed'))seed=fixtures[ramp].seed;
   }
-  worker.postMessage({seed,scatter,hunt,allCast,platform,rigs,surge,reserve,meter,profileStyle:profile,sprintOn,press,field,mixed,drive,clutch,pace,rise,transfer,carry,catchHand,replant,senseFeet,siege:siege&&!directTrial,ramp,bare,raw,crowd,swarm,waves,strain,gain,expanded,near,fight,handoff,autoDefense,travel,pressure,brace,specialists,lift:liftTrial,dense:param.has('dense'),student:!!(!platform&&(crowd||param.has('student')||specialists)&&!param.has('full')),
+  worker.postMessage({seed,scatter,hunt,allCast,ambush,platform,rigs,surge,reserve,meter,profileStyle:profile,sprintOn,press,field,mixed,drive,clutch,pace,rise,transfer,carry,catchHand,replant,senseFeet,siege:siege&&!directTrial,ramp,bare,raw,crowd,swarm,waves,strain,gain,expanded,near,fight,handoff,autoDefense,travel,pressure,brace,specialists,lift:liftTrial,dense:param.has('dense'),student:!!(!platform&&(crowd||param.has('student')||specialists)&&!param.has('full')),
   attention:param.has('attention'),footing:param.has('footing'),variety:param.has('variety'),base:new URL('./lab/',url).href});
 })().catch(e=>error(String(e)));
 }
@@ -248,7 +250,7 @@ function choose(v:View,who=Number(param.get('who')??(surge||clutch?5:ramp?(bindi
 async function start(frame:Frame){
   current=prev=frame;
   const fitted=binding.rigs.length;
-  if(allCast){
+  if(allCast||ambush!==undefined){
     stage.setAttribute('aria-label','All '+fitted+' zombies hunting the survivor in the freight yard');
     $('reach').nextSibling!.textContent='/'+fitted+' reached';
   }
@@ -265,7 +267,7 @@ async function start(frame:Frame){
     },!param.has('untagged'),on=>{
       if(on)param.delete('untagged');else param.set('untagged','1');
       shareDraw();
-    });
+    },()=>seed,ambush);
   }
   drawTiers=brainView(binding,view);
   if(waves)drawPack=packView(binding,view);
@@ -401,6 +403,7 @@ function experiments(){
   const select=$('experiment') as HTMLSelectElement;
   const options=[
     ['Pack hunt','horde.html?'+yardHunt],
+    ['Ambush','horde.html?'+ambushHunt],
     ['Full cast hunt','horde.html?'+fullHunt],
     ['District hunt','horde.html?'+districtHunt],
     ['Horde','horde.html?seed=7'],

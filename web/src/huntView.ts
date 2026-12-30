@@ -1,5 +1,7 @@
 import type {Binding,Frame} from './hordeWorld.ts';
-import {blend,personas,type Temperament} from './persona.ts';
+import {ambushTeam,ambushTeams} from './ambush.ts';
+import {nameOf} from './roster.ts';
+import {ambushShuffle,blend,personas,type Temperament} from './persona.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
@@ -14,14 +16,14 @@ const descriptions=[
 export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
-  return {mix:blend(q.get('hunt')),
+  return {mix:blend(q.get('hunt'),ambushTeam(q)!==undefined),
     shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet')};
 }
 export function roleName(id:number){return titles[id]}
 type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
 
 export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSettings,
-  screen:Screen,follow:(i:number)=>void,restart:()=>void,showTags:boolean,tagChanged:(on:boolean)=>void){
+  screen:Screen,follow:(i:number)=>void,restart:()=>void,showTags:boolean,tagChanged:(on:boolean)=>void,seed:()=>number,team?:number){
   const hud=document.getElementById('hud')!;
   const panel=document.createElement('section');
   panel.id='hunt';panel.setAttribute('aria-label','Pack behaviour');
@@ -37,8 +39,30 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   </div>`;
   const select=panel.querySelector('select')!;
   select.add(new Option('Mixed pack','mixed'));
-  select.add(new Option('Wild packs','wild'));
+  if(team===undefined)select.add(new Option('Wild packs','wild'));
+  else{
+    const roster=document.createElement('div');
+    roster.id='ambush';roster.setAttribute('aria-label','Ambush team');
+    const label=document.createElement('span');
+    label.textContent='Team';roster.append(label);
+    const names=['Stalker','Farmer','Giant'];
+    ambushTeams.forEach((ids,j)=>{
+      const choice=document.createElement('button');
+      choice.textContent=names[j];
+      choice.title=ids.map(id=>nameOf(id)).join(' · ');
+      choice.setAttribute('aria-pressed',String(j===team));
+      choice.onclick=()=>{
+        if(j===team)return;
+        const address=new URL(location.href);
+        if(j)address.searchParams.set('team',String(j));else address.searchParams.delete('team');
+        location.assign(address);
+      };
+      roster.append(choice);
+    });
+    panel.append(roster);
+  }
   for(const single of [false,true]){
+    if(!single&&team!==undefined)continue;
     const g=document.createElement('optgroup');
     g.label=single?'One personality':'Mixed with a majority';
     personas.forEach((key,i)=>g.append(new Option(single?titles[i]:'Mostly '+titles[i].toLowerCase(),
@@ -50,7 +74,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
   button('reshuffle').onclick=()=>{
     if(personas.some(k=>k===options.mix))select.value=options.mix='mixed';
-    options.shuffle=(options.shuffle+1)>>>0;
+    options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle);
     restart();
   };
   const relay=button('relay'),status=panel.querySelector<HTMLOutputElement>('#readout')!;

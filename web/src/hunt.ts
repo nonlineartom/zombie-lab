@@ -1,6 +1,6 @@
 import {Rally} from './rally.ts';
 import {HuntNet} from './huntNet.ts';
-import {draw, persona, type Temperament} from './persona.ts';
+import {draw, persona, roleSeed, type Temperament} from './persona.ts';
 import type {SwarmFlock, FlockBodies} from './swarmFlock.ts';
 
 export interface HuntConfig {
@@ -59,7 +59,7 @@ export class Hunt {
     this.intent=f();this.stamina=f();this.bold=f();this.side=f();this.impulse=f();
   }
   reset(seed:number){
-    this.seed=seed^Math.imul(this.config.shuffle??0,0xc2b2ae35);
+    this.seed=roleSeed(seed,this.config.shuffle);
     for(let i=0;i<this.roles.length;i++)this.replace(i,this.start+i);
   }
   replace(i:number,id:number){
