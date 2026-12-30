@@ -35,6 +35,8 @@ export async function experiment(){
       {hunt:config,autoDefense:true,scheduledTouch:true});
     current=pair.join();
     const f=h.fight,report=f.report.bind(f);
+    assert.ok(!h.pack.sims[0].crawler&&f.arms[0].some(a=>a.hand.g>=0),
+      'The follower needs an upright gait and a working hand: '+cast[0].id);
     f.report=(...args)=>{report(...args);events.push(f.event)};
     timing=new Tandem(h.actors,obstacles,control);
   }
@@ -64,7 +66,7 @@ export async function experiment(){
     if(roles)h.hunt.roles.set(roles);
     const yaw=rnd()*Math.PI*2,u=Math.cos(yaw),v=Math.sin(yaw),side=rnd()<.5?-1:1;
     const pace=.42+.72*rnd(),scale=.75+.5*rnd();
-    let low=0,active=0;
+    let low=0,otherLow=0,active=0;
     for(let k=0;k<(full?until:decision?decision.k+until:limit);k++){
       const t=k/(50*scale),m=move==='cross'?pace:move==='back'?-.35:
         move==='cut'?(t<.78?.56:-.63):move==='dodge'?pace*Math.cos(t*2.7):0;
@@ -74,6 +76,7 @@ export async function experiment(){
       if(full||decision){
         active++;
         if(!h.actors[0].up&&!h.actors[0].crawler)low++;
+        if(!h.actors[1].up&&!h.actors[1].crawler)otherLow++;
       }
     }
     const m=f.measure;
@@ -92,7 +95,8 @@ export async function experiment(){
       +partner,+(partner&&mine.length>0),+chain,sat(damage(hits)/40),+(low>=10),
       +scored.some(e=>e.i===0&&(e.kind==='parry'||e.kind==='shove'))];
     assert.ok(y.length===labels.length&&y.every(Number.isFinite));
-    return {decision,y,active,damage:damage(hits),low:low/Math.max(1,active),roles:[...h.hunt.roles],
+    return {decision,y,active,damage:damage(hits),low:low/Math.max(1,active),otherLow:otherLow/Math.max(1,active),
+      first:hits.length?hits[0].t-start:until*.02,roles:[...h.hunt.roles],
       forces:m.maxForce,raw:{hands:m.hands,bites:m.mouths,latches:m.latches,shoves:m.shoves,parries:m.parries}};
   }
   function match(t){

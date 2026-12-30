@@ -8,7 +8,9 @@ import {batch} from './pack-search.mjs';
 import {experiment,moves,labels} from './tandem-arena.mjs';
 import {pairInputs,waitTicks} from '../src/tandem.ts';
 
-export const followers=Array.from({length:26},(_,i)=>i).filter(i=>![4,20,22].includes(i));
+// Use the solver's definition of crawler. The one-legged soldier also
+// travels on the floor. These four may lead but never defer a hand plan.
+export const followers=Array.from({length:26},(_,i)=>i).filter(i=>![4,20,21,22].includes(i));
 export const offsets=[1,6,9,15,24,3,18];
 export const pairs=offsets.flatMap((shift,k)=>followers.map(i=>({
   pair:[i,(i+shift)%26],split:k<5?'train':k===5?'validation':'test',

@@ -1,6 +1,21 @@
 import assert from 'node:assert/strict';
 import {Tandem,waitTicks,pairInputs} from '../src/tandem.ts';
 import {experiment} from '../training/tandem-arena.mjs';
+import {followers,pairs} from '../training/tandem-sample.mjs';
+import {readFile} from 'node:fs/promises';
+import loadMujoco from '@mujoco/mujoco';
+import {Horde,loadCast} from '../src/hordeWorld.ts';
+
+// Extra knee geometry alone does not make the one-legged soldier walk.
+// Derive eligibility from the same controller and effectors as live play.
+const assets=await loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'),true);
+const check=new Horde(await loadMujoco(),assets,17,undefined,true);
+try{
+  const expected=check.pack.sims.flatMap((s,i)=>!s.crawler&&check.fight.arms[i].some(a=>a.hand.g>=0)?[i]:[]);
+  assert.deepEqual(followers,expected);
+  assert.equal(new Set(pairs.flatMap(t=>t.pair)).size,26);
+  assert.equal(new Set(pairs.map(t=>t.pair.slice().sort((a,b)=>a-b).join())).size,pairs.length);
+}finally{check.dispose()}
 
 // A local timing choice is never a command to stop the player's motion.
 const actors=[-1.7,-1.15].map((x,i)=>({x,y:i*.74,vx:0,vy:0,up:true,crawler:false,touching:false}));
