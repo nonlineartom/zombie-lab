@@ -524,10 +524,13 @@ Use the [full-yard comparison](../web/training/closing-match.mjs) after training
 
 ```sh
 cd web
+node tests/closing-control.mjs
 JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-tune
 JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-test results/closing-tune/report.json
 node tests/closing-match.mjs results/closing-tune results/closing-test
 ```
+
+The [control check](../web/tests/closing-control.mjs) first runs an intervention, then resets the same world and follows the usual approach. It compares every position and velocity with a separate unmodified yard every 20 ms. On eight calibration starts, all 6,400 steps matched exactly, including 212 decisions and 184 combat events. These cases include both pack mixtures, both spawn styles, both defence settings and both kinds of player control.
 
 On 160 calibration starts, compare the usual approach, each of the three fixed interventions and four ways of weighing the forecasts. A pursuer still needs a sighting, room and a usable stance for any intervention. Calculate the percentage of Clever bodies dealing damage, add 2.5 points per second within 2.25 m while upright or crawling and subtract 25 per fall. Use the mean across Clever bodies on each layout. Include assigned crawlers even though the intervention only affects walkers. For choosing a setting, add 0.2 points per HP lost and subtract 0.45 per fall across the whole pack. Penalise additional Clever falls above 0.07 per pursuer and steering below 85% of its original magnitude. The code gives the exact penalties. Freeze the best learned rule, its four choice frequencies and the strongest fixed intervention.
 
