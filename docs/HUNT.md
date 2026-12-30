@@ -120,6 +120,10 @@ In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bo
 
 ### Attacking together
 
+**Can a zombie favour a hand?** A recurrent network biases the shoulders and elbows on 21 bodies with an upright gait and two hands. On [6,720 matched individual starts](../evidence/hunt/lead.json) we ran each zombie with both preferences. The favoured hand struck first in 46.1% of runs, the opposite hand in 29.0%, and neither hand struck in the rest. A simpler four-parameter bias gave 44.6% and 30.8%. These figures count the first hand to deal damage. The zombie could bite earlier.
+
+Flipping the preference changed which hand hit first on 24.0% of starts. In 19.8% both runs led with the requested side. In 4.2% both led with the opposite side. Average damage dropped from 11.67 to 11.39 per approach, a change of −0.28 [−0.42, −0.14]. Grips fell from 34.1% to 33.1%.
+
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
 
 **Does watching another zombie’s hands help?** In [3,960 paired attacks](../evidence/hunt/reach.json), both zombies hit in 42.1% with the normal hands, 43.3% with a controller that watched nearby wrists and 43.6% with one trained from scratch using only proximity to a companion. The detailed controller missed the release threshold against the simpler model. The comparison does not establish an advantage from seeing the other hands.
