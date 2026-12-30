@@ -140,6 +140,7 @@ export class Swarm {
     if(a.hunt){
       const mind=a.hunt;
       mind.decide(i,a,f,Math.min(1.45,speed*1.68));
+      if(waves)mind.rally?.run(i,mind,f,waves,speed);
       // At a visible goal, interpolate towards the pack's approach.
       // At blind corners stay with the route graph and follow old news.
       const theta=mind.angle[i],c=Math.cos(theta),s=Math.sin(theta);

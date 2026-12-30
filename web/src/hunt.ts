@@ -1,3 +1,4 @@
+import {Rally} from './rally.ts';
 import {HuntNet} from './huntNet.ts';
 import {draw, persona, type Temperament} from './persona.ts';
 import type {SwarmFlock, FlockBodies} from './swarmFlock.ts';
@@ -7,6 +8,7 @@ export interface HuntConfig {
   attack?: readonly number[];
   approach?: readonly number[];
   stride?: readonly number[];
+  rally?: readonly number[];
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
   mix?: Temperament;
@@ -21,6 +23,7 @@ const signed = (x:number) => Math.max(-1,Math.min(1,x));
 // finishes before updating senders, so no one sees their own signal echoed.
 export class Hunt {
   readonly net:HuntNet;
+  readonly rally?:Rally;
   readonly config:HuntConfig;
   readonly roles:Uint8Array;
   readonly effort:Float32Array;
@@ -40,6 +43,7 @@ export class Hunt {
 
   constructor(count:number,config:HuntConfig,start=0) {
     this.config=config;
+    if(config.rally)this.rally=new Rally(count,config.rally);
     this.net=new HuntNet(count,config.steering);
     this.roles=new Uint8Array(count);
     this.identity=new Uint32Array(count);
@@ -65,6 +69,7 @@ export class Hunt {
   }
   rest(i:number){
     this.net.clear(i);
+    if(this.rally)this.rally.ready[i]=0;
     this.intent[i]=this.angle[i]=this.call[i]=this.heard[i]=this.outside[i]=0;
     this.effort[i]=.5;
   }

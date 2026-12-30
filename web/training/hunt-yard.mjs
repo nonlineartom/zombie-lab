@@ -2,20 +2,21 @@
 // node training/hunt-yard.mjs results/yard.jsonl [number of layouts] [first seed]
 import assert from 'node:assert/strict';
 import {readFile, writeFile, appendFile} from 'node:fs/promises';
-import {Worker, workerData, parentPort} from 'node:worker_threads';
+import {Worker, workerData, parentPort, isMainThread} from 'node:worker_threads';
 import {once} from 'node:events';
 import loadMujoco from '@mujoco/mujoco';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {Promotion} from '../src/promotion.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
 import {approachWeights} from '../src/approachWeights.ts';
+import {liveHunt} from '../src/huntPolicy.ts';
 import {persona,personas} from '../src/persona.ts';
 
 const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -26,9 +27,10 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,s
     if(registry.has(key))return registry.get(key);
     const hunt=mode==='baseline'?undefined:{
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
-      strike:mode==='steer'||mode==='forecast'||mode==='fixed'?undefined:strike,
+      strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
+      rally:mode==='steer'||mode==='forecast'?undefined:rally,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
-      steering,attack:mode==='steer'||mode==='forecast'?undefined:attack,
+      steering,attack:['steer','forecast','oldhands'].includes(mode)?undefined:attack,
       approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
       shuffle:mode==='shuffle'?1:0,mix:personas.includes(mode)?mode:'mixed',
     };
@@ -163,19 +165,22 @@ if(workerData?.type==='hunt-yard'){
       parentPort.postMessage(batch.map(b=>b.row));
     }
   }finally{lab.close()}
-} else if(import.meta.main) {
+} else if(isMainThread&&import.meta.main) {
   const [path='results/yard.jsonl',number='16',start='530001']=process.argv.slice(2);
   const n=+number, count=Math.min(n,+(process.env.JOBS||3));
   const modes=(process.env.MODES||'baseline,steer,hunt').split(',');
   const crowd=+(process.env.CROWD||0);
-  const attack=process.env.ATTACK?JSON.parse(await readFile(process.env.ATTACK,'utf8')).weights:undefined;
-  if(!attack&&modes.some(x=>x==='hunt'))throw Error('Pass ATTACK=<attack checkpoint>');
-  const rush=process.env.RUSH?JSON.parse(await readFile(process.env.RUSH,'utf8')):undefined;
-  const stride=process.env.STRIDE?JSON.parse(await readFile(process.env.STRIDE,'utf8')).weights:undefined;
-  const strike=process.env.STRIKE?JSON.parse(await readFile(process.env.STRIKE,'utf8')):undefined;
+  const production=liveHunt({mix:'mixed',shuffle:0,quiet:false},JSON.parse(await asset('hunt-rush.json')));
+  const custom=!!process.env.ATTACK;
+  const file=async p=>JSON.parse(await readFile(p,'utf8'));
+  const attack=custom?(await file(process.env.ATTACK)).weights:production.attack;
+  const rush=process.env.RUSH?await file(process.env.RUSH):custom?undefined:production.rush;
+  const stride=process.env.STRIDE?(await file(process.env.STRIDE)).weights:custom?undefined:production.stride;
+  const strike=process.env.STRIKE?await file(process.env.STRIKE):custom?undefined:production.strike;
+  const rally=custom?undefined:production.rally;
   const all=process.env.CAST==='all';
   if(all&&crowd)throw Error('The extended cast requires the yard');
-  const options={attack,crowd,rush,strike,stride,all};
+  const options={attack,crowd,rush,strike,stride,rally,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>({seed:+start+i*37,scatter:!crowd&&i%4>=2,
     guard:process.env.GUARD?process.env.GUARD==='on':i%2===0,

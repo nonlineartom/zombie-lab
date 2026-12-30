@@ -83,7 +83,7 @@ const strain=requestedStrain&&readyStrain(requestedStrain)?requestedStrain:undef
 let gain=signalGain(param.get('gain'));
 
 const swarm=!!crowd&&(!!hunt||!!strain||param.has('swarm')||crowd===6000&&!param.has('direct'));
-const waves=swarm&&!param.has('uniform')&&(!!strain||crowd>=3000||param.has('waves'));
+const waves=swarm&&!param.has('uniform')&&(!!hunt||!!strain||crowd>=3000||param.has('waves'));
 const expanded=waves&&crowd>=3000&&!param.has('compact');
 const fight=!platform&&(!!hunt||param.has('fight'));
 const autoDefense=fight&&param.has('defend'),travel=!!crowd&&param.has('travel');
