@@ -57,6 +57,22 @@ try{
   await toggle('#ambush button:nth-of-type(2)','team=1');
   await loaded('ambush',4);
   assert.equal((await full()).searchParams.get('team'),'1');
+  // A held-out farmer layout. Pin the network's roles via Shift-click,
+  // then confirm the shared query preserves both the order and new draw.
+  await send('Page.navigate',{url:base+'/master.html?scene=ambush&hunt=adaptive&team=1&seed=142348737'});
+  await loaded('ambush',4);
+  await until(inner+'.querySelector("#mix")?.value==="adaptive"&&'+inner+'.querySelector("#time").textContent>="00:01"');
+  assert.equal((await full()).searchParams.get('hunt'),'adaptive');
+  await inside('doc.querySelector("#reshuffle").dispatchEvent(new MouseEvent("click",{shiftKey:true}))');
+  await until('location.search.includes("roles=bfac")&&location.search.includes("shuffle=1")');
+  assert.equal((await full()).searchParams.get('roles'),'bfac');
+  await send('Page.reload',{});
+  await loaded('ambush',4);
+  await until(inner+'.querySelector("#mix")?.value==="custom"&&'+inner+'.querySelector("#time").textContent>="00:01"');
+  assert.equal((await full()).searchParams.get('hunt'),'adaptive');
+  await click('#reshuffle');
+  await until('!location.search.includes("roles=")&&'+inner+'.querySelector("#mix").value==="adaptive"');
+  assert.notEqual((await full()).searchParams.get('shuffle'),'1');
   await ev('document.querySelector("[data-scene=full-hunt]").click()');
   await loaded('full-hunt',26);
   assert.equal((await full()).searchParams.get('cast'),'all');

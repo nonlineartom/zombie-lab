@@ -22,7 +22,7 @@ Then open the **[master lab](http://localhost:4173/master.html)**. To see how th
 
 | Hunt | What to try |
 | --- | --- |
-| [Ambush · 4](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726) | Watch three different attackers land hits within half a second. Try [Adaptive pack](http://localhost:4173/master.html?scene=ambush&hunt=adaptive&team=1&seed=142330164) to let a network weigh all 24 role assignments. |
+| [Ambush · 4](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726) | Watch three different attackers land hits within half a second. Try [Adaptive pack](http://localhost:4173/master.html?scene=ambush&hunt=adaptive&team=1&seed=142348737) to let a network weigh all 24 role assignments. |
 | [Pack hunt · 11](http://localhost:4173/master.html?scene=hunt&seed=193824393&scatter=1) | Watch who strikes first. Press **Shift+U** to keep all eleven roles and change how the individuals behave. |
 | [Full cast · 26](http://localhost:4173/master.html?scene=full-hunt&hunt=wild) | Follow a pursuer in a Wild pack. Nearby groups can share a temperament. |
 | [District · 1,000](http://localhost:4173/master.html?scene=district) | Try [6,000 with Surges](http://localhost:4173/master.html?scene=district&crowd=6000&view=wide&hunt=wild&surges=1). Amber strokes mark distant walkers accelerating towards you. **Z** switches Surges off and on. The role counts cover the 23 fully simulated bodies. |
