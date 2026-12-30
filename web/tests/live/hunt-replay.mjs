@@ -37,6 +37,8 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
           clock.dispatchEvent(new Event('input'));
           if(panels[0].key===panels[1].key)throw Error('Same run on both sides');
           for(const p of panels){
+            const halfway=poses(p.data,.1);
+            if(halfway.some((v,i)=>Math.abs(v-(scene.start[i]+p.data.xy[i])/200)>1e-8))throw Error('Midpoint drift');
             const expected=100-p.data.events.reduce((s,r)=>s+r[3],0);
             if(p.number.textContent!==Math.max(0,expected)+' HP')throw Error('Damage total');
             if(!p.pos.every(Number.isFinite)||p.pos.length!==active.n*2+2)throw Error('Missing pose');
