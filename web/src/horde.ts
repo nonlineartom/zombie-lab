@@ -346,7 +346,10 @@ function controls(){
     if((e.target instanceof HTMLSelectElement||e.target instanceof HTMLInputElement)&&e.code!=='Escape')return;
     if(e.code==='Space'){e.preventDefault();play()}
     if(e.code==='KeyH')$('hud').hidden=!$('hud').hidden;
-    if(hunt&&e.code==='KeyU')$('reshuffle').click();
+    if(hunt&&e.code==='KeyU'){
+      if(e.shiftKey&&!crowd)packHud?.vary();
+      else $('reshuffle').click();
+    }
     if(hunt&&e.code==='KeyY')$('tags').click();
     if(hunt&&e.code==='KeyO')$('relay').click();
     if(hunt&&e.code==='KeyZ')document.getElementById('surges')?.click();

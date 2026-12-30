@@ -1,7 +1,7 @@
 import type {Binding,Frame} from './hordeWorld.ts';
 import {ambushTeam,ambushTeams} from './ambush.ts';
 import {nameOf} from './roster.ts';
-import {ambushShuffle,blend,lineup,personas,reassign,type Temperament} from './persona.ts';
+import {ambushShuffle,blend,letters,lineup,personas,reassign,type Temperament} from './persona.ts';
 import {huntReview} from './huntReview.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
@@ -73,6 +73,12 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       single?key:'mostly-'+key)));
     select.append(g);
   }
+  if(!binding.crowd){
+    const repeat=document.createElement('optgroup');
+    repeat.label='Replay this pack';
+    repeat.append(new Option('Keep roles, vary behaviour','vary'));
+    select.append(repeat);
+  }
   const custom=new Option('Custom pack','custom');
   custom.disabled=true;
   const showChoice=()=>{
@@ -81,15 +87,26 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       select.value='custom';
     }else{custom.remove();select.value=options.mix}
   };
+  // Keep the actual role order, including a Wild or edited cast. Only
+  // change the private neural inputs. The ordinary URL can replay it.
+  function vary(){
+    if(binding.crowd||!current){showChoice();return}
+    options.lineup=Array.from(current,r=>letters[r]).join('');
+    options.shuffle=(options.shuffle+1)>>>0;
+    showChoice();select.blur();restart();
+  }
   showChoice();
   select.onchange=()=>{
+    if(select.value==='vary'){vary();return}
     if(select.value==='custom')return;
     options.mix=select.value as Temperament;options.lineup=undefined;
     showChoice();select.blur();restart();
   };
   let current:Uint8Array|undefined;
   const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
-  button('reshuffle').onclick=()=>{
+  if(!binding.crowd)button('reshuffle').title+=' · Hold Shift to keep roles and vary individual behaviour (Shift+U)';
+  button('reshuffle').onclick=event=>{
+    if(!binding.crowd&&event.shiftKey){vary();return}
     if(personas.some(k=>k===options.mix))options.mix='mixed';
     options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle,
       options.lineup?current:undefined);
@@ -355,5 +372,5 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     if(paused)review?.place();
     listener.update(f,screen,stage.width,paused||document.hidden);
   }
-  return {update,review,hush:()=>sound.hush()};
+  return {update,review,vary,hush:()=>sound.hush()};
 }

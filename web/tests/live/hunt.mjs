@@ -31,9 +31,31 @@ async function trial(q,w,h,count){
     const pt=await ev('(()=>{const r=document.querySelector('+JSON.stringify(selector)+').getBoundingClientRect();return {x:r.x+r.width*.5,y:r.y+r.height*.5}})()');
     for(const type of ['mousePressed','mouseReleased'])await send('Input.dispatchMouseEvent',{type,...pt,button:'left',clickCount:1});
   };
-  const tap=async (code,key)=>{
-    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,code,key});
+  const tap=async (code,key,modifiers=0)=>{
+    for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,code,key,modifiers});
   };
+  async function vary(){
+    const initial=await ev('samples.at(-1)'),index=await ev('samples.length');
+    const address=()=>ev('Object.fromEntries(new URL(location.href).searchParams)');
+    const start=+(await address()).shuffle||0;
+    for(let j=1;j<=2;j++){
+      if(j===1)await tap('KeyU','U',8);
+      else await ev('document.querySelector("#mix").value="vary";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+      await until('samples.length==='+String(index+j)+'&&recentHunt.t>.4');
+      assert.deepEqual(await ev('samples.at(-1)'),initial,'Vary moved a spawn or reassigned a role');
+      const q=await address();
+      assert.equal(q.roles,initial.roles.map(i=>'afbc'[i]).join(''));
+      assert.equal(+q.shuffle,start+j);
+      assert.equal(await ev('document.querySelector("#mix").value'),'custom');
+    }
+    await tap('KeyR','r');
+    await until('samples.length==='+String(index+3)+'&&recentHunt.t>.2');
+    assert.deepEqual(await ev('samples.at(-1)'),initial);
+    assert.equal(+(await address()).shuffle,start+2);
+    await tap('KeyU','u');
+    await until('samples.length==='+String(index+4)+'&&!location.search.includes("roles=")&&recentHunt.t>.2');
+    if(count===4)assert.ok((await ev('samples.at(-1).roles')).every((k,i)=>k!==initial.roles[i]));
+  }
   async function edit(){
     if(count===23){assert.equal(await ev('!!document.querySelector("#assign")'),false);return}
     await click('#roles button:first-child');
@@ -112,13 +134,14 @@ async function trial(q,w,h,count){
     if(count===4){
       assert.ok(start.roles.every((v,i)=>next.roles[i]!==v));
       await edit();
-      assert.equal(await ev('document.querySelector("#mix").options.length'),5);
+      assert.equal(await ev('document.querySelector("#mix").options.length'),6);
       const shuffle=await ev('new URL(location.href).searchParams.get("shuffle")');
       await click('#ambush button:last-child');
       await until('location.search.includes("team=2")&&document.querySelector("#load")?.hidden&&window.recentHunt?.t>.2',60000);
       assert.equal(await ev('new URL(location.href).searchParams.get("shuffle")'),shuffle);
       assert.equal(await ev('document.querySelector("#ambush [aria-pressed=true]").textContent'),'Giant');
       assert.deepEqual(await ev('samples[0].roles'),next.roles);
+      await vary();
       assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
       console.log(w+'×'+h,'ambush, full redraw, replay and team switching passed');
       return;
@@ -148,7 +171,9 @@ async function trial(q,w,h,count){
       assert.ok(more.roles.filter(i=>i===id).length>count/2);
     }
     await edit();
+    if(count!==23)await vary();
     if(count===23){
+      assert.equal(await ev('!!document.querySelector("#mix option[value=vary]")'),false);
       // The crowd inspector and the pack's line-of-sight toggle coexist.
       assert.equal(await ev('document.querySelectorAll("#sight").length'),1);
       await tap('KeyL','l');
