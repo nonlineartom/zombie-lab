@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>When do neighbours rush together? · Zombie Lab</title>
+<style>
+:root{--line:#304247;--muted:#aac1c3;--light:#f5f6ed;--mint:#65ebcc;--hot:#ff895e;--mono:ui-monospace,Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--light);font:14px/1.45 system-ui,sans-serif;background:radial-gradient(ellipse at 24% 0,#192b2f,transparent 52%),#0b1215}
+main{max-width:1310px;margin:auto;padding:18px clamp(14px,3vw,46px) 40px}
+header,.logo,.flex,.controls,.legend,.mode,.metric,.name,.speed,.read{display:flex;align-items:center}
+header,.mode,.metric,.read{justify-content:space-between}
+header{padding-bottom:13px;margin-bottom:13px;border-bottom:1px solid var(--line)}
+.logo{font-size:18px;font-weight:900;gap:10px;letter-spacing:-.5px}
+.logo i{margin:0 5px;width:23px;height:19px;background:linear-gradient(to right,var(--hot) 0 22%,transparent 22% 39%,var(--hot) 39% 61%,transparent 61% 78%,var(--hot) 78%);transform:skewX(-19deg)}
+header span{font:600 11px var(--mono);letter-spacing:1.2px;color:var(--muted);text-transform:uppercase}
+header span::before{content:'';display:inline-block;margin-right:7px;width:6px;height:6px;border-radius:50%;background:var(--mint);vertical-align:2px}
+h1,h2,p{margin:0}h1{font:830 clamp(26px,2.55vw,38px)/1.12 system-ui;letter-spacing:-.045em}
+p{color:#c1d3d4}strong{color:var(--light)}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:14px}
+.heading p{margin-top:6px}
+.flex,.controls,.legend,.mode,.speed{gap:8px}
+button,select{border:1px solid #3d5257;border-radius:7px;padding:0 10px;min-height:34px;background:#1d2c30;color:var(--light);cursor:pointer;font:650 13px system-ui}
+select{min-width:0}button{white-space:nowrap}
+button:hover,select:hover{background:#2d4146}button[aria-pressed=true]{background:#203d3a;color:#9ef7e1;border-color:#498579}
+:focus-visible{outline:3px solid #9ddcff;outline-offset:2px}
+#play{min-width:80px;background:var(--hot);border-color:transparent;color:#101d1f;font-weight:800}
+#play:hover{filter:brightness(1.1)}
+.controls{padding:10px;background:#142226;border:1px solid var(--line);border-radius:11px;box-shadow:0 8px 22px #050b0e22}
+#seek{flex:1;min-width:80px;accent-color:var(--hot);cursor:pointer;min-height:28px;margin:0 4px}
+#clock{font:650 13px var(--mono);min-width:94px;color:#e7f1ed}
+.speed{gap:5px}
+.legend{font-size:12px;color:#bdd2d4;gap:17px;flex-wrap:wrap;margin:13px 2px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.legend .player{background:transparent;border:2px solid white;width:12px;height:12px}
+.legend .double{background:var(--mint);box-shadow:-9px 0 0 var(--mint);margin-left:8px}
+#focus{margin-left:auto;font-weight:620;max-width:100%}
+#views{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+article{border:1px solid var(--line);background:#142024;border-radius:13px;overflow:hidden;min-width:0}
+.mode{padding:10px 12px;gap:5px}
+.name{gap:6px;min-width:0}.name b{padding:4px 8px;background:#273a3e;border-radius:6px;font-size:13px}
+.name select{font-size:16px;letter-spacing:-.2px;border-color:transparent;background:#142024;padding:0 3px;font-weight:740}
+.name select:hover{border-color:#446267}
+.live{font:600 12px var(--mono);text-align:right;color:var(--mint);white-space:nowrap}
+canvas{display:block;width:100%}
+.map{cursor:crosshair;background:#0d191d;border-block:1px solid #314349;height:clamp(335px,min(44vw,100vh - 462px),553px)}
+.read{color:#c2d3d5;margin:8px 13px;font:550 12px/1.4 var(--mono);min-height:18px;gap:5px}
+.read b{font-weight:720;color:#f3f4ef}
+.plot{height:46px;cursor:pointer}
+.metric{padding:10px 14px;border-top:1px solid #2b4044;background:#18292d;gap:12px}
+.metric h2{font-size:13px;margin-bottom:1px}.metric p{font-size:12px;color:var(--muted)}
+.metric strong{font:760 23px var(--mono);color:var(--mint);letter-spacing:-1px}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:13px;margin:16px 2px}
+.explain h2{font-size:14px;margin:0 0 4px}
+footer{color:var(--muted);border-top:1px solid var(--line);padding-top:12px;font-size:12px}
+#load{font:600 14px var(--mono);color:var(--mint);margin:30px 0} [hidden]{display:none!important}
+@media(max-width:1040px){.heading{align-items:flex-start;flex-direction:column;gap:10px}.name select{font-size:14px}.mode{padding:8px}.live,.read{font-size:11px}.map{height:44vw}.legend{gap:11px}.metric{padding-inline:11px}.metric strong{font-size:20px}.controls{flex-wrap:wrap}.heading p{font-size:13px}}
+@media(max-width:760px){
+main{padding-top:12px}.logo{font-size:16px}header span{font-size:10px;letter-spacing:.6px}header{padding-bottom:9px}
+#views,.explain{grid-template-columns:minmax(0,1fr);gap:12px}
+.heading{margin-bottom:10px}.heading p{line-height:1.4}.heading .flex{width:100%}.heading select{flex:1}
+.legend{margin:10px 1px;font-size:11px;gap:6px 12px}#focus{margin-left:0;flex-basis:100%}
+.controls{position:sticky;top:4px;z-index:2;gap:6px;padding:7px}
+#seek{order:-1;flex-basis:100%;height:16px;min-height:18px}
+button,select{padding-inline:7px;min-height:31px;font-size:12px}
+#clock{font-size:11px;min-width:79px}.speed{margin-left:auto;gap:4px}
+#play{min-width:60px}.map{height:min(89vw,480px)}
+.metric h2{font-size:12px}.metric p{font-size:11px}.metric strong{font-size:20px}
+.read{margin:7px 10px}.plot{height:36px}.explain{font-size:12px}footer{font-size:11px}
+}
+@media(max-width:425px){#restart{display:none}.speed button{font-size:11px}.live{font-size:10px}.name select{max-width:162px}.read{font-size:10px}}
+@media(max-width:372px){#clock{min-width:38px}.speed{gap:3px}#play{min-width:53px}.speed button,.speed select{padding-inline:5px}.heading .flex{gap:5px}.live{white-space:normal;line-height:1.35}.name select{max-width:145px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><i></i>Zombie Lab</div><span>Crowd replay · offline</span></header>
+<div class="heading">
+  <div><h1>When do neighbours rush together?</h1>
+  <p>Same walkers, same starting positions and the same player route. Pick a dot to follow it in both runs.</p></div>
+  <div class="flex"><select id="group" aria-label="Crowd size"></select><button id="wide" title="Return to the entire district">Full map</button></div>
+</div>
+<div id="load" role="status">Reading the recordings…</div>
+<div id="app" hidden>
+<div class="controls">
+  <button id="restart">Restart</button><button id="play">▶ Play</button>
+  <output id="clock"></output><input id="seek" type="range" min="0" max="14" step="0.01" aria-label="Seconds into both recordings">
+  <div class="speed">
+    <select id="rate" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+    <button id="tails" aria-pressed="true">Trails</button><button id="roles" aria-pressed="false">Roles</button>
+  </div>
+</div>
+<div class="legend" id="legend">
+  <span><i class="player"></i>Player</span><span><i style="--c:#718c93"></i>Walker</span>
+  <span><i style="--c:#ff895e"></i>Surge</span><span><i class="double"></i>Surging together</span>
+  <span id="focus"></span>
+</div>
+<div id="views"></div>
+<section class="explain">
+ <div><h2>Reading the map</h2><p>Orange marks a walker surging towards the player. A mint line joins a surging walker to its nearest visible neighbour if both surge. Select <strong>Roles</strong> to colour the dots by personality. The plot shows the number surging at each instant. Click it to jump in time.</p></div>
+ <div><h2>What counts as a surge?</h2><p>The walker gained more than 0.20 m/s in 0.8 seconds and is moving faster than 0.48 m/s, with over 0.27 m/s towards the player. The percentage measures how often its nearest visible neighbour surged too, across the full recording. Walkers without a neighbour are excluded.</p></div>
+</section>
+<footer>These are recorded simulations of distant walkers. The 23 fully simulated bodies are excluded. Positions are sampled five times a second. The first second establishes speed. Use Space to play or pause and the left and right arrows to step. Select the same walker again or press Escape to see the whole district.</footer>
+</div>
+</main>
+<script id="data" type="application/json">__RECORD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {scenes,modes,district}=JSON.parse($('data').textContent);
+const palette=['#ff8877','#ffdc71','#65ebcc','#c2a1ff'],names=['Aggressive','Fast','Boisterous','Clever'];
+const titles={rally:'Normal pace',coupled:'Shared rhythm',free:'Independent rhythm',scramble:'Scrambled rhythm'};
+const copy={rally:'Original pursuit and calls',coupled:'Walkers can pick up a neighbour’s rhythm',free:'Same network with rhythm sharing turned off',scramble:'Real calls paired with unrelated rhythms'};
+const fmt=n=>n.toLocaleString('en-GB');
+const clip=(v,low,high)=>Math.max(low,Math.min(high,v));
+const make=(name,cls,parent,txt)=>{const node=document.createElement(name);node.className=cls;if(txt!=null)node.textContent=txt;parent.append(node);return node};
+const tune=(canvas,hint)=>{
+  const box=canvas.getBoundingClientRect(),scale=Math.min(devicePixelRatio||1,2);
+  const w=Math.max(1,Math.round(box.width*scale)),h=Math.max(1,Math.round((box.height-(hint?2:0))*scale));
+  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+  const g=canvas.getContext('2d');g.setTransform(scale,0,0,scale,0,0);return [g,w/scale,h/scale];
+};
+let scene=null,n=0,now=5.2,tails=true,colours=false,id=-1,playing=false,previous=0,version=0,callback=0;
+let panels=[];
+const mapLimit=14;
+async function decode(s,key){
+  const r=s.runs[key];if(r.x)return;
+  const bytes=Uint8Array.from(atob(r.values),ch=>ch.charCodeAt(0));
+  const data=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  const a=new Int16Array(data),length=s.n,frames=s.frames;
+  if(a.length!==3*length*frames)throw Error('Incomplete replay');
+  const x=r.x=new Int16Array(length*frames),y=r.y=new Int16Array(x.length),flags=r.flags=new Uint16Array(x.length);
+  const counts=r.counts=[],paired=r.paired=[];
+  for(let k=0;k<frames;k++){
+    let total=0,linked=0;
+    const p=k*length;
+    for(let j=0;j<length;j++){
+      const t=p+j;
+      x[t]=a[3*p+j]+(k?x[t-length]:0);
+      y[t]=a[3*p+j+length]+(k?y[t-length]:0);
+      const v=flags[t]=a[3*p+j+2*length],other=(v&8191)-1;
+      if(!(v&8192))continue;
+      total++;
+      if(other>=0&&(a[3*p+other+2*length]&8192))linked++;
+    }
+    counts.push(total);paired.push(linked);
+  }
+  delete r.values;
+}
+function panel(side,start){
+  const box=make('article','',$('views')),top=make('div','mode',box),name=make('div','name',top);
+  make('b','',name,side);
+  const select=make('select','',name);
+  select.setAttribute('aria-label','Run '+side);
+  for(const k of modes)select.add(new Option(titles[k],k));
+  select.value=start;
+  const live=make('output','live',top);
+  const canvas=make('canvas','map',box);
+  canvas.setAttribute('aria-label','Recorded movement on map '+side);
+  const read=make('div','read',box),who=make('span','',read),what=make('b','',read);
+  const plot=make('canvas','plot',box);
+  plot.title='Walkers surging over 14 seconds. Click to seek.';
+  const b=make('div','metric',box),explanation=make('div','',b);
+  make('h2','',explanation,'Nearest neighbour also surged');
+  const desc=make('p','',explanation);
+  const percent=make('strong','',b);
+  const obj={side,select,live,canvas,plot,who,what,desc,percent,key:start,x:[],y:[]};
+  select.onchange=()=>{
+    const other=panels.find(p=>p!==obj);
+    if(select.value===other.key){other.key=obj.key;other.select.value=other.key}
+    obj.key=select.value;paint();select.blur();
+  };
+  plot.onclick=e=>{const b=plot.getBoundingClientRect();seek((e.clientX-b.left)*mapLimit/b.width)};
+  canvas.onclick=e=>{
+    const b=canvas.getBoundingClientRect();
+    let chosen=-1,best=22**2;
+    for(let j=0;j<n;j++){
+      const d=(obj.x[j]+b.left-e.clientX)**2+(obj.y[j]+b.top+1-e.clientY)**2;
+      if(d<best){best=d;chosen=j}
+    }
+    id=chosen===id?-1:chosen;
+    paint();
+  };
+  return obj;
+}
+function graph(p,r){
+  const [g,w,h]=tune(p.plot,false);
+  g.fillStyle='#0e1a1d';g.fillRect(0,0,w,h);
+  const max=scene.max,dx=w/(r.counts.length-1);
+  g.beginPath();g.moveTo(0,h);
+  for(let j=0;j<r.counts.length;j++)g.lineTo(j*dx,h-4-(h-9)*r.counts[j]/max);
+  g.lineTo(w,h);g.closePath();g.fillStyle='#9c5e3c88';g.fill();
+  g.strokeStyle='#f99768';g.lineWidth=1.3;g.stroke();
+  for(let j=0;j<r.paired.length;j++){
+    const y=h-3-(h-8)*r.paired[j]/max;
+    g.fillStyle='#6fe0c7ba';g.fillRect(j*dx,y,dx+.2,h-y);
+  }
+  const at=now*w/mapLimit;g.fillStyle='#f3f3ee';g.fillRect(at-1,0,2,h);
+}
+function draw(p){
+  const [g,w,h]=tune(p.canvas,true);
+  const r=scene.runs[p.key],f=now*5,k=Math.min(70,Math.floor(f+.000001)),next=Math.min(70,k+1),part=Math.max(0,f-k);
+  const a=n*k,b=n*next;
+  const px=scene.target[k][0]*(1-part)+part*scene.target[next][0];
+  const py=scene.target[k][1]*(1-part)+part*scene.target[next][1];
+  const half=scene.half,range=id<0?half:Math.min(half,11.8);
+  const scale=Math.min(w,h)/(range*2+1.7),x=p.x,y=p.y;
+  const at=(v,j)=>.01*(v[a+j]*(1-part)+part*v[b+j]);
+  const centerX=id<0?0:clip(at(r.x,id),-half+range,half-range);
+  const centerY=id<0?0:clip(at(r.y,id),-half+range,half-range);
+  const X=pos=>w/2+scale*(pos-centerX),Y=pos=>h/2-scale*(pos-centerY);
+  g.fillStyle='#0b1518';g.fillRect(0,0,w,h);
+  g.save();g.beginPath();g.rect(X(-half),Y(half),2*half*scale,2*half*scale);g.clip();
+  g.fillStyle='#112024';g.fillRect(0,0,w,h);
+  g.strokeStyle='#1c3034';g.lineWidth=.8;g.beginPath();
+  for(let v=-70;v<=70;v+=id<0?10:2){g.moveTo(X(v),0);g.lineTo(X(v),h);g.moveTo(0,Y(v));g.lineTo(w,Y(v))}g.stroke();
+  for(const o of district){
+    const left=X(o.x-o.w/2),top=Y(o.y+o.d/2),sx=o.w*scale,sy=o.d*scale;
+    g.fillStyle=o.kind==='barrier'?'#6b6248':o.kind==='container'?'#493638':'#293b3b';
+    g.fillRect(left,top,sx,sy);g.strokeStyle='#70818088';g.lineWidth=1;g.strokeRect(left,top,sx,sy);
+    g.beginPath();
+    if(o.kind==='crate'){g.moveTo(left,top);g.lineTo(left+sx,top+sy);g.moveTo(left+sx,top);g.lineTo(left,top+sy)}
+    if(o.kind==='container')for(let y=top+6;y<top+sy;y+=6){g.moveTo(left+2,y);g.lineTo(left+sx-2,y)}
+    g.stroke();
+  }
+  const tiny=(n>2000?1.02:1.7)*clip(h/475,.73,1.3),radius=id<0?tiny:3.7;
+  const group=id<0?1:1.3;
+  for(let j=0;j<n;j++){x[j]=X(at(r.x,j));y[j]=Y(at(r.y,j))}
+  const visible=j=>x[j]>-9&&y[j]>-9&&x[j]<w+9&&y[j]<h+9;
+  const linked=v=>!!((v&8191)&&(r.flags[a+(v&8191)-1]&8192));
+  if(tails){
+    const from=Math.max(0,k-(id<0?8:12));
+    g.beginPath();
+    g.moveTo(X(scene.target[0][0]*.01),Y(scene.target[0][1]*.01));
+    for(let q=1;q<=k;q++)g.lineTo(X(scene.target[q][0]*.01),Y(scene.target[q][1]*.01));
+    g.lineTo(X(px*.01),Y(py*.01));g.strokeStyle='#e5f5f07a';g.lineWidth=1.4;g.setLineDash([3,4]);g.stroke();g.setLineDash([]);
+    for(const together of [true,false]){
+      g.lineWidth=id<0?1.2:2;g.strokeStyle=together?'#67eec7a0':'#ff875989';g.beginPath();
+      for(let j=0;j<n;j++){
+        const v=r.flags[a+j];
+        if(!(v&8192)||!visible(j)||linked(v)!==together)continue;
+        g.moveTo(x[j],y[j]);
+        for(let q=k;q>=from;q--)g.lineTo(X(r.x[q*n+j]*.01),Y(r.y[q*n+j]*.01));
+      }
+      g.stroke();
+    }
+  }
+  g.lineWidth=id<0?1.3:2;g.strokeStyle='#75fbdcc7';g.beginPath();
+  for(let j=0;j<n;j++){
+    const v=r.flags[a+j];if(!(v&8192)||!linked(v)||!visible(j))continue;
+    const q=(v&8191)-1;
+    g.moveTo(x[j],y[j]);g.lineTo(x[q],y[q]);
+  }
+  g.stroke();
+  if(tails&&id>=0){
+    g.beginPath();g.moveTo(x[id],y[id]);
+    for(let q=k;q>=0;q--)g.lineTo(X(r.x[q*n+id]*.01),Y(r.y[q*n+id]*.01));
+    g.strokeStyle='white';g.lineWidth=2.1;g.stroke();
+  }
+  for(let j=0;j<n;j++){
+    if(!visible(j)||r.flags[a+j]&8192)continue;
+    g.fillStyle=colours?palette[scene.roles[j]]+'d6':'#718c93';
+    if(id<0&&n>2000)g.fillRect(x[j]-radius,y[j]-radius,2*radius,2*radius);
+    else {g.beginPath();g.arc(x[j],y[j],radius,0,2*Math.PI);g.fill()}
+  }
+  for(let j=0;j<n;j++){
+    const v=r.flags[a+j];if(!(v&8192)||!visible(j))continue;
+    const c=linked(v)?'#67f8d4':'#ff895e',size=radius+(linked(v)?1.75:1.25)*group;
+    g.beginPath();g.arc(x[j],y[j],size+2,0,2*Math.PI);g.fillStyle=c+'30';g.fill();
+    g.beginPath();g.arc(x[j],y[j],size,0,2*Math.PI);g.fillStyle=colours?palette[scene.roles[j]]:c;g.fill();
+    g.strokeStyle=colours?'#f5f6e9':'#0e1b1d';g.lineWidth=colours?1.1:.7;g.stroke();
+  }
+  if(id>=0){g.beginPath();g.arc(x[id],y[id],11,0,2*Math.PI);g.strokeStyle='white';g.lineWidth=2;g.stroke()}
+  const tx=X(px*.01),ty=Y(py*.01);
+  g.beginPath();g.arc(tx,ty,6.5,0,2*Math.PI);g.fillStyle='#0b1518';g.fill();g.lineWidth=2;g.strokeStyle='#fcfff8';g.stroke();
+  g.beginPath();g.arc(tx,ty,2.4,0,2*Math.PI);g.fillStyle='#fff';g.fill();
+  g.restore();
+  const metres=id<0?10:3,sx=Math.ceil(w-Math.max(51,metres*scale+15));
+  g.lineWidth=1;g.fillStyle='#081316ca';g.fillRect(sx-5,h-34,w-sx,28);
+  g.fillStyle='#d9e9ea';g.fillRect(sx,h-13,scale*metres,1.3);g.font='600 10px monospace';g.fillText(metres+' m',sx,h-19);
+  p.live.textContent=r.counts[k]+' surging';
+  if(id<0){
+    p.who.textContent='Seed '+scene.seed;p.what.textContent=r.paired[k]+' with a neighbour';
+  }else{
+    const v=r.flags[a+id],previous=Math.max(0,k-1)*n+id;
+    const speed=.05*Math.hypot(r.x[a+id]-r.x[previous],r.y[a+id]-r.y[previous]);
+    p.who.textContent='Walker '+(id+1)+' · '+speed.toFixed(1)+' m/s';
+    p.what.textContent=v&8192?(linked(v)?'With '+(v&8191):'Surging'):v&16384?'Slowing down':v&32768?'Calling':speed<.1?'Still':'Moving';
+  }
+  p.percent.textContent=(r.stats.conditional*100).toFixed(1)+'%';
+  p.desc.textContent=copy[p.key];
+  graph(p,r);
+}
+function paint(){
+  if(!scene)return;
+  $('clock').textContent=now.toFixed(1)+' s'+(innerWidth<=372?'':' / 14 s');$('seek').value=now;
+  $('focus').textContent=id>=0?'Walker '+(id+1)+' · '+names[scene.roles[id]]:fmt(n)+' walkers · Wild packs';
+  for(const p of panels)draw(p);
+}
+function pause(){cancelAnimationFrame(callback);playing=false;$('play').textContent='▶ Play'}
+function play(){
+  if(playing){pause();return}
+  if(now>=mapLimit)now=0;
+  previous=performance.now();playing=true;$('play').textContent='Ⅱ Pause';callback=requestAnimationFrame(advance);
+}
+function advance(t){
+  if(!playing)return;
+  now=Math.min(mapLimit,now+Math.max(0,t-previous)*.001*Number($('rate').value));previous=t;
+  paint();if(now>=mapLimit)pause();else callback=requestAnimationFrame(advance);
+}
+function seek(v){pause();now=clip(v,0,14);paint()}
+function resetFocus(){id=-1;paint()}
+async function change(){
+  pause();const ticket=++version,s=scenes[+$('group').value];
+  $('app').hidden=true;$('load').hidden=false;
+  await Promise.all(modes.map(key=>decode(s,key)));
+  if(version!==ticket)return;
+  scene=s;n=s.n;id=-1;
+  for(const p of panels){p.x=new Float64Array(n);p.y=new Float64Array(n)}
+  s.max=Math.max(...modes.flatMap(k=>s.runs[k].counts));
+  $('app').hidden=false;$('load').hidden=true;paint();
+}
+for(const [i,s] of scenes.entries())$('group').add(new Option(fmt(s.n)+' walkers',String(i)));
+panels=[panel('A','rally'),panel('B','coupled')];
+$('group').onchange=()=>change().catch(fail);
+$('wide').onclick=resetFocus;
+$('seek').oninput=e=>seek(+e.target.value);
+$('restart').onclick=()=>seek(0);$('play').onclick=play;
+$('tails').onclick=()=>{$('tails').setAttribute('aria-pressed',String(tails=!tails));paint()};
+$('roles').onclick=()=>{
+  $('roles').setAttribute('aria-pressed',String(colours=!colours));
+  const el=$('legend');
+  for(const node of el.querySelectorAll('.chips'))node.remove();
+  for(const node of [...el.children].slice(1,4))node.hidden=colours;
+  if(colours)for(let j=0;j<4;j++){
+    const label=document.createElement('span');label.className='chips';
+    const icon=make('i','',label);icon.style.setProperty('--c',palette[j]);
+    label.append(names[j]);el.insertBefore(label,$('focus'));
+  }
+  paint();
+};
+addEventListener('keydown',e=>{
+  if(e.code==='Escape'){resetFocus();return}
+  if(e.target.closest('input, select')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.code==='Space'){e.preventDefault();play()}
+  if(e.code==='ArrowLeft'||e.code==='ArrowRight'){e.preventDefault();seek((Math.round(now*5)+(e.code==='ArrowRight'?1:-1))/5)}
+});
+addEventListener('resize',()=>{if(!$('app').hidden)paint()});
+function fail(e){$('load').textContent='Could not read this recording. Open the saved file in a recent version of Chrome.';console.error(e)}
+change().catch(fail);
+</script>
+</body>
+</html>

@@ -48,7 +48,7 @@ export function plan(joint,control,smoke){
     mixes:['mixed','wild'],modes,routes,smoke,selected:[joint.selected,control.selected],
     steps:[joint.step,control.step]};
 }
-function scenario(cfg,i){
+export function scenario(cfg,i){
   const n=cfg.counts[Math.floor(i/(cfg.n*2))],j=i%cfg.n;
   return {n,mix:cfg.mixes[Math.floor(i/cfg.n)%2],seconds:cfg.seconds,seed:cfg.start+47*i,
     pose:routes[j%routes.length],way:Math.floor(j/routes.length)%2?1:-1,replay:j===0};

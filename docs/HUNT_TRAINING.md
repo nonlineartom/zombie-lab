@@ -324,12 +324,17 @@ Train two versions with identical districts and target routes. One allows phase 
   NO_PEERS=1 node training/pulse-learn.mjs results/pulse2
   JOBS=3 node training/pulse-check.mjs
   node training/pulse-release.mjs
+  node training/pulse-record.mjs results/pulse1 results/pulse-record.json results/pulse-check/report.json
+  npm run hunt:surges
+  npm run test:hunt:surges
 )
 ```
 
 The independent check uses 96 fourteen-second layouts at 977 and 5,977 walkers with Mixed and Wild assignments. The other 23 places are reserved for articulated bodies and omitted from this test. The reverse and loop routes are new. Compare the trained network with the previous crowd controller, uncoupled playback of the same network, the independently fitted control, scrambled phase messages and the untrained oscillator. Scrambling preserves the local edge and call intensity but uses a phase from elsewhere.
 
 Every 0.2 seconds, pair each walker with the nearest visible neighbour from its last scan. Count the pairs where both surge. The chance rate is the product of the source and receiver surge fractions in that same frame. Subtract it before comparing policies so that a single rush across the whole map cannot earn local coordination credit. Resample complete layouts for intervals.
+
+The [interactive comparison](../evidence/hunt/Pack_rush.html) records four versions of each of two held-out loops, entries 29 and 77. The recorder checks the measurements against the original trials. Before writing the page it reconstructs the centimetre positions from compressed deltas, checks the starts and recounts the marked surges. The browser test checks both crowd sizes and switching from large to small at desktop and phone widths.
 
 ### Trying a different attack on the same approach
 

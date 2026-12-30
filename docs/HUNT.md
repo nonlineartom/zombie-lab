@@ -6,6 +6,8 @@
 
 Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see which bodies and personalities landed the first hit, check the range of HP lost and load any two recordings side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
 
+**[Download the crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html)** and open it in Chrome. Pick 977 or 5,977 distant walkers. Click a dot to follow that individual in two recordings. Orange marks a measured rush towards the player. Mint marks a walker surging alongside its nearest visible neighbour. Switch either map between the original pace, a shared rhythm, individual rhythms or scrambled signals. These two loops illustrate the experiment. The 23 fully simulated bodies are excluded.
+
 ## Try the same encounter twice
 
 Start the [local lab](../README.md#see-it-for-yourself). These links use the preview server on port 4173.

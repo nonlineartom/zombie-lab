@@ -11,6 +11,8 @@
     "hunt:seeds": "node training/hunt-seeds.mjs",
     "hunt:film": "node scripts/pack-film.mjs",
     "hunt:replay": "node training/hunt-replay.mjs",
+    "hunt:surges": "node training/pulse-replay.mjs",
+    "test:hunt:surges": "node tests/live/pulse-replay.mjs",
     "test:hunt:replay": "node tests/live/hunt-replay.mjs",
     "test:hunt": "tsc --noEmit && node tests/attack-net.mjs && node tests/hunt.mjs && node tests/packs.mjs && node tests/pack-pulse.mjs && node tests/approach.mjs && node tests/trail.mjs && node tests/search.mjs && node tests/strike.mjs && node tests/lunge.mjs && node tests/pincer.mjs && node tests/traffic.mjs && node tests/tandem.mjs && node tests/pack-reach.mjs && node tests/follow.mjs && node tests/follow-net.mjs && node tests/formation.mjs && node tests/search-workers.mjs && node tests/tandem-net.mjs && node tests/hunt-assists.mjs && node tests/endurance.mjs && node tests/rush.mjs && node tests/styles.mjs && node tests/ambush.mjs && node tests/hunt-cast.mjs",
     "test:hunt:live": "node tests/live/hunt.mjs && node tests/live/hunt-master.mjs && node tests/live/hunt-controls.mjs",

@@ -46,9 +46,10 @@ export function flow({n,seed,mix,weights,shuffle=0},mode){
   };
   return {f,neighbour};
 }
-export function run(scene,mode,record=false){
+export function run(scene,mode,record=false,capture){
   const {n,seconds,pose,way}=scene;
   const {f,neighbour}=flow(scene,mode),m=f.hunt,g=f.swarm.flock;
+  capture?.({f,px:path(0,pose,way)[0],py:path(0,pose,way)[1]});
   const start=record?[f.x.slice(),f.y.slice(),f.rig.slice(),m.roles.slice()]:undefined;
   const x=f.x.slice(),y=f.y.slice(),clock=new Float32Array(4*n);
   const rising=new Uint8Array(n),slowing=new Uint8Array(n),delta=new Float32Array(n);
@@ -85,6 +86,7 @@ export function run(scene,mode,record=false){
       }
       samples++;travel+=speed;progress+=advance;far+=+(speed>1.58);peak=Math.max(peak,speed);
     }
+    capture?.({f,px,py,rising,slowing,neighbour,frame});
     if(frame<5)continue;
     let count=0,ax=0,ay=0,bx=0,by=0,u=0,v=0,uv=0;
     for(let i=0;i<n;i++){

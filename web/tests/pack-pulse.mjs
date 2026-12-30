@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {PackPulse,pulseSize} from '../src/packPulse.ts';
+import {PackAcceleration} from '../src/packAcceleration.ts';
 import {Hunt} from '../src/hunt.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
 import {initial,run,flow} from '../training/pulse-arena.mjs';
@@ -46,7 +47,24 @@ config.rhythm=false;mind.reset(4);assert.equal(mind.pulse,undefined);
 
 const trial={n:176,seed:15312,pose:'loop',seconds:6,mix:'wild',way:1,weights:initial};
 const a=run(trial,'coupled',true),b=run(trial,'free',true),c=run(trial,'rally',true);
-assert.deepEqual(a,run(trial,'coupled',true));
+const meter=new PackAcceleration(trial.n);
+let count=0;
+const replay=()=>run(trial,'coupled',true,({f,px,py,rising})=>{
+  if(!rising)return;
+  const measured=meter.sample(f.x,f.y,px,py);
+  assert.deepEqual(rising,measured);
+  for(const v of measured)count+=v;
+});
+assert.deepEqual(a,replay());assert.ok(count>0);
+meter.reset();assert.deepEqual(a,replay());
+const one=new PackAcceleration(1);
+for(let i=0;i<5;i++)one.sample([0],[0],10,0);
+assert.equal(one.sample([.13],[0],10,0)[0],1);
+one.forget(0);
+for(let i=0;i<5;i++)assert.equal(one.sample([i*.19],[0],10,0)[0],0);
+one.reset();
+for(let i=0;i<5;i++)one.sample([0],[0],10,0);
+assert.equal(one.sample([-.13],[0],10,0)[0],0);
 assert.deepEqual(a.start,b.start);assert.deepEqual(a.start,c.start);
 assert.notDeepEqual(a.x,b.x);
 assert.notDeepEqual(b.x,c.x);
