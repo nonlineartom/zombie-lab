@@ -2,9 +2,13 @@ import { HIDDEN, type AttentionModel } from './attentionModel.ts';
 
 // Each stream owns its own GRU state. Keys are local association handles.
 // Independent sensors may declare different nonzero provenance values.
-export type Reading = {key:number; x:number; y:number; level:number; origin?:number};
+// Normalised tone, roughness and cadence estimated by the listener's sensor.
+export type SoundSignature=readonly [number,number,number];
+export type Reading = {
+  key:number; x:number; y:number; level:number; origin?:number; signature?:SoundSignature;
+};
 export const CAPACITY=3;
-const RETAIN=2.4;
+export const RETAIN=2.4;
 
 export class AttentionTracks {
   readonly key:Int32Array;
@@ -43,6 +47,9 @@ export class AttentionTracks {
     if(!Number.isInteger(key)||key<1||key>0x7fffffff||!Number.isInteger(origin)||
        origin<0||origin>0xffffffff||!Number.isFinite(Math.fround(x))||
        !Number.isFinite(Math.fround(y))||!(level>0&&level<=1))throw Error('Bad local reading');
+    const s=r.signature;
+    if(s!==undefined&&(!Array.isArray(s)||s.length!==3||
+      ![s[0],s[1],s[2]].every(v=>Number.isFinite(v)&&v>=0&&v<=1)))throw Error('Bad sound signature');
     const begin=i*CAPACITY,end=begin+CAPACITY;
     let slot=begin,free=-1;
     for(let k=begin;k<end;k++){
@@ -60,6 +67,14 @@ export class AttentionTracks {
     }
     this.key[slot]=key;this.origin[slot]=origin;this.x[slot]=x;this.y[slot]=y;
     this.level[slot]=level;this.fresh[slot]=1;this.stamp[slot]=time;
+    return slot;
+  }
+
+  find(i:number,key:number,time:number){
+    for(let k=i*CAPACITY;k<(i+1)*CAPACITY;k++){
+      if(key>0&&this.key[k]===key&&time-this.stamp[k]<=RETAIN)return k;
+    }
+    return -1;
   }
 
   reject(i:number,key:number){

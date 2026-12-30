@@ -1,0 +1,120 @@
+import assert from 'node:assert/strict';
+import {load,seeds,verify} from './weights.mjs';
+import {crowd} from '../profiles/trial.mjs';
+import {matched,A,B} from './trial.mjs';
+import {attachAttention} from '../../../web/src/crowdAttention.ts';
+import {attachRecall,plasticity} from '../../../web/src/soundMemory.ts';
+import {HISTORY} from '../../../web/src/recallNet.ts';
+
+const seed=721,d=load(317),f=crowd(6,seed,[],50,30);
+const a=attachAttention(f,d.attention,seed);
+const m=attachRecall(a,d.recall,seed);
+const reading={key:8,x:4,y:2,level:.8,origin:1,signature:A};
+const slot=(i=0,key=8)=>a.tracks.key.findIndex((v,k)=>Math.floor(k/3)===i&&v===key);
+const read=(i=0,r=reading)=>{
+  a.hear(i,r);
+  const k=slot(i,r.key);assert(k>=0);
+  return k;
+};
+const score=(k,i=0)=>m.score(i,k,0,0,0)?.[0]??0;
+assert.throws(()=>attachRecall(a,d.recall,0,{plasticity:-.01}));
+assert.throws(()=>m.assign(30,Infinity));
+assert.throws(()=>m.assign(30,NaN));
+for(const signature of [[1,2],[-1,0,0],[1,1,.5,.1],[NaN,0,0],new Array(3),'abc',null]){
+  assert.throws(()=>a.hear(0,{...reading,signature}));
+}
+assert.equal(slot(),-1);
+assert.equal(m.rate[0],Math.fround(plasticity(seed,30)));
+m.assign(30,.96);
+assert(!a.confirm(0,8)&&!a.reject(0,8));
+for(let i=0;i<11;i++){
+  assert.equal(score(read()),0);
+  a.advance(.4);
+}
+assert(a.reject(0,8)&&a.reject(0,8));
+assert(!a.confirm(0,8));
+assert(!a.reject(1,8));
+read(0,{...reading,key:9,origin:2});
+assert(!a.confirm(0,9));
+a.advance(2.5);
+assert(!a.reject(0,8)&&!a.confirm(0,8));
+let k=read(0,{...reading,key:91});
+assert.equal(m.comparisons[k],1);
+assert(score(k)<-.6);
+assert(score(k)<m.score(0,k,.9,.9,0)[0]);
+assert(score(k)<m.score(0,k,0,0,1)[0]);
+m.assign(30,0);assert.equal(score(k)+0,0);
+m.assign(30,.96);
+assert.equal(score(read(1),1),0);
+assert(a.confirm(1,8)&&!a.reject(1,8));
+a.advance(5);
+assert(score(read(1),1)>0);
+assert.equal(score(read(2),2),0);
+assert(a.reject(2,8));
+
+// Returning identities carry their own completed history through a slot swap.
+a.replace(2,500);
+assert(!a.reject(2,8));
+a.advance(6);
+assert.equal(score(read(2),2),0);
+a.replace(4,32);
+m.assign(32,.96);
+assert(score(read(4),4)<-.5);
+f.adopt(4,0,0,0,0,0,0);
+assert(!a.reject(4,8));
+a.advance(5);
+assert(score(read(4),4)<-.4);
+f.reset(seed);
+assert.equal(a.id[4],34);
+assert.equal(score(read(4),4),0);
+assert.equal(score(read()),0);
+m.assign(30);
+assert.equal(m.rate[0],Math.fround(plasticity(seed,30)));
+
+// No history from an evicted track, an inaudible reading or a peer cue.
+for(const key of [1,2,3])read(3,{...reading,key,x:key*3});
+a.hear(3,{...reading,key:4,level:.2});
+assert(!a.reject(3,4));
+assert.equal(a.emit({...reading,radius:40},()=>false),0);
+a.signal[0]=1;a.begin(5);a.peer(5,0,1);
+assert(!a.confirm(5,8));
+a.advance(5);
+assert.equal(score(read(5),5),0);
+
+for(const fit of seeds){
+  const weights=load(fit);
+  console.log(verify(weights.recall));
+  const c=crowd(3,seed),b=attachAttention(c,weights.attention,seed);
+  const z=attachRecall(b,weights.recall,seed,{plasticity:.96});
+  const cue=(i,s=A)=>{
+    b.hear(i,{...reading,signature:s});
+    return b.tracks.key.findIndex((v,k)=>Math.floor(k/3)===i&&v===8);
+  };
+  for(let j=0;j<12;j++){
+    for(let i=0;i<3;i++){
+      const k=cue(i);
+      assert.equal(z.comparisons[k],Math.min(HISTORY,j));
+      if(i===1)assert(b.confirm(i,8));else assert(b.reject(i,8));
+    }
+    b.advance(8);
+  }
+  const recheck=(i,s)=>z.score(i,cue(i,s),0,0,0)[0];
+  assert(recheck(0,A)<-1);
+  assert(recheck(1,A)>1);
+  assert(Math.abs(recheck(2,B))<.11);
+  b.advance(180);
+  assert(Math.abs(recheck(0,A))<.18);
+  b.advance(241);
+  assert.equal(z.comparisons[cue(0)],0);
+  const baseline=matched(177,weights,{legacy:true},true);
+  for(const opt of [{},{history:5,rate:0},{history:5,gap:241}]){
+    const trial=matched(177,weights,opt,true);
+    assert.deepEqual(trial.frames,baseline.frames);
+    assert.deepEqual(trial.mid,baseline.mid);
+  }
+  const test=matched(177,weights,{history:5},true);
+  assert.notDeepEqual(test.mid,baseline.mid);
+  assert.deepEqual(test.frames,matched(177,weights,{history:5,sameKey:true},true).frames);
+  assert.deepEqual(test.frames,matched(177,weights,{history:5},true).frames);
+}
+console.log('Personal history, feedback, lifetime, independence, identity and movement checks passed');

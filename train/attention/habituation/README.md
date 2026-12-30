@@ -19,3 +19,22 @@ The first check reads the new fit. The second reads the [archived checkpoints](.
 Each query is compared with up to six previous encounters. A shared network encodes differences in sound, estimated location and elapsed time alongside the listener's own outcome (empty, confirmed or unchecked). It sums those embeddings and estimates the probability that the new source is unrelated, worthwhile or empty. Another head estimates how much to rely on past experience given nearby calls, social affinity and fresh independent support. The actor receives signed adjustments to its investigation margin and call strength.
 
 The simulator supplies the training assumptions. Repeating background is more common than repeating useful evidence. Sources can change during silence, and a local inspection is imperfect. The mean lifetime after a relevant encounter is 48 seconds. A shared excursion carries some value for social listeners. These are choices in the synthetic objective. There is no human behaviour dataset, audio classifier or online weight update. Each individual's sensitivity scales how much the prediction matters. Identifiers, true source correspondence and future outcomes are unavailable to inference.
+
+## Opting in
+
+```ts
+import {attachAttention} from './crowdAttention.ts';
+import {attachRecall} from './soundMemory.ts';
+
+const a = attachAttention(flow, attentionWeights, seed);
+const memory = attachRecall(a, recallWeights, seed);
+a.hear(slot, {key: 17, x, y, level: .85, signature: [.23, .74, .31]});
+```
+
+Use the real flow clock. Deliver a stable positive track key within a burst. A signature is a normalised triple of tone, roughness and cadence. Omit it when unavailable and the estimate relies more on place and time. The optional synthetic sensor `a.emit` accepts the same triple. Do not encode unique source IDs into the signature.
+
+Call `a.reject(slot, 17)` when this walker has evidence that the site is empty, or `a.confirm(slot, 17)` for a verified find. Leave unchecked encounters alone. Feedback needs a live local track and conflicting outcomes are refused. Repeated pulses keep their original comparison. Two simultaneous keys reporting the same signature within 1.2 m share an encounter. A source qualifies for recall after more than 2.4 s of silence. The model sees up to six past encounters, with an outer storage window of 240 s. Local calls still convey only a bearing and strength. A second-hand turn creates no acoustic record or further call.
+
+Each id has a deterministic sensitivity independent of role and profile. The mixed draw has three equally likely ranges, persistent (0–.055), gradual (.27–.52) and quick (.85–1). These describe how strongly walkers use what they have seen. They are experimental distributions, not extra movement rules. Set `memory.assign(id, value)` to override sensitivity, or omit the value to return to the draw. Setting zero leaves the original policy in control. Passing `{plasticity: .96}` at attachment applies a common sensitivity. The most recent scores, comparison counts and signed corrections are available as `expected`, `comparisons` and `adjustment` indexed by live track slot.
+
+A flow reset clears past observations. A new slot owner gets its own history. The detached identity cache holds at most a second cast (minimum 24) in departure order. Configure memory before the first reading. Each caller provides its own estimate, inspection and optional signature.

@@ -2,6 +2,7 @@ import { AttentionModel, profiles, type Profile } from './attentionModel.ts';
 import { AttentionTracks, CAPACITY, type Reading } from './attentionTracks.ts';
 import { checkMix, profileIndex, type AttentionMix } from './attentionTraits.ts';
 import { draw } from './persona.ts';
+import type { SoundMemory } from './soundMemory.ts';
 import type { CrowdFlow } from './crowdFlow.ts';
 import type { SwarmFlock } from './swarmFlock.ts';
 
@@ -34,6 +35,7 @@ export class CrowdAttention {
   readonly evidence:Float32Array;
   readonly peerLevel:Float32Array;
   readonly tracks:AttentionTracks;
+  recall?:SoundMemory;
   private readonly flow:CrowdFlow;
   private readonly net:AttentionModel;
   private readonly mix:AttentionMix;
@@ -65,13 +67,14 @@ export class CrowdAttention {
   }
 
   reset(seed:number){
-    this.seed=seed;this.time=this.pulse=0;
+    this.seed=seed;this.time=this.pulse=0;this.recall?.reset(seed);
     for(let i=0;i<this.id.length;i++)this.replace(i,this.flow.firstId+i);
   }
 
   // A slot changing owners keeps no evidence. The profile follows the id.
   replace(i:number,id:number){
     this.slot(i);
+    this.recall?.replace(i,id);
     this.id[i]=id;this.muted[i]=0;this.urgency[i]=draw(this.seed,id,188);
     this.deal(i);this.clear(i);
   }
@@ -94,7 +97,7 @@ export class CrowdAttention {
   }
 
   clear(i:number){
-    this.tracks.clear(i);this.begin(i);
+    this.tracks.clear(i);this.recall?.clear(i);this.begin(i);
     this.focus[i]=this.goalX[i]=this.goalY[i]=this.confidence[i]=this.signal[i]=0;
     this.margin[i]=this.evidence[i]=this.peerLevel[i]=this.bearing[i]=0;
   }
@@ -104,8 +107,21 @@ export class CrowdAttention {
   }
 
   // Hosts with their own sensor model can deliver per-listener estimates.
-  hear(i:number,reading:Reading){this.slot(i);this.tracks.hear(i,reading,this.time)}
-  reject(i:number,key:number){this.slot(i);return this.tracks.reject(i,key)}
+  hear(i:number,reading:Reading){
+    this.slot(i);
+    const k=this.tracks.hear(i,reading,this.time);
+    if(k!==undefined)this.recall?.hear(i,k,reading,this.time);
+  }
+  reject(i:number,key:number){
+    this.slot(i);
+    if(this.recall&&!this.recall.outcome(this.tracks.find(i,key,this.time),-1))return false;
+    return this.tracks.reject(i,key);
+  }
+  // A verified find affects subsequent encounters only.
+  confirm(i:number,key:number){
+    this.slot(i);
+    return this.recall?.outcome(this.tracks.find(i,key,this.time),1)??false;
+  }
 
   // Optional synthetic sensor for headless studies. Obstructions muffle
   // sound and localisation has independent seeded error at each listener.
@@ -123,7 +139,7 @@ export class CrowdAttention {
       const id=this.id[i],error=.16+.28*(1-level);
       const x=r.x+error*(draw(this.seed,id,channel)+draw(this.seed,id,channel+1)-1);
       const y=r.y+error*(draw(this.seed,id,channel+2)+draw(this.seed,id,channel+3)-1);
-      this.hear(i,{key:r.key,origin:r.origin,x,y,level});heard++;
+      this.hear(i,{key:r.key,origin:r.origin,signature:r.signature,x,y,level});heard++;
     }
     return heard;
   }
@@ -165,7 +181,7 @@ export class CrowdAttention {
       x.set(t.observe(k,net));
       x[5]=t.level[k];x[6]=unit(Math.hypot(dx,dy)/20);x[7]=1;
       x[8]=unit(this.calls[h+bin]);x[9]=t.corroborated(k,this.time);x[10]=+(prev===t.key[k]);
-      this.offer(i,t.key[k],bin,t.x[k],t.y[k]);
+      this.offer(i,t.key[k],bin,t.x[k],t.y[k],k);
     }
     if(this.neighbours[i]){
       // Only actual peaks can be followed. Two opposing calls never
@@ -185,16 +201,19 @@ export class CrowdAttention {
     return this.focus[i]!==0;
   }
 
-  private offer(i:number,key:number,bin:number,gx:number,gy:number){
+  private offer(i:number,key:number,bin:number,gx:number,gy:number,slot=-1){
     const y=this.net.score(),p=this.profile[i],q=this.second[i],w=this.blend[i];
-    const advantage=y[p]+w*(y[q]-y[p]);
+    const x=this.net.input;
+    const memory=slot<0?undefined:this.recall?.score(i,slot,x[8],
+      (p===2?1-w:0)+(q===2?w:0),x[9]);
+    const advantage=y[p]+w*(y[q]-y[p])+(memory?.[0]??0);
     if(advantage<=this.margin[i])return;
     this.margin[i]=advantage;this.focus[i]=key;
     this.goalX[i]=gx;this.goalY[i]=gy;this.bearing[i]=bin;
     this.confidence[i]=unit(.52+advantage);
     this.evidence[i]=this.net.input[0];this.peerLevel[i]=this.net.input[8];
     // A turn seen second-hand cannot create another call.
-    this.signal[i]=key>0?unit(y[5+p]+w*(y[5+q]-y[5+p])):0;
+    this.signal[i]=key>0?unit((y[5+p]+w*(y[5+q]-y[5+p]))*(1+(memory?.[1]??0))):0;
   }
 }
 
