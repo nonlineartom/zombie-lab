@@ -31,7 +31,9 @@ button:hover,select:hover{background:#26393d;border-color:#678088}
 button[aria-pressed=true]{background:#203d38;color:#96f3d8;border-color:#398972}
 button:disabled{opacity:.55;cursor:default}
 #guard:disabled{opacity:.88;color:var(--mid)}
-#follow{margin-left:auto;min-width:142px}
+.rack .follow{margin-left:auto}
+.rack:not(.single) .follow span{display:none}
+#follow{min-width:142px}
 .legend{gap:15px;flex-wrap:wrap;padding:0 0 14px;font-size:12px;color:#d7e3e0;font-weight:610}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend b{display:inline-grid;place-items:center;font:800 11px/17px var(--mono);width:17px;height:17px;border-radius:5px;background:var(--tint);color:#10181a}
@@ -77,12 +79,15 @@ footer{color:var(--muted);font-size:12px;line-height:1.65;padding-top:18px}
 footer strong{color:var(--mid)}
 footer p+p{margin-top:6px}
 @media(min-width:751px) and (max-height:815px){main{padding-top:13px}header{margin-bottom:9px}h1{font-size:29px}.rack{margin:12px 0 9px}.legend{padding-bottom:10px}.head,.vitals{padding-block:7px}.controls{margin:11px 0 15px;padding-block:8px}}
-@media(max-width:950px){main{padding-top:15px}.head,.vitals{padding-inline:10px}.controls{padding:10px;gap:7px}.title select{font-size:15px}.title{gap:7px}.legend{gap:9px}.hp .bar{width:56px}#follow{margin-left:0;min-width:120px}
+@media(max-width:950px){main{padding-top:15px}.head,.vitals{padding-inline:10px}.controls{padding:10px;gap:7px}.title select{font-size:15px}.title{gap:7px}.legend{gap:9px}.hp .bar{width:56px}.rack .follow{margin-left:0}#follow{min-width:120px}
 .event{padding-inline:9px;gap:6px}.event time{min-width:49px;font-size:11px}.event .loss{min-width:30px}.vitals>span:last-child{font-size:11px}}
 @media(max-width:750px){.key{display:none}.panes{gap:10px}.panes:not(.logs){grid-template-columns:minmax(0,1fr)}h1{font-size:26px;letter-spacing:-.9px}
 header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:12px 0}.prefix,.legend .stock{display:none}
 .rack select,.rack button{font-size:12px;min-height:32px;padding:5px 6px}
 .rack{display:grid;grid-template-columns:1fr 1fr}.rack label{min-width:0}.rack label select,.rack select{width:100%}
+.rack.single #guard{grid-area:1/2}
+.rack.single label:not(:first-child){flex-direction:column;gap:3px;align-items:stretch}
+.rack.single label:not(:first-child) span{display:block;font-size:10px}
 .legend{padding-bottom:9px;gap:7px;font-size:10px}.legend b{width:14px;height:14px;font-size:10px;line-height:14px}.legend span{gap:3px}
 #context{font-size:10px;margin-left:0;flex-basis:100%}.vitals{padding:6px 10px;font-size:11px}.vitals strong{font-size:12px}.head{padding:5px 10px}
 .title select{font-size:14px;min-height:31px}.tag{padding:4px 6px}.hp{font-size:11px}.hp .bar{margin-top:3px}
@@ -91,8 +96,17 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 #play{font-size:12px;width:67px}#reset{width:30px;font-size:16px}.clock{margin-right:auto;font-size:12px}
 .logs{grid-template-columns:minmax(0,1fr)}.logs .head{padding-block:10px}.subtitle{font-size:12px}
 .note{font-size:10px;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 5px}}
-@media(max-width:390px){#reset{display:none}.clock{font-size:11px}#play{width:58px}.controls{gap:5px}.legend{font-size:9px}.legend span{gap:2px}}
-#tip{margin:-2px 0 12px;color:#b9d5d2;font-size:13px}
+@media(max-width:390px){.rack.single label:not(:first-child) select{font-size:11px;padding-inline:2px}#reset{display:none}.clock{font-size:11px}#play{width:58px}.controls{gap:5px}.legend{font-size:9px}.legend span{gap:2px}}
+#tip,#singleTip{margin:-2px 0 12px;color:#b9d5d2;font-size:13px}
+#singleTip strong{color:#fff}
+#take{margin:1px 0 14px}
+#take h2{font-size:15px}#take p{font-size:12px;color:var(--mid);margin:3px 0 9px}
+#credit{display:flex;gap:6px;flex-wrap:wrap}
+#credit button{font-size:12px;min-height:33px;padding:7px 10px}
+#credit button.edited{border-color:#df9760}
+#credit b{font:650 11px var(--mono);margin-left:8px;color:#e6efed}
+#credit .edited b{color:#ffba92}
+#credit button[aria-pressed=true]{color:#b9fff2;border-color:#54c9ac}
 .editbar:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:12px 14px 2px}
 .editbar label{min-width:0;font-size:12px;font-weight:650}
 .editbar span{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;color:#d3dfdd}
@@ -128,9 +142,9 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <p class="subtitle">Compare two runs from the same starting positions. Pick a zombie on either map to follow it in both runs.</p>
 <section class="rack" aria-label="Choose a recorded encounter">
 <label><span class="caps prefix">Trial</span><select id="set" aria-label="Trial"></select></label>
-<label><span class="caps prefix">Start</span><select id="scene" aria-label="Layout"></select></label>
+<label><span class="caps prefix" id="sceneType">Start</span><select id="scene" aria-label="Layout"></select></label>
 <button id="guard" type="button" aria-pressed="true" title="Compare the same start with and without player defence">Defence on</button>
-<select id="follow" aria-label="Follow one body"></select>
+<label class="follow"><span class="caps prefix">Follow</span><select id="follow" aria-label="Follow one body"></select></label>
 </section>
 <div class="legend">
 <span><b class="survivor">+</b>Player</span>
@@ -142,6 +156,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <span id="context"></span>
 </div>
 <p id="tip" hidden>Change a personality below either map to swap two roles. The start and each body's individual traits stay fixed.</p>
+<p id="singleTip" hidden>Choose a role for <strong id="subject"></strong> above each map. The other 25 zombies keep their roles.</p>
 <div class="panes" id="maps"></div>
 <section class="controls" aria-label="Playback">
 <button id="play" type="button">▶ Play</button>
@@ -151,6 +166,11 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <select id="speed" aria-label="Playback speed"><option value=".25">¼×</option><option value=".5">½×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
 <button id="zoom" type="button" aria-pressed="true">Close</button>
 <button id="paths" type="button" aria-pressed="true">Paths</button>
+</section>
+<section id="take" hidden>
+<h2>Damage by attacker so far</h2>
+<p>Follow the edited zombie or any teammate whose damage differs between A and B. Each side stops counting at 100 HP.</p>
+<div id="credit"></div>
 </section>
 <details id="allDraws" hidden>
 <summary>Compare all 24 assignments</summary>
@@ -192,6 +212,7 @@ const methods={
 };
 const patterns={ramp:'Ramp sprint',sidestep:'Sidestep',charge:'Charge',turn:'Reversal',hold:'Hold ground'};
 const chips=['A','F','B','C','·'];
+for(const [i,k] of [...'afbc'].entries())methods[k]=[roles[i],''];
 for(const group of sets.filter(s=>s.edit))for(const code of group.modes)
   methods[code]=[[...code.toUpperCase()].join('  '),''];
 const el=(tag,cls,text)=>{
@@ -225,7 +246,7 @@ function panel(side){
   stats.append(count,detail);page.append(head,world,edit,stats);$('maps').append(page);
   const block=el('article'),label=el('div','head'),h2=el('h2'),summary=el('span'),list=el('div','eventlist');
   label.append(h2,summary);block.append(label,list);$('events').append(block);
-  const obj={side,select,canvas,number,level,note,count,detail,h2,summary,list,edit,lastEvent:-2,hit:[]};
+  const obj={side,select,canvas,number,level,note,count,detail,h2,summary,list,edit,lastEvent:-2,hit:[],credit:new Uint8Array(26)};
   obj.members=Array.from({length:4},(_,i)=>{
     const box=el('label'),name=el('span'),picker=el('select');
     choices(picker,roles.slice(0,4).map((r,j)=>[j,r]));
@@ -314,13 +335,17 @@ function load(){
   $('guard').setAttribute('aria-pressed',String(guarded));
   $('guard').textContent=guarded?'Defence on':'Defence off';
   $('guard').title=$('guard').disabled?'One defence setting recorded for this start':'Switch defence on this start';
-  $('context').textContent=set.n+' zombies  ·  '+(patterns[scene.pattern]||(
+  $('context').textContent=set.n+' zombies  ·  '+(set.single?(scene.mode==='wild'?'Wild':'Mixed')+'  ·  '+scene.seed+'  ·  ':'')+(patterns[scene.pattern]||(
     scene.team!==undefined?['Stalker team','Farmer team','Giant team'][scene.team]:
     scene.scatter?'Scattered':'Grouped'));
   for(const p of panels){
     p.key=p.select.value;p.data=record[p.key];p.lastEvent=-2;
     p.select.title=methods[p.key][1];p.h2.textContent=p.side+'  ·  '+methods[p.key][0];
     p.edit.hidden=!set.edit;
+    if(set.single){
+      p.select.title='Choose the personality of '+scene.names[scene.who];
+      p.h2.textContent+=' · '+scene.names[scene.who];
+    }
     if(set.edit){
       p.select.title=scene.names.join(' · ');
       p.members.forEach(({name,picker},i)=>{
@@ -346,24 +371,58 @@ function load(){
     if(!p.buttons.length)p.list.append(el('p','empty','No contacts were recorded in this run.'));
   }
   compareDraws();
-  $('meaning').textContent=set.edit?'Each assignment gives one zombie each personality. Changing a role shows a different recording at the same point in time. Only the assigned personalities change between recordings.':panels.map(p=>methods[p.key][1]).join(' ');
+  $('meaning').textContent=set.single?
+    'For each of the 26 bodies we chose a start and two roles that illustrate a change in who struck the player. These examples favour large differences. The other two roles and both defence settings are available on the same layout.':
+    set.edit?'Each assignment gives one zombie each personality. Changing a role shows a different recording at the same point in time. Only the assigned personalities change between recordings.':panels.map(p=>methods[p.key][1]).join(' ');
   paint();
 }
+let buttons=[];
+function singleView(){
+  $('singleTip').hidden=$('take').hidden=!set.single;
+  $('credit').replaceChildren();buttons=[];
+  if(!set.single)return;
+  $('subject').textContent=scene.names[scene.who];
+  buttons=scene.names.map((name,i)=>{
+    const button=el('button',i===scene.who?'edited':'',(i===scene.who?'Edited · ':'')+name);
+    const numbers=el('b');button.append(numbers);
+    button.type='button';button.onclick=()=>follow(i);
+    if(i===scene.who)$('credit').prepend(button);else $('credit').append(button);
+    return {button,numbers};
+  });
+}
+function updateCredits(){
+  if(!set.single)return;
+  buttons.forEach(({button,numbers},i)=>{
+    const a=panels[0].credit[i],b=panels[1].credit[i];
+    const hide=i!==scene.who&&a===b;
+    if(button.hidden!==hide)button.hidden=hide;
+    if(hide)return;
+    const text='A '+a+'  /  B '+b;
+    if(numbers.textContent!==text)numbers.textContent=text;
+    const on=String(focus===i);
+    if(button.getAttribute('aria-pressed')!==on)button.setAttribute('aria-pressed',on);
+  });
+}
 function layout(index){
-  scene=set.entries[index];
+  scene=set.entries[index];$('scene').selectedIndex=index;
   if(set.edit){
     panels[0].select.value=scene.mixed;
     panels[1].select.value=[...scene.mixed].map(c=>'fbca'['afbc'.indexOf(c)]).join('');
   }
+  if(set.single)panels.forEach((p,j)=>p.select.value=scene.focus[j]);
+  singleView();
   if(!scene.routes[+guarded])guarded=!guarded;
   $('scrubber').max=scene.seconds;
-  t=Math.min(t,scene.seconds);focus=-1;
-  choices($('follow'),[[-1,'All zombies'],...scene.names.map((name,j)=>[j,name])]);
+  t=Math.min(t,scene.seconds);focus=set.single?scene.who:-1;
+  choices($('follow'),[[-1,'All zombies'],...scene.names.map((name,j)=>[j,name])],focus+1);
   load();
 }
 function change(index){
-  set=sets[index];
-  choices($('scene'),set.entries.map(({seed,pattern},i)=>[i,(pattern?patterns[pattern]:'Seed')+'  '+seed]));
+  set=sets[index];$('set').selectedIndex=index;
+  $('sceneType').textContent=set.single?'Edit role for':'Start';
+  $('set').closest('.rack').classList.toggle('single',!!set.single);
+  $('scene').setAttribute('aria-label',set.single?'Change one zombie':'Layout');
+  choices($('scene'),set.entries.map(({seed,pattern,names,who},i)=>[i,set.single?names[who]:(pattern?patterns[pattern]:'Seed')+'  '+seed]));
   panels.forEach((p,i)=>choices(p.select,set.modes.map(k=>[k,methods[k][0]]),i));
   layout(0);
 }
@@ -463,10 +522,14 @@ function draw(p,cam){
   line(px-r*.46,py,px+r*.46,py);line(px,py-r*.46,px,py+r*.46);
   const now=Math.round(t*1000);
   let lost=0,index=-1,count=0;
+  p.credit.fill(0);
   const attackers=new Set();
   for(const [j,[ms,i,type,damage,x,y]] of data.events.entries()){
     if(ms>now)break;
-    if(damage){lost+=damage;attackers.add(i);count++}
+    if(damage){
+      if(lost<100)p.credit[i]+=Math.min(100-lost,damage);
+      lost+=damage;attackers.add(i);count++;
+    }
     index=j;
     if(now-ms>550)continue;
     const fade=(now-ms)/550;
@@ -503,7 +566,7 @@ function paint(){
   $('counter').replaceChildren(document.createTextNode(t.toFixed(2)+' s'),el('b','',' / '+scene.seconds));
   for(const p of panels)p.pos=poses(p.data,t);
   const cam=camera();
-  panels.forEach(p=>draw(p,cam));
+  panels.forEach(p=>draw(p,cam));updateCredits();
 }
 let request=0;
 function pause(){
@@ -542,7 +605,8 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',paint);
 choices($('set'),sets.map((s,i)=>[i,s.n+'  ·  '+s.title]));
-change(location.hash==='#swap'?sets.findIndex(s=>s.edit):0);
+const first=location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):0;
+change(Math.max(0,first));
 </script>
 </body>
 </html>

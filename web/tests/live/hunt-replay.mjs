@@ -53,7 +53,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[72,w,w]);
+    assert.deepEqual(r,[98,w,w]);
     const review=await ev(`(()=>{
       change(sets.findIndex(s=>s.edit));
       const click=s=>document.querySelector(s).click();
@@ -89,6 +89,59 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       await ev("document.querySelector('#allDraws summary').click();document.querySelector('#allDraws').scrollIntoView()");
       await page.shot(prefix+'hitters'+w+'.jpg');
     }
+    const single=await ev(`(()=>{
+      const which=sets.findIndex(s=>s.single);
+      change(which);
+      for(const id of ['sceneType','follow']){
+        const span=$(id).closest('label').querySelector('span');
+        if(span.offsetWidth===0)throw Error('Missing label for '+id);
+      }
+      const size=()=>document.querySelectorAll('#credit button:not([hidden])').length;
+      if($('set').selectedIndex!==which||$('singleTip').hidden||!$('tip').hidden)throw Error('Wrong selector');
+      if(!$('allDraws').hidden||$('take').hidden)throw Error('Wrong comparison');
+      let runs=0,different=0;
+      for(let j=0;j<set.entries.length;j++){
+        layout(j);
+        if($('scene').selectedIndex!==j||focus!==scene.who||scene.who!==j)throw Error('Wrong body selected');
+        if(panels.map(p=>p.key).join('')!==scene.focus.join(''))throw Error('Wrong opening comparison');
+        t=0;paint();
+        if(size()!==1||panels.some(p=>p.credit.some(Boolean)))throw Error('Dirty damage counts');
+        for(const g of [0,1]){
+          if(+guarded!==g)$('guard').click();
+          for(const [r,k] of set.modes.entries()){
+            const run=record[k],base=scene.base;
+            if(run.roles.some((role,i)=>i===j?role!==r:'afbc'[role]!==base[i]))throw Error('A teammate changed roles');
+            if(run.xy.length!==scene.start.length*scene.seconds*5)throw Error('Short recording');
+            runs++;
+          }
+          t=scene.seconds;paint();
+          for(const p of panels){
+            const sum=p.credit.reduce((s,v)=>s+v,0);
+            if(p.number.textContent!==100-sum+' HP')throw Error('Attribution mismatch');
+            let lost=0;
+            for(const v of p.data.events)lost+=v[3];
+            if(Math.min(lost,100)!==sum)throw Error('Damage cap');
+          }
+          const ids=panels[0].data.roles.map((_,i)=>i).filter(i=>i!==j&&panels[0].credit[i]!==panels[1].credit[i]);
+          if(size()!==1+ids.length)throw Error('Incorrect comparison list');
+          if(ids.length){
+            different++;
+            buttons[ids[0]].button.click();
+            if(focus!==ids[0]||+$('follow').value!==focus)throw Error('Follow changed attacker');
+            buttons[j].button.click();
+            if(focus!==j)throw Error('Return to edited body');
+          }
+          if(document.body.scrollWidth>innerWidth)throw Error('Single edit overflow');
+        }
+        const [a,b]=panels.map(p=>p.key);
+        panels[0].select.value=b;panels[0].select.onchange();
+        if(panels[1].key!==a||panels[0].key!==b)throw Error('Swap single edit');
+      }
+      layout(0);t=12;paint();document.documentElement.scrollTop=0;
+      return [set.entries.length,runs,different];
+    })()`);
+    assert.equal(single[0],26);assert.equal(single[1],208);assert.ok(single[2]>0);
+    if(prefix)await page.shot(prefix+'one'+w+'.jpg');
     assert.deepEqual(page.logs,[]);
     console.log('Offline replay',w,'px',r[0],'layouts');
   }finally{if(page.logs.length)console.log(page.logs.slice(0,3));await page.close()}

@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {obstacles,HX,HY} from '../src/arena.ts';
 import {nameOf} from '../src/roster.ts';
 import {laboratory} from './hunt-yard.mjs';
+import {selectScenes,verifyScenes} from './hunt-edit-record.mjs';
 
 const [folder='results',dest='../evidence/hunt/Pack_replay.html',full='finalCast']=process.argv.slice(2);
 const groups=[
@@ -84,6 +85,11 @@ for(const scene of variants.entries){
   delete scene.formation;
 }
 sets.push(variants);
+const singles=JSON.parse(await readFile(join(folder,'one-edit-record.json'),'utf8'));
+const sourceRows=JSON.parse(await readFile(new URL('../../evidence/hunt/edit.json',import.meta.url),'utf8'));
+assert.equal(singles.entries.length,26);assert.equal(sourceRows.rows.length,416);
+verifyScenes(singles,selectScenes(sourceRows.rows));
+sets.push(singles);
 const data={sets,obstacles,hx:HX,hy:HY};
 const raw=JSON.stringify(data).replaceAll('<','\\u003c');
 const source=await readFile(new URL('./hunt-replay.html',import.meta.url),'utf8');

@@ -6,7 +6,7 @@ Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animat
 
 **[Watch the pack hunt with sound](evidence/hunt/Pack_hunt.mp4)** · **[Download the interactive replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)** · **[Results and controls](docs/HUNT.md)** · **[Train another pack](docs/HUNT_TRAINING.md)**
 
-The same zombie can charge, sprint, rally its neighbours or anticipate a turn. The 55-second film shows how reshuffling personalities changes the first attack on the same starting layout. Save the replay HTML and open it locally to compare 72 recorded layouts side by side. Choose **Swap roles** for all 24 arrangements of a four-zombie team. The [crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html) lets you follow the same walker through four versions of a district chase.
+The same zombie can charge, sprint, rally its neighbours or anticipate a turn. The 55-second film shows how reshuffling personalities changes the first attack on the same starting layout. Save the replay HTML and open it locally to compare 98 recorded layouts side by side. Choose **Edit one role** to change one zombie in a pack of 26 and see who gets through. Pick **Swap roles** for all 24 arrangements of a four-zombie team. The [crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html) lets you follow the same walker through four versions of a district chase.
 
 ## See it for yourself
 

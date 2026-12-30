@@ -511,6 +511,7 @@ do
 done
 node training/hunt-assists.mjs results results/assists.json
 node training/formation-record.mjs results/formation-record.json
+JOBS=4 node training/hunt-edit-record.mjs
 node training/hunt-replay.mjs results results/Pack_replay.html
 npm run test:hunt:replay -- results/Pack_replay.html
 ```

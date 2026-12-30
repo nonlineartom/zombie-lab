@@ -2,7 +2,11 @@
 
 [![A farmer, a fast runner, a caller and a flanker converge on the player](../evidence/hunt/Pack_hunt.jpg)](../evidence/hunt/Pack_hunt.mp4)
 
-**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 72 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 98 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+
+Choose **Edit one role** to change a single zombie in a group of 26. Pick a body, set a role above each map and press Play. Under the maps, select a teammate whose damage changed to follow them on both sides. Each example was chosen for a visible difference. The [full experiment](../evidence/hunt/edit.json) covers all 416 starts.
+
+Try the office worker with defence on. When he is Aggressive, the man in a hoodie and the office worker hit at 5.080 and 5.085 seconds. When he is Boisterous, Two heads lands the first hit at 10.400. Make him Fast and he gets there himself at 4.195.
 
 Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see which bodies and personalities landed the first hit, check the range of HP lost and load any two recordings side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
 
