@@ -1,5 +1,15 @@
 # Zombie Lab status
 
+## Pack hunt · 30 December 2026
+
+[Play and compare](docs/HUNT.md) · [Training and checkpoints](docs/HUNT_TRAINING.md) · [55-second film](evidence/hunt/Pack_hunt.mp4) · [Two roles swapped](evidence/hunt/Role_swap.mp4) · [Offline replay](evidence/hunt/Pack_replay.html)
+
+The browser now has four personalities on all 26 bodies. **Mixed** balances the roles. **Wild** gives nearby groups a shared tendency. **U** changes the draw on the same ground. **Shift+U** varies the individuals while keeping the roles, and **R** repeats a draw. The four-body ambush can also sample an **Adaptive** formation. The district has optional **Surges** and supports 6,000 zombies with up to 23 using the full body simulation at a time.
+
+Training and evaluation for Pack hunt ran on the M6 Mac mini. The two pursuit actors are [48M on flat ground](train/runs/keep/hunt_rush_48M.pt) and [40M on terrain](train/runs/keep/hunt_dash_40M.pt). Use `npm --prefix web run hunt:seeds -- results/initial` to extract the other trained policies. The [training guide](docs/HUNT_TRAINING.md#run-a-second-experiment) covers warm starts.
+
+Against a simulated evasive player, the share of four-body chases with a damaging hit rose from 41.4% to 73.1%. Falls rose from 0.18 to 0.53 per chase. In the 26-body yard, mean HP lost rose from 39.61 to 49.87 over 16 seconds, with fewer falls than the original pursuit. The [release audit](web/scripts/check-hunt.mjs) reproduced 25 measurements across all 4,160 saved chases. The live role editor matched all 66 contacts in the four recorded office-worker chases. These checks cover the tested M6 and Chromium setup.
+
 ## Second cast and master lab · 29 December 2026
 
 [README](README.md) · [How it was done, results and what is next](docs/SECOND_CAST.md) · [Film](evidence/cast2/New_zombies_on_rubble.mp4)
