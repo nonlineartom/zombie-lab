@@ -506,6 +506,17 @@ train/.venv/bin/python train/hunt/closing.py web/results/closing scratch/closing
 
 Split 2,400 chases into 1,800 for fitting, 300 for checkpoint selection and 300 for checking the forecasts. [The network](../train/hunt/closing.py) shares two hidden layers across four options. The last layer estimates the usual result and three changes to it. Smaller commands have smaller effects on the estimates. The nine outputs include progress in metres, time near the target, fall and hit probabilities and expected damage capped at 20 HP per window. The [browser implementation](../web/src/closingNet.ts) scores all four options from the same observations. The next step is to compare policies over entire 16-second chases, since a good forecast can still give poor advice about changing course.
 
+The [trained weights](../evidence/hunt/closing/model.json) came from epoch 16. Of 177,279 complete windows, 130,108 supplied gradients, 23,643 helped choose the checkpoint and 23,528 tested the forecast. On 24 [parity cases](../evidence/hunt/closing/parity.json), the largest difference between PyTorch and the browser decoder across all four options and nine outputs was 0.00000036.
+
+| Outcome within two seconds | Occurred | Mean forecast | Rank AUC |
+| --- | --- | --- | --- |
+| Reached 1.42 m in balance | 10.03% | 9.46% | 0.924 |
+| Lost balance | 6.38% | 6.61% | 0.864 |
+| Dealt damage | 2.09% | 1.91% | 0.921 |
+| Closed in and a teammate hit | 6.23% | 5.70% | 0.909 |
+
+The [test figures](../evidence/hunt/closing/report.json) use the option actually tried at each randomised decision. AUC measures how often the model ranks a positive instance above a negative one, splitting ties equally. Opportunities vary greatly with distance. A high ranking score can coexist with poor advice about the best turn from one particular position. Some windows overlap, so they are not independent trials.
+
 Use the [full-yard comparison](../web/training/closing-match.mjs) after training. Always give the final test the fitted model and its corresponding tuning report. `RESUME=1` checks the model and schedule before reusing a saved batch. `READ_ONLY=1` reconstructs a report with no new simulation.
 
 ```sh
