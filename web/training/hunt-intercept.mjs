@@ -78,7 +78,8 @@ if(isMainThread&&import.meta.main){
   const n=+repeats;
   assert.equal(n%paths.length,0);
   const rush=JSON.parse(await text('hunt-rush.json'));
-  const config=liveHunt({mix:'clever',shuffle:0,quiet:false},rush);
+  // The memory test predates individual contact styles.
+  const config={...liveHunt({mix:'clever',shuffle:0,quiet:false},rush),styles:undefined,pincer:undefined};
   const weights=async p=>(await import(pathToFileURL(resolve(p)).href)).trailWeights;
   if(process.env.STRIDE)config.stride=JSON.parse(await readFile(process.env.STRIDE)).weights;
   if(process.env.TRAIL)config.trail=await weights(process.env.TRAIL);

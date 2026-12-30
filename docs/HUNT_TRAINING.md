@@ -123,6 +123,34 @@ The six-body PPO run starts from `final2_40M.pt`. The five-body course starts fr
 cp scratch/release48/policy.json web/public/hunt-rush.json
 ```
 
+Export the terrain candidates with a common speed request. The same 80 approaches evaluate each one. The [selection report](../evidence/hunt/dash-validation.json) records the full comparison against the normal gait. The chosen 40M actor is also a warm start for `RUN=second_dash INIT=runs/keep/hunt_dash_40M.pt zsh hunt/dash.zsh` inside `train/`.
+
+```sh
+(
+  cd train
+  for n in 4 12 20 28 36 40
+  do
+    file=$(printf 'ckpt_%05dM' "$n")
+    if [ "$n" = 40 ]; then file=latest; fi
+    .venv/bin/python -m zfast.export "runs/hunt_dash/$file.pt" --id hunt_dash \
+      --label "Terrain pursuit · ${n}M" --speed 1.82 --out "../scratch/dash$n"
+  done
+)
+(
+  cd web
+  node training/dash-bench.mjs results/dash-12.json 16 22500401 ../scratch/dash{4,12}/policy.json
+  for n in 20 28 36 40
+  do
+    node training/dash-bench.mjs "results/dash-$n.json" 16 22500401 "../scratch/dash$n/policy.json"
+  done
+  node training/dash-export.mjs results/dash-{12,20,28,36,40}.json
+  node training/dash-bench.mjs results/dash-test.json 64 22659931 public/hunt-dash.json
+  EXTRA=1 SEED=918891 node training/rush-bench.mjs results/dash-flat.json 32 public/hunt-dash.json
+)
+```
+
+The [320 new starts](../evidence/hunt/dash-test.json) use the actual yard navigator with and without gait blending, split evenly between the ramp and flat paths. The [flat-ground control](../evidence/hunt/dash-flat.json) compares direct actor outputs at several commands including a deliberately high request to the old policy. The two tests use different conditions and cutoffs.
+
 Stride search happened while PPO was still running. The [20M gait](../evidence/hunt/stride-gait.json) is preserved for that exact reason. Replaying it uses the earlier speed request of 1.91. The release calibration uses the 48M actor with the 1.82 limit and the trained approach, escape, hand and body models. Trial seeds for calibration are separate from the final yard tests.
 
 ```sh

@@ -30,7 +30,8 @@ assert.equal(rigs.length,5);
 const rows=[];
 for(const [j,rig] of rigs.entries()){
   const worlds=Object.entries(candidates).map(([label,dash])=>{
-    const hunt=liveHunt(settings,undefined,dash);
+    // Freeze the close attack used during checkpoint selection.
+    const hunt={...liveHunt(settings,undefined,dash),styles:undefined,pincer:undefined};
     return {label,h:new Horde(mj,{...assets,cast:[rig]},0,undefined,true,0,true,student,true,true,
       {hunt,scheduledTouch:true})};
   });
