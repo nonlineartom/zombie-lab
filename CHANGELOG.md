@@ -3,7 +3,7 @@
 [Project index](docs/README.md) · [Detailed status](STATUS.md) · [Commit history](https://github.com/nonlineartom/zombie-lab/commits/main/)
 
 These dated milestones describe `main`. [Research in progress](docs/README.md#research-outside-main)
-has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/CHANGELOG.md)
+has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/CHANGELOG.md)
 for experimental weights, trials and replays. Dates group related work across commits.
 
 ## 30 December 2026

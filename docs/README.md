@@ -19,7 +19,7 @@ scenes or behind a switch.
 
 ## Research outside main
 
-**Crowd attention** · [Research branch](https://github.com/nonlineartom/zombie-lab/tree/research/crowd-attention/train/attention) · [Tested toolkit](https://github.com/nonlineartom/zombie-lab/tree/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention) · [Research changelog](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/CHANGELOG.md)
+**Crowd attention** · [Research branch](https://github.com/nonlineartom/zombie-lab/tree/research/crowd-attention/train/attention) · [Tested toolkit](https://github.com/nonlineartom/zombie-lab/tree/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention) · [Research changelog](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/CHANGELOG.md)
 
 The experimental district walkers can switch attention while the original
 target remains in sight. They use synthetic local sound estimates, short
@@ -29,9 +29,10 @@ these research weights.
 
 | What to explore | Study and evidence | Try it |
 | --- | --- | --- |
-| A Fast walker can be Obsessive or Impulsive. How does that change its response? | [Five attention profiles and 10,368 trials](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/profiles/README.md#same-bodies-different-responses) | [Five ways to turn](https://github.com/nonlineartom/zombie-lab/raw/a432d201a2346ad4900c3f163c8845aacfb948df/evidence/hunt/attention/profiles/Five_profiles.html) |
-| Does a louder signal also draw in distant groups? | [1,000 and 6,000 walkers with obstacles](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/profiles/README.md#transfer-to-the-whole-district) | [Moving a district](https://github.com/nonlineartom/zombie-lab/raw/a432d201a2346ad4900c3f163c8845aacfb948df/evidence/hunt/attention/guidance/District_trails.html) |
-| Which path moves the intended group while limiting inward movement elsewhere? | [Path adviser and cautious setting](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/guidance/README.md#reducing-unintended-movement) | [Run a new comparison](https://github.com/nonlineartom/zombie-lab/blob/a432d201a2346ad4900c3f163c8845aacfb948df/train/attention/guidance/README.md#compare-actual-routes) |
+| A Fast walker can be Obsessive or Impulsive. How does that change its response? | [Five attention profiles and 10,368 trials](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/profiles/README.md#same-bodies-different-responses) | [Five ways to turn](https://github.com/nonlineartom/zombie-lab/raw/8d528a1951e0299fe9be2a0075bdd48243c0771d/evidence/hunt/attention/profiles/Five_profiles.html) |
+| What happens after the sound stops? | [6,048 forty-second trials](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/profiles/README.md#how-long-a-diversion-lasts) | [Distance and sight over time](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/evidence/hunt/attention/profiles/duration.json) |
+| Can a widespread signal also draw in distant groups? | [1,000 and 6,000 walkers with obstacles](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/profiles/README.md#transfer-to-the-whole-district) | [Moving a district](https://github.com/nonlineartom/zombie-lab/raw/8d528a1951e0299fe9be2a0075bdd48243c0771d/evidence/hunt/attention/guidance/District_trails.html) |
+| Which path moves the intended group while limiting inward movement elsewhere? | [Path adviser and cautious setting](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/guidance/README.md#reducing-unintended-movement) | [Run a new comparison](https://github.com/nonlineartom/zombie-lab/blob/8d528a1951e0299fe9be2a0075bdd48243c0771d/train/attention/guidance/README.md#compare-actual-routes) |
 
 Download either recording and open it in a modern browser. Try start
 **92002** in the first recording with the Instigators calling and muted.
