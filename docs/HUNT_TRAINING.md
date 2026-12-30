@@ -477,6 +477,10 @@ During the first four seconds, measure the selected body's ground speed and the 
 
 For a single start there are six pairs of roles. Summarise how often two draws differ across these six comparisons. Also count the starts on which at least one change was possible. Compare each role to the average of the other three on that start. For the intervals, resample 416 whole starts with replacement 2,000 times, keeping each quartet together. Repeat for each player type separately. A change elsewhere in the crowd can follow from different collisions, a different player response, hearing a call or reaching the damage cap sooner.
 
+To illustrate the effect, select one guard-on start for each edited body from the completed results. Among the six pairs of roles on each eligible start, prefer a change between that body hitting and missing. Break ties by the number of teammates whose hit outcome changed, the difference in the subject's damage, the difference in total damage and then the lower seed. These choices deliberately favour contrast.
+
+From `web/`, run `JOBS=4 node training/hunt-edit-record.mjs results/one-edit/report.json`. It replays the chosen starts with and without defence for all four roles, checking the original poses, unchanged traits, role assignments and each guard-on damage result. It writes `results/one-edit-record.json` with 208 recordings, positions in centimetres at 5 Hz and events in milliseconds at the solver's 5 ms resolution.
+
 ### Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

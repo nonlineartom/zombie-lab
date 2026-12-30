@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {selectScenes} from '../training/hunt-edit-record.mjs';
 import {schedule,tally,contrast} from '../training/hunt-edit.mjs';
 
 const tasks=schedule(),groups=Map.groupBy(tasks,t=>t.i);
@@ -24,4 +25,17 @@ assert.equal(change.pairSelf,4/6);assert.equal(change.pairTeam,4/6);
 const fixed=contrast({outcomes:{a:full,f:full,b:partner,c:partner}});
 assert.equal(fixed.team,0);assert.equal(fixed.damage,1);
 assert.equal(fixed.gap,4*95/6);
+
+// Demo selection deliberately favours a change in the edited body's
+// result over large shifts in damage among unaffected attackers.
+const choose=(seed,guard,values)=>({seed,guard,i:1,outcomes:values});
+const scenes=selectScenes([
+  choose(7,false,{a:only,f:full,b:partner,c:empty}),
+  choose(9,true,{a:empty,f:partner,b:partner,c:empty}),
+  choose(10,true,{a:only,f:partner,b:partner,c:empty}),
+  choose(11,true,{a:full,f:partner,b:partner,c:empty}),
+]);
+assert.equal(scenes.length,1);
+assert.equal(scenes[0].seed,10);
+assert.deepEqual(scenes[0].focus,['a','f']);
 console.log('All 26 bodies under 16 settings, partner identities and the final 100 HP cap passed.');
