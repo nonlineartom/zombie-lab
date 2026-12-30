@@ -17,6 +17,7 @@ function summary(rows){
     const subset=rows.filter(r=>r.mode===mode);
     Object.assign(s,average(subset));
     s.peak=Math.max(...subset.map(r=>r.peak));
+    if(subset[0].choices)s.choices=subset[0].choices.map((_,i)=>subset.reduce((n,r)=>n+r.choices[i],0));
     if(subset[0].cover){
       // The pursuers take different paths, so these are descriptive and
       // the held estimate is scored again on each model's own sightings.
@@ -108,10 +109,26 @@ const [input,output]=process.argv.slice(2);
 const rows=(await readFile(input,'utf8')).trim().split('\n').map(JSON.parse);
 const modes=[...new Set(rows.map(r=>r.mode))];
 assert.ok(modes.includes('hunt'));
+keys.push('hpLost','depleted');
+if(rows[0].events)keys.push('survival','attackersToZero');
 for(const r of rows){
   r.timeToHit=r.firstHit??r.seconds;
   r.timeToTouch=r.firstTouch??r.seconds;
   r.multi=+(r.attackers>1);
+  r.hpLost=Math.min(100,r.damage);
+  r.depleted=+(r.damage>=100);
+  if(r.events){
+    let sum=0,end=r.seconds;
+    const attackers=new Set();
+    for(const e of r.events){
+      if(e.damage>0)attackers.add(e.i);
+      sum+=e.damage;
+      if(sum>=100){end=e.t;break}
+    }
+    assert.equal(Math.min(100,sum),r.hpLost);
+    r.survival=end;
+    r.attackersToZero=attackers.size;
+  }
   r.farFalls=r.bodies.reduce((n,b)=>n+b.falls-b.fallenNear,0);
   if(!r.guard)assert.equal(r.shoves+r.parries,0);
 }

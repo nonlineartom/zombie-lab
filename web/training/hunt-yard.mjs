@@ -73,6 +73,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const wasUp=h.actors.map(a=>a.up),up=new Set(),contacted=new Set();
     const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
     const route=[];
+    const choices=h.hunt?.traffic?Array(7).fill(0):null;
     const cover=h.hunt?.config.sight?{active:0,reported:0,roaming:0,losses:0,found:0,error:0,held:0}:null;
     const seen=new Uint8Array(h.actors.length),since=new Int32Array(h.actors.length).fill(-1);
     let falls=0,upright=0,peak=0,travel=0,nearby=0,pincer=0,threat=0,down=0,firstTouch=null;
@@ -100,6 +101,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
         const dx=p.x-a.x,dy=p.y-a.y,d=Math.max(.01,Math.hypot(dx,dy)),b=stats[role];
         if(a.touching&&!contacted.has(i)){b.arrivals++;contacted.add(i);firstTouch??=h.time}
         if(!a.up&&!a.crawler)continue;
+        if(choices&&k%10===0)choices[h.hunt.traffic.choice[i]]++;
         if(cover&&k%10===0){
           const q=h.hunt.observation(i);
           cover.active++;
@@ -165,6 +167,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
       travel,falls,fallen:up.size,upright:upright/(upright+down),nearby:nearby/ticks,pincer:pincer/ticks,
       threat:threat/ticks,peak,identities,stats,bodies};
     if(cover)row.cover=cover;
+    if(choices)row.choices=choices;
     if(trace)Object.assign(row,{route,events,distances});
     return {row,initial,pose:data.qpos.slice(),ms:elapsed/ticks};
   }

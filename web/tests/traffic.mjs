@@ -63,7 +63,9 @@ try{
   const base=lab.run({...job,mode:'unadapted'});
   const neutral=lab.run({...job,caution:{...profile,gain:0}});
   assert.deepEqual(neutral.pose,base.pose);
-  assert.deepEqual(neutral.row,{...base.row,mode:'hunt'});
+  const {choices,...neutralRow}=neutral.row;
+  assert.equal(choices.length,routes.length);
+  assert.deepEqual(neutralRow,{...base.row,mode:'hunt'});
   const trial=lab.run({...job,caution:profile});
   if(weights)assert.notDeepEqual(trial.pose,base.pose);
   assert.deepEqual(trial.row,lab.run({...job,caution:profile}).row);
