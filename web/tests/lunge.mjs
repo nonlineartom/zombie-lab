@@ -8,6 +8,7 @@ const weights=Array(lungeSize).fill(0);
 assert.throws(()=>new Lunge(null,weights.slice(1)),/Invalid lunge/);
 assert.throws(()=>new Lunge(null,weights.with(3,NaN)),/Invalid lunge/);
 const {strike,lunges}=liveHunt({mix:'mixed',quiet:false,shuffle:0});
+assert.deepEqual(Object.keys(lunges).sort(),['armless','ball','half_crawler','legless','one_leg']);
 const lab=await experiment(true);
 try{
   for(const who of [20,22,19,4,21]){
@@ -15,7 +16,8 @@ try{
       const base=lab.run(scene);
       const empty=lab.run({...scene,lunge:weights});
       assert.deepEqual(empty,base,'a zero residual changed the fight');
-      const on={...scene,lunge:lunges?.[base.id]??weights.map((_,i)=>.54*Math.sin(i))};
+      assert.equal(lunges[base.id].length,lungeSize);
+      const on={...scene,lunge:lunges[base.id]};
       const a=lab.run(on);
       lab.run({...on,seed:scene.seed+13});
       assert.deepEqual(lab.run(on),a);

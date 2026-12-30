@@ -1,3 +1,4 @@
+import {lungeWeights as lunges} from './lungeWeights.ts';
 import {strikeWeights,holdWeights,biteWeights} from './strikeWeights.ts';
 import {trailWeights as trail} from './trailWeights.ts';
 import {huntWeights as steering} from './huntWeights.ts';
@@ -9,6 +10,6 @@ import type {HuntSettings} from './huntView.ts';
 
 // Keep all model data inside the worker. UI messages carry only the draw.
 export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush']):HuntConfig{
-  return {steering,approach,attack,rush,rally,trail,
+  return {steering,approach,attack,rush,rally,trail,lunges,
     strike:{weights:strikeWeights,hold:holdWeights,bite:biteWeights},...settings};
 }
