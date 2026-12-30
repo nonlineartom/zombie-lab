@@ -65,7 +65,7 @@ export async function experiment(){
     }
     throw Error('No clear tandem placement');
   }
-  function run({pair,seed,guard,move,roles,until=120,limit=76,shared,detail=true,gain=1,swap=false,react},policy,full=false){
+  function run({pair,seed,guard,move,roles,until=120,limit=76,shared,detail=true,gain=1,swap=false,react,retain=false},policy,full=false){
     load(pair);
     const rnd=huntRandom(seed^0x49968e3),f=h.fight;
     events=[];decision=null;selector=policy;
@@ -120,7 +120,7 @@ export async function experiment(){
         blocked:+scored.some(e=>e.i===i&&(e.kind==='parry'||e.kind==='shove')),
         early:group.length?sat(1-(group[0].t-start)/(until*.02)):0};
     }):undefined;
-    return {decision,y,active,details,social,damage:damage(hits),low:low/Math.max(1,active),otherLow:otherLow/Math.max(1,active),
+    return {decision,y,active,details,social,...(retain?{events}:{}),damage:damage(hits),low:low/Math.max(1,active),otherLow:otherLow/Math.max(1,active),
       first:hits.length?hits[0].t-start:until*.02,roles:[...h.hunt.roles],
       forces:m.maxForce,raw:{hands:m.hands,bites:m.mouths,latches:m.latches,shoves:m.shoves,parries:m.parries}};
   }

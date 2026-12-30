@@ -298,6 +298,27 @@ The continuous reach experiment gives each working hand a small recurrent networ
 )
 ```
 
+### Trying a different attack on the same approach
+
+The [follow-up experiment](../web/src/follow.ts) offers a single change of hand technique. The trigger is a resolved parry, shove, damaging hit, released grip or an extended attempt without a result. A miss requires at least 1.26 seconds in reach, or 2.02 seconds if the zombie is still more than 1.1 m away. A working grip takes priority. The original joint smoothing, guard, cooldowns and damage tests remain in force. Crawlers and bodies without hands keep their normal actions.
+
+For each qualifying approach from 59,136 starts, replay the exact same first attempt with all four continuations. The first contact does not count towards the following 2.04 seconds of rewards. A shared encoder reads the opening pose and the current pose. The other inputs describe recent contact, the current technique and the nearest visible packmate. The network estimates both the common outcome and how the four possible actions change it. Separate fits remove the packmate or the history. The latter can still see which technique is active.
+
+The 154 body pairs split into 110 for fitting, 22 for selection and 22 for testing. Fit each model's margin for switching on validation only. Select one candidate there and compare it with keeping the first action, asking the original strike selector again, and the other two fits. The final test has 44 new body pairs. Both agents can now react throughout each 4.8-second fight. In the full-fight comparison a candidate with no selected margin runs at zero margin for diagnostics and cannot qualify for release.
+
+```sh
+(cd web && JOBS=5 node training/follow-sample.mjs results/follow1 384 162700191)
+train/.venv/bin/python train/hunt/follow.py web/results/follow1 scratch/follow1 --threads 3
+train/.venv/bin/python train/hunt/follow.py web/results/follow1 scratch/follow2 --threads 3 --no-peers
+train/.venv/bin/python train/hunt/follow.py web/results/follow1 scratch/follow3 --threads 3 --no-memory
+(
+  cd web
+  node tests/follow-net.mjs ../scratch/follow1 ../scratch/follow2 ../scratch/follow3
+  JOBS=6 node training/follow-check.mjs
+  node training/follow-release.mjs
+)
+```
+
 ### Assigning four personalities
 
 For each of 3,600 starts, run all 24 ways of giving the four bodies one personality each. This produces 86,400 eight-second chases. Keep the complete set of choices together for training (2,400 starts), validation (400), testing (400) and transfer to the team with the giant (400). Guard is on for half of each group. The player in 60% of these trials uses the usual autopilot. The rest use the same movement and defence commands on each of the 24 runs.
