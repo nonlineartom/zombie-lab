@@ -21,7 +21,7 @@ The last command writes the exact live parameters, including any selected styles
 train/.venv/bin/python train/hunt/train.py scratch/second --init web/results/initial/steering.json --updates 400
 ```
 
-For the other PyTorch models, pass `--init web/results/initial/approach.json`, `trail.json` or `strike.json` to the corresponding trainer with its normal dataset and a new output folder. The JavaScript searches accept an initial JSON file as their last positional argument. For a lunge it follows the body name. Use `resume` instead to restore the saved evolutionary optimiser, generation and settings after interruption. Retain the same `STYLE` for a style run. The social trainer uses `--resume`.
+For the other PyTorch models, pass `--init web/results/initial/approach.json`, `trail.json`, `search.json`, `traffic.json` or `strike.json` to the corresponding trainer with its normal dataset and a new output folder. The JavaScript searches accept an initial JSON file as their last positional argument. For a lunge it follows the body name. Use `resume` instead to restore the saved evolutionary optimiser, generation and settings after interruption. Retain the same `STYLE` for a style run. The social trainer uses `--resume`.
 
 A PPO run takes an actor, the critic and their normalisation statistics. To start another course with the saved flat-floor actor, run the following in `train/`. The script starts a new schedule with fresh optimiser state. Use the matching family of bodies.
 
@@ -40,6 +40,8 @@ For an interrupted PPO run, use the original `zfast.ppo` command with its origin
 | Risk and short lead | [Approach](../web/src/approach.ts) | Observed pose, motion, clearance and nearby occupancy. Separate risk and displacement heads. |
 | Longer interception | [Trail](../web/src/trail.ts) and [branch predictor](../web/src/escapeNet.ts) | Clever pursuers remember visible motion. Breaking line of sight clears history. |
 | Pace and clearance | [Stride](../web/src/stride.ts) and [group turns](../web/src/pincer.ts) | Individual speed limits, route clearance and fall recovery stay active. Group turns need nearby activity. |
+| Searching behind cover | [Sightings and map](../web/src/search.ts) | Optional. Each pursuer estimates the next location after losing sight. Direct sightings reset the estimate. |
+| Crossing traffic | [Traffic](../web/src/packTraffic.ts) | Only in the 26-body yard. Four neighbouring poses inform the next 0.8 seconds of movement. |
 | Gait | [Rush](../web/src/rush.ts) | At 50 Hz, blend only on matching fast bodies with a clear approach. The normal policy takes over near contact. |
 | Attack choice | [Strike forecast](../web/src/strike.ts) | Once per approach inside 1.86 m. A role-specific utility scores four possible controllers. |
 | Hands and posture | [Mirrored hand network](../web/src/attackNet.ts) and [lunge](../web/src/lunge.ts) | 50 Hz. Residuals act through the rig's joints. Grabs, bites, parries, cooldowns and damage come from [Interaction](../web/src/interaction.ts). |
@@ -192,6 +194,22 @@ The larger search keeps the original yard solver, samples grouped and dispersed 
 
 The [first yard transfer check](../evidence/hunt/pincer-pilot.json) explains the second search. The unconstrained four-body winner made contact more often, but did less damage once the player was in reach. It failed to improve the time spent attacking from different sides in that larger group.
 
+The second yard search and the separate four-body transfer use the following commands. In the ambush, the final selection tested which roles should widen their approach. All sixteen combinations competed. The winner used the existing individual approaches. The unused network remains available for comparison with `flankAll`.
+
+```sh
+(
+  cd web
+  node training/pincer-mix.mjs results/pincer1/best.json results/scale1 results/recombined.json
+  node training/pincer-release.mjs
+  ARENA=ambush node training/pincer-scale.mjs results/flank4 results/pincer1/best.json
+  node training/pincer-export.mjs results/pincer1 results/flank4 ../evidence/hunt/ambush-transfer.json
+  ARENA=ambush node training/ambush-brake.mjs results/pincer1/best.json results/flank4 results/brake4.json
+  node training/ambush-release.mjs
+  ARENA=ambush node training/ambush-roles.mjs
+  node training/ambush-pick.mjs
+)
+```
+
 ### Contact styles
 
 The posture trainers use all 21 bodies outside the five specialist cases. The router decides the hands throughout the trial. Calibrate on four groups of related bodies using separate starts. A group must benefit on the target behaviour and the total reward, with small losses allowed on hit rate and balance. A style that fails those checks keeps its original attack.
@@ -200,10 +218,82 @@ The posture trainers use all 21 bodies outside the five specialist cases. The ro
 (
   cd web
   STYLE=aggressive PAIRS=14 REPS=24 VALID=504 GENS=144 node training/style-learn.mjs results/rend1
-  STYLE=boisterous PAIRS=12 REPS=21 VALID=504 GENS=120 node training/style-learn.mjs results/hook1
-  node training/style-check.mjs results/rend1 results/rend1/calibration.json
-  node training/style-check.mjs results/hook1 results/hook1/calibration.json
-  node training/style-export.mjs results/styles.json results/rend1 results/hook1
+  export PAIRS=12 REPS=21 VALID=504
+  STYLE=boisterous SIGMA=.21 RATE=.17 SEED=351703 OFFSET=140000 GENS=96 node training/style-learn.mjs results/hook2
+  STYLE=clever SIGMA=.245 RATE=.205 SEED=347101 OFFSET=280000 GENS=88 node training/style-learn.mjs results/dodge1
+  STYLE=fast SIGMA=.21 RATE=.16 SEED=345212 OFFSET=420000 GENS=80 node training/style-learn.mjs results/quick1
+  for model in rend1 hook2 dodge1 quick1
+  do
+    node training/style-check.mjs results/$model results/$model/calibration.json
+  done
+  node training/style-tune.mjs results/rend1
+  TUNE=aggressive node training/style-export.mjs ../evidence/hunt/styles.json results/rend1 results/hook2 results/dodge1 results/quick1
+)
+```
+
+Only the rejected aggressive groups get a further check on new starts, at strengths 0, 0.16, 0.31, 0.48, 0.65 and 0.83. The earlier boisterous pilot used 120 generations at the default search scale. The second pass above produced the released weights.
+
+### Finding the player after a sighting
+
+Use observations gathered when the player disappears. A local grid of solid and open space constrains a distribution of plausible locations. The control learns again from the same records with map features masked. [Search accuracy](../evidence/hunt/search.json) measures error on the same targets. In [complete chases](../evidence/hunt/sight.json), pursuit changes the paths of both sides and the opportunities to see the player again.
+
+```sh
+(cd web && node training/search-sample.mjs results/search1 720 41170201)
+train/.venv/bin/python train/hunt/search.py web/results/search1 scratch/search1 --threads 3
+train/.venv/bin/python train/hunt/search.py web/results/search1 scratch/searchCold --threads 3 --no-map
+cp scratch/search1/searchWeights.ts web/src/
+cp scratch/search1/search.json web/tests/fixtures/
+cp scratch/search1/outcomes.json evidence/hunt/search.json
+cp scratch/searchCold/outcomes.json evidence/hunt/search-no-map.json
+(cd web && node tests/search.mjs)
+```
+
+### Moving through the full cast
+
+The [first 26-body run](../evidence/hunt/cast-pilot.json) showed more falls as well as more hits. To diagnose this, randomise the instruction for each moving body during a long chase. Hold each choice for 0.8 seconds and score it over 1.2 seconds. Keep the following 0.4 seconds in the record so a stumble after a turn still counts. Whole chases belong to one split.
+
+[The traffic predictor](../web/src/trafficNet.ts) uses a shared encoder on up to four visible neighbours, including fallen bodies. Sum and maximum pooling remove ordering dependence. A head estimates five outcomes for each of seven actions. The [control](../evidence/hunt/traffic-no-peers.json) is fitted separately with no neighbour messages. The [policy search](../evidence/hunt/traffic-selection.json) tests the whole population on common starts, reducing 21 profiles to nine and then four. Candidate zero applies no change even if the network proposes a different direction. The final evaluation uses new starts.
+
+```sh
+(cd web && JOBS=5 node training/traffic-sample.mjs results/traffic1 1200 51503321)
+train/.venv/bin/python train/hunt/traffic.py web/results/traffic1 scratch/traffic1 --threads 4
+train/.venv/bin/python train/hunt/traffic.py web/results/traffic1 scratch/solo1 --threads 4 --no-peers
+(
+  cd web
+  node tests/traffic.mjs ../scratch/traffic1
+  JOBS=7 node training/traffic-select.mjs ../scratch/traffic1 results/traffic-select.json
+  node training/traffic-release.mjs
+  node tests/traffic.mjs
+)
+```
+
+### Reaching alongside another zombie
+
+The paired arena uses six movement patterns with defence on and off. Of 26 bodies, 22 have both an upright gait and at least one hand. The others can lead an approach. Body pairs are disjoint across training, validation and test, even if the order is reversed. Both models observe actual physical movement. Neither reads the player's buttons.
+
+For the timing study, repeat the approach from an identical world with delays of 0, 140, 320 and 540 ms. Keep all four outcomes together. Only the trailing attacker may delay a fresh reach. Contact, a grip or distance below 0.9 m cancels the delay. The learned timing head uses separate embeddings of the pursuer and its companion and their elementwise product. The objective includes changes between matched outcomes. A validation cost of `null` disables the model. The separate whole-encounter check still measures the zero-cost research candidate in that case and labels it exploratory.
+
+```sh
+(cd web && JOBS=4 node training/tandem-sample.mjs results/tandem1 336 91603391)
+train/.venv/bin/python train/hunt/tandem.py web/results/tandem1 scratch/tandem1 --threads 3
+train/.venv/bin/python train/hunt/tandem.py web/results/tandem1 scratch/tandemSolo --threads 3 --no-peers
+(
+  cd web
+  node tests/tandem-net.mjs ../scratch/tandem1
+  node training/tandem-check.mjs
+  node training/tandem-release.mjs
+)
+```
+
+The continuous reach experiment gives each working hand a small recurrent network. The observations include other nearby arms, a held grip and the position of the nearest wrist. Each controller modifies the same nine signals as the original reflex. All joint limits and contact tests remain active. Compare the fitted model against the original hands, the same weights with the detailed observations masked, and a new fit that only knows a companion is present.
+
+```sh
+(
+  cd web
+  export PAIRS=14 REPS=24 VALID=528 EVERY=10 GENS=160 JOBS=6
+  node training/reach-learn.mjs results/reach1
+  NO_PEERS=1 node training/reach-learn.mjs results/reach2
+  node training/reach-check.mjs
 )
 ```
 
@@ -217,13 +307,27 @@ npm run test:hunt
 node training/hunt-duel.mjs results/duels.json
 node training/hunt-contact.mjs results/contact.json
 node training/hunt-lane.mjs results/roles.json 24 6916031
-GUARD=both REPLAY=2 MODES=baseline,hunt node training/hunt-yard.mjs results/yard.jsonl 128 7600001
-node training/hunt-report.mjs results/yard.jsonl results/yard.json
-CAST=all GUARD=both REPLAY=1 MODES=baseline,hunt node training/hunt-yard.mjs results/cast.jsonl 64 7800001
-node training/hunt-report.mjs results/cast.jsonl results/cast.json
+node training/hunt-recovery.mjs results/recovery.json
 node training/hunt-district.mjs results/district.json 1000,6000 12
+JOBS=2 node training/hunt-spread.mjs results/spread.json 12 977,5977 38161287
+export TRACE=1 REPLAY=2
+GUARD=both MODES=baseline,hunt node training/hunt-yard.mjs results/yardTest.jsonl 128 7600001
+CAST=all GUARD=both MODES=baseline,hunt,unadapted node training/hunt-yard.mjs results/finalCast.jsonl 128 61000153
+CAST=ambush GUARD=both SECONDS_PER=10 MODES=baseline,hunt,flankAll,shuffle node training/hunt-yard.mjs results/flankFinal.jsonl 360 63123107
+GUARD=both MODES=hunt,sight,last node training/hunt-yard.mjs results/sightTest.jsonl 80 43400411
+INPUT=1 GUARD=both MODES=baseline,hunt,wild node training/hunt-yard.mjs results/inputTest.jsonl 80 8128001
+MODES=hunt,quiet,shuffle,wild,short,walk,raw,oldhands,fixed,neutral node training/hunt-yard.mjs results/ablate.jsonl 80 7950011
+for key in yardTest finalCast flankFinal sightTest inputTest ablate
+do
+  node training/hunt-report.mjs results/$key.jsonl results/$key.json
+done
+node training/hunt-assists.mjs results results/assists.json
+node training/hunt-replay.mjs results results/Pack_replay.html
+npm run test:hunt:replay -- results/Pack_replay.html
 ```
+
+The reports are named [yard](../evidence/hunt/yard.json), [cast](../evidence/hunt/cast.json), [ambush](../evidence/hunt/ambush.json), [sight](../evidence/hunt/sight.json), [inputs](../evidence/hunt/inputs.json) and [ablation](../evidence/hunt/ablation.json) in the repository. The assist report counts a hit once when a different zombie struck in the preceding 800 ms. The first 100 HP include the killing blow, capped at the health left. For the random-order comparison, keep the hit times and each attacker's hit count. For each window, compute the exact probability that drawing without replacement includes more than one attacker. Similar timing can arise from proximity alone.
 
 Use `TRACE=1` for trajectories, `INPUT=1` for fixed movement commands and `REPLAY=1` for a reset and exact pose comparison on the first layout. Modes include `quiet` for silenced reception, `shuffle` for a new personality draw, `short` for the short forecast, `walk` for the original gait, `raw` for no stride gates, `independent` for no group turn policy, `fixed` for mixed hands without selection or lunges and `oldhands` for the old reflexes. See [the test runner](../web/training/hunt-yard.mjs) for the exact combinations. For new model choices, rotate the validation seeds and reserve a new test set.
 
-The browser check uses a temporary, separate headless Chrome profile. Run `npm run build`, start `npm run preview` and, in a second terminal in the same directory, run `HUNT_SCALE=1 npm run test:hunt:live`. Set `CHROME` to a local Chromium executable if needed. This checks role counts, hidden tags, full-screen replay, sound, silencing, phone and desktop layouts, all three master links, and the 6,000-zombie setting.
+The browser check uses a temporary, separate headless Chrome profile. Run `npm run build`, start `npm run preview` and, in a second terminal in the same directory, run `HUNT_SCALE=1 npm run test:hunt:live`. Set `CHROME` to a local Chromium executable if needed. This checks role counts, hidden tags, full-screen replay, sound, silencing, phone and desktop layouts, all four master links, and the 6,000-zombie setting. To film the simulation, run `npm run hunt:film -- ../scratch/pack-film results/Pack_hunt.mp4` with Chrome, FFmpeg and ffprobe installed. Each caption is checked against the rendered browser run. `TAKE=bite` limits capture to one clip. `REUSE=1` resumes after an interrupted render with the same code and assets. Start a fresh capture after changing any model.
