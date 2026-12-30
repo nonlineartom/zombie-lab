@@ -139,6 +139,13 @@ export class SwarmFlock {
     }
     return true;
   }
+  // Static visibility of a hypothetical point, with exactly the same
+  // angular cutoff and occluders as a real sighting.
+  canSee(i:number,ax:number,ay:number,yaw:number,px:number,py:number){
+    const dx=px-ax,dy=py-ay,d2=dx*dx+dy*dy;
+    return d2<=this.range2[i]&&(d2<=9||
+      Math.cos(yaw)*dx+Math.sin(yaw)*dy>-.31*Math.sqrt(d2))&&this.clear(ax,ay,dx,dy);
+  }
   // Read both groups' previous calls before either group acts. The bounded
   // articulated pool is small (at most 23), so this stays linear in crowd
   // size. An outsider supplies no position or target heading to the receiver.
@@ -235,8 +242,7 @@ export class SwarmFlock {
     // occluder once per observer and keep full segment tests for all peers.
     const single=mask>0&&!(mask&(mask-1))?this.blocks[31-Math.clz32(mask)]:undefined;
     const dx=px-ax,dy=py-ay,d2=dx*dx+dy*dy;
-    const sight=d2<=this.range2[i]&&(d2<=9||
-      Math.cos(yaw[i])*dx+Math.sin(yaw[i])*dy>-.31*Math.sqrt(d2))&&this.clear(ax,ay,dx,dy);
+    const sight=this.canSee(i,ax,ay,yaw[i],px,py);
     const fresh=this.ticked[i]<0;
     this.ticked[i]=now;
     // A sighting can be relayed only on a subsequent decision. Compare
