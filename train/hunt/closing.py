@@ -22,10 +22,10 @@ STAGES = ['fit', 'validation', 'test']
 HIDDEN = (64, 40)
 
 
-def load(root, count):
+def load(root, count, actions=ACTIONS):
     config = json.loads((root / 'setup.json').read_text())
     assert config['labels'] == LABELS and config['width'] == WIDTH
-    assert config['closingChoices'] == ACTIONS and config['closingInputs'] == INPUTS
+    assert config['closingChoices'] == actions and config['closingInputs'] == INPUTS
     assert config['ticks'] == 50 and config['horizon'] == 100
     jobs = config['tasks'][:count]
     assert len(set(t['seed'] for t in jobs)) == len(jobs)
@@ -51,7 +51,7 @@ def load(root, count):
         assert np.isfinite(data).all() and (data[:, 0] == 1).all()
         choices = data[:, INPUTS:INPUTS+2]
         assert (choices == choices.astype(int)).all() and (choices >= 0).all()
-        assert (choices[:, 0] < 26).all() and (choices[:, 1] < 4).all()
+        assert (choices[:, 0] < 26).all() and (choices[:, 1] < len(actions)).all()
         assert ((data[:, 68:73] >= 0) & (data[:, 68:73] <= 1)).all()
         assert ((data[:, 73] >= 0) & (data[:, 73] <= 100)).all()
         assert ((data[:, 74] == 0) | (data[:, 74] == 1)).all()
@@ -150,9 +150,10 @@ def restore(model, path):
         model.load_state_dict(source['state'])
 
 
-def fit(args, parts):
+def fit(args, parts, model=None):
     x, action, y, _, _ = parts['fit']
-    model = Closing(x)
+    if model is None:
+        model = Closing(x)
     if args.init:
         restore(model, args.init)
     opt = torch.optim.AdamW(model.parameters(), lr=args.rate, weight_decay=.014)
@@ -226,13 +227,13 @@ def quality(p, y):
     return obs
 
 
-def summarize(model, batch):
+def summarize(model, batch, actions=ACTIONS):
     x, action, y, groups, n = batch
     objective, pred = predictions(model, batch)
     forecast = observed(pred, action)
     out = dict(chases=n, active=int(len(np.unique(groups))), windows=len(y), loss=objective,
                quality=quality(forecast, y), controls=comparison(x, y), choices={})
-    for i, route in enumerate(ACTIONS):
+    for i, route in enumerate(actions):
         z = y[action == i]
         if len(z):
             out['choices'][route] = dict(n=len(z), outcomes=dict(zip(LABELS[2:], z.mean(0).tolist())))

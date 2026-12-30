@@ -6,6 +6,7 @@ import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
 import {isMainThread,parentPort,workerData} from 'node:worker_threads';
 import {closingInputs,closingPeriod,closingChoices} from '../src/closingStep.ts';
+import {cutChoices,cutMoves} from '../src/cutMoves.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 import {closingLab} from './closing-lab.mjs';
 import {patterns} from './yard-input.mjs';
@@ -22,12 +23,12 @@ export function scenario(index,first,seconds=16){
     pattern:index%7===6?patterns[Math.floor(index/7)%patterns.length]:null,seconds};
 }
 
-export function collect(lab,t){
+export function collect(lab,t,choices=closingChoices){
   const rng=huntRandom(t.seed^0x5748149);
   const ready=[],pending=[];
   let picked=0;
   const choose=(i,x,h)=>{
-    const action=Math.floor(closingChoices.length*rng());
+    const action=Math.floor(choices.length*rng());
     const a=h.actors[i];
     assert.equal(h.hunt.roles[i],3);
     assert.equal(x[0],1);
@@ -85,8 +86,9 @@ export function collect(lab,t){
 }
 
 if(workerData?.type==='closing-sample'){
-  const {out}=workerData.options;
-  const lab=await closingLab();
+  const {out,split}=workerData.options;
+  const choices=split?cutChoices:closingChoices;
+  const lab=await closingLab(split?cutMoves:undefined);
   async function play(t){
     const name=join(out,'chase-'+String(t.index).padStart(5,'0')+'.f32');
     if(process.env.RESUME){
@@ -96,9 +98,9 @@ if(workerData?.type==='closing-sample'){
         return buf.length/(4*width);
       }catch(e){if(e.code!=='ENOENT')throw e}
     }
-    const a=collect(lab,t);
+    const a=collect(lab,t,choices);
     if(t.index===0){
-      const b=collect(lab,t);
+      const b=collect(lab,t,choices);
       assert.deepEqual(a.data,b.data);
       assert.deepEqual(a.run.row,b.run.row);
       assert.deepEqual(a.run.pose,b.run.pose);
@@ -115,16 +117,19 @@ if(workerData?.type==='closing-sample'){
 }
 
 if(isMainThread&&import.meta.main){
-  const [out='results/closing',size='2400',start='339147001']=process.argv.slice(2);
+  const split=process.env.SPLIT==='1';
+  const [out=split?'results/cut':'results/closing',size=split?'3600':'2400',
+    start=split?'410573731':'339147001']=process.argv.slice(2);
   const n=+size,jobs=+(process.env.JOBS||4),seconds=process.env.SMOKE?4:16;
   assert.ok(n>0&&Number.isInteger(n)&&Number.isInteger(+start)&&+start>=0);
   const tasks=Array.from({length:n},(_,k)=>scenario(k,+start,seconds));
-  const config={tasks,closingInputs,ticks,horizon,closingChoices,width,labels};
+  const config={tasks,closingInputs,ticks,horizon,closingChoices:split?cutChoices:closingChoices,width,labels};
+  if(split)config.moves=cutMoves;
   await mkdir(out,{recursive:true});
   const setup=join(out,'setup.json');
   if(process.env.RESUME)assert.deepEqual(JSON.parse(await readFile(setup)),config);
   else await writeFile(setup,JSON.stringify(config)+'\n',{flag:'wx'});
-  const lab=batch(import.meta.url,'closing-sample',jobs,{out});
+  const lab=batch(import.meta.url,'closing-sample',jobs,{out,split});
   let total=0;
   try{
     for(let j=0;j<n;j+=jobs*2){

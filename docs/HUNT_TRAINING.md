@@ -546,6 +546,20 @@ The release criteria are set before the full test. Among 640 evasive-player star
 
 The selected rule passed six of seven criteria. The primary change was +1.885 percentage points [0.71, 3.07] on the 640 evasive layouts, below the pre-set two points. On the [complete test](../evidence/hunt/closing/test.json) the score rose 1.13 points [0.01, 2.25] over the usual approach. The changes against shorter lead (+0.42 [−0.94, 1.71]) and random timing (+1.17 [−0.11, 2.51]) were uncertain. Steering retained 96.4% of the baseline. The ordinary controller stays in use. The replay shows the experimental policy, with the [selected model](../evidence/hunt/closing/model.json) and [selection report](../evidence/hunt/closing/tune.json) preserved for another run.
 
+#### Choosing pace and lead separately
+
+The earlier predictor only shortened a lead by accelerating, even when extra speed would put the body off balance. Keep every distance limit, interruption and posture check. This time [cross three choices of aim with three speeds](../web/src/cutMoves.ts). The extra speed uses 0%, 42.5% or 85% of the gap between the current request and that body's existing limit, before the same fades for range and risk.
+
+```sh
+(cd web && node tests/cut-moves.mjs && SPLIT=1 JOBS=8 node training/closing-sample.mjs results/cut 3600)
+train/.venv/bin/python train/hunt/cut.py web/results/cut scratch/cut
+train/.venv/bin/python train/hunt/cut.py web/results/cut scratch/cut --verify
+```
+
+[The new network](../train/hunt/cut.py) starts with the earlier encoder and four learned contrasts. Three new terms let the effect of a turn depend on speed and allow an intermediate stride to differ from the midpoint of the two extremes. Before training, check that the original four options give the same forecasts and that each middle stride interpolates the corresponding logits. Train on new randomised approaches only. During the second half of an outcome window the zombie could make another choice, and the mix of those choices has changed. The older weights supply a starting point. The older outcomes stay out of the new comparisons.
+
+For a short pipeline check, use `SPLIT=1 SMOKE=1` with 32 chases and a separate folder. `RESUME=1` checks the exact action map and setup before reusing any completed files. `--init` accepts a nine-action checkpoint or export, while `--start` can replace the original four-action model.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

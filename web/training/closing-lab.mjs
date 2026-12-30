@@ -6,7 +6,7 @@ import {liveHunt} from '../src/huntPolicy.ts';
 import {obstacles,HX,HY} from '../src/arena.ts';
 import {laboratory} from './hunt-yard.mjs';
 
-export async function closingLab(){
+export async function closingLab(moves){
   const asset=key=>readFile(new URL('../public/hunt-'+key+'.json',import.meta.url),'utf8').then(JSON.parse);
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},await asset('rush'),await asset('dash'),'cast');
   const lab=await laboratory({...config,all:true,clearScatter:true});
@@ -15,7 +15,7 @@ export async function closingLab(){
   function attach(h){
     const m=h.hunt;
     if(steps.has(m))return steps.get(m);
-    const step=new ClosingStep(m.roles.length,obstacles,HX,HY);
+    const step=new ClosingStep(m.roles.length,obstacles,HX,HY,moves);
     const base=m.sense.bind(m),pace=m.pace.bind(m);
     steps.set(m,step);
     let sensing=false;

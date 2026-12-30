@@ -9,6 +9,8 @@ import type {Rect} from './crowdFlow.ts';
 // chooses a clear stride. No change to the target, attack range or motors.
 export const closingChoices=['hold','press','short','wide'] as const;
 export const closingInputs=64,closingPeriod=5;
+export type ClosingMove=readonly [boost:number,turn:-1|0|1];
+export const originalMoves:readonly ClosingMove[]=[[0,0],[.85,0],[.85,-1],[.85,1]];
 const clamp=(x:number)=>Math.min(1,Math.max(0,x));
 const signed=(x:number)=>Math.min(1,Math.max(-1,x));
 export type Pick=(i:number,x:Float32Array)=>number;
@@ -30,7 +32,12 @@ export class ClosingStep {
   private readonly x=new Float32Array(closingInputs);
   private readonly sensor:ApproachSensors;
   private readonly blocks:readonly Rect[];
-  constructor(n:number,blocks:readonly Rect[],w:number,h:number){
+  private readonly moves:readonly ClosingMove[];
+  constructor(n:number,blocks:readonly Rect[],w:number,h:number,moves=originalMoves){
+    if(!moves.length||moves.length>256||moves.some(([v,t])=>!(v>=0&&v<=1)||![-1,0,1].includes(t))){
+      throw Error('Invalid closing moves');
+    }
+    this.moves=moves;
     this.action=new Uint8Array(n);this.left=new Uint8Array(n);this.boost=new Float32Array(n);
     this.blocks=blocks;this.sensor=new ApproachSensors(blocks,w,h);
   }
@@ -75,14 +82,14 @@ export class ClosingStep {
       if(!this.left[i]){
         if(gain<.1){this.clear(i);continue}
         const action=pick(i,this.read(i,m,a,sims[i],traits[i],p,gain));
-        if(!Number.isInteger(action)||action<0||action>=closingChoices.length)throw Error('Unknown closing step');
+        if(!Number.isInteger(action)||action<0||action>=this.moves.length)throw Error('Unknown closing step');
         this.action[i]=action;this.left[i]=closingPeriod;
       }
       this.left[i]--;
-      const j=this.action[i];
-      this.boost[i]=j?.85*gain:0;
-      if(j===2)m.angle[i]*=1-.74*gain;
-      if(j===3)m.angle[i]+=gain*Math.min(.28,Math.max(-.28,.68*m.angle[i]));
+      const [boost,turn]=this.moves[this.action[i]];
+      this.boost[i]=boost*gain;
+      if(turn<0)m.angle[i]*=1-.74*gain;
+      if(turn>0)m.angle[i]+=gain*Math.min(.28,Math.max(-.28,.68*m.angle[i]));
     }
   }
 }
