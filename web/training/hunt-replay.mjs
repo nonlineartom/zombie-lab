@@ -23,7 +23,7 @@ for(const [file,title,n,options,picks] of groups){
   const source=(await readFile(join(folder,file+'.jsonl'),'utf8')).trim().split('\n').map(s=>JSON.parse(s));
   const modes=options.filter(k=>source.some(r=>r.mode===k));
   assert.ok(modes.length>=2);
-  const seeds=[...new Set([...picks,...source.map(r=>r.seed)])].slice(0,10);
+  const seeds=[...new Set([...picks,...source.map(r=>r.seed).sort((a,b)=>a-b)])].slice(0,10);
   const entries=[];
   const lab=await laboratory({all:n===26,ambush:n===4?'rotate':undefined,clearScatter:true});
   try{
