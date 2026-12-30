@@ -1,5 +1,7 @@
 # Zombie Lab
 
+[Project index](docs/README.md) · [Changelog](CHANGELOG.md) · [Status and limitations](STATUS.md) · [Crowd research](docs/README.md#research-outside-main)
+
 Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animated: no motion capture, no keyframes, no scripted moves. Each one is a physical body with limited muscles and a small neural network that learned to walk, fall, get up and climb.
 
 [![Four different personalities close in on the player](evidence/hunt/Pack_hunt.jpg)](evidence/hunt/Pack_hunt.mp4)
@@ -134,7 +136,7 @@ The network sees joint angles, touch, where you are and the ground nearby, and a
 - [The second cast](docs/SECOND_CAST.md): how the fifteen were made and trained, and what we learned
 - [Lab guide](docs/LAB_GUIDE.md): every key, setting and scene
 - [Training recipes](docs/PHASE_2_RECIPE_BOOK.md) and [the first night's findings](docs/PHASE_1_RECIPE_BOOK.md)
-- [Current handover](HANDOVER_4.md) for the crowd and climbing work, [overnight log](CAST2_LOG.md) for the terrain work
+- [Phase 2 handover](HANDOVER_4.md) for the crowd and climbing work, [overnight log](CAST2_LOG.md) for the terrain work
 
 Training needs macOS on Apple silicon and [uv](https://docs.astral.sh/uv/). Check a build with `npm --prefix web run verify:handover`.
 

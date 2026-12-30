@@ -1,5 +1,7 @@
 # Zombie Lab status
 
+[Project index](docs/README.md) · [Changelog](CHANGELOG.md) · [Research outside main](docs/README.md#research-outside-main)
+
 ## Pack hunt · 30 December 2026
 
 [Play and compare](docs/HUNT.md) · [Training and checkpoints](docs/HUNT_TRAINING.md) · [55-second film](evidence/hunt/Pack_hunt.mp4) · [Two roles swapped](evidence/hunt/Role_swap.mp4) · [Wild pack with Surges](evidence/hunt/Join_the_rush.mp4) · [Earlier paired rush experiment](evidence/hunt/Yard_surges.mp4) · [Four attacks](evidence/hunt/Four_attacks.mp4) · [Offline replay](evidence/hunt/Pack_replay.html)

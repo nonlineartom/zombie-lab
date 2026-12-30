@@ -1,0 +1,84 @@
+# Zombie Lab index
+
+[Project overview](../README.md) · [Changelog](../CHANGELOG.md) · [Current results and limits](../STATUS.md) · [Training guide](HUNT_TRAINING.md)
+
+Start with the question you need to answer. The [browser configuration](../web/src/huntPolicy.ts)
+shows which models each scene loads. Some are available only in particular
+scenes or behind a switch.
+
+## Crowd behaviour
+
+| Question | Start here | Implementation and evidence |
+| --- | --- | --- |
+| What can one zombie see, hear or remember? | [Local sensing](../evidence/swarm/flock.md) | [Sight and relayed sightings](../web/src/swarmFlock.ts) · [Footsteps](../web/src/swarmHearing.ts) · [Steering](../web/src/swarm.ts) |
+| What makes nearby groups move together? | [District crowds](HUNT.md#district-crowds) | [Pack decisions](../web/src/hunt.ts) · [Calls](../evidence/hunt/rally.json) · [Crowd runs](../evidence/hunt/district.json) |
+| How do individuals differ within a pack? | [Four roles](HUNT.md#four-ways-to-hunt) · [Changing the draw](HUNT.md#how-much-does-the-draw-matter) | [Personalities](../web/src/persona.ts) · [Single-role changes](../evidence/hunt/edit.json) · [Eight draws](../evidence/hunt/Eight_draws.html) |
+| How do they move around one another? | [Route choices](../evidence/swarm/routes.md) · [Pressure and contact](../evidence/crush/contact-model.md) | [District motion](../web/src/crowdFlow.ts) · [Full-cast traffic](../evidence/hunt/traffic.json) |
+| What happens as a walker comes closer? | [Transfer between simulations](../evidence/promotion/README.md) | [Slot ownership](../web/src/promotion.ts) · [District replay](../evidence/hunt/Pack_rush.html) |
+| Can a false lead split the crowd? | [Attention study](#research-outside-main) | Experimental. The live district still prioritises an active sighting or memory over the footstep field. |
+
+## Research outside main
+
+**Crowd attention** · [Research branch](https://github.com/nonlineartom/zombie-lab/tree/research/crowd-attention/train/attention) · [Reproduce the measured revision](https://github.com/nonlineartom/zombie-lab/tree/84ac9dfc616b7749f2c3ee29ee4e9593e329d4c2/train/attention)
+
+The 48-walker experiment asks whether competing sounds and nearby turns can
+redirect pursuit. It uses synthetic cues and the existing district movement
+solver. The browser on `main` does not load these models.
+
+- [Direct response](https://github.com/nonlineartom/zombie-lab/blob/84ac9dfc616b7749f2c3ee29ee4e9593e329d4c2/evidence/hunt/attention/summary.json) compares a moving trail, a repeated point and shuffled observations.
+- [Social response](https://github.com/nonlineartom/zombie-lab/blob/84ac9dfc616b7749f2c3ee29ee4e9593e329d4c2/evidence/hunt/attention/groups.json) counts walkers that changed course without hearing the cue.
+- [Feedback and false turns](https://github.com/nonlineartom/zombie-lab/blob/84ac9dfc616b7749f2c3ee29ee4e9593e329d4c2/evidence/hunt/attention/feedback.json) compares more responsive and more cautious observers on fresh starts.
+
+## Models, checkpoints and training
+
+| System | Where it runs | Training and saved weights |
+| --- | --- | --- |
+| Local swarm | District walkers | [Swarm recipe](../evidence/swarm/reproduce.md) · [Steering weights](../web/src/swarmWeights.ts) · [Pack weights](../web/src/packWeights.ts) |
+| Pursuit and calls | Physical pack and district | [Recurrent trainer](../train/hunt/train.py) · [Steering](../web/src/huntWeights.ts) · [Rally](../web/src/rallyWeights.ts) |
+| Speed and gait | Compatible bodies only | [Flat checkpoint](../train/runs/keep/hunt_rush_48M.pt) · [Terrain checkpoint](../train/runs/keep/hunt_dash_40M.pt) · [Export checks](../train/hunt/check_rush.py) |
+| Cover | Optional search after loss of sight | [Search training](HUNT_TRAINING.md#finding-the-player-after-a-sighting) · [Search weights](../web/src/searchWeights.ts) |
+| Adaptive roles | Optional four-body ambush | [Formation training](HUNT_TRAINING.md#assigning-four-personalities) · [Formation model](../web/src/formationWeights.ts) |
+| Surges | Optional district and full-cast timing | [District weights](../web/src/pulseWeights.ts) · [Full-cast weights](../web/src/surgeWeights.ts) · [Timing test](../evidence/hunt/windows/test.json) |
+| Contact | Physical bodies | [Hand policies](HUNT_TRAINING.md#three-hand-policies-and-the-original-reflex) · [Selector test](../evidence/hunt/counterfactual.json) |
+| Locomotion and terrain | Individual bodies | [Body definitions](../model/characters.json) · [Training results](SECOND_CAST.md#results) · [Checkpoints](../train/runs/keep/) · [Browser bundles](../bundles/) |
+
+**Replay only.** The two alternative Clever controllers are preserved for comparison.
+Read why [burst timing](HUNT.md#when-should-clever-close-in) and [independent pace and lead](HUNT.md#does-clever-need-to-sprint-to-turn)
+stayed out of the live policy before building on their saved results.
+
+## Run and verify
+
+- [Build and run the lab](../README.md#see-it-for-yourself) or [inspect a recorded encounter](../evidence/hunt/Pack_replay.html).
+- [Start another training run](HUNT_TRAINING.md#run-a-second-experiment) from the selected weights. The [model map](HUNT_TRAINING.md#how-the-models-fit-together) lists update rates and input limits.
+- [Repeat the release checks](HUNT_TRAINING.md#recheck-a-release). [Hunt verification](../web/scripts/check-hunt.mjs) and [Phase 2 verification](../web/scripts/check-handover.mjs) cover different stages of the lab.
+
+## Recordings available on GitHub
+
+| Subject | Published videos |
+| --- | --- |
+| Crowd movement | [Aftershock](../evidence/mobile/Zombie-Lab-Aftershock.mp4) · [Phone edition](../evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4) · [Pack hunt](../evidence/hunt/Pack_hunt.mp4) |
+| Timing and personalities | [Paired surges](../evidence/hunt/Yard_surges.mp4) · [Join the rush](../evidence/hunt/Join_the_rush.mp4) · [Role swap](../evidence/hunt/Role_swap.mp4) · [Four approaches](../evidence/hunt/Four_attacks.mp4) |
+| Bodies and ground | [Lab tour](../evidence/cast2/Master_lab_tour.mp4) · [Terrain comparison](../evidence/cast2/Before_and_after.mp4) · [Second cast on rubble](../evidence/cast2/New_zombies_on_rubble.mp4) |
+
+Earlier experiment notes also link to development clips in the original Mac
+media library. Those paths work locally. A fresh clone includes the films
+above, the measurements and the [instructions for repeating the experiments](PHASE_2_RECIPE_BOOK.md).
+
+## Earlier work
+
+| Period | Reports and working notes |
+| --- | --- |
+| Original bodies | [Acceptance results](ACCEPTANCE_RESULTS.md) · [First recipes](PHASE_1_RECIPE_BOOK.md) · [Night log](../NIGHT_LOG.md) |
+| District, piles and climbing | [Horde design](PHASE_2_HORDE.md) · [Experiments](PHASE_2_EXPERIMENTS.md) · [Recipes](PHASE_2_RECIPE_BOOK.md) · [Wall trials](../evidence/siege/pack-comparison.md) |
+| Second cast | [Terrain and body changes](SECOND_CAST.md) · [Training log](../CAST2_LOG.md) |
+| Historical handovers | [First](../HANDOVER.md) · [Second](../HANDOVER_2.md) · [Third](../HANDOVER_3.md) · [Fourth](../HANDOVER_4.md) |
+
+## Keeping the index current
+
+1. For a new experiment, record the question, baseline, seeds, results and
+   limitations with the trainer. Save measurements under `evidence/`.
+2. Link the study and its tested revision under [research](#research-outside-main).
+   State which observations the model can actually use.
+3. When behaviour on `main` changes, update its row, move the study out of
+   research and add a dated [changelog](../CHANGELOG.md) entry. Mention
+   whether the change is a default, an option or a recorded comparison.
