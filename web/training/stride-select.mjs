@@ -6,6 +6,7 @@ import {Worker,workerData,parentPort,isMainThread} from 'node:worker_threads';
 import {once} from 'node:events';
 import assert from 'node:assert/strict';
 import {laboratory,summarize} from './hunt-yard.mjs';
+import {liveHunt} from '../src/huntPolicy.ts';
 import {attackWeights as attack} from '../src/attackWeights.ts';
 
 const rounded=(_,x)=>typeof x==='number'?+x.toFixed(7):x;
@@ -47,6 +48,11 @@ if(import.meta.main&&isMainThread){
     [name,g===null?null:calibrate(model.weights,g,...rest)]);
   const options={rush:await load('public/hunt-rush.json'),attack,stride:model.weights,
     strike:process.env.STRIKE?await load(process.env.STRIKE):undefined};
+  const release=!!process.env.RELEASE;
+  if(release){
+    const live=liveHunt({mix:'mixed',shuffle:0,quiet:false});
+    options.strike=live.strike;options.lunges=live.lunges;options.trail=live.trail;
+  }
   const n=+number,count=Math.min(n,+(process.env.JOBS||3));
   const jobs=Array.from({length:n},(_,i)=>({seed:+first+37*i,guard:i%2===0,scatter:i%4>=2,seconds:16}));
   const rows=[];
@@ -68,6 +74,6 @@ if(import.meta.main&&isMainThread){
     .sort(([a],[b])=>results[b].score-results[a].score);
   const [selected,weights]=eligible[0]??['raw',null];
   console.log('Selected',selected);
-  await writeFile(out,JSON.stringify({n,first:+first,step:model.step,router:!!options.strike,
+  await writeFile(out,JSON.stringify({n,first:+first,step:model.step,release,router:!!options.strike,
     variants,results,selected,weights},rounded,2)+'\n');
 }

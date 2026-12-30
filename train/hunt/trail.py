@@ -131,6 +131,7 @@ if __name__ == '__main__':
     parser.add_argument('--epochs', type=int, default=42)
     parser.add_argument('--threads', type=int, default=2)
     parser.add_argument('--no-history', action='store_true')
+    parser.add_argument('--init', help='JSON weights from web/training/hunt-seeds.mjs')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(args.threads)
@@ -140,6 +141,11 @@ if __name__ == '__main__':
         for v in (train, valid, test):
             v[:, 24:INPUTS] = 0
     net = nn.Sequential(nn.Linear(INPUTS, 64), nn.SiLU(), nn.Linear(64, 44), nn.SiLU(), nn.Linear(44, 21))
+    if __package__:
+        from .warm import initialize
+    else:
+        from warm import initialize
+    initialize(net, 'trail', args.init)
     opt = torch.optim.AdamW(net.parameters(), lr=.004)
     schedule = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs, eta_min=.0001)
     log = dict(manifest=meta, memory=not args.no_history, train=len(train), history=[])

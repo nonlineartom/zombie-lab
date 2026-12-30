@@ -51,7 +51,10 @@ if(isMainThread&&import.meta.main){
   const strike=cfg.strike?JSON.parse(await readFile(cfg.strike)):undefined;
   const {steps,pairs,reps,valid,every,seed}=cfg;
   const rng=random(seed+who);
-  const weights=ck?.weights??Array.from({length:lungeSize},(_,i)=>(rng()-.5)*(i<192?.96:.095));
+  const warm=!ck&&resume?JSON.parse(await readFile(resume,'utf8')):null;
+  if(warm)cfg.initial=resume;
+  const weights=ck?.weights??warm?.weights??Array.from({length:lungeSize},(_,i)=>(rng()-.5)*(i<192?.96:.095));
+  assert.ok(weights.length===lungeSize&&weights.every(Number.isFinite));
   let state=ck?.state,best=ck?.best??-Infinity;
   const lab=pool(+(process.env.JOBS||4),true);
   const validation=cases(who,valid,13000201,strike);

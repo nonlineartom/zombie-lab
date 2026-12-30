@@ -87,6 +87,7 @@ def main():
     parser.add_argument('data',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--epochs',type=int,default=34)
+    parser.add_argument('--init', help='JSON weights from web/training/hunt-seeds.mjs')
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
     torch.set_num_threads(1)
@@ -94,6 +95,11 @@ def main():
     train, valid, test = dataset(args.data)
     assert torch.equal(train,mirror(mirror(train)))
     net = nn.Sequential(nn.Linear(INPUTS,40),nn.Tanh(),nn.Linear(40,24),nn.Tanh(),nn.Linear(24,5))
+    if __package__:
+        from .warm import initialize
+    else:
+        from warm import initialize
+    initialize(net, 'approach', args.init)
     opt = torch.optim.AdamW(net.parameters(), lr=.004)
     decay = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=args.epochs,eta_min=.00025)
     best = float('inf')

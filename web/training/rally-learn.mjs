@@ -125,7 +125,9 @@ if(import.meta.main&&isMainThread){
   };
   const {steps,pairs,reps}=cfg;
   const val=Array.from({length:8},(_,i)=>({seed:7725221+311*i,n:302,seconds:16}));
-  const weights=priorRun?.weights??prior.slice();
+  const weights=priorRun?.weights??(resume?JSON.parse(await readFile(resume,'utf8')).weights:prior.slice());
+  if(!priorRun&&resume)cfg.initial=resume;
+  if(weights.length!==rallySize||!weights.every(Number.isFinite))throw Error('Invalid rally seed');
   let best=priorRun?.best??-Infinity,state=priorRun?.state;
   const start=Date.now();
   try{

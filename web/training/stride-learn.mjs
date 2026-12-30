@@ -85,7 +85,9 @@ if(isMainThread&&import.meta.main){
     strike:cfg.strike?await load(cfg.strike):undefined};
   if(options.rush)options.rush.speed_cmd=1.91; // Search used an earlier 20M gait.
   const lab=batch(+(process.env.JOBS||5),options);
-  const weights=last?.weights??initial.slice();
+  const weights=last?.weights??(resume?(await load(resume)).weights:initial.slice());
+  if(!last&&resume)cfg.initial=resume;
+  if(weights.length!==strideSize||!weights.every(Number.isFinite))throw Error('Invalid stride seed');
   const validation=bank(true,0,val);
   const begin=Date.now();
   let best=last?.best??-Infinity,state=last?.state;

@@ -194,14 +194,22 @@ def main():
     parser.add_argument('--count', type=int, default=10)
     parser.add_argument('--threads', type=int, default=1)
     parser.add_argument('--resume', action='store_true')
+    parser.add_argument('--init', help='JSON weights from web/training/hunt-seeds.mjs')
     args = parser.parse_args()
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     net = Hunt()
+    if __package__:
+        from .warm import initialize
+    else:
+        from warm import initialize
+    initialize(net, 'steering', args.init)
     opt = torch.optim.AdamW(net.parameters(), lr=.009)
     out = args.out
     out.mkdir(parents=True, exist_ok=True)
     config = {k:v for k,v in vars(args).items() if k not in ['out','resume']}
+    if args.init is None:
+        del config['init']
     start, best = 0, float('inf')
     if args.resume:
         check = torch.load(out/'latest.pt', weights_only=True)

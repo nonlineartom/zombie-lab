@@ -91,12 +91,18 @@ if __name__ == '__main__':
     parser.add_argument('data',type=Path)
     parser.add_argument('out',type=Path)
     parser.add_argument('--epochs',type=int,default=65)
+    parser.add_argument('--init', help='JSON weights from web/training/hunt-seeds.mjs')
     args = parser.parse_args()
     args.out.mkdir(parents=True,exist_ok=True)
     torch.manual_seed(90908)
     torch.set_num_threads(1)
     train,valid,test,meta = dataset(args.data)
     net = nn.Sequential(nn.Linear(INPUTS,64),nn.Tanh(),nn.Linear(64,48),nn.Tanh(),nn.Linear(48,MODES*TASKS))
+    if __package__:
+        from .warm import initialize
+    else:
+        from warm import initialize
+    initialize(net, 'strike', args.init)
     opt = torch.optim.AdamW(net.parameters(),lr=.006)
     decay = torch.optim.lr_scheduler.CosineAnnealingLR(opt,T_max=args.epochs,eta_min=.0001)
     best = float('inf')
