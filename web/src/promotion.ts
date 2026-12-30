@@ -469,6 +469,9 @@ export class Promotion {
         floor,inX:x,inY:y,outX:a.x,outY:a.y};
       this.proxyIds[j]=this.ids[i];this.ids[i]=this.event.inId;
       if(f.wild&&this.family)f.wild.type[j]=this.family[this.proxyIds[j]];
+      // Wild roles depend on the original neighbourhood. Move the
+      // actual draw with the identity, even on a later return trip.
+      const outgoing=h.hunt?.roles[i],incoming=f.hunt?.roles[j];
       this.shoves?.forget(j);
       f.adopt(j,disk.x,disk.y,a.vx,a.vy,disk.yaw,disk.phase);
       f.hunt?.replace(j,this.proxyIds[j]);
@@ -481,6 +484,10 @@ export class Promotion {
       s.prevAction.set(next.action);s.setAction(next.action);s.muscleLimits();
       mj.mj_forward(model,data);
       h.replace(i,this.event.inId);
+      if(incoming!==undefined&&outgoing!==undefined){
+        h.hunt!.roles[i]=incoming;
+        f.hunt!.roles[j]=outgoing;
+      }
       this.hold[i]=h.time+3;
       this.count++;
       break;

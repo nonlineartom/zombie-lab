@@ -2,6 +2,7 @@
 // average the two differences for each seed before resampling layouts.
 import {readFile,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {blend} from '../src/persona.ts';
 import {summarize} from './hunt-yard.mjs';
 import {differences,mean,rounded} from './matched.mjs';
 
@@ -56,7 +57,7 @@ function motion(rows,other){
     const a=arr.find(r=>r.mode==='hunt'),b=arr.find(r=>r.mode===other);
     assert.ok(a&&b&&a.route.length===b.route.length);
     const changed=a.identities.filter((v,i)=>v!==b.identities[i]).length;
-    if(other!=='shuffle')assert.equal(changed,0);
+    if(other!=='shuffle'&&blend(other)==='mixed')assert.equal(changed,0);
     const samples=[];
     for(const t of [1,3,6,12,16]){
       if(t>a.seconds)continue;

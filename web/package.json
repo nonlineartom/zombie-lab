@@ -9,7 +9,7 @@
     "build": "npm run sync && tsc --noEmit && vite build",
     "test": "tsc --noEmit && node tests/parity_v2.mjs && node tests/feel.mjs && node tests/eyes.mjs && node tests/skin.mjs && node tests/characters.mjs && node tests/page.mjs && node tests/sound.mjs && node tests/autopilot.mjs",
     "hunt:seeds": "node training/hunt-seeds.mjs",
-    "test:hunt": "tsc --noEmit && node tests/attack-net.mjs && node tests/hunt.mjs && node tests/approach.mjs && node tests/trail.mjs && node tests/strike.mjs && node tests/lunge.mjs && node tests/pincer.mjs && node tests/rush.mjs && node tests/styles.mjs && node tests/hunt-cast.mjs",
+    "test:hunt": "tsc --noEmit && node tests/attack-net.mjs && node tests/hunt.mjs && node tests/packs.mjs && node tests/approach.mjs && node tests/trail.mjs && node tests/strike.mjs && node tests/lunge.mjs && node tests/pincer.mjs && node tests/rush.mjs && node tests/styles.mjs && node tests/hunt-cast.mjs",
     "test:hunt:live": "node tests/live/hunt.mjs",
     "test:horde": "tsc --noEmit && node tests/pursuit.mjs && node tests/pack.mjs && node tests/horde.mjs 17 7,8,27,81 --check",
     "test:phase2": "tsc --noEmit && node tests/phase2.mjs",

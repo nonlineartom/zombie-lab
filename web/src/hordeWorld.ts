@@ -337,6 +337,7 @@ export class Horde {
     this.fight?.reset(seed);this.attention?.reset();this.student?.reset();this.footing?.reset();
     for (const a of this.actors) a.touching=a.supported=false;
     this.sense();
+    this.hunt?.clusters(this.actors);
     this.intents?.reset(seed,this.actors);
     this.elevation?.reset();
     this.measuring=false;

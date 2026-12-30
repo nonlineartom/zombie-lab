@@ -1,5 +1,5 @@
 import type {Binding,Frame} from './hordeWorld.ts';
-import {personas,type Temperament} from './persona.ts';
+import {blend,personas,type Temperament} from './persona.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
@@ -14,7 +14,7 @@ const descriptions=[
 export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
-  return {mix:personas.find(k=>q.get('hunt')===k)??'mixed',
+  return {mix:blend(q.get('hunt')),
     shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet')};
 }
 export function roleName(id:number){return titles[id]}
@@ -37,12 +37,19 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   </div>`;
   const select=panel.querySelector('select')!;
   select.add(new Option('Mixed pack','mixed'));
-  personas.forEach((key,i)=>select.add(new Option(titles[i],key)));
+  select.add(new Option('Wild packs','wild'));
+  for(const single of [false,true]){
+    const g=document.createElement('optgroup');
+    g.label=single?'One personality':'Mixed with a majority';
+    personas.forEach((key,i)=>g.append(new Option(single?titles[i]:'Mostly '+titles[i].toLowerCase(),
+      single?key:'mostly-'+key)));
+    select.append(g);
+  }
   select.value=options.mix;
   select.onchange=()=>{options.mix=select.value as Temperament;select.blur();restart()};
   const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
   button('reshuffle').onclick=()=>{
-    select.value=options.mix='mixed';
+    if(personas.some(k=>k===options.mix))select.value=options.mix='mixed';
     options.shuffle=(options.shuffle+1)>>>0;
     restart();
   };

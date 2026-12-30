@@ -72,6 +72,38 @@ export class Hunt {
     this.stamina[i]=.45+.55*draw(this.seed,id,7);
     this.rest(i);
   }
+  // A wild start draws uneven groups in space. Only the draw changes.
+  // Movement, sensing and combat still use the same four trained roles.
+  patches(patch:Uint16Array,lone:Uint8Array){
+    if(this.config.mix!=='wild')return;
+    for(let i=0;i<this.roles.length;i++){
+      if(lone[i])continue;
+      const key=patch[i],cohesion=.45+draw(this.seed,key,21)*.44;
+      if(draw(this.seed,this.identity[i],22)<cohesion)this.roles[i]=persona(this.seed,key);
+    }
+  }
+  clusters(actors:readonly {x:number;y:number}[]){
+    if(this.config.mix!=='wild'||actors.length<4)return;
+    // Farthest point sampling seeds four separate neighbourhoods in the
+    // yard. Each has one guaranteed leader. The others may follow the
+    // local temperament or retain their independent initial preference.
+    const d=new Float32Array(actors.length).fill(Infinity);
+    const group=new Uint8Array(actors.length);
+    let at=Math.floor(draw(this.seed,0,23)*actors.length);
+    for(let j=0;j<4;j++){
+      const a=actors[at];
+      let far=0;
+      for(let i=0;i<actors.length;i++){
+        const b=actors[i],r=(a.x-b.x)**2+(a.y-b.y)**2;
+        if(r<d[i]){d[i]=r;group[i]=j}
+        if(d[i]>far){far=d[i];at=i}
+      }
+    }
+    for(let i=0;i<actors.length;i++){
+      const j=group[i],cohesion=.54+draw(this.seed,j,24)*.37;
+      if(!d[i]||draw(this.seed,this.identity[i],25)<cohesion)this.roles[i]=persona(this.seed,j);
+    }
+  }
   rest(i:number){
     this.net.clear(i);
     if(this.rally)this.rally.ready[i]=0;

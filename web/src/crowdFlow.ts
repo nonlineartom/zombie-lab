@@ -355,6 +355,7 @@ export class CrowdFlow {
     this.swarm?.reset(seed,this);
     this.wild?.reset(this,seed);
     this.hunt?.reset(seed);
+    if(this.waves)this.hunt?.patches(this.waves.patch,this.waves.lone);
   }
 
   /** Transfer a walker of the same rig into this disk between steps. Start

@@ -81,6 +81,30 @@ async function trial(q,w,h,count){
     await until('samples.length===6&&recentHunt.t>.3&&!location.search.includes("quiet")');
     assert.deepEqual(await ev('samples.at(-1)'),next,'re-enabling reception changed the start');
     assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'true');
+    await ev('document.querySelector("#mix").value="wild";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+    await until('samples.length===7&&recentHunt.t>.3&&location.search.includes("hunt=wild")');
+    const wild=await ev('samples.at(-1)');
+    assert.deepEqual(start.pos,wild.pos);
+    assert.equal(new Set(wild.roles).size,4);
+    await tap('KeyU','u');
+    await until('samples.length===8&&recentHunt.t>.3&&location.search.includes("shuffle=2")');
+    assert.equal(await ev('document.querySelector("#mix").value'),'wild');
+    assert.notDeepEqual(await ev('samples.at(-1).roles'),wild.roles);
+    await ev('document.querySelector("#mix").value="mostly-fast";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+    await until('samples.length===9&&recentHunt.t>.2&&location.search.includes("hunt=mostly-fast")');
+    const fast=await ev('samples.at(-1)');
+    assert.deepEqual(fast.pos,start.pos);
+    assert.equal(new Set(fast.roles).size,4);
+    assert.ok(fast.roles.filter(i=>i===1).length>count/2);
+    for(const [name,id] of [['aggressive',0],['boisterous',2],['clever',3]]){
+      const total=await ev('samples.length');
+      await ev('document.querySelector("#mix").value="mostly-'+name+'";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+      await until('samples.length==='+String(total+1)+'&&recentHunt.t>.12');
+      const more=await ev('samples.at(-1)');
+      assert.equal(new Set(more.roles).size,4);
+      assert.deepEqual(more.pos,start.pos);
+      assert.ok(more.roles.filter(i=>i===id).length>count/2);
+    }
     assert.ok(await ev('document.getElementById("load").hidden'));
     assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
     console.log(w+'×'+h,count,'rigs, role selection, markers, calls, relay, shuffle and replay passed');

@@ -10,7 +10,7 @@ import {Promotion} from '../src/promotion.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
 import {approachWeights} from '../src/approachWeights.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
-import {persona,personas} from '../src/persona.ts';
+import {blend,persona,personas} from '../src/persona.ts';
 
 const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
@@ -37,7 +37,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
       steering,attack:['steer','forecast','oldhands'].includes(mode)?undefined:attack,
       approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
-      shuffle:mode==='shuffle'?1:0,mix:personas.includes(mode)?mode:'mixed',
+      shuffle:mode==='shuffle'?1:0,mix:blend(mode),
     };
     const h=new Horde(mj,assets,0,undefined,true,crowd,true,[student,...extra],true,true,
       {hunt,autoDefense:guard,travel:!!crowd,swarm:!!crowd,waves:!!crowd,expanded:crowd>=3000,

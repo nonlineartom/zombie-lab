@@ -23,8 +23,8 @@ export async function districtLab(){
     loadCast(f=>readFile(file('lab/'+f),'utf8')),readFile(file('promotion.bin')),
     json('student.json'),json('specialists.json'),json('hunt-rush.json')]);
   const bank=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.byteLength);
-  return function run({crowd=1000,near=23,seconds=12,seed=81,shuffle=0,quiet=false,drive=false,baseline=false}){
-    const settings={shuffle,quiet,mix:'mixed'};
+  return function run({crowd=1000,near=23,seconds=12,seed=81,shuffle=0,quiet=false,drive=false,baseline=false,mix='mixed'}){
+    const settings={shuffle,quiet,mix};
     const hunt=baseline?undefined:liveHunt(settings,rush);
     const h=new Horde(mj,assets,seed,undefined,true,crowd,true,[student,...specialists],true,true,
       {hunt,autoDefense:true,travel:true,swarm:true,waves:true,expanded:crowd>=3000,
@@ -35,11 +35,19 @@ export async function districtLab(){
     const timings=[],steps=Math.round(seconds/step),events=[];
     const roles=personas.map(role=>({role,samples:0,speed:0,turn:0,heard:0,call:0,effort:0,signals:0}));
     const roll=seed^Math.imul(shuffle,0xc2b2ae35);
+    // Register each spatial assignment once, then verify it after
+    // every exchange in both directions and after a full reset.
+    const known=new Map();
+    const roleOf=(id,now)=>{
+      if(mix!=='wild')return persona(roll,id,mix);
+      if(!known.has(id))known.set(id,now);
+      return known.get(id);
+    };
     const check=()=>{
       assert.equal(new Set([...pool.ids,...pool.proxyIds]).size,crowd);
       if(!hunt)return;
-      for(const [k,id] of pool.ids.entries())assert.equal(a.roles[k],persona(roll,id),'new physical role');
-      for(const [k,id] of pool.proxyIds.entries())assert.equal(b.roles[k],persona(roll,id),'new crowd role');
+      for(const [k,id] of pool.ids.entries())assert.equal(a.roles[k],roleOf(id,a.roles[k]),'new physical role');
+      for(const [k,id] of pool.proxyIds.entries())assert.equal(b.roles[k],roleOf(id,b.roles[k]),'new crowd role');
     };
     let loud=0,outside=0,inward=0,nearby=0,pressed=0,last,guide=0;
     try{
@@ -99,7 +107,7 @@ export async function districtLab(){
       assert.ok(Math.abs(h.pack.data.time-seconds)<1e-5);
       if(quiet)assert.equal(loud+outside+inward+pressed,0);
       for(const r of roles)for(const col of ['speed','turn','heard','call','effort','signals'])r[col]/=Math.max(1,r.samples);
-      const result={seed,crowd,near,shuffle,seconds,drive,baseline,quiet,ticks:steps,events,proxyFalls:last.falls,
+      const result={seed,crowd,near,shuffle,mix,seconds,drive,baseline,quiet,ticks:steps,events,proxyFalls:last.falls,
         hit:+(m.damage>0),damage:m.damage,contacts:h.contacts,reached:h.reached.size,roles,
         signals:{samples:guide,loud,pressed,outside,inward},within6:nearby/Math.max(1,guide),
         workerMs:quantiles(timings),last:f.x.slice(),pose:h.pack.data.qpos.slice()};
@@ -124,7 +132,9 @@ if(import.meta.main){
     assert.ok(moved>0&&active.signals.loud>0,'no response to calls');
     assert.notDeepEqual(pose,silent);
     assert.ok(moving.events.length>0,'no identity handoffs');
-    report.push({active,quiet,moving,moved});
+    const {last:pack,pose:capture,...wild}=run({...options,drive:true,seed:7,shuffle:3,mix:'wild'});
+    assert.ok(wild.events.length>0,'wild roles were never promoted');
+    report.push({active,quiet,moving,moved,wild});
     console.log(crowd,'proxies with >1cm x divergence',moved,'handoffs',moving.events.length,
       'cross-boundary samples',active.signals.inward,active.signals.outside,'ms',active.workerMs.mean);
     await writeFile(out,JSON.stringify(report,(_,v)=>typeof v==='number'?+v.toFixed(6):v,2)+'\n');
