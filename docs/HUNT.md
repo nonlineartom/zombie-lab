@@ -94,6 +94,18 @@ Half the 160 layouts used the evasive player. In the other half the player repea
 
 With all roles fixed, exactly one run landed a hit in 10.6% of all Mixed comparisons and 11.3% of Wild comparisons. At 12 seconds a body in the same role was an average of 1.51 metres away from its position in the other Mixed run and 1.44 metres in Wild. Each single-factor change was tested with both settings of the other factor. All runs remain reproducible by seed and draw.
 
+**What happens if only one zombie changes?** In [416 full-cast starts](../evidence/hunt/edit.json) we gave one body each of the four roles in turn. The other 25 kept their roles. Starting poses, traits and individual draws stayed fixed. Each of the 26 bodies took a turn in 16 settings, split evenly between Mixed and Wild, grouped and scattered starts, defence on and off, and an evasive player or fixed player commands.
+
+| Over 16 seconds | Any difference across four roles | Average over the six pairs of roles |
+| --- | --- | --- |
+| Edited zombie hit or missed | 124 of 416 | 16.3% |
+| Which teammates dealt damage | 401 of 416 | 88.9% |
+| Total HP lost, capped at 100 | 302 of 416 | 63.9% |
+
+With fixed player commands the set of teammates who hit still changed in 196 of 208 starts. A small deflection can send a pack down a different path. These figures include that physical effect and do not measure deliberate coordination.
+
+During the first four seconds, Fast closed at 0.49 m/s from its own motion, compared with 0.33–0.39 for the others. It also fell most often over the full chase. Aggressive aimed most directly at the player, with a mean steering offset of 0.062 radians. Clever turned furthest at 0.203. Boisterous spent 34% of those first four seconds calling. In the full group Fast hit most often at 22.1% and Clever least often at 14.2%.
+
 **What happens if one zombie keeps its role?** In [800 held-out ambushes](../evidence/hunt/formation-spread.json), we ran all 24 assignments for eight seconds each. For a particular zombie with a fixed personality, six assignments remain for its teammates. Among the 400 starts with the two familiar teams, 37.3% of body and role combinations contained both hits and misses across those six runs. On the 400 starts with the unseen giant team, it was 33.6%. Changing all four roles changed which bodies damaged the player in 70.0% and 63.5% of paired comparisons respectively. This includes changes caused by collisions and the player's response.
 
 [Watch the eight-second swap](../evidence/hunt/Role_swap.mp4) or try it in the lab. [Start with the teenager calling](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=abfc), then [swap the two hoodies](http://localhost:4173/master.html?scene=ambush&team=1&seed=120681374&roles=afbc). Watch the aggressive farmer and the clever one-armed man. Neither changes role. In the first eight seconds of the first run nobody lands a hit. In the second, the farmer lands three hand strikes and the one-armed man lands another 130 ms after the last one. They deal 23 damage between them.

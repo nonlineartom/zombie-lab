@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {rounded} from '../training/matched.mjs';
 import {selectScenes} from '../training/hunt-edit-record.mjs';
-import {schedule,tally,contrast} from '../training/hunt-edit.mjs';
+import {schedule,tally,contrast,report} from '../training/hunt-edit.mjs';
 
 const tasks=schedule(),groups=Map.groupBy(tasks,t=>t.i);
 assert.equal(tasks.length,416);
@@ -38,4 +40,8 @@ const scenes=selectScenes([
 assert.equal(scenes.length,1);
 assert.equal(scenes[0].seed,10);
 assert.deepEqual(scenes[0].focus,['a','f']);
+const {smoke,rows,...summary}=JSON.parse(await readFile(new URL('../../evidence/hunt/edit.json',import.meta.url),'utf8'));
+assert.equal(smoke,false);
+assert.deepEqual(JSON.parse(JSON.stringify(report(rows),rounded)),summary);
+assert.equal(selectScenes(rows).length,26);
 console.log('All 26 bodies under 16 settings, partner identities and the final 100 HP cap passed.');
