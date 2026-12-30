@@ -481,7 +481,23 @@ To illustrate the effect, select one guard-on start for each edited body from th
 
 From `web/`, run `JOBS=4 node training/hunt-edit-record.mjs results/one-edit/report.json`. It replays the chosen starts with and without defence for all four roles, checking the original poses, unchanged traits, role assignments and each guard-on damage result. It writes `results/one-edit-record.json` with 208 recordings, positions in centimetres at 5 Hz and events in milliseconds at the solver's 5 ms resolution.
 
-### Recheck a release
+#### Choosing when to close the gap
+
+In the single-role comparison above, Clever made the largest turns but landed hits in just 21 of 208 runs against the evasive player. The next experiment asks whether a Clever pursuer can keep cutting across the player's path and still get close enough to attack.
+
+In the full yard, [the sampler](../web/training/closing-sample.mjs) offers a choice to each upright, sighted Clever walker with an escape forecast, room to approach and no current contact. The four possibilities are the existing pursuit, a quicker stride with the same aim, a quicker stride with a shorter lead, or a quicker stride with a wider turn. [The intervention](../web/src/closingStep.ts) lasts at most a second. Check sight, posture, traffic and range five times a second. Fade to zero by 1.86 m. Leave the route planner, trained pace limits, motors, defence and strike logic alone.
+
+```sh
+cd web
+node tests/closing-step.mjs
+JOBS=8 node training/closing-sample.mjs results/closing 2400
+```
+
+For a quick test, set `SMOKE=1`, use a separate folder and request 12 trials. To restart a stopped collection, use the original arguments and `RESUME=1`. Each file contains a sequence of little-endian Float32 rows with 64 observations, a body index, a random choice and nine outcomes. Body indices identify the source in audits and stay outside the inputs. Most observations describe pose and visible space. The last sixteen include projected player motion, the existing speed request and nearby obstructions along the direct and predicted paths.
+
+Each trial lasts 16 seconds. Mixed, Wild, mostly Clever and all Clever groups supply examples. Guard is active in four runs out of five, and every seventh run has fixed player commands. Score the choice at one and two seconds against the player's actual location at each deadline. A player running towards a stationary zombie earns it no progress. Also count time close, an upright approach within 1.42 m, loss of balance in each horizon, damage by this zombie and damage by others during a window that includes a close approach. Stop crediting damage when health runs out. A new choice can occur during the second half of a scoring window. Keep all windows from one chase in the same split.
+
+## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
 
