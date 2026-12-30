@@ -288,7 +288,7 @@ export class CrowdFlow {
     if(swarm)this.swarm=new Swarm(count,seed,obstacles,half);
     if(hunt){
       if(!this.swarm)throw Error('Hunting requires local perception');
-      this.hunt=new Hunt(count,hunt,firstId);
+      this.hunt=new Hunt(count,hunt,firstId,true);
     }
     if(waves)this.waves=new SwarmWaves(count);
     if(strain){
@@ -543,7 +543,8 @@ export class CrowdFlow {
       const ux=dx-dy*slip+steerX[i],uy=dy+dx*slip+steerY[i];
       const m=Math.sqrt(ux*ux+uy*uy);
       const base=sw&&this.waves?this.waves.pace[i]:1;
-      const request=PACE[type]*urge[i]*mobility*(sw?sw.pace[i]:1)*(this.wild&&!close?this.wild.effort(i,base):base);
+      let request=PACE[type]*urge[i]*mobility*(sw?sw.pace[i]:1)*(this.wild&&!close?this.wild.effort(i,base):base);
+      if(this.hunt?.pulse&&!close)request*=this.hunt.pulse.pace[i];
       if(this.learned&&!close){
         travel(type,dt,ux,uy,request*Math.min(1,m),this.yaw,vx,vy,i,!visible);
       }else{

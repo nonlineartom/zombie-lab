@@ -1,3 +1,4 @@
+import {PackPulse} from './packPulse.ts';
 import {Rally} from './rally.ts';
 import {HuntNet} from './huntNet.ts';
 import {draw, letters, persona, roleSeed, type Temperament} from './persona.ts';
@@ -17,6 +18,8 @@ export interface HuntConfig {
   styles?:import('./lunge.ts').AttackStyles;
   lunges?: Readonly<Record<string,readonly number[]>>;
   rally?: readonly number[];
+  pulse?:readonly number[];
+  rhythm?:boolean;
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
   dash?: import('./policy.ts').PolicyBundle;
@@ -34,6 +37,8 @@ const signed = (x:number) => Math.max(-1,Math.min(1,x));
 export class Hunt {
   readonly net:HuntNet;
   readonly rally?:Rally;
+  private readonly oscillator?:PackPulse;
+  pulse?:PackPulse;
   readonly config:HuntConfig;
   readonly roles:Uint8Array;
   readonly effort:Float32Array;
@@ -51,9 +56,10 @@ export class Hunt {
   private readonly start:number;
   private seed=0;
 
-  constructor(count:number,config:HuntConfig,start=0) {
+  constructor(count:number,config:HuntConfig,start=0,reduced=false) {
     this.config=config;
     if(config.rally)this.rally=new Rally(count,config.rally);
+    if(reduced&&config.pulse)this.oscillator=new PackPulse(count,config.pulse);
     this.net=new HuntNet(count,config.steering);
     this.roles=new Uint8Array(count);
     this.identity=new Uint32Array(count);
@@ -65,10 +71,12 @@ export class Hunt {
   }
   reset(seed:number){
     this.seed=roleSeed(seed,this.config.shuffle);
+    this.pulse=this.config.rhythm?this.oscillator:undefined;
     for(let i=0;i<this.roles.length;i++)this.replace(i,this.start+i);
   }
   replace(i:number,id:number){
     this.identity[i]=id;
+    this.pulse?.replace(i,this.seed,id);
     this.roles[i]=persona(this.seed,id,this.config.mix);
     this.sample[i]=0;
     this.side[i]=draw(this.seed,id,4)<.5?-1:1;
@@ -117,13 +125,17 @@ export class Hunt {
   }
   rest(i:number){
     this.net.clear(i);
+    this.pulse?.rest(i);
     if(this.rally)this.rally.ready[i]=0;
     this.intent[i]=this.angle[i]=this.call[i]=this.heard[i]=this.outside[i]=0;
     this.effort[i]=.5;
   }
-  begin(i:number){this.heard[i]=this.config.quiet?0:this.outside[i]}
+  begin(i:number){this.heard[i]=this.config.quiet?0:this.outside[i];this.pulse?.begin(i)}
   peer(i:number,j:number,weight:number){
-    if(!this.config.quiet) this.heard[i]=Math.max(this.heard[i],this.call[j]*weight);
+    if(!this.config.quiet){
+      this.heard[i]=Math.max(this.heard[i],this.call[j]*weight);
+      this.pulse?.peer(i,j,weight,this.call[j]);
+    }
   }
   decide(i:number,b:FlockBodies,f:SwarmFlock,peak:number){
     const dx=f.goalX[i]-b.x[i],dy=f.goalY[i]-b.y[i],r=Math.max(.05,Math.sqrt(dx*dx+dy*dy));
@@ -150,6 +162,7 @@ export class Hunt {
     this.effort[i]=a[1];
     this.call[i]=a[2]*f.confidence[i];
     this.stamina[i]=clamp(this.stamina[i]+.2*(.45-.625*a[1]));
+    this.pulse?.step(i,this,f,obs);
   }
   snapshot(){
     return {roles:this.roles.slice(), angle:this.angle.slice(), effort:this.effort.slice(),

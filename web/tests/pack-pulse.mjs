@@ -1,0 +1,61 @@
+import assert from 'node:assert/strict';
+import {PackPulse,pulseSize} from '../src/packPulse.ts';
+import {Hunt} from '../src/hunt.ts';
+import {huntWeights as steering} from '../src/huntWeights.ts';
+import {initial,run,flow} from '../training/pulse-arena.mjs';
+import {score} from '../training/pulse-learn.mjs';
+
+assert.equal(initial.length,pulseSize);
+assert.throws(()=>new PackPulse(1,initial.slice(1)));
+assert.throws(()=>new PackPulse(1,initial.with(4,NaN)));
+const config={steering,pulse:initial,rhythm:true};
+const physical=new Hunt(3,config);
+physical.reset(4);
+assert.equal(physical.pulse,undefined);
+const mind=new Hunt(3,config,23,true);
+mind.reset(4);
+const p=mind.pulse;
+assert.ok(p);
+const obs=new Float32Array(23);
+const f={pressure:[0,0,0],confidence:[1,1,1],seen:[1,1,1]};
+function measure(quiet,coupling,order=[]){
+  config.quiet=quiet;mind.reset(4);p.coupling=coupling;
+  const a=[];
+  for(let k=0;k<60;k++){
+    mind.begin(0);
+    for(const j of order)mind.peer(0,j,.74);
+    p.step(0,mind,f,obs);
+    a.push(p.pace[0]);
+  }
+  assert.ok(a.every(v=>v>.38&&v<1.92));
+  assert.ok(Math.max(...a)-Math.min(...a)>.5);
+  return a;
+}
+const lone=measure(false,1);
+assert.deepEqual(lone,measure(true,1,[1,2]));
+assert.deepEqual(lone,measure(false,0,[1,2]));
+const group=measure(false,1,[1,2]);
+assert.deepEqual(group,measure(false,1,[2,1]));
+assert.notDeepEqual(group,lone);
+mind.rest(0);assert.equal(p.pace[0],1);
+mind.replace(0,26);const reset=p.cos[0];
+assert.equal(p.pace[0],1);
+mind.replace(0,25);assert.notEqual(p.cos[0],reset);
+mind.replace(0,26);assert.equal(p.cos[0],reset);
+config.rhythm=false;mind.reset(4);assert.equal(mind.pulse,undefined);
+
+const trial={n:176,seed:15312,pose:'loop',seconds:6,mix:'wild',way:1,weights:initial};
+const a=run(trial,'coupled',true),b=run(trial,'free',true),c=run(trial,'rally',true);
+assert.deepEqual(a,run(trial,'coupled',true));
+assert.deepEqual(a.start,b.start);assert.deepEqual(a.start,c.start);
+assert.notDeepEqual(a.x,b.x);
+assert.notDeepEqual(b.x,c.x);
+assert.ok(Number.isFinite(score(a.stats))&&a.stats.rolesLinked>0);
+assert.equal(a.start[0].length,trial.n);
+const off=run({...trial,weights:undefined},'rally',true);
+assert.deepEqual(off,c);
+const {f:district}=flow(trial,'quiet');
+for(let t=0;t<24;t++)district.step(1/30,0,0);
+assert.ok(district.hunt.heard.every(v=>v===0));
+assert.ok(district.hunt.pulse.pace.some(v=>v!==1));
+console.log('Phase exchange, quiet, independent rhythms, fixed role draws and exact replay passed.');
