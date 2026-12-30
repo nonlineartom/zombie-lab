@@ -582,6 +582,17 @@ Keep the seven release criteria from the first test. The two-point hit-rate impr
 
 The [calibration report](../evidence/hunt/cut/tune.json) selected `burst` from the five profiles and `arc` (a wider turn without speeding up) as the fixed control. Across 8,312 eligible choices, `burst` used the existing pace 4,777 times, the intermediate stride 1,777 times and full acceleration 1,758 times. It kept the existing lead on 80.2% of decisions. The control with the highest hit rate in calibration, always shortening the lead and taking a full burst, lost 23% of the steering angle and averaged 1.95 more falls per pack. The selected neural rule also produced 0.93 additional pack falls in calibration. It has to meet the same limit of 0.55 extra falls on the separate final test.
 
+The [final test](../evidence/hunt/cut/test.json) ran 8,000 chases. Against the evasive player, the share of Clever zombies dealing damage rose 2.25 percentage points [1.28, 3.17] above ordinary pursuit. Across all layouts, the new model beat its own randomised action frequencies by 1.24 points [0.43, 2.02] and the first predictor by 0.88 [0.02, 1.67]. It retained 97.6% of the ordinary steering angle. Mean time close to the player rose from 1.43 to 1.69 seconds per Clever zombie. The two failed checks were pack damage (−0.025 HP [−1.45, 1.36]) and falls (+0.584 per pack [0.357, 0.808], above the 0.55 limit). The live game keeps its existing intercept.
+
+To see who accounted for the change, run `node training/closing-credit.mjs --verify` from `web/`. Omit `--verify` to regenerate the [damage and fall breakdown](../evidence/hunt/cut/credit.json). The [script](../web/training/closing-credit.mjs) multiplies each mean by the number of Clever bodies, checks that it recovers whole HP and falls within rounding error, then subtracts each result from the pack total. It checks the paired differences against the published pack changes for all layouts and for each player type separately.
+
+| Change per layout with split timing | Clever zombies | All other roles combined |
+| --- | --- | --- |
+| HP dealt | +1.65 [0.82, 2.47] | −1.67 [−2.97, −0.33] |
+| Falls | +0.44 [0.34, 0.54] | +0.15 [−0.05, 0.33] |
+
+This follow-up analysis did not influence selection. It counts damage until the player loses 100 HP and falls throughout the 16 seconds. Earlier hits can leave less health for other attackers. Different player reactions and collisions can also change their chances. The totals alone cannot distinguish those effects.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

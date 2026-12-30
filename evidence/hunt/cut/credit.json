@@ -1,0 +1,143 @@
+{
+  "learned": "burst",
+  "cap": 100,
+  "seconds": 16,
+  "all": {
+    "layouts": 1600,
+    "meanClever": 6.556875,
+    "usual": {
+      "cleverHP": 10.68875,
+      "otherHP": 43.66875,
+      "cleverFalls": 2.338125,
+      "otherFalls": 9.40125
+    },
+    "learned": {
+      "cleverHP": 12.338125,
+      "otherHP": 41.994375,
+      "cleverFalls": 2.775,
+      "otherFalls": 9.548125
+    },
+    "difference": {
+      "cleverHP": {
+        "delta": 1.649375,
+        "lo": 0.8175,
+        "hi": 2.469375,
+        "plus": 638,
+        "minus": 505
+      },
+      "otherHP": {
+        "delta": -1.674375,
+        "lo": -2.971875,
+        "hi": -0.32875,
+        "plus": 684,
+        "minus": 763
+      },
+      "cleverFalls": {
+        "delta": 0.436875,
+        "lo": 0.34375,
+        "hi": 0.5375,
+        "plus": 715,
+        "minus": 458
+      },
+      "otherFalls": {
+        "delta": 0.146875,
+        "lo": -0.050625,
+        "hi": 0.326875,
+        "plus": 720,
+        "minus": 683
+      }
+    }
+  },
+  "pilot": {
+    "layouts": 1280,
+    "meanClever": 6.557812,
+    "usual": {
+      "cleverHP": 8.792969,
+      "otherHP": 35.596094,
+      "cleverFalls": 2.217188,
+      "otherFalls": 8.839844
+    },
+    "learned": {
+      "cleverHP": 10.217969,
+      "otherHP": 34.322656,
+      "cleverFalls": 2.629688,
+      "otherFalls": 9
+    },
+    "difference": {
+      "cleverHP": {
+        "delta": 1.425,
+        "lo": 0.551562,
+        "hi": 2.289063,
+        "plus": 490,
+        "minus": 407
+      },
+      "otherHP": {
+        "delta": -1.273438,
+        "lo": -2.746094,
+        "hi": 0.284375,
+        "plus": 578,
+        "minus": 603
+      },
+      "cleverFalls": {
+        "delta": 0.4125,
+        "lo": 0.307031,
+        "hi": 0.516406,
+        "plus": 571,
+        "minus": 381
+      },
+      "otherFalls": {
+        "delta": 0.160156,
+        "lo": -0.049219,
+        "hi": 0.367188,
+        "plus": 577,
+        "minus": 541
+      }
+    }
+  },
+  "commands": {
+    "layouts": 320,
+    "meanClever": 6.553125,
+    "usual": {
+      "cleverHP": 18.271875,
+      "otherHP": 75.959375,
+      "cleverFalls": 2.821875,
+      "otherFalls": 11.646875
+    },
+    "learned": {
+      "cleverHP": 20.81875,
+      "otherHP": 72.68125,
+      "cleverFalls": 3.35625,
+      "otherFalls": 11.740625
+    },
+    "difference": {
+      "cleverHP": {
+        "delta": 2.546875,
+        "lo": 0.7,
+        "hi": 4.39375,
+        "plus": 148,
+        "minus": 98
+      },
+      "otherHP": {
+        "delta": -3.278125,
+        "lo": -5.659375,
+        "hi": -0.86875,
+        "plus": 106,
+        "minus": 160
+      },
+      "cleverFalls": {
+        "delta": 0.534375,
+        "lo": 0.328125,
+        "hi": 0.734375,
+        "plus": 144,
+        "minus": 77
+      },
+      "otherFalls": {
+        "delta": 0.09375,
+        "lo": -0.325,
+        "hi": 0.515625,
+        "plus": 143,
+        "minus": 142
+      }
+    }
+  }
+}
