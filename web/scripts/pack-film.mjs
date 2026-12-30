@@ -26,7 +26,7 @@ const takes=[
     caption:'Behind cover',detail:'The dashed ring marks the farmer’s best guess.'}],
   ['catch',yardHunt,115,{view:'close',who:3,duo:5,seed:7601296,scatter:true,start:5.26,slow:true,pan:1.13,tilt:.16,zoom:.8,
     caption:'Grab and strike',detail:'The caller grabs as the farmer swings.'}],
-  ['bite',fullHunt,105,{view:'close',who:20,seed:7801444,scatter:true,start:6.9,slow:true,pan:-3.29,tilt:.21,zoom:.83,
+  ['bite',fullHunt,105,{view:'close',who:20,seed:107077190,scatter:true,start:8,slow:true,pan:-3.45,tilt:.27,zoom:.87,duet:true,
     caption:'Head first',detail:'An armless zombie has to land a bite.'}],
   ['defence',yardHunt,125,{view:'eyes',seed:7601148,scatter:true,start:10.96,
     caption:'Inside the pack',detail:'The player parries at close range.'}],

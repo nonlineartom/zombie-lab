@@ -1,0 +1,1544 @@
+{
+  "fps": 25,
+  "frames": 1382,
+  "seconds": 55.28,
+  "sound": 48000,
+  "splitStart": [
+    [
+      7.608866,
+      0.850687,
+      0
+    ],
+    [
+      -0.439285,
+      -5.932453,
+      1.0199
+    ],
+    [
+      -6.741162,
+      6.683621,
+      0.9529
+    ],
+    [
+      7.83565,
+      6.164762,
+      0.9326
+    ],
+    [
+      5.275588,
+      3.427067,
+      1.008
+    ],
+    [
+      -5.31413,
+      -0.242076,
+      0.2019
+    ],
+    [
+      -4.322882,
+      6.555817,
+      0.9667
+    ],
+    [
+      -0.588053,
+      -2.234734,
+      1.0049
+    ],
+    [
+      5.795741,
+      -2.616472,
+      0.85
+    ],
+    [
+      7.569271,
+      -6.332159,
+      1.3255
+    ],
+    [
+      2.620558,
+      -4.844184,
+      1.0067
+    ],
+    [
+      -0.015983,
+      6.356039,
+      0.9183
+    ]
+  ],
+  "notes": "The browser reports cumulative counts and the latest event on each captured frame. Several impacts can resolve between frames. The comparison starts from equal player and pelvis coordinates.",
+  "chapters": [
+    {
+      "name": "open",
+      "query": "hunt=wild&cast=all&fight=&defend=&attention=&footing=&variety=&student=&seed=81&view=track&zoom=.86&frames=150&hd=&notes=&foley=&audit=&start=0.64&caption=Wild+packs&detail=The+ring+marks+a+call+to+nearby+zombies.",
+      "frames": 150,
+      "from": {
+        "time": 0.68,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 6.64,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "cast": [
+        [
+          "office_worker",
+          "clever"
+        ],
+        [
+          "hoodie_premium",
+          "fast"
+        ],
+        [
+          "nurse",
+          "clever"
+        ],
+        [
+          "farmer",
+          "boisterous"
+        ],
+        [
+          "legless",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "aggressive"
+        ],
+        [
+          "one_arm",
+          "clever"
+        ],
+        [
+          "mutant_arm",
+          "fast"
+        ],
+        [
+          "lanky_stalker",
+          "clever"
+        ],
+        [
+          "builder",
+          "fast"
+        ],
+        [
+          "bloated_giant",
+          "boisterous"
+        ],
+        [
+          "riot_officer",
+          "aggressive"
+        ],
+        [
+          "bride",
+          "clever"
+        ],
+        [
+          "chef",
+          "aggressive"
+        ],
+        [
+          "old_woman",
+          "clever"
+        ],
+        [
+          "runner",
+          "fast"
+        ],
+        [
+          "knuckle_brute",
+          "boisterous"
+        ],
+        [
+          "tiny_husk",
+          "aggressive"
+        ],
+        [
+          "stilt_legs",
+          "clever"
+        ],
+        [
+          "ball",
+          "fast"
+        ],
+        [
+          "armless",
+          "boisterous"
+        ],
+        [
+          "one_leg",
+          "fast"
+        ],
+        [
+          "half_crawler",
+          "aggressive"
+        ],
+        [
+          "scythe_arm",
+          "aggressive"
+        ],
+        [
+          "big_head",
+          "clever"
+        ],
+        [
+          "two_heads",
+          "fast"
+        ]
+      ],
+      "maxCallers": 3,
+      "maxListening": 10,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [],
+      "movieStart": 0
+    },
+    {
+      "name": "ambush",
+      "query": "hunt=mixed&cast=ambush&fight=&defend=&attention=&footing=&variety=&student=&seed=63133726&view=track&zoom=0.72&frames=145&hd=&notes=&foley=&audit=&team=1&start=0.04&pan=0.58&tilt=0.11&caption=Four+against+one&detail=Three+zombies+strike+in+less+than+half+a+second.",
+      "frames": 145,
+      "from": {
+        "time": 0.08,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 5.84,
+        "hp": 74,
+        "hands": 4,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 2,
+        "shoves": 0
+      },
+      "cast": [
+        [
+          "farmer",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "hoodie_premium",
+          "clever"
+        ],
+        [
+          "one_arm",
+          "aggressive"
+        ]
+      ],
+      "maxCallers": 1,
+      "maxListening": 2,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 97,
+          "t": 3.96,
+          "i": 3,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 101,
+          "t": 4.12,
+          "i": 1,
+          "kind": "hand",
+          "damage": 10
+        },
+        {
+          "frame": 106,
+          "t": 4.3,
+          "i": 2,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 108,
+          "t": 4.395,
+          "i": 3,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 111,
+          "t": 4.5,
+          "i": 3,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 6
+    },
+    {
+      "name": "first",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7952009&view=track&frames=160&hd=&notes=&foley=&audit=&scatter=&start=0.08&zoom=0.9&pan=-0.63&tilt=0.27&split=&caption=First+draw&detail=The+fast+mutant+lands+a+bite.",
+      "frames": 160,
+      "from": {
+        "time": 0.12,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 6.48,
+        "hp": 82,
+        "hands": 0,
+        "bites": 1,
+        "grabs": 0,
+        "parries": 1,
+        "shoves": 0
+      },
+      "cast": [
+        [
+          "office_worker",
+          "fast"
+        ],
+        [
+          "hoodie_premium",
+          "aggressive"
+        ],
+        [
+          "nurse",
+          "boisterous"
+        ],
+        [
+          "farmer",
+          "clever"
+        ],
+        [
+          "legless",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "clever"
+        ],
+        [
+          "one_arm",
+          "aggressive"
+        ],
+        [
+          "mutant_arm",
+          "fast"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "boisterous"
+        ],
+        [
+          "bloated_giant",
+          "aggressive"
+        ]
+      ],
+      "maxCallers": 3,
+      "maxListening": 1,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 79,
+          "t": 3.27,
+          "i": 7,
+          "kind": "mouth",
+          "damage": 18
+        },
+        {
+          "frame": 80,
+          "t": 3.28,
+          "i": 7,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 11.8
+    },
+    {
+      "name": "second",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7952009&view=track&frames=160&hd=&notes=&foley=&audit=&scatter=&start=0.08&zoom=0.9&pan=-0.63&tilt=0.27&split=&shuffle=1&caption=Reshuffled&detail=The+farmer+gets+the+first+hit.",
+      "frames": 160,
+      "from": {
+        "time": 0.12,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 6.48,
+        "hp": 93,
+        "hands": 1,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 3
+      },
+      "cast": [
+        [
+          "office_worker",
+          "clever"
+        ],
+        [
+          "hoodie_premium",
+          "fast"
+        ],
+        [
+          "nurse",
+          "boisterous"
+        ],
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "legless",
+          "fast"
+        ],
+        [
+          "hoodie_teen",
+          "boisterous"
+        ],
+        [
+          "one_arm",
+          "clever"
+        ],
+        [
+          "mutant_arm",
+          "aggressive"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "boisterous"
+        ],
+        [
+          "bloated_giant",
+          "clever"
+        ]
+      ],
+      "maxCallers": 2,
+      "maxListening": 1,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 88,
+          "t": 3.635,
+          "i": 7,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 103,
+          "t": 4.235,
+          "i": 3,
+          "kind": "hand",
+          "damage": 7
+        },
+        {
+          "frame": 116,
+          "t": 4.73,
+          "i": 3,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 140,
+          "t": 5.69,
+          "i": 7,
+          "kind": "shove",
+          "damage": 0
+        }
+      ],
+      "movieStart": 11.8
+    },
+    {
+      "name": "runner",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7604367&view=close&frames=115&hd=&notes=&foley=&audit=&who=2&scatter=&start=1.84&pan=1.32&tilt=0.055&zoom=1.04&caption=Closing+the+gap&detail=The+fast+nurse+catches+up+to+the+giant.",
+      "frames": 115,
+      "from": {
+        "time": 1.88,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 6.44,
+        "hp": 79,
+        "hands": 3,
+        "bites": 0,
+        "grabs": 1,
+        "parries": 1,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "office_worker",
+          "clever"
+        ],
+        [
+          "hoodie_premium",
+          "boisterous"
+        ],
+        [
+          "nurse",
+          "fast"
+        ],
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "legless",
+          "aggressive"
+        ],
+        [
+          "hoodie_teen",
+          "clever"
+        ],
+        [
+          "one_arm",
+          "boisterous"
+        ],
+        [
+          "mutant_arm",
+          "fast"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "clever"
+        ],
+        [
+          "bloated_giant",
+          "aggressive"
+        ]
+      ],
+      "maxCallers": 0,
+      "maxListening": 0,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 85,
+          "t": 5.26,
+          "i": 10,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 94,
+          "t": 5.64,
+          "i": 2,
+          "kind": "hand",
+          "damage": 7
+        },
+        {
+          "frame": 96,
+          "t": 5.72,
+          "i": 2,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 97,
+          "t": 5.735,
+          "i": 10,
+          "kind": "hand",
+          "damage": 10
+        },
+        {
+          "frame": 99,
+          "t": 5.8,
+          "i": 10,
+          "kind": "shove",
+          "damage": 0
+        }
+      ],
+      "movieStart": 18.2
+    },
+    {
+      "name": "cut",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7601555&view=close&frames=130&hd=&notes=&foley=&audit=&who=7&scatter=&start=7.18&pan=1.66&tilt=0.28&zoom=1.31&forecast=&caption=Reading+the+turn&detail=The+diamond+marks+a+predicted+escape+route.",
+      "frames": 130,
+      "from": {
+        "time": 7.22,
+        "hp": 93,
+        "hands": 1,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 1
+      },
+      "to": {
+        "time": 12.38,
+        "hp": 91,
+        "hands": 2,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 1,
+        "shoves": 3
+      },
+      "cast": [
+        [
+          "office_worker",
+          "aggressive"
+        ],
+        [
+          "hoodie_premium",
+          "clever"
+        ],
+        [
+          "nurse",
+          "boisterous"
+        ],
+        [
+          "farmer",
+          "fast"
+        ],
+        [
+          "legless",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "one_arm",
+          "aggressive"
+        ],
+        [
+          "mutant_arm",
+          "clever"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "boisterous"
+        ],
+        [
+          "bloated_giant",
+          "aggressive"
+        ]
+      ],
+      "maxCallers": 2,
+      "maxListening": 5,
+      "forecastFrames": 90,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 52,
+          "t": 9.265,
+          "i": 6,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 71,
+          "t": 10.05,
+          "i": 5,
+          "kind": "hand",
+          "damage": 2
+        },
+        {
+          "frame": 72,
+          "t": 10.06,
+          "i": 5,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 110,
+          "t": 11.59,
+          "i": 7,
+          "kind": "shove",
+          "damage": 0
+        }
+      ],
+      "movieStart": 22.8
+    },
+    {
+      "name": "cover",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=43402298&view=close&frames=157&hd=&notes=&foley=&audit=&who=3&scatter=&start=4.86&pan=2.38&tilt=0.49&zoom=0.97&sight=&duet=&caption=Behind+cover&detail=The+dashed+ring+marks+the+farmer%E2%80%99s+best+guess.",
+      "frames": 157,
+      "from": {
+        "time": 4.9,
+        "hp": 92,
+        "hands": 1,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 1,
+        "shoves": 1
+      },
+      "to": {
+        "time": 11.14,
+        "hp": 74,
+        "hands": 5,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 3,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "office_worker",
+          "boisterous"
+        ],
+        [
+          "hoodie_premium",
+          "aggressive"
+        ],
+        [
+          "nurse",
+          "fast"
+        ],
+        [
+          "farmer",
+          "clever"
+        ],
+        [
+          "legless",
+          "clever"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "one_arm",
+          "boisterous"
+        ],
+        [
+          "mutant_arm",
+          "aggressive"
+        ],
+        [
+          "lanky_stalker",
+          "boisterous"
+        ],
+        [
+          "builder",
+          "fast"
+        ],
+        [
+          "bloated_giant",
+          "clever"
+        ]
+      ],
+      "maxCallers": 1,
+      "maxListening": 2,
+      "forecastFrames": 70,
+      "searchFrames": 73,
+      "events": [
+        {
+          "frame": 13,
+          "t": 5.395,
+          "i": 5,
+          "kind": "hand",
+          "damage": 2
+        },
+        {
+          "frame": 118,
+          "t": 9.6,
+          "i": 5,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 130,
+          "t": 10.09,
+          "i": 9,
+          "kind": "hand",
+          "damage": 10
+        },
+        {
+          "frame": 131,
+          "t": 10.12,
+          "i": 9,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 142,
+          "t": 10.575,
+          "i": 9,
+          "kind": "hand",
+          "damage": 4
+        }
+      ],
+      "movieStart": 28
+    },
+    {
+      "name": "catch",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7601296&view=close&frames=115&hd=&notes=&foley=&audit=&who=3&duo=5&scatter=&start=5.26&slow=&pan=1.13&tilt=0.16&zoom=0.8&caption=Grab+and+strike&detail=The+caller+grabs+as+the+farmer+swings.",
+      "frames": 115,
+      "from": {
+        "time": 5.28,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 7.56,
+        "hp": 61,
+        "hands": 6,
+        "bites": 0,
+        "grabs": 2,
+        "parries": 2,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "office_worker",
+          "fast"
+        ],
+        [
+          "hoodie_premium",
+          "clever"
+        ],
+        [
+          "nurse",
+          "boisterous"
+        ],
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "legless",
+          "clever"
+        ],
+        [
+          "hoodie_teen",
+          "boisterous"
+        ],
+        [
+          "one_arm",
+          "fast"
+        ],
+        [
+          "mutant_arm",
+          "aggressive"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "clever"
+        ],
+        [
+          "bloated_giant",
+          "boisterous"
+        ]
+      ],
+      "maxCallers": 2,
+      "maxListening": 4,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 47,
+          "t": 6.205,
+          "i": 3,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 55,
+          "t": 6.37,
+          "i": 5,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 59,
+          "t": 6.45,
+          "i": 5,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 60,
+          "t": 6.475,
+          "i": 3,
+          "kind": "hand",
+          "damage": 5
+        },
+        {
+          "frame": 79,
+          "t": 6.845,
+          "i": 3,
+          "kind": "hand",
+          "damage": 9
+        },
+        {
+          "frame": 83,
+          "t": 6.93,
+          "i": 0,
+          "kind": "hand",
+          "damage": 9
+        },
+        {
+          "frame": 85,
+          "t": 6.96,
+          "i": 0,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 104,
+          "t": 7.36,
+          "i": 1,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 107,
+          "t": 7.415,
+          "i": 3,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 108,
+          "t": 7.44,
+          "i": 1,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 112,
+          "t": 7.5,
+          "i": 1,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 34.28
+    },
+    {
+      "name": "bite",
+      "query": "hunt=mixed&cast=all&fight=&defend=&attention=&footing=&variety=&student=&seed=107077190&view=close&zoom=0.87&frames=105&hd=&notes=&foley=&audit=&who=20&scatter=&start=8&slow=&pan=-3.45&tilt=0.27&duet=&caption=Head+first&detail=An+armless+zombie+has+to+land+a+bite.",
+      "frames": 105,
+      "from": {
+        "time": 8.02,
+        "hp": 84,
+        "hands": 3,
+        "bites": 0,
+        "grabs": 1,
+        "parries": 1,
+        "shoves": 1
+      },
+      "to": {
+        "time": 10.1,
+        "hp": 52,
+        "hands": 4,
+        "bites": 1,
+        "grabs": 1,
+        "parries": 2,
+        "shoves": 1
+      },
+      "cast": [
+        [
+          "office_worker",
+          "fast"
+        ],
+        [
+          "hoodie_premium",
+          "clever"
+        ],
+        [
+          "nurse",
+          "aggressive"
+        ],
+        [
+          "farmer",
+          "boisterous"
+        ],
+        [
+          "legless",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "one_arm",
+          "aggressive"
+        ],
+        [
+          "mutant_arm",
+          "clever"
+        ],
+        [
+          "lanky_stalker",
+          "boisterous"
+        ],
+        [
+          "builder",
+          "fast"
+        ],
+        [
+          "bloated_giant",
+          "clever"
+        ],
+        [
+          "riot_officer",
+          "aggressive"
+        ],
+        [
+          "bride",
+          "fast"
+        ],
+        [
+          "chef",
+          "boisterous"
+        ],
+        [
+          "old_woman",
+          "clever"
+        ],
+        [
+          "runner",
+          "aggressive"
+        ],
+        [
+          "knuckle_brute",
+          "aggressive"
+        ],
+        [
+          "tiny_husk",
+          "fast"
+        ],
+        [
+          "stilt_legs",
+          "clever"
+        ],
+        [
+          "ball",
+          "boisterous"
+        ],
+        [
+          "armless",
+          "boisterous"
+        ],
+        [
+          "one_leg",
+          "clever"
+        ],
+        [
+          "half_crawler",
+          "aggressive"
+        ],
+        [
+          "scythe_arm",
+          "fast"
+        ],
+        [
+          "big_head",
+          "clever"
+        ],
+        [
+          "two_heads",
+          "fast"
+        ]
+      ],
+      "maxCallers": 5,
+      "maxListening": 11,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 62,
+          "t": 9.245,
+          "i": 20,
+          "kind": "mouth",
+          "damage": 22
+        },
+        {
+          "frame": 63,
+          "t": 9.26,
+          "i": 20,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 73,
+          "t": 9.475,
+          "i": 16,
+          "kind": "hand",
+          "damage": 10
+        }
+      ],
+      "movieStart": 38.88
+    },
+    {
+      "name": "defence",
+      "query": "hunt=mixed&fight=&defend=&attention=&footing=&variety=&student=&seed=7601148&view=eyes&frames=125&hd=&notes=&foley=&audit=&scatter=&start=10.96&caption=Inside+the+pack&detail=The+player+parries+at+close+range.",
+      "frames": 125,
+      "from": {
+        "time": 11,
+        "hp": 92,
+        "hands": 3,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 1,
+        "shoves": 4
+      },
+      "to": {
+        "time": 15.96,
+        "hp": 15,
+        "hands": 21,
+        "bites": 0,
+        "grabs": 3,
+        "parries": 9,
+        "shoves": 4
+      },
+      "cast": [
+        [
+          "office_worker",
+          "boisterous"
+        ],
+        [
+          "hoodie_premium",
+          "fast"
+        ],
+        [
+          "nurse",
+          "clever"
+        ],
+        [
+          "farmer",
+          "aggressive"
+        ],
+        [
+          "legless",
+          "aggressive"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "one_arm",
+          "boisterous"
+        ],
+        [
+          "mutant_arm",
+          "clever"
+        ],
+        [
+          "lanky_stalker",
+          "aggressive"
+        ],
+        [
+          "builder",
+          "boisterous"
+        ],
+        [
+          "bloated_giant",
+          "clever"
+        ]
+      ],
+      "maxCallers": 2,
+      "maxListening": 7,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 14,
+          "t": 11.545,
+          "i": 5,
+          "kind": "hand",
+          "damage": 2
+        },
+        {
+          "frame": 18,
+          "t": 11.695,
+          "i": 5,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 20,
+          "t": 11.795,
+          "i": 10,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 24,
+          "t": 11.93,
+          "i": 5,
+          "kind": "hand",
+          "damage": 3
+        },
+        {
+          "frame": 31,
+          "t": 12.2,
+          "i": 5,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 33,
+          "t": 12.31,
+          "i": 10,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 36,
+          "t": 12.42,
+          "i": 5,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 49,
+          "t": 12.945,
+          "i": 7,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 50,
+          "t": 12.985,
+          "i": 5,
+          "kind": "hand",
+          "damage": 3
+        },
+        {
+          "frame": 51,
+          "t": 13.015,
+          "i": 7,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 62,
+          "t": 13.465,
+          "i": 7,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 64,
+          "t": 13.535,
+          "i": 7,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 70,
+          "t": 13.78,
+          "i": 5,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 73,
+          "t": 13.885,
+          "i": 7,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 77,
+          "t": 14.045,
+          "i": 5,
+          "kind": "hand",
+          "damage": 3
+        },
+        {
+          "frame": 81,
+          "t": 14.22,
+          "i": 7,
+          "kind": "hand",
+          "damage": 3
+        },
+        {
+          "frame": 83,
+          "t": 14.28,
+          "i": 7,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 86,
+          "t": 14.415,
+          "i": 5,
+          "kind": "hand",
+          "damage": 2
+        },
+        {
+          "frame": 95,
+          "t": 14.765,
+          "i": 7,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 96,
+          "t": 14.8,
+          "i": 7,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 99,
+          "t": 14.93,
+          "i": 5,
+          "kind": "hand",
+          "damage": 6
+        },
+        {
+          "frame": 100,
+          "t": 15,
+          "i": 5,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 102,
+          "t": 15.075,
+          "i": 10,
+          "kind": "hand",
+          "damage": 4
+        },
+        {
+          "frame": 109,
+          "t": 15.32,
+          "i": 7,
+          "kind": "parry",
+          "damage": 0
+        },
+        {
+          "frame": 111,
+          "t": 15.42,
+          "i": 5,
+          "kind": "hand",
+          "damage": 7
+        },
+        {
+          "frame": 113,
+          "t": 15.52,
+          "i": 10,
+          "kind": "hand",
+          "damage": 5
+        },
+        {
+          "frame": 122,
+          "t": 15.84,
+          "i": 7,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 43.08
+    },
+    {
+      "name": "district",
+      "query": "hunt=wild&crowd=6000&near=23&handoff=&forward=&seed=81&swarm=&waves=&fight=&defend=&travel=&attention=&footing=&specialists=&view=track&frames=180&hd=&notes=&foley=&audit=&start=0.04&sweep=&flyin=&rate=2&caption=Calls+in+the+district&detail=Rings+mark+calls+across+the+crowd.",
+      "frames": 180,
+      "from": {
+        "time": 0.12,
+        "hp": 100,
+        "hands": 0,
+        "bites": 0,
+        "grabs": 0,
+        "parries": 0,
+        "shoves": 0
+      },
+      "to": {
+        "time": 14.44,
+        "hp": 90,
+        "hands": 1,
+        "bites": 0,
+        "grabs": 1,
+        "parries": 1,
+        "shoves": 2
+      },
+      "cast": [
+        [
+          "office_worker",
+          "clever"
+        ],
+        [
+          "hoodie_premium",
+          "fast"
+        ],
+        [
+          "nurse",
+          "fast"
+        ],
+        [
+          "farmer",
+          "boisterous"
+        ],
+        [
+          "legless",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "clever"
+        ],
+        [
+          "one_arm",
+          "clever"
+        ],
+        [
+          "mutant_arm",
+          "clever"
+        ],
+        [
+          "lanky_stalker",
+          "fast"
+        ],
+        [
+          "builder",
+          "clever"
+        ],
+        [
+          "bloated_giant",
+          "aggressive"
+        ],
+        [
+          "office_worker",
+          "boisterous"
+        ],
+        [
+          "hoodie_premium",
+          "aggressive"
+        ],
+        [
+          "nurse",
+          "aggressive"
+        ],
+        [
+          "farmer",
+          "fast"
+        ],
+        [
+          "hoodie_teen",
+          "fast"
+        ],
+        [
+          "builder",
+          "aggressive"
+        ],
+        [
+          "office_worker",
+          "boisterous"
+        ],
+        [
+          "hoodie_premium",
+          "aggressive"
+        ],
+        [
+          "nurse",
+          "clever"
+        ],
+        [
+          "farmer",
+          "boisterous"
+        ],
+        [
+          "hoodie_teen",
+          "boisterous"
+        ],
+        [
+          "builder",
+          "aggressive"
+        ]
+      ],
+      "maxCallers": 6,
+      "maxListening": 23,
+      "maxOutside": 95,
+      "forecastFrames": 0,
+      "searchFrames": 0,
+      "events": [
+        {
+          "frame": 32,
+          "t": 2.665,
+          "i": 15,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 35,
+          "t": 2.855,
+          "i": 11,
+          "kind": "hand",
+          "damage": 10
+        },
+        {
+          "frame": 36,
+          "t": 2.935,
+          "i": 11,
+          "kind": "grip",
+          "damage": 0
+        },
+        {
+          "frame": 44,
+          "t": 3.625,
+          "i": 21,
+          "kind": "shove",
+          "damage": 0
+        },
+        {
+          "frame": 132,
+          "t": 10.62,
+          "i": 21,
+          "kind": "parry",
+          "damage": 0
+        }
+      ],
+      "movieStart": 48.08
+    }
+  ]
+}
