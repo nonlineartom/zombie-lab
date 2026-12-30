@@ -407,6 +407,18 @@ train/.venv/bin/python train/hunt/follow.py web/results/follow1 scratch/follow3 
 )
 ```
 
+### Switching after a clean hit
+
+The first follow-up study suggested a narrower question. The same model might help after damage while making a worse choice after a parry or grip. The earlier splits informed this hypothesis. Use [new body pairings](../web/training/reply-check.mjs) to test it. Freeze the solo model, its 0.05 switching margin and all weights before this experiment.
+
+Allow one decision after a damaging hand strike or bite, only when the first response on this approach was free of parries, shoves and grip events. Keep the original technique on every other trigger. On 8,448 starts with 22 new pairings, measure outcomes for 2.04 seconds after that decision, excluding the triggering hit. Resample entire pairings, weighting each observed opportunity equally. On 10,560 starts with another 44 pairings, compare keeping the current technique, repeating the original selector after clean hits and using the frozen network on the same trigger. Both zombies may respond in this stage. Use all starts including misses. Verify the entire event prefix and exact first-hit time. Apply the same release criteria as the broader policy, then require the same group transfer test before use.
+
+```sh
+cd web
+JOBS=4 node training/reply-check.mjs
+READ_ONLY=1 node training/reply-check.mjs ../evidence/hunt/follow-weights.json results/reply-check results/checked-reply.json
+```
+
 ### Assigning four personalities
 
 For each of 3,600 starts, run all 24 ways of giving the four bodies one personality each. This produces 86,400 eight-second chases. Keep the complete set of choices together for training (2,400 starts), validation (400), testing (400) and transfer to the team with the giant (400). Guard is on for half of each group. The player in 60% of these trials uses the usual autopilot. The rest use the same movement and defence commands on each of the 24 runs.
