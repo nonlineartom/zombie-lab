@@ -7,6 +7,24 @@ The linked commits preserve individual experiments and their limitations.
 
 ## 30 December 2026
 
+### Repeated alarms and personal history
+
+- [Compared six uninterrupted alarms and three district paths](https://github.com/nonlineartom/zombie-lab/commit/e774b3a495ecd179d1dbb8019cce9a2260c6550d).
+  See [the paired movement measurements](habituation/README.md#where-the-sound-travels)
+  for the difference between sustaining interest and moving away.
+- [Added a command to compare individual responses](https://github.com/nonlineartom/zombie-lab/commit/8da5d60344f56e009b7df6d423bd22c476a82460)
+  and checked that two listeners can choose opposite sounds at the same site.
+- [Isolated one caller and recorded The sixth alarm](https://github.com/nonlineartom/zombie-lab/commit/d68871f8fe8359bf462cfbb4b8d8bc3046d06623).
+  A single persistent caller gained a sustained response from at least
+  one other walker in 111 of 192 moving-sound comparisons.
+- [Compared identical starting positions](https://github.com/nonlineartom/zombie-lab/commit/fd61037d9bacb078e036d6f6a3efb7e3d986a291).
+  For a stationary false alarm, the average response changed by just
+  half a percentage point even though 61% of first followers dropped out.
+- [Trained a renewal model](https://github.com/nonlineartom/zombie-lab/commit/2e86a8852265feea6027de6abe6a2f4928b4085f)
+  alongside [personal recall](https://github.com/nonlineartom/zombie-lab/commit/b12bed823a5f5342084c4c228999c1ed7e65b15e).
+  [Individual history](https://github.com/nonlineartom/zombie-lab/commit/06526ad2ebe3d7f0462523fa2a349db401287863)
+  follows a walker's identity across slot changes. Both models are optional.
+
 ### Following the crowd after silence
 
 - [Compared 40-second detours](profiles/README.md#how-long-a-diversion-lasts)
