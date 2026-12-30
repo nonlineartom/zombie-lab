@@ -47,7 +47,7 @@ export const conditions = ['silent', 'fixed', 'shuffled', 'moving', 'latestOnly'
 
 // The candidate generator supplies observations. A score alone chooses which
 // one to route towards. The noise and urgency streams are identical in all arms.
-export function trial(seed, mode, score, tx, lateral = 0, record = false) {
+export function trial(seed, mode, score, tx, lateral = 0, record = false, social = undefined) {
   assert(conditions.includes(mode));
   const rng = stream(seed * 139487 + 400), sign = seed % 2 ? 1 : -1;
   const f = new CrowdFlow(N, seed, [], true, true, true, true, 50, 'fever',
@@ -88,7 +88,13 @@ export function trial(seed, mode, score, tx, lateral = 0, record = false) {
   // This targets the private method in Swarm at the exact tested revision.
   swarm.choose = (i, a, speed) => {
     const k = Math.floor((tick - 40) / 8);
-    if (mode === 'silent' || k < 0 || k > 10) return original(i, a, speed);
+    // Only the teacher preparing offline examples may score a sound that this
+    // walker cannot hear. The social policy runs even during complete silence.
+    const indirect = social && !social.receives[i];
+    const follow = teacher => social.step(i, f, flock, teacher, () => original(i, a, speed));
+    if (mode === 'silent' || k < 0 || k > 10 || (indirect && !social.collect)) {
+      return indirect ? follow(null) : original(i, a, speed);
+    }
     const h = history[i], [bx, by] = h[k], ax = flock.goalX[i], ay = flock.goalY[i];
     const seen = flock.seen[i];
     if (!seen) lost[i] = 1;
@@ -108,6 +114,7 @@ export function trial(seed, mode, score, tx, lateral = 0, record = false) {
     const vision = score([seen, 0, 0, ...common(ax, ay), ...none]);
     // Synthetic inspection makes an empty cue identifiable within 1.4 m.
     const sound = score([0, +(distance(bx, by) < 1.4), 1, ...common(bx, by), ...span]);
+    if (indirect) return follow(sound > vision ? [bx, by] : null);
     const choice = +(sound > vision);
     if (previous[i] >= 0 && choice !== previous[i]) flips[i]++;
     previous[i] = choice;
@@ -152,6 +159,7 @@ export function trial(seed, mode, score, tx, lateral = 0, record = false) {
     if (record && tick % 4 === 0) frames.push(snapshot());
     if (tick === 40) start = snapshot();
     if (tick === 128) mid = snapshot();
+    social?.prepare(f, tick);
     f.step(.05, tx, targetY(tick + 1));
   }
   const end = snapshot();

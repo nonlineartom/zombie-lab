@@ -1,0 +1,434 @@
+{
+  "cluster": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 572,
+        "indirect": 3,
+        "indirectWithSightAtEnd": 3,
+        "percentIndirect": 0.087,
+        "indirectPerCrowd": 0.0312,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 591,
+        "indirect": 218,
+        "indirectWithSightAtEnd": 215,
+        "percentIndirect": 6.308,
+        "indirectPerCrowd": 2.2708,
+        "indirectGain": 2.2396,
+        "gain95": [
+          1.875,
+          2.6146
+        ],
+        "silentCostMetres": 0.1214,
+        "silentMeanDisplacement": 0.4251
+      },
+      "plan": {
+        "direct": 608,
+        "indirect": 495,
+        "indirectWithSightAtEnd": 478,
+        "percentIndirect": 14.323,
+        "indirectPerCrowd": 5.1562,
+        "indirectGain": 5.125,
+        "gain95": [
+          4.5208,
+          5.75
+        ],
+        "silentCostMetres": 0.1273,
+        "silentMeanDisplacement": 0.3764
+      }
+    }
+  },
+  "cross": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 128,
+        "indirect": 2,
+        "indirectWithSightAtEnd": 2,
+        "percentIndirect": 0.058,
+        "indirectPerCrowd": 0.0208,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 142,
+        "indirect": 39,
+        "indirectWithSightAtEnd": 39,
+        "percentIndirect": 1.128,
+        "indirectPerCrowd": 0.4062,
+        "indirectGain": 0.3854,
+        "gain95": [
+          0.25,
+          0.5312
+        ],
+        "silentCostMetres": 0.146,
+        "silentMeanDisplacement": 0.4309
+      },
+      "plan": {
+        "direct": 147,
+        "indirect": 101,
+        "indirectWithSightAtEnd": 101,
+        "percentIndirect": 2.922,
+        "indirectPerCrowd": 1.0521,
+        "indirectGain": 1.0312,
+        "gain95": [
+          0.7917,
+          1.2815
+        ],
+        "silentCostMetres": 0.2738,
+        "silentMeanDisplacement": 0.6209
+      }
+    }
+  },
+  "half": {
+    "starts": 96,
+    "hearing": 24,
+    "arms": {
+      "off": {
+        "direct": 665,
+        "indirect": 21,
+        "indirectWithSightAtEnd": 21,
+        "percentIndirect": 0.911,
+        "indirectPerCrowd": 0.2188,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 702,
+        "indirect": 265,
+        "indirectWithSightAtEnd": 263,
+        "percentIndirect": 11.502,
+        "indirectPerCrowd": 2.7604,
+        "indirectGain": 2.5417,
+        "gain95": [
+          2.1875,
+          2.9167
+        ],
+        "silentCostMetres": 0.0379,
+        "silentMeanDisplacement": 0.2349
+      },
+      "plan": {
+        "direct": 743,
+        "indirect": 533,
+        "indirectWithSightAtEnd": 513,
+        "percentIndirect": 23.134,
+        "indirectPerCrowd": 5.5521,
+        "indirectGain": 5.3333,
+        "gain95": [
+          4.9062,
+          5.7708
+        ],
+        "silentCostMetres": 0.0299,
+        "silentMeanDisplacement": 0.1867
+      }
+    }
+  },
+  "jumble": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 81,
+        "indirect": 2,
+        "indirectWithSightAtEnd": 2,
+        "percentIndirect": 0.058,
+        "indirectPerCrowd": 0.0208,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 96,
+        "indirect": 74,
+        "indirectWithSightAtEnd": 73,
+        "percentIndirect": 2.141,
+        "indirectPerCrowd": 0.7708,
+        "indirectGain": 0.75,
+        "gain95": [
+          0.5208,
+          0.9896
+        ],
+        "silentCostMetres": 0.0891,
+        "silentMeanDisplacement": 0.3741
+      },
+      "plan": {
+        "direct": 123,
+        "indirect": 512,
+        "indirectWithSightAtEnd": 509,
+        "percentIndirect": 14.815,
+        "indirectPerCrowd": 5.3333,
+        "indirectGain": 5.3125,
+        "gain95": [
+          4.5102,
+          6.1458
+        ],
+        "silentCostMetres": 0.0897,
+        "silentMeanDisplacement": 0.3347
+      }
+    }
+  },
+  "near": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 77,
+        "indirect": 0,
+        "indirectWithSightAtEnd": 0,
+        "percentIndirect": 0.0,
+        "indirectPerCrowd": 0.0,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 77,
+        "indirect": 7,
+        "indirectWithSightAtEnd": 7,
+        "percentIndirect": 0.203,
+        "indirectPerCrowd": 0.0729,
+        "indirectGain": 0.0729,
+        "gain95": [
+          0.0208,
+          0.1354
+        ],
+        "silentCostMetres": 0.0174,
+        "silentMeanDisplacement": 0.1657
+      },
+      "plan": {
+        "direct": 81,
+        "indirect": 65,
+        "indirectWithSightAtEnd": 61,
+        "percentIndirect": 1.881,
+        "indirectPerCrowd": 0.6771,
+        "indirectGain": 0.6771,
+        "gain95": [
+          0.4896,
+          0.8854
+        ],
+        "silentCostMetres": 0.0198,
+        "silentMeanDisplacement": 0.1449
+      }
+    }
+  },
+  "opposite": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 471,
+        "indirect": 34,
+        "indirectWithSightAtEnd": 34,
+        "percentIndirect": 0.984,
+        "indirectPerCrowd": 0.3542,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 477,
+        "indirect": 200,
+        "indirectWithSightAtEnd": 199,
+        "percentIndirect": 5.787,
+        "indirectPerCrowd": 2.0833,
+        "indirectGain": 1.7292,
+        "gain95": [
+          1.4271,
+          2.0521
+        ],
+        "silentCostMetres": 0.146,
+        "silentMeanDisplacement": 0.4575
+      },
+      "plan": {
+        "direct": 471,
+        "indirect": 370,
+        "indirectWithSightAtEnd": 363,
+        "percentIndirect": 10.706,
+        "indirectPerCrowd": 3.8542,
+        "indirectGain": 3.5,
+        "gain95": [
+          2.9792,
+          4.0521
+        ],
+        "silentCostMetres": 0.2859,
+        "silentMeanDisplacement": 0.6561
+      }
+    }
+  },
+  "quarter": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 313,
+        "indirect": 18,
+        "indirectWithSightAtEnd": 18,
+        "percentIndirect": 0.521,
+        "indirectPerCrowd": 0.1875,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 351,
+        "indirect": 198,
+        "indirectWithSightAtEnd": 198,
+        "percentIndirect": 5.729,
+        "indirectPerCrowd": 2.0625,
+        "indirectGain": 1.875,
+        "gain95": [
+          1.5,
+          2.2708
+        ],
+        "silentCostMetres": 0.0891,
+        "silentMeanDisplacement": 0.3741
+      },
+      "plan": {
+        "direct": 372,
+        "indirect": 592,
+        "indirectWithSightAtEnd": 568,
+        "percentIndirect": 17.13,
+        "indirectPerCrowd": 6.1667,
+        "indirectGain": 5.9792,
+        "gain95": [
+          5.3229,
+          6.6461
+        ],
+        "silentCostMetres": 0.0897,
+        "silentMeanDisplacement": 0.3347
+      }
+    }
+  },
+  "sparse": {
+    "starts": 96,
+    "hearing": 6,
+    "arms": {
+      "off": {
+        "direct": 143,
+        "indirect": 5,
+        "indirectWithSightAtEnd": 5,
+        "percentIndirect": 0.124,
+        "indirectPerCrowd": 0.0521,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 145,
+        "indirect": 108,
+        "indirectWithSightAtEnd": 107,
+        "percentIndirect": 2.679,
+        "indirectPerCrowd": 1.125,
+        "indirectGain": 1.0729,
+        "gain95": [
+          0.7708,
+          1.4062
+        ],
+        "silentCostMetres": 0.1385,
+        "silentMeanDisplacement": 0.4798
+      },
+      "plan": {
+        "direct": 163,
+        "indirect": 446,
+        "indirectWithSightAtEnd": 432,
+        "percentIndirect": 11.062,
+        "indirectPerCrowd": 4.6458,
+        "indirectGain": 4.5938,
+        "gain95": [
+          3.8125,
+          5.3958
+        ],
+        "silentCostMetres": 0.1467,
+        "silentMeanDisplacement": 0.4345
+      }
+    }
+  },
+  "still": {
+    "starts": 96,
+    "hearing": 12,
+    "arms": {
+      "off": {
+        "direct": 225,
+        "indirect": 21,
+        "indirectWithSightAtEnd": 21,
+        "percentIndirect": 0.608,
+        "indirectPerCrowd": 0.2188,
+        "indirectGain": 0.0,
+        "gain95": [
+          0.0,
+          0.0
+        ],
+        "silentCostMetres": 0.0,
+        "silentMeanDisplacement": 0.0
+      },
+      "pose": {
+        "direct": 236,
+        "indirect": 323,
+        "indirectWithSightAtEnd": 320,
+        "percentIndirect": 9.346,
+        "indirectPerCrowd": 3.3646,
+        "indirectGain": 3.1458,
+        "gain95": [
+          2.7083,
+          3.6042
+        ],
+        "silentCostMetres": 0.0891,
+        "silentMeanDisplacement": 0.3741
+      },
+      "plan": {
+        "direct": 279,
+        "indirect": 892,
+        "indirectWithSightAtEnd": 886,
+        "percentIndirect": 25.81,
+        "indirectPerCrowd": 9.2917,
+        "indirectGain": 9.0729,
+        "gain95": [
+          8.3646,
+          9.7812
+        ],
+        "silentCostMetres": 0.0897,
+        "silentMeanDisplacement": 0.3347
+      }
+    }
+  }
+}
