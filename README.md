@@ -6,7 +6,13 @@ Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animat
 
 **[Watch the pack hunt with sound](evidence/hunt/Pack_hunt.mp4)** · **[Two attackers, 235 ms apart](evidence/hunt/Join_the_rush.mp4)** · **[Download the interactive replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)** · **[Results and controls](docs/HUNT.md)** · **[Train another pack](docs/HUNT_TRAINING.md)**
 
-The same zombie can charge, sprint, rally its neighbours or anticipate a turn. The 55-second film shows how reshuffling personalities changes the first attack on the same starting layout. Save the replay HTML and open it locally to compare 130 recorded layouts side by side. Choose **Edit one role** to change one zombie in a pack of 26 and see who gets through. Pick **Swap roles** for all 24 arrangements of a four-zombie team. In **Clever choices**, step through an interception. Pick **Pace and lead** to compare the first model against one that can change course without speeding up. In **Join the rush**, compare three pace choices and jump to the zombie that slipped past a parry. In **Yard surges**, follow a pair from a burst of speed to the first blow or [watch the two attacks at half speed](evidence/hunt/Yard_surges.mp4). The [crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html) lets you follow the same walker through four versions of a district chase.
+The same zombie can charge, sprint, rally its neighbours or cut across a turn. The 55-second film shows how a reshuffle changes the first attack. To explore the results without running the physics simulation, save any of these pages and open it in your browser.
+
+| Offline view | What to try |
+| --- | --- |
+| [Who hits first?](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Eight_draws.html) | Try layout **44** with **Keep roles** and **Surges**. Seven different zombies strike first across eight draws. Pick a hit to trace that zombie, or a personality to find the next draw it opened. All 80 layouts are included. |
+| [Side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html) | Explore 130 recorded layouts. **Edit one role** in a pack of 26 or **Swap roles** across all 24 four-zombie lineups. Step through an interception in **Clever choices** or **Pace and lead**. Use **Join the rush** to inspect three forecasts and attacks during a parry or shove recovery. |
+| [Crowd replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_rush.html) | Follow the same walker through four versions of a district chase with 977 or 5,977 distant walkers. |
 
 ## See it for yourself
 
@@ -27,7 +33,7 @@ Then open the **[master lab](http://localhost:4173/master.html)**. To see how th
 | [Full cast · 26](http://localhost:4173/master.html?scene=full-hunt&hunt=wild) | [Follow the bride with Surges on](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=871315127&view=close&who=12&surges=1). Press **Z** to compare ordinary pursuit. **Solo** keeps calls and gives each zombie its own timing. |
 | [District · 1,000](http://localhost:4173/master.html?scene=district) | Try [6,000 with Surges](http://localhost:4173/master.html?scene=district&crowd=6000&view=wide&hunt=wild&surges=1). Amber strokes mark distant walkers accelerating towards you. **Z** switches Surges off and on. The role counts cover the 23 fully simulated bodies. |
 
-Click a role to follow a pursuer. A ring around a tag marks a rally call. **Y** hides the tags and **Sound** lets you hear the calls. Press **U** to shuffle personalities on the same layout, **R** to repeat or **N** for a new layout. **Shift+U** works in Ambush and both yards.
+Click a role to follow a pursuer. A ring around a tag marks a rally call. **Y** hides the tags and **Sound** lets you hear the calls. Press **U** to shuffle personalities on the same layout, **R** to repeat or **N** for a new layout. Try [a Wild pack with the same 26 roles](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=933271366&surges=1&view=close&who=12) and press **Shift+U**. The fast bride gets through first on the original draw. On the next draw, the one-armed man beats her to it. **Shift+U** works in Ambush and both yards.
 
 ![A tour of the master lab](evidence/cast2/Master_lab_tour.gif)
 

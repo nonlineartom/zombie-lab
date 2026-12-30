@@ -12,6 +12,18 @@ for(const [w,h] of [[1360,920],[1024,768],[390,844],[320,800]]){
     assert.deepEqual(await ev('[start,active,trace,setting,pace,$("first").textContent,document.body.scrollWidth]'),
       [1,0,-1,'fixed','surges','Bride',w]);
     if(prefix)await page.shot(prefix+w+'.jpg');
+    if(w===1360){
+      const featured=await ev(`(()=>{
+        const go=i=>{$('start').value=i;$('start').dispatchEvent(new Event('change'))};
+        go(43);shown[7].click();
+        return [current.task.seed,$('opening').textContent,$('first').textContent,$('lost').textContent,
+          Array.from($('log').querySelectorAll('.event time'),t=>t.textContent)];
+      })()`);
+      assert.deepEqual(featured,[933273844,'7 different opening attackers','Armless man','Player −41 HP',
+        ['11.490','11.565','11.730','12.080','12.095','12.430']]);
+      if(prefix)await page.shot(prefix+'wild.jpg');
+      await ev("$('start').value=1;$('start').dispatchEvent(new Event('change'));shown[0].click()");
+    }
     await ev('shown[5].click()');
     assert.deepEqual(await ev('[$("first").textContent,$("log").children.length,$("lost").textContent]'),['Stalker',4,'Player −38 HP']);
     if(w<=900){

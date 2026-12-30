@@ -733,6 +733,28 @@ JOBS=3 node training/crew-screen.mjs results/crews.json
 node training/crew-screen.mjs --verify
 ```
 
+### Repeating the same 26 roles
+
+The [draw test](../web/training/pack-variety.mjs) reserves 80 starts for the complete cast. Each one runs for 16 seconds with defence. Balance Mixed and Wild, grouped and scattered, and the evasive player and fixed commands. Each of the five command sequences occurs twice in every combination of pack and placement.
+
+```sh
+cd web
+JOBS=4 node training/pack-variety.mjs results/pack-variety
+node training/pack-variety.mjs --verify results/pack-variety/summary.json
+node training/draw-view.mjs results/pack-variety/summary.json results/Eight_draws.html
+node tests/live/draw-view.mjs results/Eight_draws.html results/draw-
+```
+
+The last command checks the phone and desktop versions in Chromium. The optional final argument is a screenshot prefix. The featured layout is saved in `results/draw-wild.jpg`.
+
+Use the same folder to resume an interrupted run with the same code and models. Completed layouts are saved individually. For a new experiment, use a new folder and new seeds. On a clean checkout, run `node training/draw-view.mjs --verify` to compare the published HTML against [the results](../evidence/hunt/variety.json).
+
+For each pace setting start with draw zero. Use draws 1–7 with all roles locked to the initial order, then the same numbers with new assignments. The game uses each number for initial stamina, boldness, side preference and the sequence of impulses. With Surges on it also varies the phase and natural rhythm of each zombie. The test checks identical starting poses, body traits and the same four private inputs across corresponding draws. Eight starts repeat draw zero at each pace after the other draws. Both the event trace and final pose must match. Those 16 repeat checks do not contribute to the 2,400 measured chases.
+
+The [analysis](../web/training/variety-report.mjs) counts first hitters by body. All 28 pairwise comparisons for a given layout, pace and role setting share the same eight draws. The change in the number of distinct first attackers uses 2,000 bootstrap resamples of whole matched layouts. Hit times follow solver order. A change of at least half a second counts as a timing change. Damage stops at 100 HP and falls cover the full 16 seconds.
+
+With the preview server running, `npm run test:hunt:draw-play` follows the first live link in the offline view. It replays eight Wild draws with the 26 roles pinned and checks every damaging hit, the reset and the switch to usual pursuit. Add `-- ../evidence/hunt/Eight_draws.html 44` for the scattered Wild example.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

@@ -4,7 +4,11 @@
 
 **[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 130 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
 
-Choose **Join the rush** to see how one zombie decides whether to speed up with its neighbours. Open **Why join the rush?** and step through its choices with the arrows. Select a time to return to the decision. The highlight shows what it did. Select **More forecasts** to see the expected gain in metres, time down and chance of contact. The two maps can diverge after the first choice, so each forecast uses the conditions on its own map.
+**[Download Who hits first?](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Eight_draws.html)** for a compact comparison of 2,400 full-cast chases. Choose **44 · Wild**, **Keep roles** and **Surges**. Each of the eight rows is a different draw of the same lineup. The dot marks the first hit, and taller bars mean more damage. Choose a row to inspect the whole sequence. Select a hit to follow that zombie across all eight draws.
+
+Use **Find first hit by** to jump to the next draw where a particular personality strikes first. For the evasive player, **Follow** opens the exact chase in the [local lab](../README.md#see-it-for-yourself). Fixed-command drills stay in the offline view.
+
+In the side-by-side replay, choose **Join the rush** to see how one zombie decides whether to speed up with its neighbours. Open **Why join the rush?** and step through its choices with the arrows. Select a time to return to the decision. The highlight shows what it did. Select **More forecasts** to see the expected gain in metres, time down and chance of contact. The two maps can diverge after the first choice, so each forecast uses the conditions on its own map.
 
 Open **Who got past the player’s guard?** to find a parry or shove on either side. Select the defender’s target, then an orange hit to see who else landed a blow before the player could defend again. The delay comes from the physics solver.
 
@@ -119,6 +123,25 @@ The [full replay check](../web/scripts/check-hunt.mjs) on the M6 Mac mini reprod
 Half the 160 layouts used the evasive player. In the other half the player repeated identical movement and defence commands. With those fixed commands, changing only individual behaviour changed the first attacker in 102 of 320 Mixed comparisons and 96 of 316 Wild comparisons where both runs hit. Collisions could still push the player off the original route.
 
 With all roles fixed, exactly one run landed a hit in 10.6% of all Mixed comparisons and 11.3% of Wild comparisons. At 12 seconds a body in the same role was an average of 1.51 metres away from its position in the other Mixed run and 1.44 metres in Wild. Each single-factor change was tested with both settings of the other factor. All runs remain reproducible by seed and draw.
+
+**If all 26 keep their roles, who strikes first?** We used [80 new starts](../evidence/hunt/variety.json) and made eight draws on each at both paces. Each draw varies stamina, boldness, a favoured side and impulses. With Surges on, it also varies the starting rhythm. **Keep roles** holds all 26 assignments fixed. **Shuffle roles** lets those change too. The two series share their first draw, giving 2,400 separate 16-second chases.
+
+| Draw | Mean distinct first attackers in eight draws | Layouts with three or more | Different first attacker when both hit | Only one run hit |
+| --- | ---: | ---: | ---: | ---: |
+| Keep roles · Usual | 2.88 | 39 of 80 | 1,019 of 2,185 · 46.6% | 54 |
+| Shuffle roles · Usual | 2.99 | 47 of 80 | 1,198 of 2,199 · 54.5% | 40 |
+| Keep roles · Surges | 2.84 | 40 of 80 | 1,013 of 2,186 · 46.3% | 52 |
+| Shuffle roles · Surges | 3.23 | 52 of 80 | 1,208 of 2,164 · 55.8% | 75 |
+
+Each row has 2,240 pairwise comparisons, 28 per layout. With fixed roles, switching on Surges changed the number of distinct first attackers by −0.04 per layout [−0.30, +0.19]. With Surges on, shuffling the roles added 0.39 [+0.14, +0.65] compared with keeping them fixed. These intervals resample whole layouts.
+
+The player's behaviour matters. With usual pursuit and roles held fixed, the first attacker changed in 772 of 1,065 comparisons against an evasive player (72.5%). Across the fixed-command drills it changed in 247 of 1,120 (22.1%). The two groups used different layouts. These results measure how often the same opening leads to different attacks. A human player might still recognise the signs of an incoming bite.
+
+[![On layout 44 the same Wild pack produces seven different first attackers. Draw eight opens with an armless zombie biting.](../evidence/hunt/Eight_draws.jpg)](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Eight_draws.html)
+
+Try [Wild layout 44](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=933273844&scatter=1&surges=1). Let the player evade, then press **Shift+U** to try the next draw. Seven different zombies strike first across eight draws, including all four personalities. This example was chosen for variety.
+
+[Follow the armless man in draw 8](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=933273844&scatter=1&surges=1&shuffle=7&roles=bcafabafcfbbacaccafccccbbc&view=close&who=20). He bites at 11.490 seconds. The knuckle brute hits 75 ms later, then the bride joins in at 11.730. The three attacks cost the player 27 HP in 240 ms. The live browser reproduced all 63 damaging contacts across these eight draws. On [layout 2](http://localhost:4173/master.html?scene=full-hunt&hunt=wild&seed=933271366&surges=1) it reproduced all 42.
 
 **What happens if only one zombie changes?** In [416 full-cast starts](../evidence/hunt/edit.json) we gave one body each of the four roles in turn. The other 25 kept their roles. Starting poses, traits and individual draws stayed fixed. Each of the 26 bodies took a turn in 16 settings, split evenly between Mixed and Wild, grouped and scattered starts, defence on and off, and an evasive player or fixed player commands.
 
