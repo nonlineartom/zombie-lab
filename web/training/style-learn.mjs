@@ -66,11 +66,18 @@ if(isMainThread&&import.meta.main){
   // Random features, neutral output heads. Zero hidden units AND zero
   // outputs would leave the ES population relying on second-order effects.
   const initial=neutral.map((_,i)=>i<192?(rng()-.5)*.89:0);
+  // A second, finer search can keep the neutral hands nearly intact.
+  // Save its draw stream and gains with the optimiser for exact resumes.
+  let offset=+(process.env.OFFSET||0);
+  const sigma=+(process.env.SIGMA||.68),rate=+(process.env.RATE||.71);
   await search(import.meta.url,'style',{initial,
-    bank:(held,step,n)=>fights(n,held?20900111:20000441+step*773,role),
-    defaults:{style,seed,sigma:.68,rate:.71},
+    bank:(held,step,n)=>fights(n,held?20900111:20000441+offset+step*773,role),
+    defaults:{style,seed,sigma,rate,offset},
     options:async cfg=>{
       assert.equal(cfg.style,style,'Resume with the same STYLE');
+      offset=cfg.offset??0;
+      assert.ok(Number.isSafeInteger(offset)&&offset>=0);
+      for(const value of [cfg.sigma,cfg.rate])assert.ok(value>0&&Number.isFinite(value));
       return {};
     },
   });

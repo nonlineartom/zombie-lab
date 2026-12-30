@@ -2,11 +2,12 @@ import type {Sim} from './sim.ts';
 import {personas,type Persona} from './persona.ts';
 
 export type AttackStyles=Readonly<Partial<Record<Persona,{
-  ids:readonly string[];weights:readonly number[];
+  ids:readonly string[];weights:readonly number[];gains?:Readonly<Record<string,number>>;
 }>>>;
 export function styleFor(styles:AttackStyles|undefined,id:string,role:number){
   const option=styles?.[personas[role]];
-  return option?.ids.includes(id)?option.weights:undefined;
+  if(!option?.ids.includes(id))return;
+  return scaleLunge(option.weights,option.gains?.[id]??1);
 }
 
 // A hand residual cannot move a body with no hands. This separate policy
@@ -18,6 +19,12 @@ const channels=['lumbar_y','lumbar_z','lumbar_x','neck_y','neck_z','neck_x',
 const gains=[.93,.36,.35,1.48,.72,.44,.22,.79,.51,.47,.89];
 const outputs=channels.length+1;
 export const lungeSize=cells*(features+1)+(cells+1)*outputs;
+// Calibrate the output head once, when binding a body. Scaling its
+// logits preserves observation processing and the recurrent memory.
+export function scaleLunge(weights:readonly number[],gain:number):readonly number[]{
+  if(weights.length!==lungeSize||!(gain>0&&gain<=1))throw Error('Invalid lunge gain');
+  return gain===1?weights:weights.map((w,i)=>i<cells*(features+1)?w:w*gain);
+}
 const sat=(v:number)=>Math.max(0,Math.min(1,v));
 const clip=(v:number)=>Math.max(-1,Math.min(1,v));
 export class Lunge {

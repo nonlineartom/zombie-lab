@@ -1,4 +1,4 @@
-// Only release the families accepted by style-check. Choice of checkpoint
+// Only release the families accepted by style-check or style-tune. Choice of checkpoint
 // and compatible family never looks at duels, pack tests or yard tests.
 import {readFile,writeFile} from 'node:fs/promises';
 import {join} from 'node:path';
@@ -21,13 +21,33 @@ for(const dir of dirs){
   assert.equal(c.validation.reward,+best.validation.reward.toFixed(6));
   assert.equal(best.weights.length,lungeSize);
   assert.deepEqual(c.selection,Object.values(c.byGroup).filter(g=>g.eligible).flatMap(g=>g.ids));
+  const gains={};
+  if((process.env.TUNE??'').split(',').includes(style)){
+    const trial=c.adjustment=await load('adjustment');
+    assert.equal(trial.step,best.step);assert.equal(trial.style,style);
+    assert.equal(trial.signature,c.signature);
+    for(const [name,g] of Object.entries(trial.groups)){
+      const group=c.byGroup[name];
+      assert.ok(!group.eligible);assert.deepEqual(g.ids,group.ids);
+      const best=g.runs.filter(r=>r.eligible).sort((a,b)=>b.mean.reward-a.mean.reward)[0];
+      assert.equal(g.selected,best?.gain??0);
+      if(!g.selected)continue;
+      assert.ok(g.selected>0&&g.selected<1);
+      for(const id of g.ids)gains[id]=g.selected;
+    }
+    assert.deepEqual(gains,trial.adopt);
+  }
+  const ids=c.released=[...c.selection,...Object.keys(gains)];
+  assert.equal(new Set(ids).size,ids.length);
   reports[style]=c;
-  if(!c.selection.length){console.log(style,'kept the existing posture');continue}
-  source.push('  '+style+':{','    ids:'+JSON.stringify(c.selection)+',','    weights:[');
+  if(!ids.length){console.log(style,'kept the existing posture');continue}
+  source.push('  '+style+':{','    ids:'+JSON.stringify(ids)+',');
+  if(Object.keys(gains).length)source.push('    gains:'+JSON.stringify(gains)+',');
+  source.push('    weights:[');
   for(let j=0;j<lungeSize;j+=6)source.push('      '+best.weights.slice(j,j+6).join(',')+',');
   source.push('    ],','  },');
-  console.log(style,c.selection.length,'bodies');
+  console.log(style,ids.length,'bodies');
 }
 source.push('};','');
 await writeFile(out,JSON.stringify(reports,null,2)+'\n');
-await writeFile(new URL('../src/styleWeights.ts',import.meta.url),source.join('\n'));
+if(!process.env.CHECK_ONLY)await writeFile(new URL('../src/styleWeights.ts',import.meta.url),source.join('\n'));
