@@ -560,6 +560,10 @@ train/.venv/bin/python train/hunt/cut.py web/results/cut scratch/cut --verify
 
 For a short pipeline check, use `SPLIT=1 SMOKE=1` with 32 chases and a separate folder. `RESUME=1` checks the exact action map and setup before reusing any completed files. `--init` accepts a nine-action checkpoint or export, while `--start` can replace the original four-action model.
 
+The [9,471-value export](../evidence/hunt/cut/model.json) includes 128 normalisation constants. The sampler recorded 274,062 completed decisions. Of 3,600 chases, 2,700 contributed to the fit, 450 to checkpoint selection and 450 to testing. Seven had no complete openings. Validation loss was lowest at epoch four of 36. Using all later epochs would have lowered training loss while making the forecasts worse on new starts.
+
+On the [35,017 test decisions](../evidence/hunt/cut/report.json), damage occurred 1.83% of the time and the mean forecast was 1.80%. Hit ranking gave 0.933 AUC, against 0.841 for distance and 0.875 for straight-line motion. For loss of balance the model gave 0.879 and the existing risk estimate gave 0.726. The largest prediction difference between Python and TypeScript on [24 shared inputs](../evidence/hunt/cut/parity.json) was 0.00000036. These figures assess forecasts at randomised openings. The full-chase comparison below tests the effect of acting on them.
+
 Each new approach can use a normal stride, a medium burst or a full burst with the current, shorter or wider lead. The [decoder](../web/src/cutNet.ts) uses the same two-second score as the four-choice predictor. Each of five profiles sets a price for accelerating and for changing the lead. Only the acceleration price depends on the predicted risk of falling during a burst. Keeping the ordinary pace can still have a fall cost in the underlying score. Farther from the player, changing the lead costs more. This leaves room to aim ahead on long interceptions.
 
 ```sh
