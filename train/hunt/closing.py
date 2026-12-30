@@ -134,23 +134,27 @@ def save(path, obj):
     temp.replace(path)
 
 
+def restore(model, path):
+    if path.suffix == '.json':
+        weights = torch.tensor(json.loads(path.read_text())['weights'], dtype=torch.float32)
+        assert weights.ndim == 1 and torch.isfinite(weights).all()
+        j = 0
+        with torch.no_grad():
+            for target in [model.center, model.scale, *model.layers.parameters()]:
+                k = j + target.numel()
+                target.copy_(weights[j:k].view_as(target))
+                j = k
+        assert j == len(weights)
+    else:
+        source = torch.load(path, weights_only=True, map_location='cpu')
+        model.load_state_dict(source['state'])
+
+
 def fit(args, parts):
     x, action, y, _, _ = parts['fit']
     model = Closing(x)
     if args.init:
-        if args.init.suffix == '.json':
-            weights = torch.tensor(json.loads(args.init.read_text())['weights'], dtype=torch.float32)
-            assert weights.ndim == 1 and torch.isfinite(weights).all()
-            j = 0
-            with torch.no_grad():
-                for target in [model.center, model.scale, *model.layers.parameters()]:
-                    k = j + target.numel()
-                    target.copy_(weights[j:k].view_as(target))
-                    j = k
-            assert j == len(weights)
-        else:
-            source = torch.load(args.init, weights_only=True, map_location='cpu')
-            model.load_state_dict(source['state'])
+        restore(model, args.init)
     opt = torch.optim.AdamW(model.parameters(), lr=args.rate, weight_decay=.014)
     generator = torch.Generator().manual_seed(args.seed)
     steps = (len(x) + args.batch - 1) // args.batch
@@ -182,30 +186,52 @@ def fit(args, parts):
     model.load_state_dict(saved['state'])
     return model, trace, saved['epoch']
 
+def rank_auc(values, actual):
+    """Probability that a positive example outranks a negative, splitting ties."""
+    values = values.detach().numpy()
+    actual = actual.numpy().astype(bool)
+    hits = int(actual.sum())
+    if not 0 < hits < len(actual):
+        return None
+    _, order, counts = np.unique(values, return_inverse=True, return_counts=True)
+    ranks = counts.cumsum() - (counts-1)/2
+    return float((ranks[order[actual]].sum() - hits*(hits+1)/2) / (hits*(len(actual)-hits)))
+
+
+def comparison(x, y):
+    # The first range and velocity channels are clipped at the same limits
+    # as the network inputs. Distance and motion are in the pursuer's frame.
+    d = 3 + 4*x[:, 1]
+    u = x[:, 2]/.45 - x[:, 4]/.7
+    v = x[:, 3]/.45 - x[:, 5]/.7
+    t = (-d*u/(u*u+v*v).clamp_min(1e-9)).clamp(0, 2)
+    future = torch.hypot(d+u*t, v*t)
+    return {
+        'hitByRange': rank_auc(-d, y[:, 6]),
+        'hitByMotion': rank_auc(-future, y[:, 6]),
+        'fallByPreviousRisk': rank_auc(x[:, 48], y[:, 5]),
+    }
+
+
 def quality(p, y):
     rmse = (p-y).square().mean(0).sqrt()
     obs = {}
     for j, key in enumerate(LABELS[2:]):
         data = dict(mean=float(y[:, j].mean()), forecast=float(p[:, j].mean()), rmse=float(rmse[j]))
         if key in ['ready', 'stumble', 'fall', 'hit', 'assist']:
-            # Rank AUC with average rank for ties.
-            values = p[:, j].numpy()
-            actual = y[:, j].numpy().astype(bool)
-            hits = int(actual.sum())
-            if 0 < hits < len(p):
-                _, order, counts = np.unique(values, return_inverse=True, return_counts=True)
-                ranks = counts.cumsum() - (counts-1)/2
-                data['auc'] = float((ranks[order[actual]].sum() - hits*(hits+1)/2) / (hits*(len(p)-hits)))
+            auc = rank_auc(p[:, j], y[:, j])
+            if auc is not None:
+                data['auc'] = auc
         obs[key] = data
     return obs
 
 
 def summarize(model, batch):
-    _, action, y, groups, n = batch
+    x, action, y, groups, n = batch
     objective, pred = predictions(model, batch)
     forecast = observed(pred, action)
     out = dict(chases=n, active=int(len(np.unique(groups))), windows=len(y), loss=objective,
-               quality=quality(forecast, y), choices={})
+               quality=quality(forecast, y), controls=comparison(x, y), choices={})
     for i, route in enumerate(ACTIONS):
         z = y[action == i]
         if len(z):
@@ -218,6 +244,7 @@ def main():
     parser.add_argument('data', type=Path)
     parser.add_argument('out', type=Path)
     parser.add_argument('--init', type=Path)
+    parser.add_argument('--verify', action='store_true', help='Recompute metrics from the exported model and raw data without writing.')
     parser.add_argument('--count', type=int, help='Development prefix. Omits the evaluation split.')
     parser.add_argument('--threads', type=int, default=3)
     parser.add_argument('--seed', type=int, default=850427)
@@ -229,6 +256,16 @@ def main():
     torch.set_num_threads(args.threads)
     torch.manual_seed(args.seed)
     parts = load(args.data, args.count)
+    if args.verify:
+        report = json.loads((args.out/'report.json').read_text())
+        assert set(parts) == set(STAGES).intersection(report)
+        model = Closing(parts['fit'][0])
+        restore(model, args.out/'model.json')
+        for name, data in parts.items():
+            metrics = summarize(model, data)
+            assert metrics == report[name], f'{name} report differs'
+            print(name, metrics['windows'], 'decisions verified')
+        return
     args.out.mkdir(parents=True, exist_ok=True)
     model, trace, best = fit(args, parts)
     summary = {k: summarize(model, data) for k, data in parts.items()}

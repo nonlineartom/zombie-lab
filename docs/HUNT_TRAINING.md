@@ -502,6 +502,7 @@ Train the 8,364-parameter predictor from the repository root. The development op
 ```sh
 train/.venv/bin/python train/hunt/closing.py web/results/closing scratch/closing
 (cd web && node tests/closing-net.mjs ../scratch/closing)
+train/.venv/bin/python train/hunt/closing.py web/results/closing evidence/hunt/closing --verify
 ```
 
 Split 2,400 chases into 1,800 for fitting, 300 for checkpoint selection and 300 for checking the forecasts. [The network](../train/hunt/closing.py) shares two hidden layers across four options. The last layer estimates the usual result and three changes to it. Smaller commands have smaller effects on the estimates. The nine outputs include progress in metres, time near the target, fall and hit probabilities and expected damage capped at 20 HP per window. The [browser implementation](../web/src/closingNet.ts) scores all four options from the same observations. The next step is to compare policies over entire 16-second chases, since a good forecast can still give poor advice about changing course.
@@ -516,6 +517,8 @@ The [trained weights](../evidence/hunt/closing/model.json) came from epoch 16. O
 | Closed in and a teammate hit | 6.23% | 5.70% | 0.909 |
 
 The [test figures](../evidence/hunt/closing/report.json) use the option actually tried at each randomised decision. AUC measures how often the model ranks a positive instance above a negative one, splitting ties equally. Opportunities vary greatly with distance. A high ranking score can coexist with poor advice about the best turn from one particular position. Some windows overlap, so they are not independent trials.
+
+How much of this can you predict from distance alone? On the same test windows, ranking opportunities by distance to the player gave a hit AUC of 0.829. Projecting constant relative velocity up to two seconds ahead and using the smallest separation gave 0.872. Both rules use the same clipped range and velocity readings as the trained model. For loss of balance, the existing approach risk alone gave 0.718. These extra checks compare forecasts across situations. They cannot tell us which action would have worked best. Repeating the fit on the Mini produced identical exported weights. The optional `--verify` command above loads the published weights and checks all three splits against the saved report. It expects the same training data and floating-point environment.
 
 Use the [full-yard comparison](../web/training/closing-match.mjs) after training. Always give the final test the fitted model and its corresponding tuning report. `RESUME=1` checks the model and schedule before reusing a saved batch. `READ_ONLY=1` reconstructs a report with no new simulation.
 

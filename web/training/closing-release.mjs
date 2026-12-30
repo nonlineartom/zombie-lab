@@ -31,6 +31,8 @@ export function verifyFit({model,report:r,parity:p}){
     assert.ok(t.active<=t.chases&&t.windows>t.active);
     assert.equal(closingChoices.reduce((s,k)=>s+t.choices[k].n,0),t.windows);
     assert.deepEqual(Object.keys(t.quality),closingHeads);
+    assert.deepEqual(Object.keys(t.controls),['hitByRange','hitByMotion','fallByPreviousRisk']);
+    assert.ok(Object.values(t.controls).every(v=>Number.isFinite(v)&&v>=0&&v<=1));
     for(const record of Object.values(t.quality)){
       assert.ok(Number.isFinite(record.mean)&&Number.isFinite(record.forecast)&&record.rmse>=0);
       if('auc' in record)assert.ok(record.auc>=0&&record.auc<=1);
