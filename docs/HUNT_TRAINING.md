@@ -684,6 +684,10 @@ JOBS=8 node training/window-audit.mjs results/window-audit
 node training/window-audit.mjs --verify
 ```
 
+The [6,720 calibration chases](../evidence/hunt/windows/tune.json) selected `guard` for the neural policy and `always` for the rule. The neural selector weighs the forecasted gains against a change in fall risk and a separate cost for an unstable stance. It can choose any of the three paces. The rule always opts in at full strength until interrupted. Both retain the same two learned strength gates and local traffic limits.
+
+The rule ranked first with 1.125 points and the neural selector scored 1.108. The rule produced more paired rushes. The neural policy took 54.09 HP per chase against 53.20 for the rule. Both caused about 12.4 falls per chase against 11.65 at usual pace. The order and weights were fixed before testing. Use the fresh test for the release decision.
+
 The [audit](../web/training/window-audit.mjs) repeats every chase and checks starting poses, role assignments, movements and contacts. It records the choices per body and the same four-second follow-up measures as before. A choice to join a rush can still lead to a slowdown, a fall or no visible speed change. Only actual displacement counts as a rush.
 
 The [guard analysis](../web/training/guard-openings.mjs) checks for attacks by a second zombie while the player recovers. The player can defend against one zombie at a time. Record the first contact of each successful parry or shove and the time the defence will be ready again. Both come from the solver on the same 5 ms step. A late catch leaves less time for another attacker than an early catch.
