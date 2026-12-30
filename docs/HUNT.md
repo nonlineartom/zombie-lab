@@ -144,6 +144,8 @@ Against the [four-, eleven- and 26-zombie packs](../evidence/hunt/contact-follow
 
 Across 10,560 complete two-zombie fights including misses, the first hit stayed identical. At least one attacker switched techniques in 12.9% of fights. Average damage rose from 23.33 to 23.44 HP, up 0.111 [0.017, 0.202]. We had required an increase over 0.12 HP to advance. This narrower response also stays experimental.
 
+In another [288 full layouts](../evidence/hunt/contact-reply.json), the clean-hit response changed an attack in 39.9% of chases. Damage rose from 37.33 to 37.81 HP. The interval for the change was −0.42 to +1.44 HP, so an improvement remains uncertain. First hits stayed identical in all 576 comparisons.
+
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
 
 **Does watching another zombie’s hands help?** In [3,960 paired attacks](../evidence/hunt/reach.json), both zombies hit in 42.1% with the normal hands, 43.3% with a controller that watched nearby wrists and 43.6% with one trained from scratch using only proximity to a companion. The detailed controller missed the release threshold against the simpler model. The comparison does not establish an advantage from seeing the other hands.

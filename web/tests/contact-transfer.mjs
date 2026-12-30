@@ -40,9 +40,14 @@ assert.equal(lead.combined.layouts,360);
 assert.equal(lead.individual,(await archive('lead')).eligible);
 assert.equal(lead.eligible,lead.individual&&transferable(lead));
 assert.ok(lead.individual&&!lead.eligible);
-for(const policy of ['presence','follow']){
+for(const policy of ['presence','follow','reply']){
   const result=await archive('contact-'+policy);
   assert.equal(result.combined.layouts,288);
+  if(policy==='reply'){
+    assert.equal(result.combined.vs.hit.delta,0);
+    assert.equal(result.combined.vs.first.delta,0);
+    assert.equal(result.conditions.follow,(await archive('reply')).eligible);
+  }
   assert.equal(result.eligible,Object.values(result.conditions).every(Boolean)&&transfers(result));
 }
 console.log('Pack transfer thresholds, excluded hands and cached measurements passed.');
