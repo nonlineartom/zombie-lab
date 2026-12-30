@@ -12,6 +12,7 @@ const clamp=(x:number)=>Math.max(0,Math.min(1,x));
 const limit=(x:number)=>Math.max(-1,Math.min(1,x));
 
 export class SurgeGate{
+  window?:import('./rushWindow.ts').RushWindow;
   readonly weights:Float32Array;
   readonly scale:Float32Array;
   private readonly ceiling:Float64Array;
@@ -23,7 +24,7 @@ export class SurgeGate{
     if(this.weights.length!==surgeSize||!this.weights.every(Number.isFinite))throw Error('Invalid surge gates');
     this.scale=new Float32Array(n);this.ceiling=new Float64Array(n);
   }
-  reset(){this.scale.fill(0);this.ceiling.fill(0);this.enabled=false}
+  reset(){this.window?.reset();this.scale.fill(0);this.ceiling.fill(0);this.enabled=false}
   clear(i:number){this.scale[i]=this.ceiling[i]=0}
   update(m:PhysicalHunt,actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
     this.enabled=false;
@@ -53,6 +54,7 @@ export class SurgeGate{
       for(let j=0;j<width;j++)logit+=x[j]*w[start+j];
       this.scale[i]=room*rhythm/(1+Math.exp(-logit));
     }
+    this.window?.apply(m,actors,sims,traits,p,this.scale);
     this.enabled=true;
   }
   pace(i:number,base:number){

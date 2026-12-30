@@ -29,7 +29,7 @@ export async function surgeArena(){
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},await asset('rush'),await asset('dash'),'cast');
   const lab=await laboratory({...config,all:true,clearScatter:true,pulse:pulseWeights,surgeGate:start});
   const motion=new SurgeTrace(n,obstacles);
-  function run({weights=null,linked=true,...t},observe){
+  function run({weights=null,linked=true,window=null,...t},observe,frame){
     let frames=0,opportunities=0,elevated=0,edges=0,fast=0,pairs=0,chance=0,control=0;
     let pressure=0,total=0,cov=0,cross=0,solo=0,running=0,cycles=0,far=0,distant=0;
     let positive=0,negative=0,requested=0,first=null;
@@ -83,6 +83,7 @@ export async function surgeArena(){
         assert.equal(h.actors.length,n);
         const m=h.hunt;
         assert.ok(m.surge&&!m.surge.enabled&&!m.surge.scale.some(Boolean));
+        m.surge.window=window??undefined;window?.reset();
         if(weights){
           assert.ok(m.pulse&&weights.length===surgeSize&&weights.every(Number.isFinite));
           m.surge.weights.set(weights);m.pulse.coupling=+linked;
@@ -90,7 +91,7 @@ export async function surgeArena(){
         motion.reset();
         sample(h);
       },
-      afterTick:(h,k)=>{if(k%10===9)sample(h)}});
+      afterTick:(h,k)=>{frame?.(h,k);if(k%10===9)sample(h)}});
     assert.ok(opportunities&&edges&&running&&frames===5*t.seconds-14);
     const q=Math.max(fast,1);
     let hp=0,follow=0;
