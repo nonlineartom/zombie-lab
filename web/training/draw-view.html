@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Who hits first? · Zombie Lab</title>
+<style>
+:root{--line:#304347;--muted:#aabeC0;--light:#f3f5ef;--mint:#64e9ca;--hot:#ff895e;--mono:ui-monospace,Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--light);background:radial-gradient(ellipse at 25% -10%,#203439,transparent 53%),#0a1215;font:14px/1.45 system-ui,sans-serif;min-height:100vh}
+main{max-width:1376px;margin:auto;padding:18px clamp(14px,3vw,46px) 36px}
+header,.logo,.flex,.title,.switch,.bar,.event,.about,.foot,.legend,.legend span,.name{display:flex;align-items:center}
+header,.title,.bar,.about,.foot{justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
+.logo{font-size:18px;font-weight:900;gap:10px;letter-spacing:-.5px}
+.logo i{margin:0 4px;width:23px;height:19px;background:linear-gradient(to right,var(--hot) 0 22%,transparent 22% 39%,var(--hot) 39% 61%,transparent 61% 78%,var(--hot) 78%);transform:skew(-18deg)}
+.meta,.caption,.label,.scale,.asof{font:600 11px/1.35 var(--mono);text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.meta:before{content:'';display:inline-block;margin-right:7px;width:6px;height:6px;border-radius:50%;background:var(--mint);vertical-align:2px}
+h1,h2,p,h3{margin:0}
+h1{font:830 clamp(27px,2.6vw,38px)/1.08 system-ui;letter-spacing:-.045em}
+h2{font-size:21px;line-height:1.2;letter-spacing:-.6px}
+h3{font-size:16px}
+p{color:#bdced0}
+strong,b{color:var(--light)}
+.title p{margin-top:6px}
+#stamp{font:600 13px var(--mono);color:#9cb6ba;text-align:right}
+button,select,.link{font:650 13px system-ui,sans-serif;border:1px solid #405358;border-radius:7px;color:var(--light);background:#1c2a2e;min-height:34px;padding:0 10px;cursor:pointer}
+select{min-width:0}
+button:hover,select:hover,.link:hover{background:#273c41}
+:focus-visible{outline:3px solid #add8ff;outline-offset:2px;z-index:2}
+.flex{gap:6px}
+#setup{display:grid;grid-template-columns:minmax(240px,1.35fr) 1fr .81fr;gap:24px;padding:13px 18px 15px;border:1px solid var(--line);border-radius:12px;background:#152327;margin:16px 0 10px}
+#setup .label{display:block;margin-bottom:6px}
+#setup button,#setup select{min-height:37px}
+#start{width:0;flex:1}
+.arrow{font-size:21px;line-height:1;padding:0;width:36px}
+.switch{gap:2px;border-radius:8px;background:#0e181b;padding:3px}
+#setup .switch button{border:0;flex:1;min-height:31px;background:none;color:#b8cace}
+#setup .switch button:hover{color:white;background:#1c2d31}
+#setup .switch [aria-pressed=true]{color:#101d1f;background:var(--mint)}
+#setup #surges[aria-pressed=true]{background:#ffc078}
+.about{padding:0 2px;margin-bottom:14px;font-size:13px}
+#mix{display:flex;flex-wrap:wrap;align-items:center;gap:16px;color:#d3dfe1}
+.caption{letter-spacing:.6px}
+#conditions{color:var(--muted)}
+.legend{gap:14px}
+.legend span{font-weight:600;font-size:12px;color:#d3dfe1;gap:6px}
+.a{--ink:#ff8f79}.f{--ink:#ffdc71}.b{--ink:#65ebcc}.c{--ink:#c2a1ff}
+.badge{width:19px;height:19px;flex:none;display:inline-grid;place-items:center;border-radius:5px;color:#091517;background:var(--ink);font:bold 12px var(--mono)}
+.columns{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(315px,1fr);gap:16px;align-items:stretch}
+.panel{border-radius:12px;border:1px solid var(--line);background:#111e21;min-width:0;overflow:hidden}
+#summary,#logTop{padding:18px 18px 13px}
+#summary p,#logTop p{font-size:13px;margin-top:4px}
+#summary{align-items:flex-start}
+#trace{max-width:170px}
+#strip{padding:0 9px}
+.line{display:grid;grid-template-columns:31px minmax(122px,.88fr) 67px 1.64fr 52px;gap:10px;align-items:center}
+.scale{padding:7px 11px 7px;letter-spacing:.4px;border-bottom:1px solid var(--line);font-size:10px}
+.scale :last-child{text-align:right}
+.ruler i{font-style:normal}
+.ruler{display:flex;justify-content:space-between;color:#93aeb0;font-size:10px;letter-spacing:0}
+.entry{width:100%;border:1px solid transparent;border-bottom:1px solid #23363a;border-radius:0;background:transparent;text-align:left;min-height:46px;padding:0 10px;position:relative}
+.entry[aria-pressed=true]{border-radius:7px;border-color:#42746e;background:#1c3737;box-shadow:inset 3px 0 var(--mint)}
+.entry:focus-visible,.event:focus-visible{outline-offset:-2px}
+.entry:hover{background:#22373b}
+.no,.time,.hp,#log time,.value{font:600 12px var(--mono);color:#bad1d3;font-variant-numeric:tabular-nums}
+.no{text-align:center}
+.name{gap:8px;overflow:hidden}
+.who{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.time{text-align:right}
+.hp,.value{font-size:13px;color:#f4efe6;text-align:right}
+.empty{color:#93acae;font-size:12px;font-weight:500}
+.tape{height:28px;position:relative;background:repeating-linear-gradient(to right,#375056 0 1px,transparent 1px 25%);border-right:1px solid #375056}
+.tape:before{content:'';position:absolute;bottom:4px;left:0;right:0;border-bottom:1px solid #365155}
+.mark{position:absolute;bottom:4px;left:var(--t);height:var(--h);width:4px;border-radius:2px 2px 0 0;background:var(--ink);transform:translate(-50%)}
+.mark.first{z-index:1}
+.mark.first:before{content:'';position:absolute;top:-4px;left:-2px;width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 2px #111e21}
+.mark.dim{opacity:.19}
+.mark.bite:not(.first):before{content:'';position:absolute;top:-3px;left:-1px;width:6px;height:6px;background:var(--ink);transform:rotate(45deg)}
+#hint{font-size:12px;padding:12px 18px;color:var(--muted)}
+#detail{display:flex;flex-direction:column}
+#logTop .label{color:var(--mint);margin-bottom:5px}
+#logTop .bar{align-items:center}
+#lost{font:750 13px var(--mono);color:#f6c09c;white-space:nowrap}
+#return{display:none}
+#log{flex:1;max-height:337px;overflow:auto;scrollbar-color:#536f72 #172529;border-top:1px solid var(--line);margin:1px 10px 0}
+#log p{padding:15px 8px}
+.event{position:relative;border:0;border-radius:0;border-bottom:1px solid #26393c;width:100%;padding:8px;gap:9px;background:transparent;font-size:13px;text-align:left}
+.event .eventName{flex:1;min-width:0;display:grid}
+.event small{font-size:11px;color:var(--muted);font-weight:500;margin-top:1px}
+.event[aria-pressed=true]{background:#20373a}
+.event[aria-pressed=true] .who{color:var(--ink)}
+.event .value{min-width:24px}
+#jump{padding:11px 16px 14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.link{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:#aaf8df;background:#1a3331;border-color:#3a6059;margin-bottom:6px}
+.foot{margin:14px 2px 0;color:var(--muted);font-size:12px}
+details{border-top:1px solid var(--line);margin-top:15px;padding-top:12px}
+summary{font-weight:750;cursor:pointer;width:fit-content;font-size:15px}
+summary::marker{color:var(--hot)}
+.table{margin:12px 0;overflow:auto}
+table{border-collapse:collapse;text-align:right;width:100%;white-space:nowrap;font:12px var(--mono)}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font:650 12px system-ui;color:var(--muted)}
+th:first-child,td:first-child{text-align:left}
+#whole p{font-size:13px;max-width:95ch;margin:10px 0}
+#whole .bar{margin-top:14px}
+.active{background:#1c3737;color:#b4f7dc}
+[hidden]{display:none!important}
+@media(max-width:1090px){
+  .columns{grid-template-columns:minmax(0,2fr) 285px;gap:12px}
+  .line{grid-template-columns:28px minmax(112px,1fr) 57px 1.15fr 40px;gap:7px}
+  #trace{max-width:135px}
+  .entry{font-size:12px}
+  #setup{gap:14px}
+  #log time,.time{font-size:11px}
+}
+@media(max-width:1040px){
+  .table{overflow:visible}
+  table{display:block;white-space:normal}
+  thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  #stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+  #stats tr{display:block;border:1px solid var(--line);border-radius:10px;padding:6px 12px 10px}
+  #stats td{border:0;padding:4px 0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #stats td:first-child{font:bold 14px system-ui;border-bottom:1px solid var(--line);margin-bottom:4px;padding-bottom:8px}
+  #stats td:not(:first-child)::before{content:attr(data-label);font:500 12px system-ui;color:#c1d5d6;text-align:left}
+}
+@media(max-width:900px){
+  #return{display:inline-block;font-size:12px;margin-bottom:9px;align-self:flex-start}
+  #summary,#detail{scroll-margin-top:10px}
+  .columns{grid-template-columns:1fr}
+  #log{max-height:unset}
+  #setup{grid-template-columns:1fr 1fr}
+  #layout{grid-column:span 2}
+  .line{grid-template-columns:30px minmax(120px,1fr) 62px 1.6fr 46px}
+  .panel{border-radius:10px}
+  .legend{gap:10px}
+  .about,.foot{align-items:flex-start;flex-direction:column;gap:6px}
+  .entry{min-height:43px}
+  #stamp{display:none}
+}
+@media(max-width:590px){
+  main{padding-top:12px}
+  header{padding-bottom:10px;margin-bottom:13px}
+  .logo{font-size:16px;gap:5px}
+  .logo i{width:17px;height:16px}
+  .meta{letter-spacing:.1px;font-size:10px}
+  .title p{font-size:13px}
+  #setup{margin:12px 0 8px;padding:10px;gap:9px;grid-template-columns:1fr .86fr}
+  #setup .label{font-size:10px;letter-spacing:.35px}
+  #setup button{font-size:12px;padding:0 4px}
+  #setup button.arrow{font-size:20px}
+  #setup .switch button{font-size:11px}
+  #start{font-size:12px}
+  .about{margin:0 0 10px;font-size:12px}
+  #summary{padding:13px 11px 9px;gap:8px;flex-wrap:wrap}
+  .legend{justify-content:space-between;gap:4px;width:100%}
+  .legend span{font-size:11px;gap:4px}
+  .badge{height:17px;width:17px;font-size:11px}
+  h2{font-size:18px}
+  #trace{max-width:100%;width:100%;font-size:12px}
+  #strip{padding:0 5px}
+  .line{grid-template-columns:18px minmax(92px,1.35fr) 48px 1fr 23px;gap:5px}
+  .time,.hp,.no{font-size:10px}
+  .name{gap:5px}
+  .entry{padding:0 5px;min-height:39px;font-size:11px}
+  .scale{padding:7px 6px;font-size:9px;letter-spacing:0}
+  .name .who{white-space:normal;text-overflow:clip;line-height:1.2}
+  .wideText{display:none}
+  .scale span:first-child{font-size:0}
+  .scale span:first-child:after{font-size:10px;content:'#'}
+  .ruler{font-size:9px}
+  .line .time{padding-right:3px}
+  .ruler i:nth-child(even){display:none}
+  .mark{width:3px}
+  .mark.first:before{width:7px;height:7px}
+  #hint{padding:10px 12px}
+  .foot{line-height:1.6}
+  #whole .bar{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:365px){
+  main{padding-inline:9px}
+  .meta:before{display:none}
+  .legend span{font-size:10px}
+  .line{grid-template-columns:16px minmax(80px,1fr) 44px .8fr 22px;gap:4px}
+  .entry{font-size:10px}
+  #setup .switch button{font-size:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><i></i>Zombie Lab</div><span class="meta" id="study"></span></header>
+<section class="title"><div>
+<h1>Who hits first?</h1>
+<p>Eight draws of the same 26 bodies. The ground, starting poses and physical traits stay fixed.</p>
+</div><span id="stamp"></span></section>
+<section id="setup" aria-label="Chase controls">
+  <div id="layout"><label class="label" for="start">Starting layout</label>
+    <div class="flex"><button class="arrow" id="back" aria-label="Previous layout">‹</button><select id="start"></select><button class="arrow" id="next" aria-label="Next layout">›</button></div>
+  </div>
+  <div><span class="label">Personalities</span><div class="switch" role="group" aria-label="Change the draw">
+    <button id="fixed">Keep roles</button><button id="shuffled">Shuffle<span class="wideText"> roles</span></button>
+  </div></div>
+  <div><span class="label">Pace</span><div class="switch" role="group" aria-label="Set pace">
+    <button id="usual">Usual</button><button id="surges" title="Nearby runners can share a rhythm. Each chooses whether to join.">Surges</button>
+  </div></div>
+</section>
+<div class="about">
+  <div id="conditions"></div>
+  <div class="legend" aria-label="Role key">
+    <span><b class="badge a">A</b>Aggressive</span><span><b class="badge f">F</b>Fast</span>
+    <span><b class="badge b">B</b>Boisterous</span><span><b class="badge c">C</b>Clever</span>
+  </div>
+</div>
+<div class="columns">
+  <section class="panel">
+    <div class="bar" id="summary">
+      <div><h2 id="opening"></h2><p id="range"></p></div>
+      <select id="trace" aria-label="Follow one zombie over all eight draws"></select>
+    </div>
+    <div id="strip">
+      <div class="line scale">
+        <span>Draw</span><span id="column">First attacker</span><span style="text-align:right;padding-right:4px">At (s)</span>
+        <span class="ruler"><i>0</i><i>4</i><i>8</i><i>12</i><i>16 s</i></span><span title="HP lost">HP lost</span>
+      </div>
+      <div id="rows" role="group" aria-label="Select a draw"></div>
+    </div>
+    <p id="hint"></p>
+  </section>
+  <aside class="panel" id="detail">
+    <div id="logTop">
+      <button id="return">↑ Back to draws</button><div class="label" id="number"></div>
+      <div class="bar"><h2 id="first"></h2><span id="lost"></span></div>
+      <p id="total"></p>
+    </div>
+    <div id="log"></div>
+    <div id="jump"></div>
+  </aside>
+</div>
+<div class="foot"><span id="effect"></span><span>HP lost stops at 100. Times use five-millisecond physics steps.</span></div>
+<details id="whole"><summary>How often does the first attacker change across all layouts?</summary>
+  <div class="bar"><h3 id="count"></h3><select id="slice" aria-label="Compare a subset of layouts">
+    <option value="all">All layouts</option><option value="wild">Wild only</option><option value="mixed">Mixed only</option><option value="automatic">Evasive player</option><option value="commands">Fixed commands</option>
+  </select></div>
+  <div class="table"><table><thead><tr><th>Draw and pace</th><th>Openers per layout</th><th>At least three</th><th>First attacker changed</th><th>Hit in one only</th><th>Mean HP lost</th><th>Falls</th></tr></thead><tbody id="stats"></tbody></table></div>
+  <p>Each layout has 28 pairs of draws. A change counts only when both draws caused damage and different bodies struck first. <strong>Hit in one only</strong> counts comparisons where only one draw caused damage. The opener count is the number of distinct bodies that struck first over eight draws.</p>
+  <p>Surges lets nearby zombies share a rhythm. Each one chooses whether to join. Draw 1 is shared by the two personality settings at the same pace. The evasive player reacts to the pack. Fixed commands replay the same timed inputs even if the bodies collide differently. Both allow defence.</p>
+</details>
+<noscript>Enable JavaScript to explore these recorded chases.</noscript>
+</main>
+<script type="application/json" id="trials">TRIAL_DATA</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const source=JSON.parse($('trials').textContent),{data,report,names}=source;
+const seats={a:'Aggressive',f:'Fast',b:'Boisterous',c:'Clever'};
+const movement={turn:'Turn',charge:'Charge',hold:'Hold',ramp:'Ramp',sidestep:'Sidestep'};
+const asTime=n=>(n/1000).toFixed(3);
+const double=n=>String(n).padStart(2,'0');
+const pec=(n,d)=>d?(100*n/d).toFixed(1)+'%':'—';
+const sum=run=>run.hits.reduce((a,x)=>a+x[3],0);
+const badge=c=>'<b class="badge '+c+'" title="'+seats[c]+'">'+c.toUpperCase()+'</b>';
+const text=(id,v)=>{$(id).textContent=v};
+const mark=(element,on)=>element.setAttribute('aria-pressed',String(on));
+const mix=t=>t.mode==='wild'?'Wild':'Mixed';
+const player=t=>t.pattern?movement[t.pattern]+' drill':'Evasive player';
+const drawLabel=d=>'Draw '+(d+1);
+const link=(idx,t,row)=>{
+  const q=new URLSearchParams({scene:'full-hunt',hunt:mix(t).toLowerCase(),seed:t.seed});
+  if(t.scatter)q.set('scatter','1');
+  if(pace==='surges')q.set('surges','1');
+  if(active)q.set('shuffle',String(active));
+  if(setting==='fixed'&&active)q.set('roles',row.roles);
+  if(idx>=0){q.set('view','close');q.set('who',idx)}
+  return 'http://localhost:4173/master.html?'+q;
+};
+const take=(key,max,fallback)=>{
+  const v=new URLSearchParams(location.hash.slice(1)).get(key);
+  return v&&/^[0-9]+$/.test(v)&&Number(v)<max?Number(v):fallback;
+};
+let start=take('layout',data.length+1,2)-1;
+if(start<0||start>=data.length)start=0;
+let setting=take('shuffle',2,0)?'shuffled':'fixed';
+let pace=take('surges',2,1)?'surges':'usual';
+let active=take('draw',9,1)-1;if(active<0)active=0;
+let trace=take('body',names.length,-1);
+let runs=[],shown=[],current;
+const note=(where,title,css)=>{
+  const b=document.createElement('button');b.type='button';b.className=css;
+  b.setAttribute('aria-label',title);where.append(b);return b;
+};
+let updating=false;
+function address(){
+  if(updating)return;
+  updating=true;
+  requestAnimationFrame(writeAddress);
+}
+function writeAddress(){
+  updating=false;
+  const h=new URLSearchParams({layout:start+1,draw:active+1,shuffle:+(setting==='shuffled'),surges:+(pace==='surges')});
+  if(trace>=0)h.set('body',trace);
+  history.replaceState(null,'','#'+h.toString());
+}
+function inspect(index){
+  active=index;
+  const t=current.task,row=runs[index],list=row.hits,first=list[0];
+  shown.forEach((b,j)=>mark(b,j===active));
+  text('number',drawLabel(active)+' · '+(first?'First hit at '+asTime(first[0])+' s':'No damage'));
+  text('first',first?names[first[1]]:'No hit');
+  text('lost','Player −'+sum(row)+' HP');
+  const n=new Set(list.map(x=>x[1])).size;
+  text('total',n?n+' attacker'+(n===1?'':'s')+' · Select a hit to follow that zombie.':'The player kept all 100 HP.');
+  const log=$('log');
+  log.replaceChildren();
+  if(!list.length)log.innerHTML='<p>No damaging hand strike or bite before 16 seconds.</p>';
+  for(const [k,[ms,i,kind,loss]] of list.entries()){
+    const label=kind==='mouth'?'Bite':'Hand',c=row.roles[i];
+    const gap=k?' · +'+(ms-list[k-1][0])+' ms':' · First hit';
+    const b=note(log,names[i]+' · '+seats[c]+' · '+label+' at '+asTime(ms)+' s · '+loss+' HP','event '+c);
+    b.innerHTML='<time>'+asTime(ms)+'</time>'+badge(c)+'<span class="eventName"><span class="who">'+names[i]+'</span><small>'+label+gap+'</small></span><span class="value">−'+loss+'</span>';
+    mark(b,trace===i);
+    b.onclick=()=>{
+      const scroll=log.scrollTop;
+      trace=trace===i?-1:i;paint();
+      if(singleColumn())goBack();
+      else{log.children[k].focus({preventScroll:true});log.scrollTop=scroll}
+    };
+  }
+  log.scrollTop=0;
+  const area=$('jump');
+  area.replaceChildren();
+  if(!t.pattern){
+    const id=trace>=0?trace:(first?.[1]??-1);
+    const a=document.createElement('a');
+    a.className='link';a.href=link(id,t,row);a.target='_blank';a.rel='noopener noreferrer';
+    a.textContent=id<0?'Open this draw':'Follow '+names[id];
+    const arrow=document.createElement('span');arrow.textContent='↗';a.append(arrow);
+    area.append(a,'Live links need the local lab on port 4173.');
+  }else area.textContent='Recorded '+movement[t.pattern].toLowerCase()+' drill. Every draw used the same movement and guard buttons.';
+  address();
+}
+const singleColumn=()=>matchMedia('(max-width:900px)').matches;
+function goBack(){
+  shown[active].focus({preventScroll:true});
+  $('summary').scrollIntoView({block:'start'});
+}
+$('return').onclick=goBack;
+function paint(){
+  current=data[start];
+  const t=current.task,v=current[pace],focused=trace>=0;
+  runs=[v.initial,...v[setting]];
+  const distinct=new Set(runs.flatMap(r=>r.hits.length?[r.hits[0][1]]:[])).size;
+  const losses=runs.map(sum);
+  $('start').value=start;
+  $('trace').value=trace;
+  for(const k of ['fixed','shuffled','usual','surges'])mark($(k),k===setting||k===pace);
+  text('conditions',mix(t)+' pack · '+(t.scatter?'Scattered':'Grouped')+' · '+player(t)+' · Defence on');
+  text('stamp','SEED '+t.seed);
+  text('effect',setting==='fixed'?'All 26 keep their roles. Stamina, boldness, side preference and impulses vary.':'The draw changes the roles as well as each individual’s movement inputs.');
+  const watched=runs.map(x=>x.hits.filter(y=>!focused||y[1]===trace));
+  const n=watched.filter(x=>x.length).length;
+  text('opening',focused?names[trace]:distinct+' different opening attacker'+(distinct===1?'':'s'));
+  text('range',focused?'Hit in '+n+' of 8 draws · '+watched.flat().reduce((a,x)=>a+x[3],0)+' HP across all draws':
+    'Hit in '+n+' of 8 draws · '+Math.min(...losses)+'–'+Math.max(...losses)+' HP lost');
+  text('column',focused?'Tracking':'First attacker');
+  text('hint',focused?'The dot marks this zombie’s first hit. Faint bars show other attackers. Choose All attackers to clear.':
+    'The dot marks the first strike. Taller bars mean more damage. Select a row to see every hit.');
+  const strip=$('rows');strip.replaceChildren();
+  shown=runs.map((r,k)=>{
+    const hit=watched[k][0],ii=focused?trace:hit?.[1],role=ii==null?null:r.roles[ii];
+    const name=ii==null?'No hit':names[ii],hp=watched[k].reduce((s,f)=>s+f[3],0);
+    const label=drawLabel(k)+' · '+(role?seats[role]+' · ':'')+name+' · '+(hit?asTime(hit[0])+' s':'No damage')+' · '+hp+' HP lost';
+    const b=note(strip,label,'line entry');
+    b.title=label;
+    const marks=r.hits.map(e=>{
+      const [ms,i,kind,loss]=e,flag=hit===e?' first':focused&&i!==trace?' dim':'';
+      return '<i class="mark '+r.roles[i]+flag+(kind==='mouth'?' bite':'')+'" title="'+names[i]+' · '+asTime(ms)+' s · '+loss+' HP" style="--t:'+ms/160+'%;--h:'+Math.min(23,3+.91*loss)+'px"></i>';
+    });
+    b.innerHTML='<span class="no">'+double(k+1)+'</span><span class="name">'+(role?badge(role):'')+'<span class="who'+(hit?'':' empty')+'">'+name+'</span></span><span class="time">'+
+      (hit?asTime(hit[0]):'—')+'</span><span aria-hidden="true" class="tape">'+marks.join('')+'</span><span class="hp">'+hp+'</span>';
+    b.onclick=()=>{
+      inspect(k);
+      if(singleColumn()){
+        $('return').focus({preventScroll:true});
+        $('detail').scrollIntoView({block:'start'});
+      }
+    };
+    b.onkeydown=e=>{
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();const next=(k+(e.key==='ArrowDown'?1:7))%8;
+        inspect(next);shown[next].focus();
+      }
+    };
+    return b;
+  });
+  inspect(active);measure();
+}
+function measure(){
+  const r=report[$('slice').value];
+  $('stats').replaceChildren();
+  if(!r){text('count','No layouts in this selection');return}
+  text('count',r.layouts+' layouts · '+(28*r.layouts).toLocaleString('en-GB')+' comparisons per row');
+  for(const d of ['fixed','shuffled'])for(const p of ['usual','surges']){
+    const m=r[p][d],tr=$('stats').insertRow();
+    if(d===setting&&p===pace)tr.className='active';
+    for(const v of [(d==='fixed'?'Keep':'Shuffle')+' roles · '+(p==='usual'?'Usual':'Surges'),
+      m.unique.toFixed(2),m.three+' / '+r.layouts,m.body+' / '+m.both+'  ('+pec(m.body,m.both)+')',m.single,m.hp.toFixed(2),m.falls.toFixed(2)]){
+      const cell=tr.insertCell();
+      cell.textContent=v;cell.dataset.label=document.querySelectorAll('thead th')[cell.cellIndex].textContent;
+    }
+  }
+}
+text('study',data.length+' starts · '+report.chases.toLocaleString('en-GB')+' chases');
+for(const [j,{task:t}] of data.entries())$('start').add(new Option(double(j+1)+' · '+mix(t)+' · '+player(t),j));
+$('trace').add(new Option('All attackers',-1));
+names.map((name,i)=>({name,i})).sort((a,b)=>a.name.localeCompare(b.name,'en')).forEach(({name,i})=>$('trace').add(new Option(name,i)));
+$('start').onchange=()=>{start=+$('start').value;paint()};
+$('trace').onchange=()=>{trace=+$('trace').value;paint()};
+$('back').onclick=()=>{start=(start+data.length-1)%data.length;paint()};
+$('next').onclick=()=>{start=(start+1)%data.length;paint()};
+$('slice').onchange=measure;
+for(const k of ['fixed','shuffled'])$(k).onclick=()=>{setting=k;paint()};
+for(const k of ['usual','surges'])$(k).onclick=()=>{pace=k;paint()};
+paint();
+</script>
+</body>
+</html>
