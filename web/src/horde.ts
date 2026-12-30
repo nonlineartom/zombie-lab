@@ -82,6 +82,7 @@ function preserveHunt(q:URLSearchParams){
   if(hunt.lineup)q.set('roles',hunt.lineup);else q.delete('roles');
   if(hunt.quiet)q.set('quiet','1');else q.delete('quiet');
   if(hunt.sight)q.set('sight','1');else q.delete('sight');
+  if(hunt.rhythm)q.set('surges','1');else q.delete('surges');
 }
 const requestedStrain=!hunt&&(crowd||siege&&!directTrial)&&!param.has('uniform')?readStrain(param.get('strain')):undefined;
 const strain=requestedStrain&&readyStrain(requestedStrain)?requestedStrain:undefined;
@@ -348,6 +349,7 @@ function controls(){
     if(hunt&&e.code==='KeyU')$('reshuffle').click();
     if(hunt&&e.code==='KeyY')$('tags').click();
     if(hunt&&e.code==='KeyO')$('relay').click();
+    if(hunt&&e.code==='KeyZ')document.getElementById('surges')?.click();
     if(e.code==='KeyN')$('new').click();
     if(e.code==='KeyR')$('again').click();
     if(e.code==='KeyI')$('info').click();
@@ -634,12 +636,12 @@ function experiments(){
   if(crowd){
     variants.hidden=false;
     const extras=['fight','attention','footing','full','travel','defend','brains','specialists','swarm','direct','signals','paths','pulse','waves','uniform','compact'].filter(x=>param.has(x)).map(x=>'&'+x).join('')+'&near='+near+(strain?'&strain='+strain:'')+
-      (hunt?'&hunt='+hunt.mix+'&shuffle='+hunt.shuffle+(hunt.quiet?'&quiet':'')+(hunt.sight?'&sight':''):'');
+      (hunt?'&hunt='+hunt.mix+'&shuffle='+hunt.shuffle+(hunt.quiet?'&quiet':'')+(hunt.sight?'&sight':'')+(hunt.rhythm?'&surges':''):'');
     const change=new URL(location.href);
     change.searchParams.delete(swarm?'swarm':'direct');
     change.searchParams.set(swarm?'direct':'swarm','');
     change.searchParams.delete('signals');
-    change.searchParams.delete('hunt');change.searchParams.delete('shuffle');change.searchParams.delete('quiet');change.searchParams.delete('sight');
+    change.searchParams.delete('hunt');change.searchParams.delete('shuffle');change.searchParams.delete('quiet');change.searchParams.delete('sight');change.searchParams.delete('surges');
     change.searchParams.delete('strain');change.searchParams.delete('gain');change.searchParams.delete('pulse');
     const nextMode=document.createElement('a');
     nextMode.href=change.href;nextMode.textContent=swarm?'Direct chase':'Swarm';
@@ -674,7 +676,7 @@ function experiments(){
     if(hunt)selector.add(new Option('District hunt','hunt',true,true),0);
     selector.onchange=()=>{
       const target=new URL(location.href),q=target.searchParams;
-      if(selector.value!=='hunt')for(const k of ['hunt','shuffle','quiet','sight'])q.delete(k);
+      if(selector.value!=='hunt')for(const k of ['hunt','shuffle','quiet','sight','surges'])q.delete(k);
       q.delete('uniform');q.delete('direct');q.set('swarm','');q.set('waves','');
       q.set('seed',String(seed));q.set('view',mode);
       if(readStrain(selector.value))q.set('strain',selector.value);

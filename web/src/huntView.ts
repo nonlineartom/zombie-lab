@@ -14,10 +14,11 @@ const descriptions=[
   'Call nearby pack mates into a rush',
   'Approach from the side and cut off a moving player'
 ];
-export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean;lineup?:string};
+export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean;rhythm?:boolean;lineup?:string};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
   return {mix:blend(q.get('hunt'),ambushTeam(q)!==undefined),
+    ...(q.has('crowd')&&!q.has('uniform')?{rhythm:q.has('surges')}:{}),
     shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet'),sight:q.has('sight'),lineup:lineup(q)};
 }
 export function roleName(id:number){return titles[id]}
@@ -95,6 +96,21 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.lineup=undefined;showChoice();restart();
   };
   const relay=button('relay'),sight=button('cover-toggle'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
+  let monitor:HTMLOutputElement|undefined;
+  if(binding.crowd&&binding.waves&&options.rhythm!==undefined){
+    const row=document.createElement('div'),activate=document.createElement('button');
+    row.id='rush-row';activate.id='surges';activate.textContent='Surges';
+    activate.title='Vary the pace of distant walkers with nearby packmates (Z)';
+    monitor=document.createElement('output');monitor.id='rushing';monitor.setAttribute('aria-live','off');
+    monitor.title='Walkers accelerating toward the player, measured over 0.8 seconds';
+    const reflect=()=>{
+      activate.setAttribute('aria-pressed',String(options.rhythm));
+      monitor!.textContent=options.rhythm?'Measuring motion…':'Vary the pace in local groups';
+    };
+    activate.onclick=()=>{options.rhythm=!options.rhythm;reflect();restart()};
+    reflect();row.append(activate,monitor);panel.append(row);
+    relay.title='Respond to calls and share movement rhythm with nearby walkers (O)';
+  }
   const setListening=()=>{
     sight.setAttribute('aria-pressed',String(!!options.sight));
     relay.setAttribute('aria-pressed',String(!options.quiet));
@@ -204,6 +220,21 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     let other=0;
     if(traces&&f.handoff){
       const xy=f.handoff.packed;
+      // Draw short, high-contrast amber strokes for actual acceleration
+      // toward the player. Group the path into two strokes per frame.
+      if(options.rhythm){
+        const n=traces.length;
+        ink.beginPath();
+        for(let i=0;i<n;i++)if(traces[i]&16){
+          const x=xy[i],y=xy[n+i],heading=xy[2*n+i];
+          const p=screen(x,y,1.26);
+          if(!p.visible||p.x<0||p.y<0||p.x>stage.width||p.y>stage.height)continue;
+          const a=screen(x-.88*Math.cos(heading),y-.88*Math.sin(heading),1.26);
+          if(a.visible){ink.moveTo(a.x,a.y);ink.lineTo(p.x,p.y)}
+        }
+        ink.lineCap='round';ink.strokeStyle='#261907';ink.lineWidth=3.9*size;ink.stroke();
+        ink.strokeStyle='#ffac47';ink.lineWidth=2*size;ink.stroke();
+      }
       for(let i=0;i<traces.length;i++){
         if(!(traces[i]&8))continue;
         other++;paint(xy[i],xy[i+traces.length],1.7,traces[i]&3,true);
@@ -247,6 +278,12 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     const close=!district||!wide;
     if(district)district.hidden=close||group.hidden;
     const outside=close||group.hidden?undefined:calls(f);
+    if(monitor&&options.rhythm&&f.handoff?.traces){
+      let rising=0;
+      for(const x of f.handoff.traces)rising+=(x>>4)&1;
+      const text=f.t<1.2?'Measuring motion…':rising+' rushing · '+(close?'see wide view':'distant walkers');
+      if(monitor.textContent!==text)monitor.textContent=text;
+    }
     let calling=0,listening=0;
     for(let i=0;i<markers.length;i++){
       const role=h.roles[i];

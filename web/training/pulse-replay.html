@@ -53,6 +53,7 @@ canvas{display:block;width:100%}
 .plot{height:46px;cursor:pointer}
 .metric{padding:10px 14px;border-top:1px solid #2b4044;background:#18292d;gap:12px}
 .metric h2{font-size:13px;margin-bottom:1px}.metric p{font-size:12px;color:var(--muted)}
+.metric .chance{display:block;font-size:11px;font-variant-numeric:tabular-nums;color:#a2d7cb;margin-top:4px}
 .metric strong{font:760 23px var(--mono);color:var(--mint);letter-spacing:-1px}
 .explain{display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:13px;margin:16px 2px}
 .explain h2{font-size:14px;margin:0 0 4px}
@@ -102,7 +103,7 @@ button,select{padding-inline:7px;min-height:31px;font-size:12px}
 <div id="views"></div>
 <section class="explain">
  <div><h2>Reading the map</h2><p>Orange marks a walker surging towards the player. A mint line joins a surging walker to its nearest visible neighbour if both surge. Select <strong>Roles</strong> to colour the dots by personality. The plot shows the number surging at each instant. Click it to jump in time.</p></div>
- <div><h2>What counts as a surge?</h2><p>The walker gained more than 0.20 m/s in 0.8 seconds and is moving faster than 0.48 m/s, with over 0.27 m/s towards the player. The percentage measures how often its nearest visible neighbour surged too, across the full recording. Walkers without a neighbour are excluded.</p></div>
+ <div><h2>What counts as a surge?</h2><p>The walker gained more than 0.20 m/s in 0.8 seconds and is moving faster than 0.48 m/s, with over 0.27 m/s towards the player. The percentage measures how often its nearest visible neighbour surged too, across the full recording. Walkers without a neighbour are excluded. Chance uses the surge rate among neighbours in each frame, so a big wave across the whole map raises the comparison value.</p></div>
 </section>
 <footer>These are recorded simulations of distant walkers. The 23 fully simulated bodies are excluded. Positions are sampled five times a second. The first second establishes speed. Use Space to play or pause and the left and right arrows to step. Select the same walker again or press Escape to see the whole district.</footer>
 </div>
@@ -167,8 +168,9 @@ function panel(side,start){
   const b=make('div','metric',box),explanation=make('div','',b);
   make('h2','',explanation,'Nearest neighbour also surged');
   const desc=make('p','',explanation);
+  const chance=make('small','chance',explanation);
   const percent=make('strong','',b);
-  const obj={side,select,live,canvas,plot,who,what,desc,percent,key:start,x:[],y:[]};
+  const obj={side,select,live,canvas,plot,who,what,desc,percent,chance,key:start,x:[],y:[]};
   select.onchange=()=>{
     const other=panels.find(p=>p!==obj);
     if(select.value===other.key){other.key=obj.key;other.select.value=other.key}
@@ -293,6 +295,8 @@ function draw(p){
   }
   p.percent.textContent=(r.stats.conditional*100).toFixed(1)+'%';
   p.desc.textContent=copy[p.key];
+  p.chance.textContent='Chance '+(100*r.stats.nullConditional).toFixed(1)+'% · '+
+    Math.abs(100*r.stats.local).toFixed(1)+' points '+(r.stats.local>=0?'above':'below');
   graph(p,r);
 }
 function paint(){

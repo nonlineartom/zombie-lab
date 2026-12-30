@@ -325,8 +325,8 @@ Train two versions with identical districts and target routes. One allows phase 
   JOBS=3 node training/pulse-check.mjs
   node training/pulse-release.mjs
   node training/pulse-record.mjs results/pulse1 results/pulse-record.json results/pulse-check/report.json
-  npm run hunt:surges
-  npm run test:hunt:surges
+  npm run hunt:surges -- results/pulse-record.json results/Pulse_original.html
+  npm run test:hunt:surges -- results/Pulse_original.html
 )
 ```
 
@@ -336,7 +336,7 @@ Every 0.2 seconds, pair each walker with the nearest visible neighbour from its 
 
 The first fit selected generation 100 with messages and 120 without. The [held-out results](../evidence/hunt/pulse.json) show changes in joint surges above chance of +0.817 and +0.284 percentage points against the existing controller, at the smaller and larger scales respectively. Against scrambled senders the gains were +0.223 and +0.024 points. The 95% interval at the larger scale against scrambled senders was [+0.017, +0.031] points. The gain in complete cycles per walker at that scale was 0.068 [0.066, 0.071], below the 0.08 release criterion. The [coupled](../evidence/hunt/pulse-coupled.json) and [independent](../evidence/hunt/pulse-solo.json) weights are archived.
 
-The [interactive comparison](../evidence/hunt/Pack_rush.html) records four versions of each of two held-out loops, entries 29 and 77. The recorder checks the measurements against the original trials. Before writing the page it reconstructs the centimetre positions from compressed deltas, checks the starts and recounts the marked surges. The browser test checks both crowd sizes and switching from large to small at desktop and phone widths.
+Each version's interactive comparison records four conditions on each of two held-out loops, entries 29 and 77. The [published replay](../evidence/hunt/Pack_rush.html) uses the second fit. The recorder checks the measurements against the original trials. Before writing the page it reconstructs the centimetre positions from compressed deltas, checks the starts and recounts the marked surges. The browser test checks both crowd sizes and switching from large to small at desktop and phone widths.
 
 ### Giving close neighbours more influence
 
@@ -352,10 +352,15 @@ Train both networks from scratch for 100 generations on crowds of 178 to 1,030. 
   NO_PEERS=1 node training/pulse-focus.mjs results/focus2
   JOBS=4 node training/pulse-check.mjs results/focus1 results/focus2 results/focus-check
   node training/pulse-release.mjs results/focus1 results/focus2 results/focus-check
+  node training/pulse-record.mjs results/focus1 results/focus-record.json results/focus-check/report.json
+  npm run hunt:surges
+  npm run test:hunt:surges
 )
 ```
 
-To test in the full worker, supply the selected checkpoint, for example `cd web` then `node training/pulse-district.mjs results/focus-streets.json 1000,6000 12 results/focus1/step-90.json`. The [district check](../web/training/pulse-district.mjs) also runs the same start with no rhythm, once with the camera fixed and once with a moving player, a Wild draw and transfers. It reconstructs the acceleration marks directly from six positions per walker. The first and last 0.2-second segments give speeds 0.8 seconds apart. A mark requires a gain over 0.2 m/s, a current speed above 0.48 m/s and an approach speed over 0.27 m/s. Falling or changing identities invalidates a walker's previous measurements.
+The [second comparison](../evidence/hunt/focus.json) selected generation 90 for shared timing and 50 for the separately trained control. All original thresholds and the additional cycle test passed at both scales. When using real neighbours instead of scrambling, the change in joint surges above chance was +0.525 percentage points [0.488, 0.564] at 977 and +0.184 [0.173, 0.195] at 5,977. Disabling the near channel alone gave similar results. The interactive percentage conditions on the first walker surging, so its denominator differs from the joint rate used in the release test.
+
+Run `node training/pulse-district.mjs ../evidence/hunt/focus-district.json` in `web/` to check the installed version. To test in the full worker with another set of weights, supply the selected checkpoint, for example `cd web` then `node training/pulse-district.mjs results/focus-streets.json 1000,6000 12 results/focus1/step-90.json`. The [district check](../web/training/pulse-district.mjs) also runs the same start with no rhythm, once with the camera fixed and once with a moving player, a Wild draw and transfers. It reconstructs the acceleration marks directly from six positions per walker. The first and last 0.2-second segments give speeds 0.8 seconds apart. A mark requires a gain over 0.2 m/s, a current speed above 0.48 m/s and an approach speed over 0.27 m/s. Falling or changing identities invalidates a walker's previous measurements.
 
 ### Leading with either hand
 

@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import {huntLink} from '../src/huntLink.ts';
+import {huntSettings} from '../src/huntView.ts';
+import {districtHunt,ambushHunt} from '../src/huntScenes.ts';
+import {liveHunt} from '../src/huntPolicy.ts';
 import {readFile} from 'node:fs/promises';
 import {first,scenes,score as focusScore,testStart} from '../training/pulse-focus.mjs';
 import {PackPulse,pulseSize,focusSize} from '../src/packPulse.ts';
@@ -99,16 +103,34 @@ for(const count of new Set(validation.map(t=>t.n))){
   assert.equal(new Set(validation.filter(t=>t.n===count).map(t=>t.mix+t.pose)).size,8);
 }
 const get=async k=>JSON.parse(await readFile(new URL('../../evidence/hunt/'+k+'.json',import.meta.url),'utf8'));
-const report=await get('pulse');
-assert.equal(report.layouts,96);
-assert.equal(report.eligible,report.bySize.every(t=>t.passed));
-for(const [key,mode] of [['coupled','coupled'],['solo','free']]){
-  const {weights}=await get('pulse-'+key);
-  assert.equal(weights.length,pulseSize);
-  const scene={...trial,weights};
-  const r=run(scene,mode,true);
-  assert.deepEqual(r.start,a.start);
-  assert.deepEqual(r,run(scene,mode,true));
-  assert.notDeepEqual(r.x,a.x);
+for(const family of ['pulse','focus']){
+  const report=await get(family);
+  if(family==='focus'){
+    const params=new URLSearchParams('surges=1&hunt=wild&near=17&crowd=6000');
+    const picked=huntLink(districtHunt,params);
+    assert.deepEqual(huntLink(districtHunt,new URLSearchParams(picked.suffix)),picked);
+    const chosen=huntSettings(new URLSearchParams(picked.query));
+    assert.equal(chosen.rhythm,true);
+    assert.ok(report.eligible);
+    const active=liveHunt(chosen,undefined,undefined,'district');
+    assert.deepEqual(active.pulse,(await get('focus-coupled')).weights);
+    assert.equal(huntSettings(new URLSearchParams(districtHunt)).rhythm,false);
+    assert.equal(liveHunt(chosen).pulse,undefined);
+    assert.ok(!huntLink(ambushHunt,params).query.includes('surges'));
+    params.set('uniform','1');
+    assert.equal(huntSettings(new URLSearchParams(huntLink(districtHunt,params).query)).rhythm,undefined);
+  }
+  assert.equal(report.layouts,96);
+  assert.equal(report.eligible,report.bySize.every(t=>t.passed));
+  assert.equal(report.modes.includes('wide'),family==='focus');
+  for(const [key,mode] of [['coupled','coupled'],['solo','free']]){
+    const {weights}=await get(family+'-'+key);
+    assert.equal(weights.length,family==='focus'?focusSize:pulseSize);
+    const scene={...trial,weights};
+    const r=run(scene,mode,true);
+    assert.deepEqual(r.start,a.start);
+    assert.deepEqual(r,run(scene,mode,true));
+    assert.notDeepEqual(r.x,a.x);
+  }
 }
 console.log('Phase exchange, quiet, independent rhythms, fixed role draws and exact replay passed.');

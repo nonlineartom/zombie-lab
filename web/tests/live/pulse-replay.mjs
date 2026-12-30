@@ -11,7 +11,11 @@ for(const [w,h] of [[1360,940],[1024,768],[390,844],[340,780]]){
     assert.equal(await ev('n'),977);
     assert.equal(await ev('performance.getEntriesByType("resource").length'),0);
     assert.equal(await ev('document.body.scrollWidth'),w);
-    assert.deepEqual(await ev('panels.map(p=>p.percent.textContent)'),['16.7%','26.0%']);
+    const seed=await ev('scene.seed');
+    assert.ok(seed===256404584||seed===216913526);
+    assert.deepEqual(await ev('panels.map(p=>p.percent.textContent)'),
+      seed===256404584?['21.4%','32.0%']:['16.7%','26.0%']);
+    assert.ok(await ev('panels.every(p=>p.chance.textContent.includes("points above"))'));
     if(prefix)await page.shot(prefix+w+'.jpg');
     await ev("document.querySelector('#play').click()");
     await until("Number(document.querySelector('#seek').value)>5.39");
@@ -58,7 +62,8 @@ for(const [w,h] of [[1360,940],[1024,768],[390,844],[340,780]]){
         return [n,panels.length,id,panels.map(p=>p.percent.textContent)];
       })()`);
       assert.equal(r[0],index?5977:977);assert.equal(r[1],2);assert.ok(r[2]>=0);
-      assert.deepEqual(r[3],index?['16.9%','23.1%']:['16.7%','26.0%']);
+      const expected=seed===256404584?[['21.4%','32.0%'],['15.8%','25.4%']]:[['16.7%','26.0%'],['16.9%','23.1%']];
+      assert.deepEqual(r[3],expected[index]);
       if(prefix&&index===1)await page.shot(prefix+'detail'+w+'.jpg');
       await ev("$('wide').click();$('roles').click()");
       assert.equal(await ev('id'),-1);

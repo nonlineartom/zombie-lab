@@ -29,7 +29,7 @@ export function huntLink(defaults:string,q:URLSearchParams){
     }
     if(q.has('uniform')){
       base.set('uniform','1');base.delete('waves');
-    }
+    }else if(q.has('surges'))base.set('surges','1');
   }
   const view=q.get('view'),who=q.get('who');
   if(view&&['track','close','wide','eyes'].includes(view))base.set('view',view);

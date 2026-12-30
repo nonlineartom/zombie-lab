@@ -15,7 +15,8 @@ window.Worker=class extends StandardWorker {
         const h=f.hunt;
         if(!h)continue;
         if(f.t===0)window.samples.push({roles:[...h.roles],pos:[...f.pos]});
-        if(f.t===0)window.maxHeard=0;
+        if(f.t===0){window.maxHeard=0;window.hasRush=false}
+        if(f.handoff?.traces?.some(x=>x&16))window.hasRush=true;
         window.maxHeard=Math.max(window.maxHeard,Math.max(...h.heard));
         window.recentHunt={t:f.t,heard:Math.max(...h.heard),call:Math.max(...h.call)};
         window.highCall=Math.max(window.highCall||0,window.recentHunt.call);
@@ -163,6 +164,17 @@ async function trial(q,w,h,count){
       await tap('Digit4','4');
       await until('!document.querySelector("#district-calls").hidden&&document.querySelector("#readout").textContent.includes("calls")');
       assert.equal(await ev('document.querySelectorAll("#hunt-tags span:not([hidden])").length'),0);
+      assert.equal(await ev('hasRush'),false);
+      assert.equal(await ev('document.querySelector("#surges").getAttribute("aria-pressed")'),'false');
+      const before=await ev('samples.at(-1)');
+      await tap('KeyZ','z');
+      await until('location.search.includes("surges=1")&&samples.length===15&&hasRush&&document.querySelector("#rushing").textContent.includes("distant walkers")',60000);
+      assert.deepEqual(await ev('samples.at(-1)'),before);
+      assert.equal(await ev('document.querySelector("#surges").getAttribute("aria-pressed")'),'true');
+      await click('#surges');
+      await until('!location.search.includes("surges")&&samples.length===16&&recentHunt.t>1.5',60000);
+      assert.deepEqual(await ev('samples.at(-1)'),before);
+      assert.equal(await ev('hasRush'),false);
       await tap('KeyY','y');
       await until('document.querySelector("#hunt-tags").hidden');
       await tap('KeyY','y');
