@@ -1,3 +1,5 @@
+import {readFile} from 'node:fs/promises';
+import {strikeWeights,holdWeights,biteWeights} from '../src/strikeWeights.ts';
 import assert from 'node:assert/strict';
 import {StrikeNet,strikeSize} from '../src/strike.ts';
 import {attackWeights} from '../src/attackWeights.ts';
@@ -28,3 +30,20 @@ try{
   assert.ok(matched>=20);
 }finally{lab.close()}
 console.log('Matched approaches and four independent strike policies passed.');
+
+const learned=new StrikeNet(strikeWeights);
+const fixture=JSON.parse(await readFile(new URL('fixtures/strike.json',import.meta.url)));
+let maxError=0;
+for(const [i,x] of fixture.x.entries()){
+  learned.x.set(x);
+  const y=learned.predict(learned.x);
+  assert.equal(y.length,32);
+  for(const [k,p] of y.entries())maxError=Math.max(maxError,Math.abs(p-fixture.pred[i][k]));
+  const role=x.slice(32).indexOf(1);
+  assert.equal(learned.choose(role),fixture.choice[i]);
+}
+assert.ok(maxError<2e-5);
+assert.equal(holdWeights.length,attackWeights.length);
+assert.equal(biteWeights.length,attackWeights.length);
+assert.notDeepEqual(holdWeights,biteWeights);
+console.log('Strike outcomes and decisions agree with PyTorch, maximum error',maxError);
