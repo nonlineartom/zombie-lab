@@ -3,6 +3,7 @@ import {styleWeights as styles} from './styleWeights.ts';
 import {trafficModel} from './trafficWeights.ts';
 import {pincerWeights} from './pincerWeights.ts';
 import {ambushWeights} from './ambushWeights.ts';
+import {ambushMask} from './ambushRoles.ts';
 import {strideWeights as stride} from './strideWeights.ts';
 import {lungeWeights as lunges} from './lungeWeights.ts';
 import {strikeWeights,holdWeights,biteWeights} from './strikeWeights.ts';
@@ -19,6 +20,7 @@ export type HuntArena='yard'|'ambush'|'cast'|'district';
 export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:HuntConfig['dash'],arena:HuntArena='yard'):HuntConfig{
   return {steering,approach,attack,rush,dash,rally,trail,lunges,styles,stride,search,
     traffic:arena==='cast'?trafficModel:undefined,
+    flankers:arena==='ambush'?ambushMask:undefined,
     pincer:arena==='ambush'?ambushWeights:arena==='yard'?pincerWeights:undefined,
     strike:{weights:strikeWeights,hold:holdWeights,bite:biteWeights},...settings};
 }

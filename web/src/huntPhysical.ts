@@ -43,7 +43,7 @@ export class PhysicalHunt extends Hunt {
       this.trail=new Trail(n);
       this.aim=new Float32Array(3*n);
     }
-    if(config.pincer){
+    if(config.pincer&&config.flankers!==0){
       if(!config.approach)throw Error('Pack gates need the approach forecast');
       this.pincer=new Pincer(n,config.pincer,config.flankers);
     }

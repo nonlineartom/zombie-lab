@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import loadMujoco from '@mujoco/mujoco';
 import {ambushTeams,ambushCast,ambushTeam,ambushLayout} from '../src/ambush.ts';
 import {ambushWeights} from '../src/ambushWeights.ts';
+import {ambushMask} from '../src/ambushRoles.ts';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
@@ -43,6 +44,9 @@ let draws=0,turnSamples=0;
 for(const [team,ids] of ambushTeams.entries()){
   const hunt=liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,'ambush');
   assert.equal(hunt.pincer,ambushWeights);
+  assert.equal(hunt.flankers,ambushMask);
+  for(const arena of ['yard','district','cast'])
+    assert.equal(liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,arena).flankers,undefined);
   const opts={hunt,autoDefense:true,scheduledTouch:true};
   const build=(assets,options)=>new Horde(mj,assets,27882999,undefined,true,0,true,student,true,true,options);
   const h=build(assets,{...opts,ambush:team});
@@ -68,7 +72,12 @@ for(const [team,ids] of ambushTeams.entries()){
     assert.deepEqual(lab.pack.data.qpos,initial);
     for(let k=0;k<205;k++){
       lab.tick();h.tick();
-      turnSamples+=+!!h.hunt.pincer?.turn.some(t=>Math.abs(t)>.02);
+      const p=h.hunt.pincer;
+      turnSamples+=+!!p?.turn.some(t=>Math.abs(t)>.02);
+      if(p)for(let i=0;i<4;i++){
+        if(ambushMask&(1<<h.hunt.roles[i]))continue;
+        assert.equal(p.turn[i],0);assert.equal(p.drive[i],0);
+      }
     }
     assert.deepEqual(h.pack.data.qpos,lab.pack.data.qpos,'play and training diverged');
     assert.deepEqual(h.fight.measure,lab.fight.measure);
@@ -80,5 +89,5 @@ for(const [team,ids] of ambushTeams.entries()){
     assert.ok(h.hunt.pincer?.turn.every(v=>!v)??true);
   }finally{h.dispose();lab.dispose()}
 }
-if(ambushWeights)assert.ok(turnSamples>0);
+if(ambushWeights&&ambushMask)assert.ok(turnSamples>0);else assert.equal(turnSamples,0);
 console.log('Four roles, three teams, 1152 starts and matching training poses passed. Max draws',draws);
