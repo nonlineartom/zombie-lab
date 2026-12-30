@@ -97,6 +97,15 @@ async function trial(q,w,h,count){
     await click('#roles button:last-child');
     await until('document.querySelector("[data-view=close]").getAttribute("aria-pressed")==="true"');
     await until('document.querySelector("#readout").textContent.length>0');
+    if(count===23&&w<470){
+      await until('document.getElementById("notice").textContent!==""');
+      assert.ok(await ev('document.getElementById("notice").getBoundingClientRect().bottom<=document.getElementById("defense").getBoundingClientRect().top'));
+      await click('#pause');
+      await until('document.querySelector("#pause").getAttribute("aria-label")==="Play"');
+      assert.equal(await ev('document.querySelector("#review").getClientRects().length'),0);
+      await click('#pause');
+      await until('document.querySelector("#pause").getAttribute("aria-label")==="Pause"');
+    }
     await tap('KeyY','y');
     assert.equal(await ev('document.querySelector("#tags").getAttribute("aria-pressed")'),'false');
     await click('#tags');

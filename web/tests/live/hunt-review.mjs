@@ -50,6 +50,16 @@ async function inspect(w,h){
     await until('!document.querySelector("#assign").hidden');
     assert.ok(await ev('[...document.querySelectorAll("#hunt-review select,#hunt-review button")].every(b=>{const r=b.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight})'));
     if(process.env.REVIEW_SHOTS)await page.shot(process.env.REVIEW_SHOTS+w+'.jpg');
+    if(w>900)for(const [width,height] of [[884,515],[568,320],[320,520],[w,h]]){
+      await page.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+      assert.ok(await ev(`(()=>{
+        const rect=q=>document.querySelector(q).getBoundingClientRect();
+        const hunt=rect('#hunt'),bar=rect('#review'),health=rect('#defense');
+        const member=document.querySelector('#assign a');
+        return hunt.bottom<=bar.top&&(health.top<hunt.top||health.top>=hunt.bottom)&&
+          member.scrollWidth<=member.clientWidth+1;
+      })()`),'Contact review at '+width+'×'+height);
+    }
     await ev('document.querySelector("#scrub").value=0;document.querySelector("#scrub").dispatchEvent(new Event("input"))');
     assert.equal(await ev(select+'.selectedIndex'),0);
     await click('#live');

@@ -284,7 +284,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
         const who=nameOf(binding.rigs[subject].id);
         const swap=team!==undefined&&new Set(h.roles).size===4;
         lastSeed=seed();
-        member.textContent=(swap?'Swap':'Set')+' · '+who+' ↗';
+        member.textContent=(swap?'Swap':'Set')+' · '+who+'\u00a0↗';
         member.href='./contact.html?body='+encodeURIComponent(binding.rigs[subject].id)+'&seed='+lastSeed;
         member.title='Compare all four attacks by '+who+' in a separate window';
         member.setAttribute('aria-label',member.title);

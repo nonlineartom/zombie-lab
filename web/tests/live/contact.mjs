@@ -18,7 +18,12 @@ async function inspect(w,h){
     assert.equal(await ev('document.querySelector("#body").options.length'),26);
     assert.equal(await ev('document.querySelectorAll(".strip").length'),4);
     assert.equal(await ev('document.querySelectorAll(".bout:not([hidden])").length'),4);
-    assert.equal(await ev('document.body.scrollWidth<=innerWidth&&document.body.scrollHeight<=innerHeight'),true);
+    for(const [width,height] of w>900?[[320,520],[568,320],[w,h]]:[[w,h]]){
+      await page.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});
+      assert.ok(await ev('document.body.scrollWidth<=innerWidth&&document.body.scrollHeight<=innerHeight'),
+        'Four-way attack grid at '+width+'×'+height);
+      assert.ok(await ev('[...document.querySelectorAll("header button,header select,#transport,#view")].every(e=>e.getBoundingClientRect().right<=innerWidth)'));
+    }
     assert.equal(await ev('[...document.querySelectorAll(".bout")].every(b=>b.querySelector(".tag").getBoundingClientRect().right<=b.querySelector(".loss").getBoundingClientRect().left)'),true);
     const events=await ev('[...document.querySelectorAll(".strip button")].map(b=>b.title)');
     assert.ok(events.length>=8);

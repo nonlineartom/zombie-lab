@@ -91,7 +91,11 @@ footer svg{display:block;width:16px;height:16px;fill:currentColor}
  .bout .loss{padding:5px 3px}
  .bout .tag{font-size:10px;padding:3px 4px}
 }
-@media(max-height:530px){
+@media(max-height:530px) and (max-width:539px){
+ header,footer{padding:5px 8px}
+ #help{gap:5px}
+}
+@media(max-height:530px) and (min-width:540px){
  header,footer{padding:5px 8px}#home,h1,#help{display:none}
  header{display:flex;gap:4px}.controls{flex:1}
  footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto}
