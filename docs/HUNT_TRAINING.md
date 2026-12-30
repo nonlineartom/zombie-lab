@@ -298,6 +298,12 @@ The continuous reach experiment gives each working hand a small recurrent networ
 )
 ```
 
+The first comparison suggested that the independently trained proximity-only policy warranted a new test. Keep the detailed controller’s rejection fixed. Use generation 130 of the proximity model without tuning on the new starts. The [confirmation test](../web/training/presence-check.mjs) holds out 44 further pairings and alternates the starting order, defence and six player routes. Its interval resamples body pairs. The original training objective is preserved. The separate overlap measure uses a strict 800 ms window and stops at 100 HP.
+
+```sh
+(cd web && JOBS=5 node training/presence-check.mjs results/presence ../evidence/hunt/presence-check.json)
+```
+
 ### Learning a local rush
 
 The [rhythm network](../web/src/packPulse.ts) gives each distant walker its own phase and natural pace. Neighbours within three metres exchange phase through the flock's existing visibility check. The sender's call affects the weight. Three small learned heads change the clock rate, the strength and sign of coupling and the size of the pace change. They never move bodies directly. The travel controller, collisions, physical promotions and close-range lunge take precedence.
