@@ -700,6 +700,10 @@ The [participation experiment](../web/training/crew-screen.mjs) reuses the first
 
 The top three by the same calibration score continue to 480 starts. **Space** allows a runner to join when it starts a decision more than 4.36 m from the player. **Split** allows Aggressive and Clever walkers to join. **Lead** lets Boisterous walkers lead when they have a neighbour. Any walker can answer a sufficiently loud call. The second round includes the first 160 starts, so the ranking is exploratory.
 
+The two rounds used 2,240 additional chases. Across 480 starts, [Space](../evidence/hunt/windows/crews.json) produced the most paired rushing of these three, at 19.65%. Damage rose by 0.78 HP per pack and falls by 0.64 against ordinary pursuit. Split kept a 14.2% paired rate, with 0.96 HP more damage and 0.36 more falls. On these layouts roughly half the opportunities belonged to an Aggressive or Clever zombie. Lead dealt 1.86 fewer HP of damage per chase and added 0.61 falls. The score ranks them Space, Split, Lead.
+
+If neither full-pack selector passes the separate pace test, the next comparison uses Space and Split in that order. Use 1,600 new layouts starting at seed 1013427119 and increasing by 59. Each layout gets ordinary pursuit and both candidates with shared and independent timing. Use the same six release checks and take the first passing candidate in the fixed order. Keep the usual pursuit if both miss a check.
+
 ```sh
 cd web
 JOBS=3 node training/crew-screen.mjs results/crews.json
