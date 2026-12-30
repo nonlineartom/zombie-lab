@@ -1,7 +1,7 @@
 // Record complete matches. Highlight a real pair moving together, with
 // its nearest neighbours and actual changes of speed before the hit.
 import assert from 'node:assert/strict';
-import {workerData,parentPort} from 'node:worker_threads';
+import {workerData,parentPort,isMainThread} from 'node:worker_threads';
 import {nameOf} from '../src/roster.ts';
 import {batch} from './pack-search.mjs';
 import {surgeArena} from './surge-arena.mjs';
@@ -201,7 +201,7 @@ export function verifySurges(set,study){
   }
 }
 
-if(import.meta.main){
+if(isMainThread&&import.meta.main){
   const [root=archive,dest='results/surge-record.json']=process.argv.slice(2);
   const study=await fetchStudy(root);
   const set=await record(study,+(process.env.JOBS||4));

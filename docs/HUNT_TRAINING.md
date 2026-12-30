@@ -593,6 +593,36 @@ To see who accounted for the change, run `node training/closing-credit.mjs --ver
 
 This follow-up analysis did not influence selection. It counts damage until the player loses 100 HP and falls throughout the 16 seconds. Earlier hits can leave less health for other attackers. Different player reactions and collisions can also change their chances. The totals alone cannot distinguish those effects.
 
+### Timing a rush with the full cast
+
+The district oscillator receives signals from walkers within three metres, with walls blocking the exchange. To try it on the full yard, keep the oscillator fixed and learn [two amplitude gates](../web/src/surgeGate.ts). One sets how strongly a zombie accelerates, the other how much it slows down. Their 18 inputs include its current role, motion, stance, predicted risk, nearby pressure, phase and previous response. Only one gate acts on a given step. Neither changes the player's path, the target position or the attack controller.
+
+Every 200 ms, run the usual traffic forecast first. Allow a change on a visible approach beyond 1.95 m and reduce it as a fall or a blocked path becomes likely. A rush can spend only the speed left under the traffic limit. The gate clears on lost sight, a fall or physical contact. Crawlers keep their existing movement. Turning off reception disables responses to calls as well as phase exchange. In the experiments, the independent timing controls keep calls enabled and remove only phase exchange.
+
+Measure the displacement of the body's root joint over two successive 0.8 s intervals. [A rush](../web/src/surgeTrace.ts) needs an increase in speed above 0.22 m/s, a speed above 0.62 m/s and more than 0.42 m/s towards the player. All nine samples have to be upright, out of contact and more than 1.86 m from the player. Measurements start at 3 s to skip the first acceleration from rest. Only the zombie's own displacement counts towards its speed.
+
+For each eligible zombie, find the closest other eligible body with a clear line within three metres. These links have a direction. The nearest neighbour of A might be B while B is nearest to C. Count the share of rushing observations with a link where the other end is also rushing. Average those shares over layouts, assigning zero if there are no linked rushing observations. The reports also give the pooled share. To estimate how many pairs would occur at the same overall activity, multiply the two endpoint counts of rushing bodies on that frame and divide by the number of links. This is the expected count after randomly permuting one list of endpoints. Subtract it from the actual number of simultaneous rises. Divide by all links to get `excess`, or by rushing source observations for `nearGain`.
+
+```sh
+cd web
+node tests/surge-gate.mjs
+node tests/surge-cast.mjs
+JOBS=8 node training/surge-learn.mjs results/surge-fit
+JOBS=8 node training/surge-match.mjs results/surge-fit tune
+JOBS=8 node training/surge-match.mjs results/surge-fit test
+node training/surge-release.mjs results/surge-fit
+JOBS=8 node training/surge-attacks.mjs results/surge-audit
+node training/surge-attacks.mjs --verify
+```
+
+The [learner](../web/training/surge-learn.mjs) tests eight opposite perturbation pairs on six new 12 s layouts per generation. Both training runs use the same starts. The fall penalties are 0.15 and 0.42 per fall. The other rewards cover coordinated speed changes, movement towards the player, surrounding the player, time in range, HP lost, first hit, different attackers and quick follow-ups. Each run gets 72 updates. The two runs together cost 13,824 physics chases on 432 distinct layouts. Use `RESUME=1` to continue the fit. The optimiser state and the next perturbation stream are preserved. The [comparison](../web/training/surge-match.mjs) automatically reuses complete rows under the same setup. Its `controls` stage can run on the fixed alternatives during training.
+
+Keep a checkpoint every twelve updates. Compare all twelve checkpoints with seven controls on 200 calibration layouts. The [selection rule](../web/training/surge-metrics.mjs) freezes the highest scoring learned model, the highest scoring fixed amplitudes and which has priority. The 1,000 new test layouts include 800 with an evasive player and 200 with fixed commands. Run each with ordinary pursuit, learned gates with and without shared timing, calibrated fixed amplitudes with and without shared timing and the original district amplitudes. All six use the same initial roles, traits and poses.
+
+A candidate needs a gain of at least four percentage points in simultaneous rushing over its independent control. The lower bounds must exceed zero for that gain, the change in excess pairs and the change in covariance of speed changes. Against ordinary pursuit it must increase the frequency of rushing by at least a point and produce more slowdown and rush cycles. Retain at least 97% of forward speed and 93% of nearby pressure. Allow up to 0.30 s extra time to the first hit, two points fewer chases with damage, 0.20 fewer distinct attackers, four points fewer rapid follow-ups, 1.5 HP less damage and 0.65 extra falls per pack. The lower bound for damage must be at least −3.5 HP. Check the two candidates in the order chosen on calibration. Only a passing candidate can be written with `node training/surge-release.mjs --export`. Use `node training/surge-release.mjs --verify` to recompute the decision.
+
+The [attack audit](../web/training/surge-attacks.mjs) reruns all six trials on every test layout and checks the movement and attack scores before tracing damage. For each simultaneous rush from 3 through 12 s, ask whether one or both members deal damage in the next four seconds. The player must still have health at the observation. Exclude the observation instant itself. Both partners must hit within the same window, and each strike can contribute HP only once even when windows overlap. Cap damage at 100 HP in solver order. These are associations with earlier motion. To measure the effect of enabling the controller, compare the whole matched chases, including those without a paired rush.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
