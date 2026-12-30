@@ -1,0 +1,53 @@
+# Pack hunt
+
+[![A farmer, a fast runner, a caller and a flanker converge on the player](../evidence/hunt/Pack_hunt.jpg)](../evidence/hunt/Pack_hunt.mp4)
+
+**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 60 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+
+## Try the same encounter twice
+
+Start the [local lab](../README.md#see-it-for-yourself). These links use the preview server on port 4173.
+
+1. Open [Four against one](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726). In the film, three different pursuers strike within half a second. Pause with **Space** and drag the time slider back to the first contact.
+2. Open [the eleven-body chase](http://localhost:4173/master.html?scene=hunt&seed=7952009&scatter=1). Watch who reaches the player first. Press **U** to change the personalities on the same layout. Use **R** to repeat the draw and **N** for another layout.
+3. Try [Wild packs with all 26 bodies](http://localhost:4173/master.html?scene=full-hunt&hunt=wild). Nearby zombies tend to share a temperament. One starting group might rush together while a second approaches from the side. The menu also offers a majority of any one role or a single role throughout.
+4. Open [6,000 zombies](http://localhost:4173/master.html?scene=district&crowd=6000&view=wide&hunt=wild). Rings show calls. Small coloured points mark nearby physical bodies. Switch to **3** and run down the street. Out-of-view transfers let other walkers enter the physical simulation.
+
+Click the simulation to give it keyboard focus. Hold **WASD** to take over from the automatic player, **Shift** to sprint, **Q** to parry or **E** to shove. Release movement to return control. Views **1–4** track the chase, follow a pursuer, look through the player's eyes or show the whole arena. Click a role repeatedly to cycle through its members. **Y** toggles tags and **H** hides the whole display.
+
+**Sound** lets you hear the pack. **O** changes whether zombies respond to calls and restarts the encounter. **L** switches on Cover. When the player breaks sight, a pursuer searches using its previous observations, nearby reports and obstacles. Follow [this search](http://localhost:4173/master.html?scene=hunt&seed=43402298&scatter=1&sight=1&view=close&who=3) to see the dashed estimate. [A clever mutant](http://localhost:4173/master.html?scene=hunt&seed=7601555&scatter=1&view=close&who=7) shows a diamond where it expects the visible player to go.
+
+## Four ways to hunt
+
+| Role | What to watch for | What changed in matched tests |
+| --- | --- | --- |
+| **A** Aggressive | Takes a direct line, leans in and goes for the bite. | Bit in 23.7% of close encounters, the highest of the four. |
+| **F** Fast | Bursts across open ground and eases off before contact. | Closed at 1.03 m/s in the lane test, compared with 0.54–0.64 for the others. |
+| **B** Boisterous | Calls to nearby walkers and uses its hands to hold the player. | Made a loaded grip in 35.1% of encounters and held on longest. |
+| **C** Clever | Reads the player's movement, angles across a turn and chooses a follow-up. | Steered by 0.44 radians on average in the lane test. Landed two or more hand hits in 51.3% of close encounters. |
+
+The [lane test](../evidence/hunt/roles.json) reused 144 starts per role. In [2,080 close encounters](../evidence/hunt/contact.json) each body, starting pace, defence setting and approach stayed fixed while the role changed. In 84.7% of them the damage differed between at least two roles.
+
+Personality and body are independent. A fast crawler still has to crawl and an armless zombie still has to reach with its head. Recurrent networks control pace, turning, calls and hand motion. A separate model forecasts which attack to attempt. A plan can miss, get parried or end in a fall. The existing physics decides the hit, grab and damage.
+
+## What the tests found
+
+Each row compares the original chase with Mixed pack on matching starts. The player reacts to the pursuers. Each layout runs with defence both on and off. HP lost stops at 100, and a chase without contact uses the time limit. The last column gives the paired change in HP lost and a 95% bootstrap interval over whole layouts.
+
+| Test | Layouts × time | Any damaging hit | Mean time to touch | Mean HP lost | Change in HP lost |
+| --- | --- | --- | --- | --- | --- |
+| [4 in Ambush](../evidence/hunt/ambush.json) | 360 × 10 s | 41.4% → 73.1% | 7.12 → 4.89 s | 2.40 → 5.47 | +3.07 [2.63, 3.55] |
+| [11 in the yard](../evidence/hunt/yard.json) | 128 × 16 s | 78.5% → 82.4% | 7.30 → 6.10 s | 11.11 → 15.79 | +4.68 [2.79, 6.67] |
+| [26 in the yard](../evidence/hunt/cast.json) | 128 × 16 s | 96.9% → 98.0% | 8.02 → 7.18 s | 39.61 → 49.87 | +10.26 [5.49, 15.11] |
+
+**How often did packs pile on?** In the full cast, the number of different attackers who damaged the player rose from 3.63 to 4.10 per chase. Before health ran out, 80.9% of chases had a hit less than 0.8 seconds after another zombie's hit, up from 71.1%. [The event analysis](../evidence/hunt/assists.json) also shows that a random ordering of the same attackers at the same hit times would produce more overlaps. The increase alone cannot establish intentional teamwork.
+
+**Can a reshuffle surprise you?** In [80 eleven-body comparisons](../evidence/hunt/ablation.json), both packs landed a hit 63 times. The first attacker changed in 20 of those, and the first-hit time shifted by 1.56 seconds on average. In another 16 only one pack hit. At 12 seconds, the same body was on average 1.91 metres away from its position in the other draw. The individual decisions remain reproducible for testing. Browser and Node runs can diverge after physical collisions.
+
+**What did it cost?** Ambush falls rose from 0.18 to 0.53 per chase. The full cast initially fell more too. A [neighbour-aware steering model](../evidence/hunt/traffic.json) brought full-cast falls down from 12.19 without that model to 10.75 with it on the same 256 chases. The original chase averaged 11.21. The differences in hit probability in the two larger scenes were small and uncertain.
+
+In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bodies, the hit rate went from 60.8% to 74.0%. In a separate [six-second recovery test](../evidence/hunt/recovery.json) the fraction of trials with a posture loss lasting at least 0.4 seconds rose from 4.5% to 6.2%. Cover makes evasion easier. The local map reduced [position error](../evidence/hunt/search.json), but did not reliably improve [whole-chase hits](../evidence/hunt/sight.json) over holding the last estimate.
+
+These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.
+
+See the [training guide](HUNT_TRAINING.md) for checkpoints, training commands, evaluation splits and the controls for each network. The [film log](../evidence/hunt/Pack_hunt.mp4.json) records the browser events behind the captions.

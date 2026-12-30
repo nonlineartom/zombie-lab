@@ -2,9 +2,11 @@
 
 Twenty-six zombies that hunt you through rubble, in a browser. Nothing is animated: no motion capture, no keyframes, no scripted moves. Each one is a physical body with limited muscles and a small neural network that learned to walk, fall, get up and climb.
 
-![Fifteen zombies crossing broken ground](evidence/cast2/New_zombies_on_rubble.gif)
+[![Four different personalities close in on the player](evidence/hunt/Pack_hunt.jpg)](evidence/hunt/Pack_hunt.mp4)
 
-**[Watch the full film, with sound](evidence/cast2/New_zombies_on_rubble.mp4)** (1½ minutes). The grey figure is an autopilot player barging into them.
+**[Watch the pack hunt with sound](evidence/hunt/Pack_hunt.mp4)** · **[Download the interactive replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)** · **[Results and controls](docs/HUNT.md)** · **[Train another pack](docs/HUNT_TRAINING.md)**
+
+The same zombie can charge, sprint, rally its neighbours or anticipate a turn. The 55-second film shows how reshuffling personalities changes the first attack on the same starting layout. Save the replay HTML and open it locally to compare 60 recorded layouts side by side.
 
 ## See it for yourself
 
@@ -18,7 +20,7 @@ npm --prefix web run preview
 
 Then open the **[master lab](http://localhost:4173/master.html)**.
 
-Try **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** with the original eleven, **[Full cast hunt](http://localhost:4173/master.html?scene=full-hunt)** with all 26, or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation.
+Try **[Ambush](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726)** with four attackers, **[Pack hunt](http://localhost:4173/master.html?scene=hunt)** with the original eleven, **[Full cast hunt](http://localhost:4173/master.html?scene=full-hunt)** with all 26, or **[District hunt](http://localhost:4173/master.html?scene=district)** with 1,000 zombies. Press **U** to shuffle the personalities on the same layout. Click a role to ride along with a pursuer. A ring around a tag marks a rally call. **Y** hides the tags, and **Sound** lets you hear the calls. In the district, the role counts cover the 23 bodies in the physics simulation.
 
 ![A tour of the master lab](evidence/cast2/Master_lab_tour.gif)
 
@@ -33,6 +35,10 @@ Pick a zombie, pick the ground, set how rough it is, and watch. **Play as its vi
 | `C` / `V` | change camera / record |
 
 ## The cast
+
+![Fifteen zombies crossing broken ground](evidence/cast2/New_zombies_on_rubble.gif)
+
+**[Watch the terrain film, with sound](evidence/cast2/New_zombies_on_rubble.mp4)** (1½ minutes). The grey figure is an autopilot player barging into them.
 
 ![All 26 zombies](evidence/cast2/cast.jpg)
 
