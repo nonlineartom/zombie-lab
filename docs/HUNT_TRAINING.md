@@ -653,6 +653,24 @@ node tests/window-net.mjs results/window-net
 
 The [PyTorch model](../train/hunt/window.py) uses the first 1,920 of 2,400 chases for fitting, 240 for checkpoint selection and the last 240 to check prediction errors. Its 64- and 40-unit layers share information across the three alternatives. The seven outputs estimate a fall, the fraction of time down, a rush, a rush alongside another zombie, an upright approach within 2.25 m, contact and displacement along the opening bearing. Rush labels use the second half of the window. Only the observed action contributes to the loss. [Browser inference](../web/src/windowNet.ts) is checked against all 21 outputs on each of 32 examples.
 
+The Mini recorded **207,782 complete decisions**. The [selected model](../evidence/hunt/windows/model.json) used 166,146 for fitting, 20,772 for checkpoint selection and 20,864 for testing. The validation score was best at epoch 31 of 32. The browser matched all 672 [reference outputs](../evidence/hunt/windows/reference.json) to within 0.00000036.
+
+The [test scores](../evidence/hunt/windows/scores.json) compare the network to the training average for the chosen pace. The two error columns are mean squared errors in proportions or metres. The test observes one response per opportunity. The other choices in a replay are estimates.
+
+| Outcome | Observed | Predicted | Error with pace alone | Error with network |
+| --- | ---: | ---: | ---: | ---: |
+| Fall | 7.4% | 7.2% | 0.0689 | 0.0487 |
+| Fraction of time down | 3.4% | 3.3% | 0.0211 | 0.0119 |
+| Rush | 21.8% | 21.6% | 0.1664 | 0.1173 |
+| Paired rush | 4.2% | 4.5% | 0.0398 | 0.0363 |
+| Reach | 24.5% | 24.2% | 0.1852 | 0.0666 |
+| Contact | 3.0% | 2.9% | 0.0296 | 0.0247 |
+| Forward distance | 0.874 m | 0.896 m | 0.2868 | 0.1237 |
+
+In this randomised test, the player came within reach of an upright zombie on 23.8% of ordinary decisions, 25.2% of softened responses and 24.5% of full responses. The corresponding contact rates were 3.0%, 3.1% and 3.0%. A faster approach can finish just outside touching distance.
+
+To continue from these weights, pass `--init evidence/hunt/windows/model.json` to the Python command with a new output folder. The saved input scaling and body order matter. Keep any subsequent training and selection separate from the test starts.
+
 The [choice study](../web/training/window-study.mjs) tests seven combinations of the expected benefit, the cost of falling and the minimum gain that justifies changing pace. Some require an upright neighbour within three metres. Five fixed rules cover full or softened swings, the same pair of choices with a nearby runner required and a cautious version that also checks the existing fall forecasts. All twelve keep the learned phase and strength models. The two reference runs use ordinary pursuit and the earlier continuous response.
 
 Compare all 14 versions on 480 layouts. The score caps the benefit of extra synchrony and penalises excess falls above 0.28 per pack to leave a margin for variation on new ground. The strongest learned rule and strongest fixed rule each get a matched independent timing control. The two reference versions bring the test to six runs on each of 1,600 fresh layouts. Both candidates face the same six release checks as the original study, including the limit of 0.65 additional falls. Test layouts are separate from every calibration and training layout in both rhythm studies.
