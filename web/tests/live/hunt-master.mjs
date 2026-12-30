@@ -1,0 +1,61 @@
+// Verify the real master -> horde frame -> full-screen handoff and an
+// independent reload of the shared draw. The page keeps the camera's
+// subject, the formation and the seed. The simulation starts at t=0.
+import assert from 'node:assert/strict';
+import {open} from './chrome.mjs';
+import {huntLink} from '../../src/huntLink.ts';
+import {yardHunt,districtHunt} from '../../src/huntScenes.ts';
+
+const attack=new URLSearchParams('hunt=other&film=x&crowd=6000&cast=all&node&seed=oops&who=7');
+const clean=new URLSearchParams(huntLink(yardHunt,attack).query);
+assert.equal(clean.get('hunt'),'mixed');
+for(const key of ['film','node','crowd','cast','who'])assert.ok(!clean.has(key));
+assert.equal(clean.get('seed'),'972');
+assert.equal(new URLSearchParams(huntLink(districtHunt,attack).query).get('crowd'),'6000');
+
+const base=process.env.HUNT_URL||'http://127.0.0.1:4173';
+const page=await open(base+'/master.html?scene=hunt',{w:1440,h:900});
+const {ev,until,send}=page;
+const inner='document.querySelector("iframe").contentDocument';
+const loaded=async (mode,n)=>{
+  await until('location.search.includes("scene='+mode+'")&&'+inner+'.querySelector("#load")?.hidden&&'+
+    inner+'.querySelectorAll("#hunt-tags span").length==='+n,60000);
+};
+const full=async()=>new URL(await ev('document.querySelector("#play-crowd").href'));
+const inside=async js=>ev('(()=>{const doc='+inner+';'+js+'})()');
+const click=async selector=>inside('doc.querySelector('+JSON.stringify(selector)+').click()');
+const toggle=async (selector,query)=>{await click(selector);await until('location.search.includes('+JSON.stringify(query)+')')};
+try{
+  await loaded('hunt',11);
+  await inside('let m=doc.querySelector("#mix");m.value="wild";m.dispatchEvent(new Event("change"))');
+  await until('location.search.includes("hunt=wild")');
+  await toggle('#reshuffle','shuffle=1');
+  await toggle('#relay','quiet=1');
+  await toggle('#tags','untagged=1');
+  await toggle('#new','seed=973');
+  await toggle('#roles button:first-child','view=close');
+  const url=await full(),want=await ev('location.href');
+  assert.equal(url.pathname,'/horde.html');
+  for(const field of ['hunt','shuffle','quiet','untagged','view','who','seed']){
+    const value=new URL(want).searchParams.get(field);
+    assert.ok(value);
+    assert.equal(url.searchParams.get(field),value);
+  }
+  await ev('document.querySelector("[data-scene=full-hunt]").click()');
+  await loaded('full-hunt',26);
+  assert.equal((await full()).searchParams.get('cast'),'all');
+  await ev('document.querySelector("[data-scene=district]").click()');
+  await loaded('district',23);
+  assert.equal((await full()).searchParams.get('crowd'),'1000');
+  await send('Page.navigate',{url:want});
+  await loaded('hunt',11);
+  await until(inner+'.querySelector("#mix")?.value==="wild"');
+  assert.equal((await full()).href,url.href);
+  assert.equal(await inside('return doc.querySelector("#relay").getAttribute("aria-pressed")'),'false');
+  assert.equal(await inside('return doc.querySelector("#tags").getAttribute("aria-pressed")'),'false');
+  await send('Page.navigate',{url:url.href});
+  await until('document.querySelector("#load")?.hidden&&document.querySelector("#mix")?.value==="wild"',60000);
+  assert.equal(await ev('new URL(location.href).searchParams.get("who")'),url.searchParams.get('who'));
+  assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'false');
+  console.log('Master, all three hunts, full-screen link and reload passed',want);
+}finally{await page.close()}

@@ -21,7 +21,7 @@ export function roleName(id:number){return titles[id]}
 type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
 
 export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSettings,
-  screen:Screen,follow:(i:number)=>void,restart:()=>void,showTags:boolean){
+  screen:Screen,follow:(i:number)=>void,restart:()=>void,showTags:boolean,tagChanged:(on:boolean)=>void){
   const hud=document.getElementById('hud')!;
   const panel=document.createElement('section');
   panel.id='hunt';panel.setAttribute('aria-label','Pack behaviour');
@@ -67,7 +67,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     showTags=value;group.hidden=!value;
   };
   visible(showTags);
-  button('tags').onclick=()=>visible(!showTags);
+  button('tags').onclick=()=>{visible(!showTags);tagChanged(showTags)};
   const sound=new Sound(.64,true);
   button('calls').onclick=()=>{
     if(sound.muted)sound.unlock();

@@ -1,3 +1,4 @@
+import {huntLink} from './huntLink.ts';
 import {yardHunt,districtHunt,fullHunt} from './huntScenes.ts';
 // The master lab: every zombie, every kind of ground and the crowd scenes on one page. The stage is the real solo or horde page in a frame, so nothing here
 // can drift from what it shows. The address keeps the choice: ?zombie=runner&ground=blocks&hard=0.6&seed=3 or ?scene=wild.
@@ -25,6 +26,27 @@ const now = { zombie: byId.has(params.get('zombie') ?? '') ? params.get('zombie'
 
 const solo = () => `zombie=${now.zombie}` + (now.ground === 'flat' ? '' : `&ground=${now.ground}&hard=${now.hard}&seed=${now.seed}${now.moves ? '' : '&still'}`);
 let waiting = 0, shown = '';
+const draws=new Map<string,URLSearchParams>();
+if(now.scene)draws.set(now.scene,params);
+function crowdLink(s:typeof SCENES[number]){
+  const hunt=new URLSearchParams(s.q).has('hunt');
+  const link=hunt?huntLink(s.q,draws.get(s.id)??new URLSearchParams()):{query:s.q,suffix:''};
+  const url='horde.html?'+link.query;
+  ($('play-crowd') as HTMLAnchorElement).href=url;
+  history.replaceState(null,'','?scene='+s.id+link.suffix);
+  return url;
+}
+window.addEventListener('message',e=>{
+  if(e.data!=='pack-draw'||e.origin!==location.origin||e.source!==frame.contentWindow)return;
+  const s=SCENES.find(x=>x.id===now.scene);
+  if(!s)return;
+  const expected=new URLSearchParams(s.q),current=new URL(frame.contentWindow!.location.href);
+  if(!expected.has('hunt')||!current.searchParams.has('hunt')||
+    expected.has('crowd')!==current.searchParams.has('crowd')||
+    expected.get('cast')!==current.searchParams.get('cast'))return;
+  draws.set(s.id,current.searchParams);
+  shown=crowdLink(s);
+});
 /** Loading a scene is heavy: wait until the choosing pauses. */
 function stage(url: string, soon = false) { clearTimeout(waiting); waiting = window.setTimeout(() => { if (url !== shown) { shown = url; frame.src = url; } }, soon ? 0 : 350); }
 
@@ -40,9 +62,9 @@ function paint(soon = false) {
   document.querySelectorAll<HTMLElement>('[data-scene]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.scene === now.scene)));
   $('one').hidden = crowd; $('crowd').hidden = !crowd; $('cast').hidden = crowd; $('tab-one').setAttribute('aria-pressed', String(!crowd)); $('tab-crowd').setAttribute('aria-pressed', String(crowd));
   const s = SCENES.find((x) => x.id === now.scene);
-  ($('play') as HTMLAnchorElement).href = `./?${solo()}`; if (s) ($('play-crowd') as HTMLAnchorElement).href = `horde.html?${s.q}`;
-  history.replaceState(null, '', s ? `?scene=${s.id}` : `?${solo()}`);
-  stage(s ? `horde.html?${s.q}` : `./?${solo()}&watch&ui=0&hints=0&sound=0`, soon);
+  ($('play') as HTMLAnchorElement).href = `./?${solo()}`;
+  if(!s)history.replaceState(null,'','?'+solo());
+  stage(s ? crowdLink(s) : `./?${solo()}&watch&ui=0&hints=0&sound=0`, soon);
 }
 
 document.querySelector('.grounds')!.append(...GROUND.map(([g, label]) => { const b = el('button', { textContent: label, onclick: () => { now.ground = g; paint(); } }); b.dataset.ground = g; return b; }));

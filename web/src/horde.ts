@@ -226,10 +226,18 @@ function watching(value:boolean){
   if(b){b.hidden=!value;b.setAttribute('aria-pressed',String(w.isolate))}
   if(value)url.searchParams.set('watch',w.isolate?'pair':'steps');else url.searchParams.delete('watch');
 }
+function shareDraw(){
+  if(!hunt||filming)return;
+  param.set('view',mode);
+  if(mode==='close'&&subject>=0)param.set('who',String(subject));else param.delete('who');
+  history.replaceState(null,'',url);
+  if(window.parent!==window)window.parent.postMessage('pack-draw',location.origin);
+}
 function choose(v:View,who=Number(param.get('who')??(surge||clutch?5:ramp?(binding.climber??0):recording&&!param.has('edge')?8:-1))){
   if(view.watch.enabled)watching(false);
   subject=v==='close' && Number.isInteger(who)&&who>=0&&who<binding.rigs.length?who:-1;
   mode=v;view.set(v,subject);
+  shareDraw();
   if(ramp&&mode==='close'){
     const [pan,tilt,zoom]=climbLens(activeGroup&&param.has('focus')?'cutaway':pileTrial?.key??ramp);
     view.orbit(Number(param.get('pan')??pan),Number(param.get('tilt')??tilt));
@@ -254,7 +262,10 @@ async function start(frame:Frame){
     packHud=huntView(binding,stage,hunt,view.screenPoint,i=>choose('close',i),()=>{
       preserveHunt(param);
       void restart(seed);
-    },!param.has('untagged'));
+    },!param.has('untagged'),on=>{
+      if(on)param.delete('untagged');else param.set('untagged','1');
+      shareDraw();
+    });
   }
   drawTiers=brainView(binding,view);
   if(waves)drawPack=packView(binding,view);
@@ -828,7 +839,7 @@ async function restart(s:number){
   seed=s;busy=true;queue=[];elapsed=0;trail.length=0;flowClock.reset();
   url.searchParams.set('seed',String(seed));url.searchParams.set('view',mode);
   if(scatter) url.searchParams.set('scatter','1');else url.searchParams.delete('scatter');
-  history.replaceState(null,'',url);
+  if(hunt&&!filming)shareDraw();else history.replaceState(null,'',url);
   const [initial]=await receive(0,0,true);
   if(epoch!==generation)return;
   prev=current=initial;busy=false;last=0;trail.length=0;recent.length=0;inspecting=null;
