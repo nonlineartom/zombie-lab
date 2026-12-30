@@ -29,7 +29,7 @@ export function layout(i,first,seconds=16){
 export async function surgeArena({recordDefense=false}={}){
   const asset=key=>readFile(new URL('../public/hunt-'+key+'.json',import.meta.url),'utf8').then(JSON.parse);
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},await asset('rush'),await asset('dash'),'cast');
-  const lab=await laboratory({...config,all:true,clearScatter:true,pulse:pulseWeights,surgeGate:start,recordDefense});
+  const lab=await laboratory({...config,all:true,clearScatter:true,pulse:pulseWeights,surgeGate:start,rushPolicy:undefined,recordDefense});
   const motion=new SurgeTrace(n,obstacles);
   function run({weights=null,linked=true,window=null,policy,...t},observe,frame,decision){
     let world;

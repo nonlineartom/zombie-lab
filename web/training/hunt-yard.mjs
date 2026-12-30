@@ -17,7 +17,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,flankers,search,traffic,pulse,surgeGate,auto=true,recordDefense=false}={}) {
+export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,flankers,search,traffic,pulse,surgeGate,rushPolicy,auto=true,recordDefense=false}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -31,6 +31,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const flow=['unadapted','steer','blind','forecast'].includes(mode)?undefined:traffic;
     const hunt=mode==='baseline'?undefined:{
       traffic:flow,pulse:flow?pulse:undefined,surgeGate:flow?surgeGate:undefined,
+      rushPolicy:flow?rushPolicy:undefined,
       search:mode==='sight'?search:undefined,sight:mode==='sight'||mode==='last',
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
@@ -65,7 +66,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({weights,flank,caution,mask,rhythm=false,beforeTick,afterTick,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
+  function run({weights,flank,caution,mask,rhythm=false,beforeReset,beforeTick,afterTick,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
     const team=ambush==='rotate'?seed%3:ambush;
     const {h,pool,events}=open(mode,guard,team);
     if(team!==undefined&&mode==='shuffle')h.hunt.config.shuffle=ambushShuffle(seed,0);
@@ -75,6 +76,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     if(rhythm&&!h.hunt?.surge)throw Error('No physical surge controller for this comparison');
     if(h.hunt?.surge)h.hunt.config.rhythm=rhythm;
     if(mask!==undefined)h.hunt.pincer.setRoles(mask);
+    beforeReset?.(h);
     h.reset(seed,scatter);pool?.reset(seed);
     beforeTick?.(h);
     events.length=0;
