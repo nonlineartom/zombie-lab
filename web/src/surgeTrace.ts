@@ -1,3 +1,4 @@
+import {windowSteps,type RushWindow} from './rushWindow.ts';
 import {visible} from './approach.ts';
 import type {Actor,Motion} from './hordeWorld.ts';
 import type {Sim} from './sim.ts';
@@ -11,6 +12,8 @@ export class SurgeTrace{
   private readonly history:Float64Array;
   private readonly ok:Uint8Array;
   private frame=0;
+  private readonly pickedAt:Int32Array;
+  private readonly picked:Uint8Array;
   readonly eligible:Uint8Array;
   readonly rising:Uint8Array;
   readonly near:Int16Array;
@@ -19,14 +22,34 @@ export class SurgeTrace{
   readonly change:Float32Array;
   constructor(n:number,blocks:readonly Rect[]){
     this.blocks=blocks;
+    this.pickedAt=new Int32Array(n).fill(-1);this.picked=new Uint8Array(n);
     this.history=new Float64Array(16*n);this.ok=new Uint8Array(n);
     this.eligible=new Uint8Array(n);this.rising=new Uint8Array(n);
     this.near=new Int16Array(n).fill(-1);
     this.speed=new Float32Array(n);this.advance=new Float32Array(n);this.change=new Float32Array(n);
   }
   reset(){
+    this.pickedAt.fill(-1);this.picked.fill(0);
     this.frame=0;this.ok.fill(0);this.eligible.fill(0);this.rising.fill(0);this.near.fill(-1);
     this.speed.fill(0);this.advance.fill(0);this.change.fill(0);
+  }
+  // The countdown decrements on the selection step. A withdrawal on a
+  // later step must not overwrite the response that was actually chosen.
+  observeChoices(ms:number,window:RushWindow){
+    for(let i=0;i<this.picked.length;i++){
+      if(window.remaining[i]!==windowSteps-1)continue;
+      this.pickedAt[i]=ms;this.picked[i]=window.choices[i];
+    }
+  }
+  choices(){return {ms:this.pickedAt.slice(),action:this.picked.slice()}}
+  snapshot(){
+    const {rising,near}=this,pairs:number[]=[];
+    for(let i=0;i<near.length;i++){
+      const j=near[i];
+      if(rising[i]&&j>=0&&rising[j]&&(j>i||near[j]!==i))pairs.push(i,j);
+    }
+    const speed=Float32Array.from(this.speed,(v,i)=>this.eligible[i]?v:-1);
+    return {rising:rising.slice(),pairs,speed};
   }
   sample(actors:Actor[],sims:Sim[],p:Motion){
     const {ok,history:x,eligible,rising,near}=this,n=actors.length;

@@ -1,3 +1,5 @@
+import {RushWindow} from './rushWindow.ts';
+import {windowChoice} from './windowNet.ts';
 import {SurgeGate} from './surgeGate.ts';
 import {PackTraffic} from './packTraffic.ts';
 import {Search} from './search.ts';
@@ -38,6 +40,9 @@ export class PhysicalHunt extends Hunt {
     if(config.surgeGate){
       if(!config.pulse||!config.traffic||!config.approach)throw Error('Surges need timing, traffic and approach forecasts');
       this.surge=new SurgeGate(n,config.surgeGate);
+      if(config.rushPolicy){
+        this.surge.window=new RushWindow(n,blocks,half||HX,half||HY,windowChoice(config.rushPolicy));
+      }
     }
     this.flock=new SwarmFlock(n,0,blocks,half||50);
     if(config.search||config.sight)this.search=new Search(n,blocks,half,config.search);
@@ -72,7 +77,7 @@ export class PhysicalHunt extends Hunt {
   }
   override replace(i:number,id:number,a?:Actor,yaw=0){
     this.search?.clear(i,a,yaw);
-    this.traffic?.clear(i);this.surge?.clear(i);
+    this.traffic?.clear(i);this.surge?.clear(i);this.surge?.window?.clear(i);
     this.aim?.fill(0,3*i,3*i+3);
     this.pincer?.clear(i);
     this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;

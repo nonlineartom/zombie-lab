@@ -1,5 +1,6 @@
 // Dev-only labels over the actual worker poses. Each pulse, strike and
 // forecast comes from the snapshot being drawn. No time-based stand-ins.
+import {surgeFilm} from './surgeFilm.ts';
 import {Sound} from './sound.ts';
 import {HuntAudio} from './huntAudio.ts';
 import type {Binding,Frame} from './hordeWorld.ts';
@@ -10,6 +11,7 @@ import {nameOf} from './roster.ts';
 type Screen=Awaited<ReturnType<typeof buildView>>['screenPoint'];
 
 export function huntFilm(bind:Binding,project:Screen,param:URLSearchParams){
+  if(param.has('rushfilm'))return surgeFilm(bind,project,param);
   const heads=bind.rigs.map(r=>bind.names.indexOf('head'+r.suffix));
   const count=bind.crowd||heads.length;
   const howMany=count.toLocaleString('en-GB');
@@ -208,6 +210,11 @@ export function shotData(binding:Binding,initial:Frame,param:URLSearchParams){
       [h.aim[3*subject],h.aim[3*subject+1]]:undefined;
     return JSON.stringify({t:f.t,hp:b.hp,damage:b.damage,hands:b.hands,bites:b.mouths,grabs:b.latches,
       parries:b.parries,shoves:b.shoves,event:b.event,aim,transfers:f.handoff?.count,
+      impacts:param.has('rushfilm')?(f.impacts??[]).map(e=>
+        [Math.round(1000*e.t),e.i,e.kind,e.damage,Math.round(100*e.x),Math.round(100*e.y)]):undefined,
+      pace:param.has('rushfilm')&&h.paceChoice?Array.from(h.paceChoice.ms,(t,j)=>[t,h.paceChoice!.action[j]]):undefined,
+      surge:param.has('rushfilm')&&h.surges?{mask:h.surges.rising.reduce((a,b,i)=>a|(b<<i),0),
+        speed:Array.from(h.surges.speed,v=>v<0?-1:Math.round(v*1000)),pairs:h.surges.pairs}:undefined,
       callingOutside:f.handoff?.traces?.reduce((n,t)=>n+((t>>3)&1),0),
       search:subject>=0&&h.search?[...h.search.subarray(5*subject,5*subject+5)]:undefined,
       callers:[...h.call].flatMap((v,j)=>v>.55?[j]:[]),listening:h.heard.filter(v=>v>.2).length,

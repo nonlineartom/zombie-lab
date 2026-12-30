@@ -1,7 +1,39 @@
 import assert from 'node:assert/strict';
+import {paceLabel} from '../src/huntReview.ts';
+import {huntLink} from '../src/huntLink.ts';
+import {huntSettings} from '../src/huntView.ts';
+import {fullHunt,ambushHunt,yardHunt,districtHunt} from '../src/huntScenes.ts';
+import {liveHunt} from '../src/huntPolicy.ts';
+import {PhysicalHunt} from '../src/huntPhysical.ts';
 import {SurgeGate,surgeSize} from '../src/surgeGate.ts';
 import {SurgeTrace} from '../src/surgeTrace.ts';
 import {start,transfer,layout} from '../training/surge-arena.mjs';
+
+const q=new URLSearchParams('surges=1&soloTiming=1&hunt=wild');
+for(const scene of [ambushHunt,yardHunt,districtHunt,fullHunt]){
+  const link=huntLink(scene,q);
+  assert.deepEqual(huntLink(scene,new URLSearchParams(link.suffix)),link);
+  const settings=huntSettings(new URLSearchParams(link.query));
+  assert.equal(settings.soloTiming,scene===fullHunt?true:undefined);
+  assert.equal(settings.rhythm,scene===fullHunt||scene===districtHunt?true:undefined);
+}
+const off=huntLink(fullHunt,new URLSearchParams('soloTiming=1'));
+assert.ok(!off.query.includes('soloTiming'));
+const config=liveHunt(huntSettings(new URLSearchParams(off.query)),undefined,undefined,'cast');
+const testMind=new PhysicalHunt(26,config,[],0);
+testMind.reset(17123);assert.equal(testMind.pulse,undefined);
+config.rhythm=true;config.soloTiming=true;
+testMind.reset(17123);assert.equal(testMind.pulse.coupling,0);
+const phases=testMind.pulse.sin.slice(),identities=testMind.roles.slice();
+config.soloTiming=false;
+testMind.reset(17123);assert.equal(testMind.pulse.coupling,1);
+assert.deepEqual(testMind.roles,identities);assert.deepEqual(testMind.pulse.sin,phases);
+const motion=new SurgeTrace(4,[]);
+motion.near.set([2,0,0,2]);motion.rising.set([1,1,1,0]);motion.speed.fill(.75);motion.eligible.fill(1);
+const marked=motion.snapshot();
+motion.reset();
+assert.deepEqual(marked.pairs,[0,2,1,0]);assert.deepEqual([...marked.rising],[1,1,1,0]);
+assert.ok(marked.speed.every(v=>v===.75));assert.ok(motion.snapshot().speed.every(v=>v===-1));
 
 assert.equal(start.length,surgeSize);
 assert.throws(()=>new SurgeGate(1,[1]),/Invalid/);
@@ -71,6 +103,21 @@ assert.deepEqual(track({barrier:true}).slice(6),[-1,-1,-1]);
 for(const trial of [{reverse:true},{stopped:true},{side:true}]){
   assert.equal(track(trial)[3],0);
 }
+const views=new SurgeTrace(2,[]);
+assert.equal(paceLabel(views.choices(),0),'');
+views.observeChoices(1000,{remaining:[9,0],choices:[2,0]});
+const frames=views.choices();
+assert.equal(paceLabel(frames,0),'Full at 1.0 s');
+assert.equal(paceLabel(frames,1),'');
+views.observeChoices(1200,{remaining:[8,9],choices:[0,1]});
+assert.equal(paceLabel(views.choices(),0),'Full at 1.0 s');
+assert.equal(paceLabel(views.choices(),1),'Soft at 1.2 s');
+views.observeChoices(3000,{remaining:[9,0],choices:[0,0]});
+assert.equal(paceLabel(views.choices(),0),'Usual at 3.0 s');
+assert.equal(paceLabel(frames,0),'Full at 1.0 s');
+views.reset();
+assert.equal(paceLabel(views.choices(),0),'');
+assert.equal(paceLabel(views.choices(),1),'');
 const tasks=Array.from({length:100},(_,i)=>layout(i,72901));
 for(const {mode,scatter} of tasks.slice(0,4)){
   const rows=tasks.filter(t=>t.mode===mode&&t.scatter===scatter);

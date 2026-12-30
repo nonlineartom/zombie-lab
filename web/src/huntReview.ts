@@ -6,6 +6,10 @@ type Entry={index:number;role:number;event:Contact;partner?:Contact};
 type Strip=readonly {frame:Frame}[];
 type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
 
+export function paceLabel(p:NonNullable<Frame['hunt']>['paceChoice'],i:number){
+  return p&&p.ms[i]>=0?['Usual','Soft','Full'][p.action[i]]+' at '+(p.ms[i]/1000).toFixed(1)+' s':'';
+}
+
 function latest<T>(rows:readonly T[],match:(t:T)=>boolean){
   for(let i=rows.length-1;i>=0;i--)if(match(rows[i]))return i;
   return -1;
@@ -28,6 +32,33 @@ export function contacts(history:Strip){
   }
   return entries;
 }
+// One entry per observed pair at each 200 ms boundary. A held reading
+// also appears on animation frames in between. Never count those twice.
+export function rushes(history:Strip,all:Entry[]){
+  const out:{index:number;ms:number;a:number;b:number;hit:number;complete:boolean}[]=[];
+  const last=Math.round(1000*(history.at(-1)?.frame.t??0));
+  for(const [index,{frame:f}] of history.entries()){
+    const pairs=f.hunt?.surges?.pairs;
+    if(!pairs?.length||f.fight?.hp===0)continue;
+    const ms=Math.round(1000*f.t);
+    if(ms%200)continue;
+    for(let j=0;j<pairs.length;j+=2){
+      const a=pairs[j],b=pairs[j+1];
+      // Events use the solver clock. Exclude damage at or before the
+      // sample, even when it is on the same display frame.
+      let health=f.fight?.hp??100;
+      const hit=all.findIndex(({event:e})=>{
+        const dt=Math.round(1000*e.t)-ms;
+        if(dt<=0||dt>4000||!e.damage||health<=0)return false;
+        health-=e.damage;
+        return e.i===a||e.i===b;
+      });
+      out.push({index,ms,a,b,hit,complete:ms+4000<=last||health<=0});
+    }
+  }
+  return out;
+}
+
 export function describe(e:Contact){
   const hand=e.side===0?'Left':e.side===1?'Right':'';
   const label={
@@ -48,19 +79,46 @@ export function huntReview(panel:HTMLElement,group:HTMLElement,binding:Binding,s
     <button aria-label="Next contact" title="Next contact">›</button>
   </div><div id="impact-detail" hidden>
     <span></span><button title="Follow this zombie">Follow</button>
+  </div><div id="pair-jump" hidden>
+    <select id="pair-list" aria-label="Jump to two zombies rushing together"></select>
+    <button id="pair-hit" hidden></button>
   </div>`;
   const [previous,next,focus]=box.querySelectorAll('button');
   const select=box.querySelector('select')!;
+  const pairRow=box.querySelector<HTMLElement>('#pair-jump')!;
+  const pairList=box.querySelector<HTMLSelectElement>('#pair-list')!;
+  const strike=box.querySelector<HTMLButtonElement>('#pair-hit')!;
+  let pairs:ReturnType<typeof rushes>=[],pair=-1;
   const detail=box.querySelector<HTMLElement>('#impact-detail')!,name=detail.querySelector('span')!;
   const pin=document.createElement('div');pin.id='impact-point';pin.hidden=true;
   group.append(pin);panel.append(box);
   let all:Entry[]=[],slot=-1,at=-1;
   const body=(i:number)=>nameOf(binding.rigs[i].id);
+  // The native menu has to fit beside the jump button on narrow displays.
+  const brief:Record<string,string>={
+    office_worker:'Worker',hoodie_premium:'Hoodie',hoodie_teen:'Teen',one_arm:'One-arm',
+    one_leg:'Soldier',riot_officer:'Officer',knuckle_brute:'Brute',armless:'Armless'
+  };
+  const short=(i:number)=>brief[binding.rigs[i].id]??body(i);
   let seek:(index:number)=>void;
   const ahead=()=>slot>=0?slot+1:all.findIndex(t=>t.index>at);
   const behind=()=>slot>=0?slot-1:latest(all,t=>t.index<=at);
   function draw(){
     const item=all[slot];
+    const choice=pairs[pair];
+    pairList.selectedIndex=pair+1;
+    pairList.title=choice?pairList.options[pair+1].title:'Jump to a measured rush by two nearby zombies';
+    strike.hidden=!choice;
+    if(choice){
+      const e=all[choice.hit]?.event;
+      strike.disabled=!e;
+      strike.textContent=!e?(choice.complete?'No hit':'No hit yet'):
+        slot===choice.hit?'Back to pair':'Hit +'+((Math.round(1000*e.t)-choice.ms)/1000).toFixed(3)+' s';
+      strike.title=e?(slot===choice.hit?'Return to the paired rush':
+        body(e.i)+' · '+describe(e)+' at '+e.t.toFixed(3)+' s'):
+        choice.complete?'Neither runner dealt damage within four seconds':
+        'Less than four seconds of the chase have elapsed since this rush';
+    }
     detail.hidden=!item;pin.hidden=true;
     select.selectedIndex=1+slot;
     previous.disabled=behind()<0;next.disabled=ahead()<0||ahead()>=all.length;
@@ -77,9 +135,22 @@ export function huntReview(panel:HTMLElement,group:HTMLElement,binding:Binding,s
     }
     name.title=by+(delay?' · '+delay:'');
   }
+  function rush(index:number){
+    if(!pairs[index])return;
+    slot=-1;pair=index;at=pairs[index].index;
+    seek(at);draw();
+  }
+  pairList.onchange=()=>{rush(pairList.selectedIndex-1);pairList.blur()};
+  strike.onclick=()=>{
+    const item=pairs[pair];
+    if(!item||item.hit<0)return;
+    if(slot===item.hit)rush(pair);
+    else {slot=item.hit;at=all[slot].index;seek(at);draw()}
+    strike.blur();
+  };
   function jump(index:number){
     if(!all[index])return;
-    slot=index;at=all[index].index;
+    pair=-1;slot=index;at=all[index].index;
     seek(at);draw();
   }
   previous.onclick=()=>{jump(behind());previous.blur()};
@@ -88,7 +159,22 @@ export function huntReview(panel:HTMLElement,group:HTMLElement,binding:Binding,s
   focus.onclick=()=>{if(all[slot])follow(all[slot].event.i);focus.blur()};
   return {
     open(history:Strip,go:(index:number)=>void){
-      all=contacts(history);slot=-1;at=history.length-1;seek=go;box.hidden=!all.length;
+      all=contacts(history);slot=-1;at=history.length-1;seek=go;
+      pairs=rushes(history,all);pair=-1;
+      box.hidden=!all.length&&!pairs.length;pairRow.hidden=!pairs.length;
+      select.parentElement!.hidden=!all.length;
+      const heading=new Option(pairs.length+(pairs.length===1?' paired rush':' paired rushes')+' · Jump to…');
+      heading.disabled=true;pairList.replaceChildren(heading);
+      for(const {index,ms,a,b,hit} of pairs){
+        const item=new Option((ms/1000).toFixed(1)+' s · '+short(a)+' + '+short(b)+(hit>=0?' ↗':''));
+        const roles=history[index].frame.hunt!.roles;
+        const actor=(i:number)=>{
+          const choice=paceLabel(history[index].frame.hunt?.paceChoice,i);
+          return body(i)+' ('+titles[roles[i]]+(choice?', '+choice:'')+')';
+        };
+        item.title=actor(a)+' + '+actor(b)+(hit>=0?' · Hit within four seconds':'');
+        item.value=ms+'-'+a+'-'+b;pairList.add(item);
+      }
       const title=new Option(all.length+(all.length===1?' contact':' contacts')+' · Jump to…');
       title.disabled=true;select.replaceChildren(title);
       for(const {event:e,role} of all){
@@ -100,7 +186,7 @@ export function huntReview(panel:HTMLElement,group:HTMLElement,binding:Binding,s
       draw();
     },
     scrub(index:number){
-      at=index;slot=latest(all,t=>t.index===at);draw();
+      at=index;slot=latest(all,t=>t.index===at);pair=latest(pairs,t=>t.index===at);draw();
     },
     place(){
       const e=all[slot]?.event;
@@ -113,6 +199,6 @@ export function huntReview(panel:HTMLElement,group:HTMLElement,binding:Binding,s
         pin.style.top=100*pt.y/stage.height+'%';
       }
     },
-    close(){box.hidden=true;pin.hidden=true;all=[];at=slot=-1;select.replaceChildren()},
+    close(){box.hidden=true;pin.hidden=true;all=[];pairs=[];at=slot=pair=-1;select.replaceChildren();pairList.replaceChildren()},
   };
 }

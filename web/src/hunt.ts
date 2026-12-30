@@ -21,7 +21,9 @@ export interface HuntConfig {
   rally?: readonly number[];
   pulse?:readonly number[];
   surgeGate?:readonly number[];
+  rushPolicy?:import('./windowNet.ts').WindowPolicy;
   rhythm?:boolean;
+  soloTiming?:boolean;
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
   dash?: import('./policy.ts').PolicyBundle;
@@ -74,6 +76,7 @@ export class Hunt {
   reset(seed:number){
     this.seed=roleSeed(seed,this.config.shuffle);
     this.pulse=this.config.rhythm?this.oscillator:undefined;
+    if(this.pulse&&this.config.surgeGate)this.pulse.coupling=this.config.soloTiming?0:1;
     for(let i=0;i<this.roles.length;i++)this.replace(i,this.start+i);
   }
   replace(i:number,id:number){

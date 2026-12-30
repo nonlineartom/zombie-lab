@@ -1,4 +1,5 @@
 import {formationModel} from './formationWeights.ts';
+import {surgeWeights,rushPolicy} from './surgeWeights.ts';
 import {pulseWeights} from './pulseWeights.ts';
 import {searchWeights as search} from './searchWeights.ts';
 import {styleWeights as styles} from './styleWeights.ts';
@@ -21,7 +22,9 @@ export type HuntArena='yard'|'ambush'|'cast'|'district';
 // Keep all model data inside the worker. UI messages carry only the draw.
 export function liveHunt(settings:HuntSettings,rush?:HuntConfig['rush'],dash?:HuntConfig['dash'],arena:HuntArena='yard'):HuntConfig{
   return {steering,approach,attack,rush,dash,rally,trail,lunges,styles,stride,search,
-    pulse:arena==='district'?pulseWeights:undefined,
+    pulse:arena==='district'||arena==='cast'?pulseWeights:undefined,
+    surgeGate:arena==='cast'?surgeWeights:undefined,
+    rushPolicy:arena==='cast'&&!settings.filmContinuous?rushPolicy:undefined,
     traffic:arena==='cast'?trafficModel:undefined,
     formation:arena==='ambush'?formationModel:undefined,
     flankers:arena==='ambush'?ambushMask:undefined,

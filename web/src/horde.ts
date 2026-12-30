@@ -83,6 +83,7 @@ function preserveHunt(q:URLSearchParams){
   if(hunt.quiet)q.set('quiet','1');else q.delete('quiet');
   if(hunt.sight)q.set('sight','1');else q.delete('sight');
   if(hunt.rhythm)q.set('surges','1');else q.delete('surges');
+  if(hunt.rhythm&&hunt.soloTiming&&q.get('cast')==='all')q.set('soloTiming','1');else q.delete('soloTiming');
 }
 const requestedStrain=!hunt&&(crowd||siege&&!directTrial)&&!param.has('uniform')?readStrain(param.get('strain')):undefined;
 const strain=requestedStrain&&readyStrain(requestedStrain)?requestedStrain:undefined;
@@ -928,8 +929,9 @@ function animate(now:number){
     while(elapsed>=.02 && queue.length){
       elapsed-=.02;prev=current;current=queue.shift()!;
       // A slow display can skip complete solver poses. Keep every pose
-      // carrying a hit so that a rapid sequence remains reviewable.
-      if(current.impacts?.length&&elapsed>=.02&&queue.length){
+      // carrying a hit or a 200 ms paired rush for the pause menu.
+      const pair=current.hunt?.surges?.pairs.length&&Math.round(1000*current.t)%200===0;
+      if((current.impacts?.length||pair)&&elapsed>=.02&&queue.length){
         recent.push({frame:current,stride:view.stride()});
       }
     }

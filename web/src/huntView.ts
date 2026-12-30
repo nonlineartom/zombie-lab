@@ -2,7 +2,7 @@ import type {Binding,Frame} from './hordeWorld.ts';
 import {ambushTeam,ambushTeams} from './ambush.ts';
 import {nameOf} from './roster.ts';
 import {ambushShuffle,blend,letters,lineup,personas,reassign,type Temperament} from './persona.ts';
-import {huntReview} from './huntReview.ts';
+import {huntReview,paceLabel} from './huntReview.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
@@ -14,11 +14,14 @@ const descriptions=[
   'Call nearby pack mates into a rush',
   'Approach from the side and cut off a moving player'
 ];
-export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean;rhythm?:boolean;lineup?:string};
+export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean;rhythm?:boolean;soloTiming?:boolean;filmContinuous?:boolean;lineup?:string};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
   return {mix:blend(q.get('hunt'),ambushTeam(q)!==undefined),
-    ...(q.has('crowd')&&!q.has('uniform')?{rhythm:q.has('surges')}:{}),
+    // Reproduce the first comparison in the development film renderer.
+    ...(import.meta.env?.DEV&&q.has('film')&&q.has('rushfilm')&&q.has('continuous')?{filmContinuous:true}:{}),
+    ...(q.has('crowd')?(q.has('uniform')?{}:{rhythm:q.has('surges')}):
+        q.get('cast')==='all'?{rhythm:q.has('surges'),soloTiming:q.has('surges')&&q.has('soloTiming')}:{}),
     shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet'),sight:q.has('sight'),lineup:lineup(q)};
 }
 export function roleName(id:number){return titles[id]}
@@ -121,25 +124,45 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.lineup=undefined;showChoice();restart();
   };
   const relay=button('relay'),sight=button('cover-toggle'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
-  let monitor:HTMLOutputElement|undefined;
-  if(binding.crowd&&binding.waves&&options.rhythm!==undefined){
+  let monitor:HTMLOutputElement|undefined,share:HTMLButtonElement|undefined;
+  const yardTiming=!binding.crowd&&options.rhythm!==undefined&&binding.rigs.length===26;
+  if((yardTiming||binding.crowd&&binding.waves)&&options.rhythm!==undefined){
     const row=document.createElement('div'),activate=document.createElement('button');
     row.id='rush-row';activate.id='surges';activate.textContent='Surges';
-    activate.title='Vary the pace of distant walkers with nearby packmates (Z)';
+    activate.title=yardTiming?'Vary the timing and strength of rushes in the full yard (Z)':'Vary the pace of distant walkers with nearby packmates (Z)';
     monitor=document.createElement('output');monitor.id='rushing';monitor.setAttribute('aria-live','off');
-    monitor.title='Walkers accelerating toward the player, measured over 0.8 seconds';
+    monitor.title=yardTiming?'Gold marks acceleration towards you. A mint line connects two nearby zombies rushing together.':
+      'Walkers accelerating toward the player, measured over 0.8 seconds';
     const reflect=()=>{
       activate.setAttribute('aria-pressed',String(options.rhythm));
       monitor!.textContent=options.rhythm?'Measuring motion…':'Vary the pace in local groups';
     };
-    activate.onclick=()=>{options.rhythm=!options.rhythm;reflect();restart()};
+    activate.onclick=()=>{
+      options.rhythm=!options.rhythm;
+      if(yardTiming&&!options.rhythm)options.soloTiming=false;
+      reflect();setListening();restart();
+    };
     reflect();row.append(activate,monitor);panel.append(row);
+    if(yardTiming){
+      share=document.createElement('button');
+      share.id='phase-share';share.setAttribute('aria-label','Share rush timing with neighbours');
+      share.onclick=()=>{options.soloTiming=!options.soloTiming;reflect();setListening();restart()};
+      row.append(share);
+    }
     relay.title='Respond to calls and share movement rhythm with nearby walkers (O)';
   }
   const setListening=()=>{
     sight.setAttribute('aria-pressed',String(!!options.sight));
     relay.setAttribute('aria-pressed',String(!options.quiet));
     relay.textContent=options.quiet?'Relay off':'Relay on';
+    if(share){
+      share.hidden=!options.rhythm;
+      share.disabled=options.quiet;
+      const linked=!options.soloTiming&&!options.quiet;
+      share.setAttribute('aria-pressed',String(linked));share.textContent=linked?'Shared':'Solo';
+      share.title=options.quiet?'Turn on Relay to share timing':
+        linked?'Try independent timing while keeping calls':'Share rush timing with nearby packmates';
+    }
   };
   relay.onclick=()=>{options.quiet=!options.quiet;setListening();restart()};
   sight.onclick=()=>{options.sight=!options.sight;setListening();restart()};
@@ -200,6 +223,16 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     panel.querySelector('#roles')!.setAttribute('title','Personalities in the nearby physical group');
   }
   const ink=district?.getContext('2d');
+  const ns='http://www.w3.org/2000/svg';
+  const links=yardTiming?document.createElementNS(ns,'svg'):null;
+  const segments:SVGLineElement[]=[];
+  if(links){
+    links.id='rush-links';group.append(links);
+    for(let i=0;i<heads.length;i++){
+      const line=document.createElementNS(ns,'line');
+      line.style.display='none';segments.push(line);links.append(line);
+    }
+  }
   const markers=heads.map(()=>{
     const tag=document.createElement('span');
     group.append(tag);return tag;
@@ -309,6 +342,12 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       const text=f.t<1.2?'Measuring motion…':rising+' rushing · '+(close?'see wide view':'distant walkers');
       if(monitor.textContent!==text)monitor.textContent=text;
     }
+    const surge=options.rhythm&&yardTiming?h.surges:undefined;
+    if(monitor&&yardTiming&&options.rhythm){
+      const n=surge?surge.pairs.length/2:0;
+      const text=surge?surge.rising.reduce((a,b)=>a+b,0)+' rushing · '+n+(n===1?' pair':' pairs'):'Measuring motion…';
+      if(monitor.textContent!==text)monitor.textContent=text;
+    }
     let calling=0,listening=0;
     for(let i=0;i<markers.length;i++){
       const role=h.roles[i];
@@ -316,14 +355,14 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       calling+=+(h.call[i]>.55);listening+=+(h.heard[i]>.2);
     }
     if(!group.hidden){
-      const priority=(i:number)=>i===subject?2:h.call[i]>.55?1:0;
+      const priority=(i:number)=>i===subject?3:surge?.rising[i]?2:h.call[i]>.55?1:0;
       order.sort((a,b)=>priority(b)-priority(a)||a-b);
       let n=0;
       const pixel=stage.width/Math.max(1,stage.clientWidth);
       for(const i of order){
         const tag=markers[i],k=heads[i]*3;
         if(k<0||!close){tag.hidden=true;continue}
-        const at=screen(x[k],x[k+1],x[k+2]+.29);
+        const at=screen(x[k],x[k+1],x[k+2]+(binding.rigs[i].id==='big_head'?.58:.29));
         const r=(h.call[i]>.55?14:i===subject?12:10)*pixel;
         let skip=!at.visible||at.x<0||at.y<0||at.x>stage.width||at.y>stage.height;
         for(let j=0;j<n&&!skip;j+=3){
@@ -338,7 +377,30 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
         tag.style.left=100*at.x/stage.width+'%';tag.style.top=100*at.y/stage.height+'%';
         tag.classList.toggle('calling',h.call[i]>.55);
         tag.classList.toggle('following',i===subject);
+        if(yardTiming){
+          tag.classList.toggle('rushing',!!surge?.rising[i]);
+          const pace=i===subject?paceLabel(h.paceChoice,i):'';
+          if(pace){
+            tag.dataset.pace=pace;
+            const shift=Math.max(63-at.x/pixel,Math.min(0,(stage.width-at.x)/pixel-63));
+            tag.style.setProperty('--pace-offset',shift.toFixed(1)+'px');
+            tag.classList.toggle('low-label',at.y/pixel<62);
+          }else if(tag.dataset.pace)delete tag.dataset.pace;
+        }
       }
+    }
+    if(links&&!group.hidden){
+      let used=0;
+      const pairs=surge?.pairs;
+      if(pairs)for(let k=0;k<pairs.length;k+=2){
+        const a=markers[pairs[k]],b=markers[pairs[k+1]];
+        if(a.hidden||b.hidden)continue;
+        const line=segments[used++];
+        line.setAttribute('x1',a.style.left);line.setAttribute('y1',a.style.top);
+        line.setAttribute('x2',b.style.left);line.setAttribute('y2',b.style.top);
+        line.style.display='';
+      }
+      for(;used<segments.length;used++)segments[used].style.display='none';
     }
     for(let j=0;j<keys.length;j++){
       const ids=members[j],b=keys[j],n=String(ids.length);

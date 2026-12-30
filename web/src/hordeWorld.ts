@@ -8,6 +8,7 @@ import {Rush} from './rush.ts';
 // Shared by the worker, offline camera and Node tests. The only outputs of navigation
 // are the target seen by each trained policy and the ordinary capped player drive.
 import type { HuntConfig } from './hunt.ts';
+import { SurgeTrace } from './surgeTrace.ts';
 import { PhysicalHunt } from './huntPhysical.ts';
 import type { MainModule } from '@mujoco/mujoco';
 import type { ControllerSpec } from './sim.ts';
@@ -154,6 +155,7 @@ export class Horde {
   elevation?:PerceivedFloor;
   private usual:number[]=[];
   hunt?:PhysicalHunt;
+  private readonly rushTrace?:SurgeTrace;
   rush?:Rush;
   fight?:Interaction;
   defense?:DefensePolicy;
@@ -210,6 +212,7 @@ export class Horde {
     if(options.hunt){
       if(platform)throw Error('Hunting requires a ground chase');
       this.hunt=new PhysicalHunt(this.cast.length,options.hunt,crowd?district:obstacles,crowd?this.half:0);
+      if(options.hunt.surgeGate)this.rushTrace=new SurgeTrace(this.cast.length,obstacles);
       if(this.ambush!==undefined&&options.hunt.formation)this.director=new FormationNet(options.hunt.formation);
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
       const lunges=options.hunt.lunges;
@@ -387,6 +390,8 @@ export class Horde {
       this.nextDraw=next;
     }
     this.intents?.reset(seed,this.actors);
+    this.rushTrace?.reset();
+    if(this.hunt?.pulse)this.rushTrace?.sample(this.actors,this.pack.sims,this.player);
     this.elevation?.reset();
     this.measuring=false;
     this.engaged=!!this.surge&&(!this.reserve||this.surge.enabled);
@@ -538,7 +543,11 @@ export class Horde {
       this.engaged=true;
     }
     if(this.hunt){
-      if(this.ticks%10===0)this.hunt.sense(this.actors,this.pack.sims,this.traits,this.player);
+      if(this.ticks%10===0){
+        this.hunt.sense(this.actors,this.pack.sims,this.traits,this.player);
+        const window=this.hunt.surge?.window;
+        if(this.hunt.pulse&&window)this.rushTrace?.observeChoices(this.ticks*20,window);
+      }
       else if(this.hunt.config.sight)this.hunt.guard(this.actors,this.pack.sims,this.player,this.ticks%10*dt);
     }
     const choice=this.trial?{vx:0,vy:0,aims:this.actors.map((a,i)=>this.trial!.aim(i,a,this.player,this.actors))}:this.navigator.step(dt,this.player,this.actors);
@@ -593,6 +602,7 @@ export class Horde {
     if(cost)cost.solve+=performance.now()-start;
     this.ticks++;
     this.sense(); this.contactsNow(); if(this.engaged||this.measuring)this.burst!.sample();this.elevation?.sample(this.f6); this.novelty=this.navigator.novelty;
+    if(this.hunt?.pulse&&this.ticks%10===0)this.rushTrace?.sample(this.actors,this.pack.sims,this.player);
   }
   pose(){
     const d=this.pack.data;
@@ -605,6 +615,8 @@ export class Horde {
       load:this.lastLoad,over:this.climbs.at(-1),upright:this.actors.filter(a=>a.up).length,
       novelty:this.novelty,discoveries:this.navigator.discoveries,pairs:this.pairs.size,ramp:this.crossedRamp.size,
       hunt:this.hunt?{...this.hunt.snapshot(),nextDraw:this.nextDraw,search:this.hunt.observations(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
+        paceChoice:this.hunt.pulse&&this.hunt.surge?.window?this.rushTrace?.choices():undefined,
+        surges:this.hunt.pulse&&this.rushTrace&&this.ticks>=150?this.rushTrace.snapshot():undefined,
         route:this.hunt.traffic?.choice.slice(),blend:this.rush?.blend.slice(),moving:Uint8Array.from(this.actors,a=>+(a.up||a.crawler))}:undefined,
       student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
   }
