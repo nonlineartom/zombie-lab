@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {candidates,verifyReplay,forecastOptions} from '../training/closing-record.mjs';
+import {candidates,verifyReplay,forecastOptions,cue} from '../training/closing-record.mjs';
 
 const y=new Float32Array(36);
 y[1]=.527;y[3]=.4751;y[5]=.0308;y[6]=.0768;
@@ -48,4 +48,33 @@ for(const mutate of [
   mutate(copy.entries[0]);
   assert.throws(()=>verifyReplay(copy,src,selection),assert.AssertionError);
 }
+const trial=structuredClone(group),second=structuredClone(src);
+trial.split=true;
+trial.modes=['previous','learned','usual','fixed','random'];
+const extra=forecastOptions(new Float32Array(81));
+assert.equal(extra.length,9);
+for(const [j,s] of trial.entries.entries()){
+  const routes=s.routes[1],outcomes=second[j].outcomes;
+  for(const r of Object.values(outcomes))r.chosen.push(0,0,0,0,0);
+  for(const r of Object.values(routes)){
+    const step=r.steps[s.who][0];step[5]=7;step[6]=extra;
+  }
+  routes.learned.steps[s.who][0][1]=7;
+  outcomes.steady.chosen[3]=0;outcomes.steady.chosen[7]=1;
+  routes.previous=structuredClone(routes.usual);
+  outcomes.previous=structuredClone(outcomes.hold);
+}
+verifyReplay(trial,second,selection);
+const example=trial.entries[0],pair=example.routes[1];
+assert.deepEqual(cue(pair,example.who,true),{i:0,at:0,gap:245});
+const time=pair.learned.events[0];
+time[0]=0;assert.equal(cue(pair,0,true),undefined);
+time[0]=5001;assert.equal(cue(pair,0,true),undefined);
+time[0]=245;
+pair.previous.events.push([140,6,'hand',100,0,0]);
+assert.equal(cue(pair,0,true),undefined);
+pair.previous.events.pop();
+pair.previous.steps[0][0][1]=4;
+second[0].outcomes.previous.chosen=[0,0,0,0,1,0,0,0,0];
+assert.throws(()=>verifyReplay(trial,second,selection),assert.AssertionError);
 console.log('Matched Clever examples, gain and loss, decision times and damage reproduced.');
