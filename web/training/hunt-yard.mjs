@@ -17,7 +17,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,search,traffic,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,flankers,search,traffic,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -34,6 +34,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
       styles:['steer','forecast','oldhands','fixed','withoutLunges','neutral'].includes(mode)?undefined:styles,
       lunges:['steer','forecast','oldhands','fixed','withoutLunges'].includes(mode)?undefined:lunges,
+      flankers:mode==='flankAll'?15:flankers,
       pincer:['steer','blind','forecast','independent'].includes(mode)?undefined:pincer,
       trail:['steer','blind','short'].includes(mode)?undefined:trail,
       rally:mode==='steer'||mode==='forecast'?undefined:rally,
@@ -54,13 +55,14 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({weights,flank,caution,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
+  function run({weights,flank,caution,mask,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
     const team=ambush==='rotate'?seed%3:ambush;
     const {h,pool,events}=open(mode,guard,team);
     if(team!==undefined&&mode==='shuffle')h.hunt.config.shuffle=ambushShuffle(seed,0);
     if(weights)h.hunt.stride.w.set(weights);
     if(flank)h.hunt.pincer.w.set(flank);
     if(caution)h.hunt.traffic.use(caution);
+    if(mask!==undefined)h.hunt.pincer.setRoles(mask);
     h.reset(seed,scatter);pool?.reset(seed);
     events.length=0;
     const {sims,data}=h.pack,f=h.fight,p=h.player;
@@ -232,7 +234,7 @@ if(workerData?.type==='hunt-yard'){
   const dash=process.env.DASH?await file(process.env.DASH):custom||!all?undefined:JSON.parse(await asset('hunt-dash.json'));
   const styles=custom?undefined:production.styles;
   const options={attack,crowd,ambush,clearScatter:!custom,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all,
-    search:production.search,traffic:custom?undefined:production.traffic};
+    search:production.search,flankers:production.flankers,traffic:custom?undefined:production.traffic};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>{
     const state=process.env.GUARD;

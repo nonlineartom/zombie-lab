@@ -41,6 +41,17 @@ assert.deepEqual(run(p,o.slice().fill(0,40),0),[0,0,0],'solo');
 m.flock.density[0]=.2;
 run(p,o);
 const s={standingHead:1.7,totalMass:65};
+for(const invalid of [-1,16,1.5,NaN])assert.throws(()=>p.setRoles(invalid));
+for(let mask=0;mask<16;mask++){
+  p.setRoles(mask);
+  for(let role=0;role<4;role++){
+    m.roles[0]=role;
+    const [angle,drive,turn]=run(p,o);
+    if(mask&(1<<role))assert.ok(turn!==0||drive!==0);
+    else assert.deepEqual([angle,drive,turn],[Math.fround(.31),0,0]);
+  }
+}
+p.setRoles(15);
 const zeroStride=new Stride(1,Array(strideSize).fill(0));
 m.angle[0]=0;zeroStride.sense(0,s,o,m);
 assert.equal(m.angle[0],0);

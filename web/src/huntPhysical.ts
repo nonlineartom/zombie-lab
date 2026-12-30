@@ -45,7 +45,7 @@ export class PhysicalHunt extends Hunt {
     }
     if(config.pincer){
       if(!config.approach)throw Error('Pack gates need the approach forecast');
-      this.pincer=new Pincer(n,config.pincer);
+      this.pincer=new Pincer(n,config.pincer,config.flankers);
     }
     if(config.stride){
       if(!config.approach)throw Error('Stride controller needs the approach forecast');

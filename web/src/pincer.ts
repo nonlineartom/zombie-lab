@@ -13,14 +13,21 @@ export class Pincer {
   readonly turn:Float32Array;
   private readonly x=new Float32Array(even);
   private readonly d=new Float32Array(odd);
-  constructor(n:number,w:readonly number[]){
+  private mask=15;
+  constructor(n:number,w:readonly number[],mask=15){
+    this.setRoles(mask);
     if(w.length!==pincerSize||!w.every(Number.isFinite))throw Error('Invalid pack gates');
     this.w=Float32Array.from(w);
     this.drive=new Float32Array(n);
     this.turn=new Float32Array(n);
   }
+  setRoles(mask:number){
+    if(!Number.isInteger(mask)||mask<0||mask>15)throw Error('Invalid flanking roles');
+    this.mask=mask;
+  }
   clear(i:number){this.drive[i]=this.turn[i]=0}
   sense(i:number,o:Float32Array,m:PhysicalHunt,r:number){
+    if(!(this.mask&(1<<m.roles[i]))){this.clear(i);return}
     const f=m.flock,near=unit((r-1.28)/.86)*unit((5.9-r)/1.6);
     let ally=0;
     for(let j=40;j<48;j++)ally=Math.max(ally,o[j]);

@@ -8,6 +8,7 @@ export interface HuntConfig {
   attack?: readonly number[];
   approach?: readonly number[];
   pincer?: readonly number[];
+  flankers?:number;
   traffic?: import('./packTraffic.ts').TrafficModel;
   stride?: readonly number[];
   trail?: readonly number[];
