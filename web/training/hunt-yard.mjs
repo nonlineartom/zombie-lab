@@ -51,9 +51,10 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,str
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };
-  function run({weights,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
+  function run({weights,flank,mode='hunt',seed,seconds=16,scatter=false,guard=auto,trace=false,pattern=null}){
     const {h,pool,events}=open(mode,guard);
     if(weights)h.hunt.stride.w.set(weights);
+    if(flank)h.hunt.pincer.w.set(flank);
     h.reset(seed,scatter);pool?.reset(seed);
     events.length=0;
     const {sims,data}=h.pack,f=h.fight,p=h.player;
