@@ -61,6 +61,7 @@ const lab=await laboratory({...cast,all:true,traffic:model,clearScatter:true});
 try{
   const job={seed:5538039,seconds:3,trace:true};
   const base=lab.run({...job,mode:'unadapted'});
+  assert.throws(()=>lab.run({...job,mode:'unadapted',rhythm:true}),/No physical surge/);
   const neutral=lab.run({...job,caution:{...profile,gain:0}});
   assert.deepEqual(neutral.pose,base.pose);
   const {choices,...neutralRow}=neutral.row;

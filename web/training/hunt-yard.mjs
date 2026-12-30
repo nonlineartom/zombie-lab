@@ -27,9 +27,10 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const key=mode+'/'+guard+'/'+team;
     if(registry.has(key))return registry.get(key);
     if(mode==='sight'&&!search)throw Error('Missing search estimate');
+    // Ablations without traffic have no safe speed ceiling for a rush.
+    const flow=['unadapted','steer','blind','forecast'].includes(mode)?undefined:traffic;
     const hunt=mode==='baseline'?undefined:{
-      pulse,surgeGate,
-      traffic:['unadapted','steer','blind','forecast'].includes(mode)?undefined:traffic,
+      traffic:flow,pulse:flow?pulse:undefined,surgeGate:flow?surgeGate:undefined,
       search:mode==='sight'?search:undefined,sight:mode==='sight'||mode==='last',
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
@@ -63,6 +64,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     if(weights)h.hunt.stride.w.set(weights);
     if(flank)h.hunt.pincer.w.set(flank);
     if(caution)h.hunt.traffic.use(caution);
+    if(rhythm&&!h.hunt?.surge)throw Error('No physical surge controller for this comparison');
     if(h.hunt?.surge)h.hunt.config.rhythm=rhythm;
     if(mask!==undefined)h.hunt.pincer.setRoles(mask);
     h.reset(seed,scatter);pool?.reset(seed);
