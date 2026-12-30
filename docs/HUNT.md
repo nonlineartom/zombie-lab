@@ -86,7 +86,7 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 | 26 | Mixed | 69.06 | +16.46 [4.06, 27.79] | 6.04 | 13 of 48 | 49.60 |
 | 26 | Wild | 72.81 | +20.21 [8.58, 31.10] | 6.27 | 13 of 48 | 49.69 |
 
-With four attackers, the longest stretch without a zombie within 2.25 metres shortened from 13.19 to 9.71 seconds on average with Mixed. With 26 attackers the player survived an average of 55.9 seconds against the original group, 50.9 against Mixed and 52.0 against Wild, counting survivors as 60 seconds. Both intervals for the change in survival time include zero. Combat scores stop when HP runs out. The simulation continues for the full minute to measure falls and movement.
+With four attackers, the longest stretch without an upright zombie or crawler within 2.25 metres shortened from 13.19 to 9.71 seconds on average with Mixed. With 26 attackers the player survived an average of 55.9 seconds against the original group, 50.9 against Mixed and 52.0 against Wild, counting survivors as 60 seconds. Both intervals for the change in survival time include zero. Combat scores stop when HP runs out. The simulation continues for the full minute to measure falls and movement.
 
 In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bodies, the hit rate went from 60.8% to 74.0%. In a separate [six-second recovery test](../evidence/hunt/recovery.json) the fraction of trials with a posture loss lasting at least 0.4 seconds rose from 4.5% to 6.2%. Cover makes evasion easier. The local map reduced [position error](../evidence/hunt/search.json), but did not reliably improve [whole-chase hits](../evidence/hunt/sight.json) over holding the last estimate.
 

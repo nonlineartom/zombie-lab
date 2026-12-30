@@ -447,6 +447,7 @@ node training/hunt-lane.mjs results/roles.json 24 6916031
 node training/hunt-recovery.mjs results/recovery.json
 node training/hunt-district.mjs results/district.json 1000,6000 12
 JOBS=4 node training/hunt-endurance.mjs results/endurance
+JOBS=4 node training/hunt-draws.mjs results/draws
 JOBS=2 node training/hunt-spread.mjs results/spread.json 12 977,5977 38161287
 export TRACE=1 REPLAY=2
 GUARD=both MODES=baseline,hunt node training/hunt-yard.mjs results/yardTest.jsonl 128 7600001
@@ -466,6 +467,10 @@ npm run test:hunt:replay -- results/Pack_replay.html
 ```
 
 The reports are named [yard](../evidence/hunt/yard.json), [cast](../evidence/hunt/cast.json), [ambush](../evidence/hunt/ambush.json), [sight](../evidence/hunt/sight.json), [inputs](../evidence/hunt/inputs.json) and [ablation](../evidence/hunt/ablation.json) in the repository. The assist report counts a hit once when a different zombie struck in the preceding 800 ms. The first 100 HP include the killing blow, capped at the health left. For the random-order comparison, keep the hit times and each attacker's hit count. For each window, compute the exact probability that drawing without replacement includes more than one attacker. Similar timing can arise from proximity alone.
+
+The [draw comparison](../web/training/hunt-draws.mjs) crosses the role order with the draw that supplies initial stamina, boldness, a favoured side and the sequence of impulses. On each layout take draws 0 and 1 and then use each draw with the other draw's role order. This uses the same settings as an explicit role order in a game link. Check that all four starts have identical poses and body traits. Repeat for Mixed and Wild with both defence settings. Eighty of the 160 layouts use an evasive player. The other 80 repeat one of five fixed input sequences. Every run lasts 12 seconds.
+
+The first-attacker comparison requires damage in both runs. Count a change between a hit and a miss separately. Count attackers only up to loss of the last HP and measure separation at 12 seconds even if the player's health has run out. Each one-factor comparison uses both possible settings of the other factor. Resample complete layouts together with their guard variants and paired comparisons. These comparisons show sensitivity to the starting draw, including indirect changes through collisions and the player's reactions.
 
 The minute-long endurance test uses 48 new starts per arena and the automatic defender throughout. It compares the original pursuit, Mixed and Wild (a reshuffle in the four-body ambush). HP loss stops at 100 and the time to lose half or all health is capped at 60 seconds. After health runs out, the same avatars keep moving for stress testing. The ten-second intervals count pressure whenever an upright zombie or crawler is within 2.25 m. A gap in pressure still counts if the nearest body is on the ground and cannot crawl. Each mode repeats the first layout and verifies its complete event list and final pose.
 
