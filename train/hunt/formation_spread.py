@@ -72,6 +72,35 @@ def compare(y, body, mask, seconds, rng):
     return dict(perStart=len(a), pairs=len(y)*len(a), **rates(measures, rng))
 
 
+def same_role(body, rng):
+    """Hold the body, role, formation and all private draws fixed.
+
+    For each of 16 body/role combinations per layout, there are six
+    ways to cast the remaining three. Count when the body hits in only
+    some of those six. Decompose within-layout binary hit variance with
+    the exact uniform distribution on the 24 assignments.
+    """
+    n = len(body)
+    hits = np.stack([np.stack([body[:, ROLES[:, i] == r, i].sum(1)
+                               for r in range(4)], axis=1)
+                     for i in range(4)], axis=1)
+    assert hits.shape == (n, 4, 4) and np.array_equal(hits.sum(2), body.sum(1))
+    # Use a common denominator of 24 squared. Integer sums preserve
+    # the decomposition even for bodies which never hit the player.
+    total = hits.sum(2)
+    spread = (total*(24-total)).sum(1)
+    within = 4*(hits*(6-hits)).sum((1, 2))
+    between = ((4*hits-total[:, :, None])**2).sum((1, 2))//4
+    assert np.array_equal(spread, within+between)
+    measures = dict(
+        hitVaries=(((hits > 0) & (hits < 6)).sum((1, 2)), np.full(n, 16)),
+        withinRoleVarianceShare=(within, spread))
+    stats = rates(measures, rng)
+    # This denominator is a sum of variances, not an observation count.
+    del stats['withinRoleVarianceShare']['observations']
+    return stats
+
+
 def group(y, meta, cfg):
     rng = np.random.default_rng(2348751)
     body = hitters(y)
@@ -97,6 +126,7 @@ def group(y, meta, cfg):
     out = dict(layouts=n, byStart=by_start, byTeam=teams)
     for key, mask in [('swap', DIFFER == 2), ('allChanged', DIFFER == 4), ('distinct', DIFFER > 0)]:
         out[key] = compare(y, body, mask, cfg['seconds'], rng)
+    out['fixedRole'] = same_role(body, rng)
     return out
 
 
@@ -108,6 +138,14 @@ def self_check():
     y[1, :, 14] = 1
     flags = hitters(y)
     assert flags[0, :, 2].all() and np.array_equal(flags[1], ROLES == 2)
+    rng = np.random.default_rng(7)
+    assert same_role(flags[:1], rng)['withinRoleVarianceShare']['mean'] is None
+    assert same_role(flags, rng)['withinRoleVarianceShare']['mean'] == 0
+    tied = np.zeros_like(flags[:1])
+    tied[0, :, 0] = ROLES[:, 1] < ROLES[:, 2]
+    stats = same_role(tied, rng)
+    assert stats['withinRoleVarianceShare']['mean'] == 1
+    assert stats['hitVaries']['mean'] == .25
     r = compare(y, flags, DIFFER == 4, 8, np.random.default_rng(5))
     assert r['bodiesChanged']['mean'] == .5 and r['hitFlip']['mean'] == 0
     r = compare(y, flags, DIFFER == 2, 8, np.random.default_rng(5))

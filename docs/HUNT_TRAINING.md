@@ -421,6 +421,8 @@ train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/fo
 
 The spread report uses only the two test groups. Each start has 276 distinct unordered pairs of assignments, including 72 single swaps and 108 changes of all four roles. Convert the roles that landed hits back to body IDs before comparing sets. The report includes the change in damage capped at 35 HP, the absolute shift in first-hit time among pairs where both hit and the chance that an individual whose role stayed fixed went from hitting to missing or vice versa. The intervals use 2,500 resamples of entire starts. The six assignments per body and role also give a marginal hit rate. Changing that role also changes at least one teammate.
 
+For each fixed start, body and role, check whether changing just the other three roles can alter that body's hit result. The `fixedRole` section reports how often the six possibilities contain both hits and misses. It also partitions the variance of a body's hit indicator under a uniform draw into the variation between its four role averages and the remaining variation within each role. The ratio sums these variances over all bodies and layouts before division. It includes ordinary collisions and the player's response to other pursuers. It cannot isolate communication.
+
 Use `RESUME=1` for interrupted sampling or evaluation with unchanged inputs. The release script checks the PyTorch and TypeScript outputs, then rebuilds the report from the individual trials before publishing any weights.
 
 ### Recheck a release
