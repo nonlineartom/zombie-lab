@@ -233,6 +233,25 @@ A paired runner landed the first hit on 86 starts with solo timing and 157 with 
 
 [Watch the two runs at half speed](../evidence/hunt/Yard_surges.mp4) or pick start **7** in **Yard surges**. The [film log](../evidence/hunt/Yard_surges.json) records the camera settings, both identities and every contact in the clip. At 11 seconds the teenager in a hoodie and the knuckle brute rush together. They strike at 12.790 and 12.865 seconds, 75 ms apart. Neither lands a hit in the solo run. The next start shows the opposite outcome for the pack. Total damage drops from 16 to 3 HP.
 
+### Choosing when to join
+
+In the [next 1,600 layouts](../evidence/hunt/windows/test.json) each upright zombie could keep its usual pace, slow less between bursts or use the full rhythm for up to two seconds. The neural selector weighs likely progress, contact and a burst alongside a neighbour against the risk of losing balance. It waits through the first second, then considers the choice only with a clear view of the player beyond 1.95 m. Losing sight, falling, contact or entering attack range ends the response.
+
+| Pace | Rushing together | Any damage | Mean HP lost | Falls per pack |
+| --- | ---: | ---: | ---: | ---: |
+| Usual pursuit | 4.13% | 97.44% | 54.08 | 12.09 |
+| Neural, solo | 9.55% | 97.38% | 52.95 | 12.51 |
+| **Neural, shared** | **17.10%** | **98.50%** | **53.26** | **12.67** |
+| Always join, solo | 11.73% | 97.13% | 51.32 | 12.23 |
+| Always join, shared | 23.92% | 98.13% | 52.22 | 12.69 |
+| Earlier continuous timing | 23.70% | 97.81% | 52.70 | 12.77 |
+
+**Neural, shared passed all six checks.** Exchanging timing signals added 7.55 percentage points [7.06, 8.06] to the paired rush rate compared with the same network using solo timing. It changed the first attacker on 751 of 1,537 starts where both versions dealt damage. The always-join rule ranked first in calibration but dealt 1.86 fewer HP of damage against usual pursuit, outside the 1.5 HP allowance.
+
+What changes when you turn on **Surges**? Compared with usual pursuit, a hit was 1.06 percentage points more likely [0.19, 2.00]. Mean damage changed by −0.82 HP [−2.40, +0.72] and falls increased by 0.58 per pack [0.33, 0.82]. The preset fall check uses the average change across all layouts, with a limit of 0.65. The game starts at its usual pace.
+
+For **Wild** specifically, the 800 starts averaged 53.80 HP at usual pace and 53.81 with Surges. Falls went from 11.92 to 12.61. That increase of 0.69 was larger than the overall limit. Among the 769 Wild layouts where neural solo and shared timing both produced hits, 372 had different first attackers. The 800 Mixed starts averaged 1.65 HP less damage and 0.47 more falls with Surges than at usual pace.
+
 ### District crowds
 
 These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.

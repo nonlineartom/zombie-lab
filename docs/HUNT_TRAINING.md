@@ -688,6 +688,14 @@ The [6,720 calibration chases](../evidence/hunt/windows/tune.json) selected `gua
 
 The rule ranked first with 1.125 points and the neural selector scored 1.108. The rule produced more paired rushes. The neural policy took 54.09 HP per chase against 53.20 for the rule. Both caused about 12.4 falls per chase against 11.65 at usual pace. The order and weights were fixed before testing. Use the fresh test for the release decision.
 
+The [fresh tests](../evidence/hunt/windows/test.json) put the neural selector through all six checks. The first-ranked rule missed the damage allowance. For neural timing, the change in the paired rate above the frame-specific random pairing estimate was +0.00373 [0.00343, 0.00403] per eligible edge against solo timing. The change in local speed covariance was +0.0202 [0.0190, 0.0214]. The [game weights](../web/src/surgeWeights.ts) contain the selected guard profile, the exact network and the two earlier strength gates. `export` refuses to write a model from a limited run or one that failed the checks. `verify` compares the generated source with the file used by the browser.
+
+```sh
+cd web
+node training/window-study.mjs export
+node training/window-study.mjs verify
+```
+
 The [audit](../web/training/window-audit.mjs) repeats every chase and checks starting poses, role assignments, movements and contacts. It records the choices per body and the same four-second follow-up measures as before. A choice to join a rush can still lead to a slowdown, a fall or no visible speed change. Only actual displacement counts as a rush.
 
 The [guard analysis](../web/training/guard-openings.mjs) checks for attacks by a second zombie while the player recovers. The player can defend against one zombie at a time. Record the first contact of each successful parry or shove and the time the defence will be ready again. Both come from the solver on the same 5 ms step. A late catch leaves less time for another attacker than an early catch.
@@ -702,7 +710,7 @@ The top three by the same calibration score continue to 480 starts. **Space** al
 
 The two rounds used 2,240 additional chases. Across 480 starts, [Space](../evidence/hunt/windows/crews.json) produced the most paired rushing of these three, at 19.65%. Damage rose by 0.78 HP per pack and falls by 0.64 against ordinary pursuit. Split kept a 14.2% paired rate, with 0.96 HP more damage and 0.36 more falls. On these layouts roughly half the opportunities belonged to an Aggressive or Clever zombie. Lead dealt 1.86 fewer HP of damage per chase and added 0.61 falls. The score ranks them Space, Split, Lead.
 
-If neither full-pack selector passes the separate pace test, the next comparison uses Space and Split in that order. Use 1,600 new layouts starting at seed 1013427119 and increasing by 59. Each layout gets ordinary pursuit and both candidates with shared and independent timing. Use the same six release checks and take the first passing candidate in the fixed order. Keep the usual pursuit if both miss a check.
+The main neural selector passed the pace test. The contingency comparison on new ground was therefore unnecessary. The smaller groups remain calibration experiments.
 
 ```sh
 cd web
