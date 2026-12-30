@@ -668,6 +668,10 @@ node training/window-audit.mjs --verify
 
 The [audit](../web/training/window-audit.mjs) repeats every chase and checks starting poses, role assignments, movements and contacts. It records the choices per body and the same four-second follow-up measures as before. A choice to join a rush can still lead to a slowdown, a fall or no visible speed change. Only actual displacement counts as a rush.
 
+The [guard analysis](../web/training/guard-openings.mjs) checks for attacks by a second zombie while the player recovers. The player can defend against one zombie at a time. Record the first contact of each successful parry or shove and the time the defence will be ready again. Both come from the solver on the same 5 ms step. A late catch leaves less time for another attacker than an early catch.
+
+Use all layouts with defence enabled, including those where the player never connected with a block. Keep contacts up to the player's first 100 HP and count only complete recovery periods. A teammate must strike strictly after the catch and strictly before the control becomes available. For each defence, count the first teammate to get through and sum damage by all other zombies in that interval. A prior pair requires the defender's target and that first teammate to have rushed together in the preceding four seconds. Each interval has its own clock. This measurement describes what happens in the chase and plays no part in choosing a controller.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.

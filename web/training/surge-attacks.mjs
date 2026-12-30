@@ -10,6 +10,7 @@ import {batch} from './pack-search.mjs';
 import {differences,mean} from './matched.mjs';
 import {schedule,tidy} from './surge-metrics.mjs';
 import {fetchStudy,verifyStudy,archive} from './surge-release.mjs';
+import {contactTrace} from './guard-openings.mjs';
 import {save,read} from './surge-learn.mjs';
 
 const by=(list,f)=>Object.fromEntries(list.map(k=>[k,f(k)]));
@@ -57,11 +58,11 @@ export function aftermath({links,hits},expected,seconds){
   return {result,active,struck,converted};
 }
 
-function solve(arena,t,plan){
+function solve(arena,t,plan,recordDefense){
   let initial,start,roles;
   const runs={};
   for(const [key,config] of Object.entries(plan)){
-    const links=[],hits=[];
+    const links=[];
     const choices=config.policy?Array(26*3).fill(0):undefined;
     const attempt=arena.run({...t,...config},(h,m)=>{
       if(h.ticks<150)return;
@@ -75,15 +76,8 @@ function solve(arena,t,plan){
     start??=attempt.startXY;assert.deepEqual(attempt.startXY,start);
     const order=r.identities.map(i=>letters[i]).join('');
     roles??=order;assert.equal(order,roles);
-    let remaining=100;
-    for(const e of r.events){
-      if(!remaining)break;
-      if(e.damage){
-        const loss=Math.min(remaining,e.damage);
-        hits.push([Math.round(1000*e.t),e.i,loss]);remaining-=loss;
-      }
-    }
-    runs[key]={links,hits,stats:tidy(attempt.stats),...(choices?{choices}:{})};
+    const events=contactTrace(r.events,recordDefense);
+    runs[key]={links,...events,stats:tidy(attempt.stats),...(choices?{choices}:{})};
   }
   return {seed:t.seed,roles,runs};
 }
@@ -120,20 +114,21 @@ export function report(data,test,quick=false,tasks=schedule(true,quick)){
 
 const tag='surge-attack';
 if(workerData?.type===tag){
-  const arena=await surgeArena();
-  const {plan}=workerData.options;
+  const {plan,recordDefense}=workerData.options;
+  const arena=await surgeArena({recordDefense});
   parentPort.on('message',tasks=>{
     if(!tasks){arena.close();parentPort.close();return}
-    parentPort.postMessage(tasks.map(t=>solve(arena,t,plan)));
+    parentPort.postMessage(tasks.map(t=>solve(arena,t,plan,recordDefense)));
   });
 }
-export async function full(study,plan,quick,workers,dest,tasks=schedule(true,quick)){
+export async function full(study,plan,quick,workers,dest,tasks=schedule(true,quick),recordDefense=false){
   await mkdir(dest,{recursive:true});
   const raw=join(dest,'traces.json');
   const state=process.env.RESUME==='1'?await read(raw):{tasks,plan,data:[]};
   assert.deepEqual(state.tasks,tasks);assert.deepEqual(state.plan,plan);
   const {data}=state;
-  const bank=batch(import.meta.url,tag,workers,{plan});
+  assert.ok(!data.length||recordDefense===!!data[0].runs.usual.contacts);
+  const bank=batch(import.meta.url,tag,workers,{plan,recordDefense});
   try{
     while(data.length<tasks.length){
       const chunk=await bank.run(tasks.slice(data.length,data.length+workers));

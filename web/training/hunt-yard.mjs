@@ -17,7 +17,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,flankers,search,traffic,pulse,surgeGate,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,flankers,search,traffic,pulse,surgeGate,auto=true,recordDefense=false}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -53,7 +53,15 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const events=[];
     // Observe every resolved event, including two during one 20 ms decision.
     const f=h.fight,report=f.report.bind(f);
-    f.report=(...args)=>{report(...args);events.push(f.event)};
+    f.report=(...args)=>{
+      report(...args);
+      const e=f.event;
+      // The first contact can occur partway through a parry or shove.
+      // Read the actual remaining cooldown on that 5 ms solver step.
+      if(recordDefense&&(e.kind==='parry'||e.kind==='shove'))
+        events.push({...e,readyAt:e.t+f.stats().ready});
+      else events.push(e);
+    };
     registry.set(key,{h,pool,events});
     return registry.get(key);
   };

@@ -7,6 +7,7 @@ import {read,save} from './surge-learn.mjs';
 import {report,full} from './surge-attacks.mjs';
 import {letters,personas} from '../src/persona.ts';
 import {windowChoice} from '../src/windowNet.ts';
+import {guardReport} from './guard-openings.mjs';
 
 const counts=()=>[0,0,0];
 export function decisions(data,tasks,plan){
@@ -46,6 +47,7 @@ export async function checkAttacks(study,plan,root,quick=false){
   const file=await read(join(root,'attacks.json'));
   assert.deepEqual(file.stats,report(file.data,study.test,quick,tasks));
   assert.deepEqual(file.choices,decisions(file.data,tasks,plan));
+  assert.deepEqual(file.defense,guardReport(file.data,tasks));
   return file;
 }
 if(import.meta.main){
@@ -55,9 +57,10 @@ if(import.meta.main){
   const study=await fetchWindows(root,quick),plan=verifyWindows(study,quick);
   const tasks=tests(true,quick);
   if(cmd!=='--verify'){
-    const result=await full(study,plan,quick,+(process.env.JOBS||6),cmd,tasks);
+    const result=await full(study,plan,quick,+(process.env.JOBS||6),cmd,tasks,true);
     const choices=decisions(result.data,tasks,plan);
-    await save(join(root,'attacks.json'),{...result,choices});
+    const defense=guardReport(result.data,tasks);
+    await save(join(root,'attacks.json'),{...result,choices,defense});
   }
   const verified=await checkAttacks(study,plan,root,quick);
   console.log('Checked',tasks.length,'layouts with 6 policies. Neural choices',verified.choices.model.total);

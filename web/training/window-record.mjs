@@ -2,6 +2,7 @@
 // at each decision. Keep both wins and losses for the shared response.
 import assert from 'node:assert/strict';
 import {join} from 'node:path';
+import {guardOpenings} from './guard-openings.mjs';
 import {record,verifySurges} from './surge-record.mjs';
 import {read,save} from './surge-learn.mjs';
 import {folder,fetchWindows,verifyWindows,tests,learned} from './window-study.mjs';
@@ -40,6 +41,7 @@ export function verifyRecords(set,study,audit){
     const i=tasks.findIndex(t=>t.seed===s.seed);
     if(audit)assert.equal(audit.data[i].seed,s.seed);
     for(const [k,data] of Object.entries(s.routes[1])){
+      if(audit)assert.deepEqual(data.blocks,guardOpenings(audit.data[i].runs[k],s));
       if(k==='usual'||k==='previous'){
         assert.equal(data.offers,undefined);
         continue;

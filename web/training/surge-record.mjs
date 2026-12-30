@@ -2,6 +2,7 @@
 // its nearest neighbours and actual changes of speed before the hit.
 import assert from 'node:assert/strict';
 import {workerData,parentPort,isMainThread} from 'node:worker_threads';
+import {contactTrace,guardOpenings} from './guard-openings.mjs';
 import {WindowNet,windowChoice} from '../src/windowNet.ts';
 import {nameOf} from '../src/roster.ts';
 import {batch} from './pack-search.mjs';
@@ -54,7 +55,8 @@ export function capture(lab,t,plan,expected){
     roles??=r.identities;assert.deepEqual(r.identities,roles);
     initial??=result.initial;assert.deepEqual(initial,result.initial);
     start??=result.startXY.map(cm);assert.deepEqual(result.startXY.map(cm),start);
-    table[key]={roles,xy:r.route.flat().map(cm),strides,...(offers?{offers}:{}),
+    const blocks=advisor?guardOpenings(contactTrace(r.events,true),t):undefined;
+    table[key]={roles,xy:r.route.flat().map(cm),strides,...(offers?{offers}:{}),...(blocks?{blocks}:{}),
       events:r.events.map(e=>[milli(e.t),e.i,e.kind,e.damage,cm(e.x),cm(e.y)])};
   }
   return {...t,names,start,routes:{[+t.guard]:table}};
@@ -115,7 +117,7 @@ const which=(test,i,keys)=>Object.fromEntries(keys.map(key=>[key,test.rows[key][
 const subset=(plan,keys)=>Object.fromEntries(keys.map(key=>[key,plan[key]]));
 const kind='surge-record';
 if(workerData?.type===kind){
-  const lab=await surgeArena();
+  const lab=await surgeArena({recordDefense:true});
   parentPort.on('message',tasks=>{
     if(!tasks){lab.close();parentPort.close();return}
     parentPort.postMessage(tasks.map(({t,plan,expected,justRank})=>{
