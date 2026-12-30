@@ -57,9 +57,9 @@ export async function openArena(){
       const roles=choose?.(observed,h);
       if(roles)h.hunt.roles.set(roles);
     };
-    const {row,initial}=lab.run({seed,guard,beforeTick,seconds,mode:'hunt',pattern:routes[route],trace:true});
+    const {row,initial,startXY}=lab.run({seed,guard,beforeTick,seconds,mode:'hunt',pattern:routes[route],trace:true});
     assert.deepEqual(row.bodies.map(b=>b.id),ambushTeams[group]);
-    return {observed,row,initial};
+    return {observed,row,initial,startXY};
   }
   async function record(t){
     const {group,offset,guard,route}=t;

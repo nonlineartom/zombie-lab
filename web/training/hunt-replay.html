@@ -92,6 +92,23 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 .logs{grid-template-columns:minmax(0,1fr)}.logs .head{padding-block:10px}.subtitle{font-size:12px}
 .note{font-size:10px;left:6px;bottom:6px;max-width:calc(100% - 12px);padding:3px 5px}}
 @media(max-width:390px){#reset{display:none}.clock{font-size:11px}#play{width:58px}.controls{gap:5px}.legend{font-size:9px}.legend span{gap:2px}}
+#tip{margin:-2px 0 12px;color:#b9d5d2;font-size:13px}
+.editbar:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:12px 14px 2px}
+.editbar label{min-width:0;font-size:12px;font-weight:650}
+.editbar span{white-space:nowrap;display:block;overflow:hidden;text-overflow:ellipsis;color:#d3dfdd}
+.editbar select{margin-top:4px;width:100%;font-size:12px;padding:4px 2px;min-height:32px;color:var(--team)}
+#allDraws{border:1px solid var(--line);border-radius:12px;background:var(--box);margin-bottom:16px}
+#allDraws summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:680}
+#allDraws summary:focus-visible{border-radius:10px}
+#allDraws p{margin:0 16px 10px;color:var(--mid);font-size:12px}
+#combos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:4px 14px 14px}
+.deal{display:flex;align-items:center;font-size:12px;gap:5px;padding:7px 8px;border-radius:7px;background:#172629;border:1px solid transparent}
+.deal.current{border-color:#4c766e;background:#1c3333}
+.deal strong{font:700 12px/20px var(--mono);border-radius:5px;min-width:20px;text-align:center;color:#152024}
+.deal span{font:600 12px var(--mono);margin-left:auto;margin-right:4px}
+.deal button{min-width:30px;min-height:30px;padding:3px 6px}
+@media(max-width:1040px){.editbar:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));padding:8px 10px 2px}#combos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:750px){#combos{grid-template-columns:minmax(0,1fr)}#tip{font-size:12px}.editbar:not([hidden]){gap:6px}.editbar label{font-size:11px}.editbar select{min-height:30px}}
 </style>
 </head>
 <body>
@@ -114,6 +131,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <span class="stock"><b style="--tint:#b8c3c8">·</b>Original</span>
 <span id="context"></span>
 </div>
+<p id="tip" hidden>Change a personality below either map to swap two roles. The start and each body's individual traits stay fixed.</p>
 <div class="panes" id="maps"></div>
 <section class="controls" aria-label="Playback">
 <button id="play" type="button">▶ Play</button>
@@ -124,6 +142,11 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <button id="zoom" type="button" aria-pressed="true">Close</button>
 <button id="paths" type="button" aria-pressed="true">Paths</button>
 </section>
+<details id="allDraws" hidden>
+<summary>Compare all 24 assignments</summary>
+<p id="order"></p>
+<div id="combos"></div>
+</details>
 <div class="panes logs" id="events"></div>
 <footer>
 <p>The two maps share a scale. <strong>Close</strong> frames the players and any selected zombie. Turn it off for the full yard. <strong>Paths</strong> traces each route from the start. Select a contact to pause at that instant. Space plays or pauses, and the arrow keys step through positions.</p>
@@ -157,6 +180,8 @@ const methods={
 };
 const patterns={ramp:'Ramp sprint',sidestep:'Sidestep',charge:'Charge',turn:'Reversal',hold:'Hold ground'};
 const chips=['A','F','B','C','·'];
+for(const group of sets.filter(s=>s.edit))for(const code of group.modes)
+  methods[code]=[[...code.toUpperCase()].join('  '),''];
 const el=(tag,cls,text)=>{
   const node=document.createElement(tag);if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;
 };
@@ -184,10 +209,23 @@ function panel(side){
   canvas.setAttribute('role','img');canvas.setAttribute('aria-label','Overhead route on map '+side);
   world.append(canvas,note);
   const stats=el('div','vitals'),count=el('span'),detail=el('span');
-  stats.append(count,detail);page.append(head,world,stats);$('maps').append(page);
+  const edit=el('div','editbar');edit.hidden=true;
+  stats.append(count,detail);page.append(head,world,edit,stats);$('maps').append(page);
   const block=el('article'),label=el('div','head'),h2=el('h2'),summary=el('span'),list=el('div','eventlist');
   label.append(h2,summary);block.append(label,list);$('events').append(block);
-  const obj={side,select,canvas,number,level,note,count,detail,h2,summary,list,lastEvent:-2,hit:[]};
+  const obj={side,select,canvas,number,level,note,count,detail,h2,summary,list,edit,lastEvent:-2,hit:[]};
+  obj.members=Array.from({length:4},(_,i)=>{
+    const box=el('label'),name=el('span'),picker=el('select');
+    choices(picker,roles.slice(0,4).map((r,j)=>[j,r]));
+    box.append(name,picker);edit.append(box);
+    picker.onchange=()=>{
+      const values=obj.data.roles.slice(),j=values.indexOf(+picker.value);
+      [values[i],values[j]]=[values[j],values[i]];
+      select.value=values.map(r=>'afbc'[r]).join('');
+      select.onchange();
+    };
+    return {picker,name};
+  });
   select.onchange=()=>{
     const other=panels.find(p=>p!==obj);
     if(select.value===other.select.value)other.select.value=obj.key;
@@ -205,6 +243,37 @@ function panel(side){
   return obj;
 }
 const panels=[panel('A'),panel('B')];
+function compareDraws(){
+  $('tip').hidden=$('allDraws').hidden=!set.edit;
+  if(!set.edit){$('allDraws').open=false;return}
+  const table=$('combos');table.replaceChildren();
+  $('order').textContent='Read left to right in this order. '+scene.names.join(' · ')+
+    '. Sorted by HP lost over the full 10 seconds. Choose A or B to load a recording.';
+  const draws=set.modes.map(k=>({k,damage:Math.min(100,record[k].events.reduce((s,e)=>s+e[3],0))}));
+  draws.sort((a,b)=>b.damage-a.damage);
+  for(const {k,damage} of draws){
+    const row=el('div','deal'),names=[];
+    record[k].roles.forEach((role,i)=>{
+      const chip=el('strong','',chips[role]);
+      chip.style.backgroundColor=colours[role];row.append(chip);
+      names.push(scene.names[i]+' · '+roles[role]);
+    });
+    row.title=names.join(', ');row.append(el('span','',damage+' HP'));
+    for(const panel of panels){
+      const b=el('button','',panel.side),active=panel.key===k;
+      b.setAttribute('aria-label','Load '+k.toUpperCase()+' on map '+panel.side);
+      b.setAttribute('aria-pressed',String(active));
+      if(active)row.classList.add('current');
+      b.onclick=()=>{
+        panel.select.value=k;panel.select.onchange();
+        $('allDraws').open=false;$('maps').scrollIntoView({block:'start'});
+        panel.select.focus({preventScroll:true});
+      };
+      row.append(b);
+    }
+    table.append(row);
+  }
+}
 function load(){
   pause();
   record=scene.routes[+guarded];
@@ -218,6 +287,16 @@ function load(){
   for(const p of panels){
     p.key=p.select.value;p.data=record[p.key];p.lastEvent=-2;
     p.select.title=methods[p.key][1];p.h2.textContent=p.side+'  ·  '+methods[p.key][0];
+    p.edit.hidden=!set.edit;
+    if(set.edit){
+      p.select.title=scene.names.join(' · ');
+      p.members.forEach(({name,picker},i)=>{
+        const role=p.data.roles[i];
+        name.textContent=scene.names[i];name.title=scene.names[i];
+        picker.value=String(role);picker.style.setProperty('--team',colours[role]);
+        picker.setAttribute('aria-label',p.side+' · '+scene.names[i]);
+      });
+    }
     const hits=p.data.events.filter(e=>e[3]>0);
     p.summary.textContent=hits.length?'First hit at '+(hits[0][0]/1000).toFixed(3)+' s':'No damage';
     p.list.replaceChildren();
@@ -233,11 +312,16 @@ function load(){
     });
     if(!p.buttons.length)p.list.append(el('p','empty','No contacts were recorded in this run.'));
   }
-  $('meaning').textContent=panels.map(p=>methods[p.key][1]).join(' ');
+  compareDraws();
+  $('meaning').textContent=set.edit?'Each assignment gives one zombie each personality. Changing a role shows a different recording at the same point in time. Only the assigned personalities change between recordings.':panels.map(p=>methods[p.key][1]).join(' ');
   paint();
 }
 function layout(index){
   scene=set.entries[index];
+  if(set.edit){
+    panels[0].select.value=scene.mixed;
+    panels[1].select.value=[...scene.mixed].map(c=>'fbca'['afbc'.indexOf(c)]).join('');
+  }
   if(!scene.routes[+guarded])guarded=!guarded;
   $('scrubber').max=scene.seconds;
   t=Math.min(t,scene.seconds);focus=-1;
@@ -425,7 +509,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',paint);
 choices($('set'),sets.map((s,i)=>[i,s.n+'  ·  '+s.title]));
-change(0);
+change(location.hash==='#swap'?sets.findIndex(s=>s.edit):0);
 </script>
 </body>
 </html>

@@ -65,6 +65,25 @@ for(const [file,title,n,options,picks] of groups){
   console.log(title,entries.length,'starts',modes.join('/'));
   sets.push({title,n,modes,entries});
 }
+const variants=JSON.parse(await readFile(join(folder,'formation-record.json'),'utf8'));
+assert.ok(variants.edit&&variants.n===4&&variants.entries.length===12);
+assert.equal(new Set(variants.modes).size,24);
+for(const scene of variants.entries){
+  assert.ok(variants.modes.includes(scene.mixed));
+  assert.equal(scene.names.length,4);assert.equal(scene.start.length,10);
+  for(const g of [0,1]){
+    const table=scene.routes[g];
+    assert.equal(Object.keys(table).length,24);
+    for(const code of variants.modes){
+      const row=table[code];
+      assert.equal(row.roles.map(j=>'afbc'[j]).join(''),code);
+      assert.equal(new Set(row.roles).size,4);
+      assert.equal(row.xy.length,scene.seconds*50);
+    }
+  }
+  delete scene.formation;
+}
+sets.push(variants);
 const data={sets,obstacles,hx:HX,hy:HY};
 const raw=JSON.stringify(data).replaceAll('<','\\u003c');
 const source=await readFile(new URL('./hunt-replay.html',import.meta.url),'utf8');

@@ -53,7 +53,32 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[60,w,w]);
+    assert.deepEqual(r,[72,w,w]);
+    const review=await ev(`(()=>{
+      change(sets.findIndex(s=>s.edit));
+      const click=s=>document.querySelector(s).click();
+      const list=()=>[...document.querySelectorAll('#combos .deal')];
+      const swap=panels[0].members[0].picker;
+      const before=panels[0].data.roles.slice(),other=panels[1].key;
+      swap.value=String(before[1]);swap.dispatchEvent(new Event('change'));
+      if(panels[0].data.roles[0]!==before[1]||panels[0].data.roles[1]!==before[0]||panels[1].key!==other)throw Error('Role exchange');
+      click('#allDraws summary');
+      const sorted=list().map(row=>parseInt(row.querySelector('span').textContent));
+      if(sorted.length!==24||sorted.some((v,i)=>i>0&&v>sorted[i-1]))throw Error('Wrong ordering');
+      if(document.body.scrollWidth>innerWidth)throw Error('Assignment list overflow');
+      list()[0].querySelector('button:last-of-type').click();
+      if(document.querySelector('#allDraws').open)throw Error('List stayed open');
+      if(!list()[0].querySelector('button:last-of-type[aria-pressed=true]'))throw Error('Wrong choice loaded');
+      if(panels[1].key===panels[0].key)throw Error('Choice collision');
+      for(const scene of set.entries)for(const guard of [0,1])for(const code of set.modes){
+        const r=scene.routes[guard][code];
+        if(r.xy.length!==500||r.roles.map(i=>'afbc'[i]).join('')!==code)throw Error('Missing assignment');
+      }
+      document.documentElement.scrollTop=0;
+      return [set.entries.length,list().length,document.querySelectorAll('.editbar:not([hidden]) select').length];
+    })()`);
+    assert.deepEqual(review,[12,24,8]);
+    if(prefix)await page.shot(prefix+'swap'+w+'.jpg');
     assert.deepEqual(page.logs,[]);
     console.log('Offline replay',w,'px',r[0],'layouts');
   }finally{if(page.logs.length)console.log(page.logs.slice(0,3));await page.close()}

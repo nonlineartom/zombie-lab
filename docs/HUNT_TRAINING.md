@@ -322,6 +322,7 @@ do
   node training/hunt-report.mjs results/$key.jsonl results/$key.json
 done
 node training/hunt-assists.mjs results results/assists.json
+node training/formation-record.mjs results/formation-record.json
 node training/hunt-replay.mjs results results/Pack_replay.html
 npm run test:hunt:replay -- results/Pack_replay.html
 ```
