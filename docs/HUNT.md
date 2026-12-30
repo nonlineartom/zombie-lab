@@ -124,6 +124,12 @@ In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bo
 
 Flipping the preference changed which hand hit first on 24.0% of starts. In 19.8% both runs led with the requested side. In 4.2% both led with the opposite side. Average damage dropped from 11.67 to 11.39 per approach, a change of −0.28 [−0.42, −0.14]. Grips fell from 34.1% to 33.1%.
 
+**Does changing technique mid-attack help?** We found 53,268 chances to react to a miss, a block, a strike or a released grip. We replayed each approach with four different continuations. The strongest validation model used the zombie's opening pose, current pose and recent contacts. It didn’t need to see another attacker's wrists.
+
+In [6,336 fresh two-zombie fights](../evidence/hunt/follow-check.json), both attackers could react. The model changed at least one decision in 56.5% of fights. Keeping the original technique cost the player 23.44 HP on average. Asking the original attack selector again cost 22.76 HP. The new model cost 23.93 HP, up 0.48 [0.22, 0.74] compared with keeping the technique. Both zombies struck in 45.1% of fights, compared with 44.9%.
+
+In a separate [test of 7,593 individual decisions](../evidence/hunt/follow-solo.json), the score across damage, follow-up hits, stability, role and partner outcomes rose by 0.036 [−0.011, 0.079]. This missed the release threshold, so the broad switching policy stays experimental.
+
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
 
 **Does watching another zombie’s hands help?** In [3,960 paired attacks](../evidence/hunt/reach.json), both zombies hit in 42.1% with the normal hands, 43.3% with a controller that watched nearby wrists and 43.6% with one trained from scratch using only proximity to a companion. The detailed controller missed the release threshold against the simpler model. The comparison does not establish an advantage from seeing the other hands.

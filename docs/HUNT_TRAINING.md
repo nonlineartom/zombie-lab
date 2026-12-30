@@ -409,6 +409,8 @@ train/.venv/bin/python train/hunt/follow.py web/results/follow1 scratch/follow3 
 )
 ```
 
+Of 59,136 initial approaches, 53,268 produced a decision. This gave 38,030 fitting examples, 7,645 validation examples and 7,593 test examples. The scorer without peer input won on validation at epoch 42 with a 0.05 switching margin. The [full model](../evidence/hunt/follow-both.json), [solo scorer](../evidence/hunt/follow-solo.json) and [current-pose control](../evidence/hunt/follow-present.json) all had test intervals for individual score changes that included zero. The [frozen weights](../evidence/hunt/follow-weights.json) are available for research. Use `--no-peers --init evidence/hunt/follow-weights.json` for another fit of the selected architecture. An improvement in [complete paired fights](../evidence/hunt/follow-check.json) cannot by itself enable deployment. Run `JOBS=4 node training/contact-check.mjs follow results/contact-follow` from `web/` for the whole-pack measurement.
+
 ### Switching after a clean hit
 
 The first follow-up study suggested a narrower question. The same model might help after damage while making a worse choice after a parry or grip. The earlier splits informed this hypothesis. Use [new body pairings](../web/training/reply-check.mjs) to test it. Freeze the solo model, its 0.05 switching margin and all weights before this experiment.

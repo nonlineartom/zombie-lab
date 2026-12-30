@@ -49,6 +49,9 @@ if(import.meta.main){
     assert.notDeepEqual(y,net.predict(alt));
   }
   assert.deepEqual(net.predict(x),y);
+  const loadArchive=async file=>JSON.parse(await readFile(new URL(file+'.json',import.meta.url),'utf8'));
+  console.log('Archived follow max error',parity(
+    await loadArchive('../../evidence/hunt/follow-weights'),await loadArchive('./fixtures/follow')));
   for(const folder of process.argv.slice(2)){
     const load=async f=>JSON.parse(await readFile(join(folder,f+'.json'),'utf8'));
     console.log(folder,'max error',parity(await load('weights'),await load('follow')));
