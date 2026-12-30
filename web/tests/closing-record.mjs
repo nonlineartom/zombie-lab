@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict';
+import {candidates,verifyReplay} from '../training/closing-record.mjs';
+
+const selection={learned:'steady',fixed:'short'};
+const modes=['usual','learned','fixed','random'];
+const src=[],entries=[];
+for(const mode of ['wild','hunt'])for(const scatter of [true,false])for(const gain of [true,false]){
+  const idx=src.length,seed=8-idx,who=idx%3?25:0;
+  const base={seed,mode,scatter,seconds:1},roles=Array(26).fill(0);
+  roles[who]=3;
+  const outcomes={},routes={};
+  for(const [j,key] of ['hold','steady','short','random'].entries()){
+    const choice=[0,3,2,1][j];
+    const hit=j===1?gain:!gain;
+    const chosen=[0,0,0,0];chosen[choice]++;
+    outcomes[key]={pack:hit?7:0,mask:hit?1<<who:0,chosen};
+    const steps=roles.map((_,i)=>i===who?[[0,choice,42,-918,2000]]:[]);
+    routes[modes[j]]={roles,steps,xy:Array(270).fill(0),events:hit?[[245,who,'hand',7,0,0]]:[]};
+  }
+  src.push({...base,roles:roles.map(x=>x?'c':'a').join(''),guard:true,outcomes});
+  entries.push({...base,who,at:0,gain,start:Array(54).fill(0),routes:{1:routes}});
+}
+const t=src[2];
+const pool=[...src,{...t,guard:false},{...t,pattern:'circle'},{...t,seed:1},{...t,seed:55}];
+const picks=(gain)=>candidates(pool,'steady','wild',false,gain).map(({t,ids})=>[t.seed,ids]);
+assert.deepEqual(picks(true),[[1,[25]],[6,[25]],[55,[25]]]);
+assert.deepEqual(picks(false),[[5,[0]]]);
+const group={n:26,closing:true,fixed:'short',modes,entries};
+verifyReplay(group,src,selection);
+for(const mutate of [
+  s=>s.routes[1].learned.events[0][1]=2,
+  s=>s.routes[1].fixed.steps[0][0][1]=1,
+  s=>s.routes[1].random.steps[0][0][0]=70,
+  s=>s.routes[1].usual.xy.pop(),
+  s=>s.gain=false,
+  s=>s.at=200,
+  s=>s.who=1,
+]){
+  const copy=structuredClone(group);
+  mutate(copy.entries[0]);
+  assert.throws(()=>verifyReplay(copy,src,selection),assert.AssertionError);
+}
+console.log('Matched Clever examples, gain and loss, decision times and damage reproduced.');
