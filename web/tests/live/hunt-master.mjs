@@ -41,9 +41,12 @@ try{
   await toggle('#cover-toggle','sight=1');
   await toggle('#new','seed=973');
   await toggle('#roles button:first-child','view=close');
+  await until('!'+inner+'.querySelector("#assign").hidden');
+  await toggle('#assign button:nth-of-type(3)','roles=');
+  await until(inner+'.querySelector("#assign button:nth-of-type(3)").getAttribute("aria-pressed")==="true"');
   const url=await full(),want=await ev('location.href');
   assert.equal(url.pathname,'/horde.html');
-  for(const field of ['hunt','shuffle','quiet','untagged','sight','view','who','seed']){
+  for(const field of ['hunt','shuffle','quiet','untagged','sight','view','who','seed','roles']){
     const value=new URL(want).searchParams.get(field);
     assert.ok(value);
     assert.equal(url.searchParams.get(field),value);
@@ -73,12 +76,14 @@ try{
   assert.ok((await full()).searchParams.has('handoff'));
   await send('Page.navigate',{url:want});
   await loaded('hunt',11);
-  await until(inner+'.querySelector("#mix")?.value==="wild"');
+  await until(inner+'.querySelector("#mix")?.value==="custom"');
+  await until(inner+'.querySelector("#assign button:nth-of-type(3)").getAttribute("aria-pressed")==="true"');
   assert.equal((await full()).href,url.href);
   assert.equal(await inside('return doc.querySelector("#relay").getAttribute("aria-pressed")'),'false');
   assert.equal(await inside('return doc.querySelector("#tags").getAttribute("aria-pressed")'),'false');
   await send('Page.navigate',{url:url.href});
-  await until('document.querySelector("#load")?.hidden&&document.querySelector("#mix")?.value==="wild"',60000);
+  await until('document.querySelector("#load")?.hidden&&document.querySelector("#mix")?.value==="custom"',60000);
+  await until('document.querySelector("#assign button:nth-of-type(3)").getAttribute("aria-pressed")==="true"');
   assert.equal(await ev('new URL(location.href).searchParams.get("who")'),url.searchParams.get('who'));
   assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'false');
   assert.equal(await ev('document.querySelector("#cover-toggle").getAttribute("aria-pressed")'),'true');

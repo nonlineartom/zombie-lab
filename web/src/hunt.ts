@@ -1,6 +1,6 @@
 import {Rally} from './rally.ts';
 import {HuntNet} from './huntNet.ts';
-import {draw, persona, roleSeed, type Temperament} from './persona.ts';
+import {draw, letters, persona, roleSeed, type Temperament} from './persona.ts';
 import type {SwarmFlock, FlockBodies} from './swarmFlock.ts';
 
 export interface HuntConfig {
@@ -21,6 +21,7 @@ export interface HuntConfig {
   rush?: import('./policy.ts').PolicyBundle;
   dash?: import('./policy.ts').PolicyBundle;
   mix?: Temperament;
+  lineup?:string;
   shuffle?: number;
   quiet?: boolean;
 }
@@ -107,6 +108,12 @@ export class Hunt {
       const j=group[i],cohesion=.54+draw(this.seed,j,24)*.37;
       if(!d[i]||draw(this.seed,this.identity[i],25)<cohesion)this.roles[i]=persona(this.seed,j);
     }
+  }
+  lineup(){
+    const order=this.config.lineup;
+    if(!order)return;
+    if(order.length!==this.roles.length||!/^[afbc]+$/.test(order))throw Error('Invalid personality order');
+    for(let i=0;i<order.length;i++)this.roles[i]=letters.indexOf(order[i]);
   }
   rest(i:number){
     this.net.clear(i);

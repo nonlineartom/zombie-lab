@@ -362,6 +362,7 @@ export class Horde {
     for (const a of this.actors) a.touching=a.supported=false;
     this.sense();
     this.hunt?.clusters(this.actors);
+    if(!this.crowd)this.hunt?.lineup();
     this.intents?.reset(seed,this.actors);
     this.elevation?.reset();
     this.measuring=false;

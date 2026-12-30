@@ -26,12 +26,33 @@ export function roleSeed(seed:number,shuffle=0){
 // A four-body pack has just 24 possible deals. Skip repeated assignments
 // on Shuffle so every body in the ambush gets a new job. The saved link
 // carries the accepted draw and can always be opened directly.
-export function ambushShuffle(seed:number,current:number){
+export function ambushShuffle(seed:number,current:number,prior?:ArrayLike<number>){
   const before=roleSeed(seed,current);
+  if(prior&&new Set(Array.from(prior)).size!==4)prior=undefined;
   for(let next=(current+1)>>>0;;next=(next+1)>>>0){
     const after=roleSeed(seed,next);
-    if(personas.every((_,id)=>persona(before,id)!==persona(after,id)))return next;
+    if(personas.every((_,id)=>(prior?.[id]??persona(before,id))!==persona(after,id)))return next;
   }
+}
+
+// Compact shareable role order. It is bound to a fixed cast. Transferring
+// district slots keep their own identities instead of accepting overrides.
+export const letters='afbc';
+export function lineup(q:URLSearchParams,scene=q){
+  if(scene.has('crowd'))return;
+  const text=q.get('roles')?.toLowerCase();
+  const n=scene.get('cast')==='ambush'?4:scene.get('cast')==='all'?26:11;
+  if(text?.length===n&&/^[afbc]+$/.test(text))return text;
+}
+export function reassign(roles:ArrayLike<number>,id:number,to:number){
+  const values=Array.from(roles);
+  if(id<0||id>=values.length||!Number.isInteger(id)||!Number.isInteger(to)||to<0||to>=4||
+    !values.every(k=>Number.isInteger(k)&&k>=0&&k<4))throw Error('Invalid role edit');
+  // A balanced ambush swaps the two roles, preserving one of each.
+  // Deliberately uniform packs and the larger casts allow direct edits.
+  if(values.length===4&&new Set(values).size===4)values[values.indexOf(to)]=values[id];
+  values[id]=to;
+  return values.map(v=>letters[v]).join('');
 }
 
 export function persona(seed: number, id: number, type: Temperament = 'mixed'): number {

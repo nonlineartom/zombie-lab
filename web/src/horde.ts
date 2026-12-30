@@ -79,6 +79,7 @@ function preserveHunt(q:URLSearchParams){
   if(!hunt||!q.has('hunt'))return;
   q.set('hunt',hunt.mix);
   q.set('shuffle',String(hunt.shuffle));
+  if(hunt.lineup)q.set('roles',hunt.lineup);else q.delete('roles');
   if(hunt.quiet)q.set('quiet','1');else q.delete('quiet');
   if(hunt.sight)q.set('sight','1');else q.delete('sight');
 }

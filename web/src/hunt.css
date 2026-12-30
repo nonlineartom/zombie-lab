@@ -5,6 +5,11 @@
 #hunt select,#hunt button{font:600 12px/1.2 system-ui;padding:0 7px;height:28px}
 #hunt select{min-width:0;flex:1;color:#fff;background:#283538;border:1px solid var(--stroke);border-radius:5px;cursor:pointer}
 #hunt #ambush{border-top:1px solid var(--stroke);margin-top:4px;padding-top:4px}
+#hunt #assign{align-items:center;gap:5px;border-top:1px solid var(--stroke);padding-top:5px;margin-top:4px}
+#hunt #assign[hidden]{display:none}
+#assign span{flex:1;min-width:0;color:#dae3e3;font:600 11px/1.2 system-ui;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#hunt #assign button{width:30px;height:25px;font-weight:800;color:var(--role)}
+#hunt #assign button[aria-pressed=true]{background:var(--role);color:#101819}
 #hunt #ambush span{align-self:center;padding:0 5px;font:600 11px system-ui;color:#bac9ca}
 #hunt #ambush button{flex:1;height:24px}
 #hunt #ambush button[aria-pressed=true]{color:#101718;background:var(--hot)}
@@ -40,6 +45,6 @@
  #roles output{display:none}
 }
 @media(max-height:480px){
- #hunt #roles,#hunt #listening,#hunt #ambush{display:none}
+ #hunt #roles,#hunt #listening,#hunt #ambush,#hunt #assign{display:none}
  #hud:has(#hunt) aside{display:none}
 }

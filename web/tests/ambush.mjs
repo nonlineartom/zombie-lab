@@ -7,7 +7,7 @@ import {ambushMask} from '../src/ambushRoles.ts';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
-import {ambushShuffle,persona,roleSeed} from '../src/persona.ts';
+import {ambushShuffle,persona,roleSeed,lineup,reassign} from '../src/persona.ts';
 import {huntLink} from '../src/huntLink.ts';
 import {ambushHunt,yardHunt} from '../src/huntScenes.ts';
 const file=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
@@ -40,6 +40,19 @@ for(let k=0;k<1024;k++){
   const next=ambushShuffle(seed,current);
   for(let i=0;i<4;i++)assert.notEqual(persona(roleSeed(seed,current),i),persona(roleSeed(seed,next),i));
 }
+for(const invalid of ['afbaaa','afb','🐕','-1','aqqc','<bc>','afbcx']){
+  const q=new URLSearchParams({roles:invalid});
+  assert.ok(!new URLSearchParams(huntLink(ambushHunt,q).query).has('roles'));
+}
+assert.equal(lineup(new URLSearchParams('cast=ambush&roles=AFBC')),'afbc');
+assert.equal(lineup(new URLSearchParams('crowd=1000&roles=afbcafbcafc')),undefined);
+assert.equal(reassign([0,1,2,3],2,1),'abfc');
+assert.equal(reassign([0,0,0,0],2,1),'aafa');
+assert.equal(reassign([0,1,2,3,1,0,2,3,1,2,3],3,0),'afbafabcfbc');
+assert.throws(()=>reassign([0,1],0,4));
+assert.throws(()=>reassign([0,1],4,0));
+assert.throws(()=>reassign([0,-1],0,1));
+assert.ok(Number.isInteger(ambushShuffle(17892,25,[1,1,1,1])));
 let draws=0,turnSamples=0;
 for(const [team,ids] of ambushTeams.entries()){
   const hunt=liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,undefined,'ambush');
@@ -82,6 +95,16 @@ for(const [team,ids] of ambushTeams.entries()){
     assert.deepEqual(h.pack.data.qpos,lab.pack.data.qpos,'play and training diverged');
     assert.deepEqual(h.fight.measure,lab.fight.measure);
     assert.equal(h.pack.sims[0].warningCount(),0);
+    hunt.lineup='cbfa';
+    h.reset(seed);
+    assert.deepEqual(h.pack.data.qpos,initial);
+    assert.deepEqual([...h.hunt.roles],[3,2,1,0]);
+    const next=ambushShuffle(seed,0,h.hunt.roles);
+    assert.ok(h.hunt.roles.every((v,j)=>v!==persona(roleSeed(seed,next),j)));
+    h.tick();
+    hunt.lineup=undefined;
+    h.reset(seed);
+    assert.deepEqual(h.hunt.roles,draw);
     hunt.shuffle=ambushShuffle(seed,0);
     h.reset(seed);
     assert.deepEqual(h.pack.data.qpos,initial);

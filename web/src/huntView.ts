@@ -1,7 +1,7 @@
 import type {Binding,Frame} from './hordeWorld.ts';
 import {ambushTeam,ambushTeams} from './ambush.ts';
 import {nameOf} from './roster.ts';
-import {ambushShuffle,blend,personas,type Temperament} from './persona.ts';
+import {ambushShuffle,blend,lineup,personas,reassign,type Temperament} from './persona.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
@@ -13,11 +13,11 @@ const descriptions=[
   'Call nearby pack mates into a rush',
   'Approach from the side and cut off a moving player'
 ];
-export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean};
+export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean;lineup?:string};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
   return {mix:blend(q.get('hunt'),ambushTeam(q)!==undefined),
-    shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet'),sight:q.has('sight')};
+    shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet'),sight:q.has('sight'),lineup:lineup(q)};
 }
 export function roleName(id:number){return titles[id]}
 type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
@@ -55,6 +55,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       choice.onclick=()=>{
         if(j===team)return;
         const address=new URL(location.href);
+        address.searchParams.delete('roles');
         if(j)address.searchParams.set('team',String(j));else address.searchParams.delete('team');
         location.assign(address);
       };
@@ -70,13 +71,27 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       single?key:'mostly-'+key)));
     select.append(g);
   }
-  select.value=options.mix;
-  select.onchange=()=>{options.mix=select.value as Temperament;select.blur();restart()};
+  const custom=new Option('Custom pack','custom');
+  custom.disabled=true;
+  const showChoice=()=>{
+    if(options.lineup){
+      if(!custom.parentElement)select.add(custom,0);
+      select.value='custom';
+    }else{custom.remove();select.value=options.mix}
+  };
+  showChoice();
+  select.onchange=()=>{
+    if(select.value==='custom')return;
+    options.mix=select.value as Temperament;options.lineup=undefined;
+    showChoice();select.blur();restart();
+  };
+  let current:Uint8Array|undefined;
   const button=(id:string)=>panel.querySelector<HTMLButtonElement>('#'+id)!;
   button('reshuffle').onclick=()=>{
-    if(personas.some(k=>k===options.mix))select.value=options.mix='mixed';
-    options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle);
-    restart();
+    if(personas.some(k=>k===options.mix))options.mix='mixed';
+    options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle,
+      options.lineup?current:undefined);
+    options.lineup=undefined;showChoice();restart();
   };
   const relay=button('relay'),sight=button('cover-toggle'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
   const setListening=()=>{
@@ -117,6 +132,24 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     panel.querySelector('#roles')!.append(b);
     return b;
   });
+  const edit=document.createElement('div');
+  edit.id='assign';edit.hidden=true;
+  edit.setAttribute('role','group');edit.setAttribute('aria-label','Change the followed personality and replay');
+  const member=document.createElement('span');
+  edit.append(member);
+  const choices=titles.map((name,j)=>{
+    const choice=document.createElement('button');
+    choice.style.setProperty('--role',colours[j]);
+    choice.textContent=name[0];
+    choice.onclick=()=>{
+      if(!current||!current.length||selected<0||current[selected]===j)return;
+      options.lineup=reassign(current,selected,j);
+      showChoice();choice.blur();restart();
+    };
+    edit.append(choice);return choice;
+  });
+  if(!binding.crowd)panel.append(edit);
+  let lastMember=-1,priorOrder='';
   const heads=binding.rigs.map(r=>binding.names.indexOf('head'+r.suffix));
   const district=binding.crowd?document.createElement('canvas'):null;
   if(district){
@@ -182,7 +215,25 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean,wide:boolean){
     const h=f.hunt;
     if(!h)return;
-    selected=subject;
+    selected=subject;current=h.roles;
+    const editing=!binding.crowd&&subject>=0&&subject<h.roles.length;
+    edit.hidden=!editing;
+    if(editing){
+      const order=h.roles.join('');
+      if(lastMember!==subject||priorOrder!==order){
+        lastMember=subject;priorOrder=order;
+        const who=nameOf(binding.rigs[subject].id);
+        const swap=team!==undefined&&new Set(h.roles).size===4;
+        member.textContent=(swap?'Swap':'Set')+' · '+who;
+        for(const [i,b] of choices.entries()){
+          const active=h.roles[subject]===i;
+          b.setAttribute('aria-pressed',String(active));
+          const action=active?who+' is '+titles[i].toLowerCase():
+            (swap?'Swap with '+nameOf(binding.rigs[h.roles.indexOf(i)].id):'Set '+who)+' and replay as '+titles[i].toLowerCase();
+          b.title=action;b.setAttribute('aria-label',action);
+        }
+      }
+    }
     for(const ids of members)ids.length=0;
     group.hidden=!showTags||eyes||obscured;
     const x=f.pos;

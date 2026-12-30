@@ -15,6 +15,8 @@ Start the [local lab](../README.md#see-it-for-yourself). These links use the pre
 
 Click the simulation to give it keyboard focus. Hold **WASD** to take over from the automatic player, **Shift** to sprint, **Q** to parry or **E** to shove. Release movement to return control. Views **1–4** track the chase, follow a pursuer, look through the player's eyes or show the whole arena. Click a role repeatedly to cycle through its members. **Y** toggles tags and **H** hides the whole display.
 
+**Set a specific personality.** In any fixed yard cast, follow a zombie and press one of the four coloured letters in the last row. The same layout restarts. In a balanced ambush the teammate who had that role takes the old one. In a larger group only the chosen zombie changes. Try the [farmer team with a custom draw](http://localhost:4173/master.html?scene=ambush&team=1&seed=63133726&roles=fbac&view=close&who=2). The address remembers the cast order and selected body. Pick another mix or press **U** to clear the override.
+
 **Sound** lets you hear the pack. **O** changes whether zombies respond to calls and restarts the encounter. **L** switches on Cover. When the player breaks sight, a pursuer searches using its previous observations, nearby reports and obstacles. Follow [this search](http://localhost:4173/master.html?scene=hunt&seed=43402298&scatter=1&sight=1&view=close&who=3) to see the dashed estimate. [A clever mutant](http://localhost:4173/master.html?scene=hunt&seed=7601555&scatter=1&view=close&who=7) shows a diamond where it expects the visible player to go.
 
 ## Four ways to hunt

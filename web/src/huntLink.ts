@@ -1,6 +1,6 @@
 import {ambushTeam} from './ambush.ts';
 import {physicalBudgets} from './physicalBudget.ts';
-import {blend} from './persona.ts';
+import {blend,lineup} from './persona.ts';
 
 // Master links can change the pack draw and spectator settings, never
 // replace the frame URL or inject film options.
@@ -9,6 +9,8 @@ export function huntLink(defaults:string,q:URLSearchParams){
   if(!base.has('hunt'))throw Error('Expected a pack scene');
   const four=ambushTeam(base)!==undefined;
   const team=q.get('team');
+  const order=lineup(q,base);
+  if(order)base.set('roles',order);
   if(four&&(team==='1'||team==='2'))base.set('team',team);
   if(q.has('hunt'))base.set('hunt',blend(q.get('hunt'),four));
   for(const key of ['seed','shuffle']){

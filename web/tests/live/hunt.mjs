@@ -33,6 +33,30 @@ async function trial(q,w,h,count){
   const tap=async (code,key)=>{
     for(const type of ['keyDown','keyUp'])await send('Input.dispatchKeyEvent',{type,code,key});
   };
+  async function edit(){
+    if(count===23){assert.equal(await ev('!!document.querySelector("#assign")'),false);return}
+    await click('#roles button:first-child');
+    await until('!document.querySelector("#assign").hidden&&document.querySelector("#assign button").getAttribute("aria-pressed")==="true"');
+    const old=await ev('samples.at(-1)'),n=await ev('samples.length');
+    const i=+await ev('new URL(location.href).searchParams.get("who")');
+    assert.equal(old.roles[i],0);
+    await click('#assign button:nth-of-type(2)');
+    await until('samples.length==='+String(n+1)+'&&location.search.includes("roles=")&&recentHunt.t>.25');
+    const next=await ev('samples.at(-1)');
+    assert.deepEqual(next.pos,old.pos);
+    assert.equal(next.roles[i],1);
+    assert.equal(next.roles.filter((a,j)=>old.roles[j]!==a).length,count===4?2:1);
+    assert.equal(await ev('document.querySelector("#mix").value'),'custom');
+    const encoded=await ev('new URL(location.href).searchParams.get("roles")');
+    assert.equal(encoded,next.roles.map(j=>'afbc'[j]).join(''));
+    await tap('KeyR','r');
+    await until('samples.length==='+String(n+2)+'&&recentHunt.t>.25');
+    assert.deepEqual(await ev('samples.at(-1)'),next);
+    await ev('document.querySelector("#mix").value="mixed";document.querySelector("#mix").dispatchEvent(new Event("change"))');
+    await until('samples.length==='+String(n+3)+'&&!location.search.includes("roles=")&&recentHunt.t>.2');
+    if(count===4)assert.deepEqual(await ev('samples.at(-1)'),old);
+    else assert.equal(new Set(await ev('samples.at(-1).roles')).size,4);
+  }
   try{
     await until('document.getElementById("load")?.hidden && window.recentHunt?.t>.5',60000);
     const start=await ev('samples.at(-1)');
@@ -84,6 +108,7 @@ async function trial(q,w,h,count){
     assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'true');
     if(count===4){
       assert.ok(start.roles.every((v,i)=>next.roles[i]!==v));
+      await edit();
       assert.equal(await ev('document.querySelector("#mix").options.length'),5);
       const shuffle=await ev('new URL(location.href).searchParams.get("shuffle")');
       await click('#ambush button:last-child');
@@ -119,6 +144,7 @@ async function trial(q,w,h,count){
       assert.deepEqual(more.pos,start.pos);
       assert.ok(more.roles.filter(i=>i===id).length>count/2);
     }
+    await edit();
     if(count===23){
       // The crowd inspector and the pack's line-of-sight toggle coexist.
       assert.equal(await ev('document.querySelectorAll("#sight").length'),1);
