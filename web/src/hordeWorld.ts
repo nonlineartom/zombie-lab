@@ -1,3 +1,4 @@
+import {yardBearing} from './spawnTrig.ts';
 import {formation,deals} from './formation.ts';
 import {FormationNet} from './formationNet.ts';
 import {ambushCast,ambushLayout} from './ambush.ts';
@@ -108,7 +109,7 @@ function scatter(ids:string[],rnd:()=>number) {
   const clearance=(id:string)=>id==='legless'?1.25:id==='bloated_giant'?.9:.6;
   for(const id of ids.slice().sort((a,b)=>clearance(b)-clearance(a))){
     const {x,y}=pick(clearance(id));
-    poses.set(id,{x,y,yaw:Math.atan2(player.y-y,player.x-x)+(rnd()-.5)*1.2});
+    poses.set(id,{x,y,yaw:yardBearing(player.y-y,player.x-x)+(rnd()-.5)*1.2});
   }
   return {player,spawns:ids.map(id=>poses.get(id)!)};
 }
@@ -332,13 +333,13 @@ export class Horde {
       do{
         if(++this.startDraws>32)throw Error('Unable to separate extended yard starts');
         const {player,slots}=fullStarts(this.cast.map(c=>c.id),rand,disperse);
-        this.pack.reset(player.x,player.y,slots,groundZ(player.x,player.y));
+        this.pack.reset(player.x,player.y,slots,groundZ(player.x,player.y),true);
       }while(this.overlapAtRest());
     }else{
     const px=-.95,py=(rand()-.5)*.26;
     const spawns=this.cast.map(({id})=>{
       const [a,b]=starts[id],x=a+(rand()-.5)*.28,y=b+(rand()-.5)*.27;
-      return {x,y,yaw:Math.atan2(py-y,px-x)+(rand()-.5)*.28,z:groundZ(x,y)};
+      return {x,y,yaw:yardBearing(py-y,px-x)+(rand()-.5)*.28,z:groundZ(x,y)};
     });
     this.startDraws=1;
     if(disperse){
@@ -348,16 +349,16 @@ export class Horde {
       do{
         if(++this.startDraws>32)throw Error('No clear scattered start');
         const setup=scatter(this.cast.map(z=>z.id),rand);
-        this.pack.reset(setup.player.x,setup.player.y,setup.spawns);
+        this.pack.reset(setup.player.x,setup.player.y,setup.spawns,0,true);
       }while(this.clearScatter&&this.overlapAtRest());
     }else if(this.ambush!==undefined){
       // Draw the normal lane first, as in the training arena, to keep the
       // gait and trait RNG streams identical for a given body and seed.
       this.startDraws=ambushLayout(huntRandom(seed^0x53637b),(x,y,slots)=>{
-        this.pack.reset(x,y,slots);
+        this.pack.reset(x,y,slots,0,true);
         return !this.overlapAtRest();
       }).draws;
-    }else this.pack.reset(px,py,spawns);
+    }else this.pack.reset(px,py,spawns,0,true);
     }
     this.urges=this.traits.map((t,i)=>{
       if(this.variety)varyIndividual(t,seed,i);

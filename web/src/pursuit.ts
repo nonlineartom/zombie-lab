@@ -1,6 +1,7 @@
 // All positions here are observations. The only outputs to physics are a desired
 // velocity for the player and a bearing, range and speed request for each actor.
 import { HX, HY, groundZ, obstacles } from './arena.ts';
+import { escapeHeading, escapeBlend } from './spawnTrig.ts';
 
 type Point = { x: number; y: number };
 type Moving = Point & { vx: number; vy: number };
@@ -113,8 +114,9 @@ export interface PilotFlow {
 }
 
 const directions=40;
-const forwardX=Float64Array.from({length:directions},(_,k)=>Math.cos(k*Math.PI/20));
-const forwardY=Float64Array.from({length:directions},(_,k)=>Math.sin(k*Math.PI/20));
+const vectors=Array.from({length:directions},(_,k)=>escapeHeading(k));
+const forwardX=Float64Array.from(vectors,h=>h[0]);
+const forwardY=Float64Array.from(vectors,h=>h[1]);
 
 class Traffic {
   gap=new Float32Array(directions);
@@ -233,7 +235,7 @@ export class Pursuit {
       const angle = k * Math.PI / 20;
       let score = Number.isNaN(this.course) ? this.random() * 0.12 : (this.escaping ? 0.85 : 1.6) * Math.cos(angle - this.course);
       for (const range of [0.65, 1.6, 3.2, 4.7]) {
-        const q = along(p, angle, range);
+        const q = { x:p.x+range*forwardX[k], y:p.y+range*forwardY[k] };
         if (!this.pilot.clear(p, q)) {
           score -= range < 1 ? 14 : range < 2 ? 3.5 : 0.9;
           break;
@@ -251,7 +253,7 @@ export class Pursuit {
       if (score > best) { best = score; next = angle; way=k; }
     }
     this.course = next;
-    const slope = !this.flat && groundZ(p.x, p.y) < groundZ(p.x + Math.cos(next) * 0.5, p.y + Math.sin(next) * 0.5);
+    const slope = !this.flat && groundZ(p.x, p.y) < groundZ(p.x + forwardX[way] * 0.5, p.y + forwardY[way] * 0.5);
     let speed = this.escaping ? 2.35 : 0.39 + 0.24 * unit((3.5 - nearest) / 2.6) + (slope ? 0.16 : 0);
     if(traffic){
       // Walk briskly into a gap when encircled. Only a real attacker can
@@ -260,9 +262,9 @@ export class Pursuit {
       if(!this.escaping)speed+=.35*unit((2.75-traffic.nearest)/2);
       speed=Math.min(speed,.2+.62*pressure+1.3*room);
     }
-    const blend = 1 - Math.exp(-dt * (this.escaping ? 9 : 4.5));
-    this.vx += blend * (speed * Math.cos(next) - this.vx);
-    this.vy += blend * (speed * Math.sin(next) - this.vy);
+    const blend = escapeBlend(dt, this.escaping);
+    this.vx += blend * (speed * forwardX[way] - this.vx);
+    this.vy += blend * (speed * forwardY[way] - this.vy);
   }
 
   private discover(key: string, bonus: number) {

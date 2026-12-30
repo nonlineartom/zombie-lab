@@ -28,7 +28,9 @@ try{
   // The ordinary run builds the exact same sources as the live laboratory.
   const spawnPlugin={name:'native-spawn-control',enforce:'pre',transform(_source,id){
     if(legacy&&id.endsWith('/src/spawnTrig.ts'))
-      return 'export const platformBearing=Math.atan2, yawCos=Math.cos, yawSin=Math.sin;';
+      return `export const platformBearing=Math.atan2, yardBearing=Math.atan2, yawCos=Math.cos, yawSin=Math.sin;
+        export const escapeHeading=k=>[Math.cos(k*Math.PI/20),Math.sin(k*Math.PI/20)];
+        export const escapeBlend=(dt,fast)=>1-Math.exp(-dt*(fast?9:4.5));`;
   }};
   if(production){
     const built=await build({configFile:false,publicDir:false,plugins:[spawnPlugin],logLevel:'error',build:{target:'es2022',write:false,rollupOptions:{input:'tests/platform-parity-worker.mjs'}}});

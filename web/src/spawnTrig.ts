@@ -1,6 +1,6 @@
-// Deterministic trigonometry for flat platform starts. Spawn bearings have
-// dx > 0 and |halfYaw| < 1. Formulas and coefficients from fdlibm, with
-// this notice:
+// Deterministic trigonometry for starts and player escape headings. Platform
+// bearings have dx > 0. Yard starts include all quadrants, with half
+// yaw bounded by 1.9. Formulas and coefficients from fdlibm, with this notice:
 // Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
 // Developed at SunPro, a Sun Microsystems, Inc. business.
 // Permission to use, copy, modify, and distribute this software is freely
@@ -60,17 +60,59 @@ function kernelCos(x:number,tail=0){
   const q=Math.abs(x)>.78125?.28125:Math.floor(Math.abs(x)*2**21)/2**23;
   return (1-q)-((.5*t-q)-b);
 }
+// Reduce near pi/2 with one more split. Subtracting just the normal
+// low part there could discard most of the bits of a near-zero cosine.
+function reduceYaw(a:number,n=1){
+  let hi=a-n*1.5707963267341256,lo=n*6.077100506506192e-11;
+  // For n=1 use the trainer’s high-word test around pi/2. Other
+  // quadrants are sampled only at nine-degree intervals.
+  if(n===1?Math.floor(a*1048576)===0x1921fb:a===n*(Math.PI/2)){
+    hi-=n*6.077100506303966e-11;lo=n*2.0222662487959506e-21;
+  }
+  const rem=hi-lo;
+  return [rem,(hi-rem)-lo] as const;
+}
 export function yawSin(x:number){
   const a=Math.abs(x);
+  if(a<2**-27)return x;
   if(a<=Math.PI/4)return kernelSin(x);
-  if(a>1)return Math.sin(x);
-  const hi=a-1.5707963267341256,rem=hi-6.077100506506192e-11;
-  return Math.sign(x)*kernelCos(rem,(hi-rem)-6.077100506506192e-11);
+  if(a>1.9)return Math.sin(x);
+  const [rem,tail]=reduceYaw(a);
+  return Math.sign(x)*kernelCos(rem,tail);
 }
 export function yawCos(x:number){
   const a=Math.abs(x);
   if(a<=Math.PI/4)return kernelCos(x);
-  if(a>1)return Math.cos(x);
-  const hi=a-1.5707963267341256,rem=hi-6.077100506506192e-11;
-  return -kernelSin(rem,(hi-rem)-6.077100506506192e-11);
+  if(a>1.9)return Math.cos(x);
+  const [rem,tail]=reduceYaw(a);
+  return Math.abs(rem)<2**-27?-rem:-kernelSin(rem,tail);
+}
+
+/** Right and left quadrants for the yards. Angles are bounded by pi
+ * before a small random heading offset. Keep signed zero at the seam. */
+export function yardBearing(y:number,x:number){
+  if(!x||!y)return Math.atan2(y,x);
+  if(x>0)return platformBearing(y,x);
+  const offset=platformBearing(Math.abs(y),-x)-1.2246467991473532e-16;
+  return y<0?offset-Math.PI:Math.PI-offset;
+}
+
+// Only the pilot's forty discrete directions are needed here. Splitting
+// the nearest multiple of pi/2 keeps the residual accurate on the axes.
+export function escapeHeading(k:number){
+  const a=k*Math.PI/20;
+  if(k<=5)return [yawCos(a),yawSin(a)] as const;
+  const n=Math.round(k/10);
+  const [rem,tail]=reduceYaw(a,n);
+  const c=kernelCos(rem,tail),s=Math.abs(rem)<2**-27?rem:kernelSin(rem,tail);
+  return n===1?[-s,c]:n===2?[-c,-s]:n===3?[s,-c]:[c,s];
+}
+
+// The autopilot runs once on the first 20 ms tick, then every 100 ms.
+// Precompute 1 - exp(-dt * rate) at the two trained rates. A single ulp
+// here can change the force sent straight into the double-precision solver.
+export function escapeBlend(dt:number,escaping:boolean){
+  if(dt===.1)return escaping?.5934303402594009:.3623718483782268;
+  if(dt===.02)return escaping?.164729788588728:.08606881472877181;
+  return 1-Math.exp(-dt*(escaping?9:4.5));
 }

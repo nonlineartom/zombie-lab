@@ -6,7 +6,7 @@
 
 Choose **Edit one role** to change a single zombie in a group of 26. Pick a body, set a role above each map and press Play. Under the maps, select a teammate whose damage changed to follow them on both sides. Each example was chosen for a visible difference. The [full experiment](../evidence/hunt/edit.json) covers all 416 starts.
 
-Try the office worker with defence on. When he is Aggressive, the man in a hoodie and the office worker hit at 5.080 and 5.085 seconds. When he is Boisterous, Two heads lands the first hit at 10.400. Make him Fast and he gets there himself at 4.195.
+Try the office worker with defence on. To play it live, [follow him in the yard](http://localhost:4173/master.html?scene=full-hunt&seed=327219535&view=close&who=0) and choose a role under his name. When he is Aggressive, the man in a hoodie and the office worker hit at 5.080 and 5.085 seconds. When he is Boisterous, Two heads lands the first hit at 10.400. Make him Fast and he gets there himself at 4.195.
 
 Choose **Swap roles** in the replay to try every assignment in 12 ambushes. Set a personality under either map and the teammate with that job swaps roles. Both maps stay at the same time. Open **Compare all 24 assignments** to see which bodies and personalities landed the first hit, check the range of HP lost and load any two recordings side by side. These 576 runs keep the bodies, starting positions and individual traits fixed within each comparison.
 

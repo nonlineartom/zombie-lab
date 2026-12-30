@@ -1,3 +1,4 @@
+import {yardBearing} from './spawnTrig.ts';
 import {groundZ,HX,HY,obstacles} from './arena.ts';
 
 // The second cast trained with local ground-height probes. The probes
@@ -31,7 +32,7 @@ export function fullStarts(ids:string[],rand:()=>number,scatter:boolean){
       if(Math.abs(x)>HX-r||Math.abs(y)>HY-r||groundZ(x,y)>0)continue;
       if(obstacles.some(o=>Math.abs(x-o.x)<o.w*.5+r&&Math.abs(y-o.y)<o.d*.5+r))continue;
       if(taken.some(o=>(x-o.x)**2+(y-o.y)**2<(r+o.r)**2))continue;
-      taken.push({x,y,r});slots[i]={x,y,yaw:Math.atan2(player.y-y,player.x-x)+(rand()-.5)*.88};
+      taken.push({x,y,r});slots[i]={x,y,yaw:yardBearing(player.y-y,player.x-x)+(rand()-.5)*.88};
       found=true;break;
     }
     if(!found)throw Error('No free footprint for '+ids[i]);
