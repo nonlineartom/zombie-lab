@@ -10,7 +10,7 @@ Training and evaluation for Pack hunt ran on the M6 Mac mini. The two pursuit ac
 
 Against a simulated evasive player, the share of four-body chases with a damaging hit rose from 41.4% to 73.1%. Falls rose from 0.18 to 0.53 per chase. In the 26-body yard, mean HP lost rose from 39.61 to 49.87 over 16 seconds, with fewer falls than the original pursuit. The [release audit](web/scripts/check-hunt.mjs) reproduced 25 measurements across all 4,160 saved chases. The live role editor matched all 66 contacts in the four recorded office-worker chases. These checks cover the tested M6 and Chromium setup.
 
-The offline replay includes 114 layouts. **Edit one role** holds 25 of the 26 assignments fixed. **Swap roles** offers all 24 arrangements in a four-body ambush. **Clever choices** and **Pace and lead** show a pursuer deciding whether to accelerate or change course. Use the arrows to step through its forecasts and **First hit** to see whether it reached the player.
+The offline replay includes 122 layouts. Select **Yard surges** to compare two runners over the same four seconds in two versions of a chase. **Edit one role** holds 25 of the 26 assignments fixed. **Swap roles** offers all 24 arrangements in a four-body ambush. **Clever choices** and **Pace and lead** show a pursuer deciding whether to accelerate or change course. Use the arrows to step through its forecasts and **First hit** to see whether it reached the player.
 
 ## Second cast and master lab · 29 December 2026
 

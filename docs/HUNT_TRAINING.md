@@ -632,6 +632,10 @@ RESUME=1 JOBS=8 node training/surge-learn.mjs results/surge-resumed
 
 The [attack audit](../web/training/surge-attacks.mjs) reruns all six trials on every test layout and checks the movement and attack scores before tracing damage. For each simultaneous rush from 3 through 12 s, ask whether one or both members deal damage in the next four seconds. The player must still have health at the observation. Exclude the observation instant itself. Both partners must hit within the same window, and each strike can contribute HP only once even when windows overlap. Cap damage at 100 HP in solver order. These are associations with earlier motion. To measure the effect of enabling the controller, compare the whole matched chases, including those without a paired rush.
 
+The [calibration results](../evidence/hunt/surges/tune.json) put the 36th update from the balance run first. The best fixed alternative was the original district amplitude, so the fixed shared run and the district run in the [test](../evidence/hunt/surges/test.json) are identical. The two candidates passed the movement, timing, pressure, attack participation and damage checks. Both exceeded the fall limit. Keep these controllers out of the live yard.
+
+The [recorder](../web/training/surge-record.mjs) takes a gain and a loss in damage for shared versus independent timing in each combination of Mixed or Wild and grouped or scattered. It ranks layouts with the most simultaneous rushes and looks for a moment when that particular pair was absent in the solo run. It favours a rush followed by a damaging hit and requires at least four seconds remaining. It rechecks all five distinct routes on every chosen layout against the corresponding test row. Use the full results for frequencies.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
@@ -669,6 +673,7 @@ node training/formation-record.mjs results/formation-record.json
 JOBS=4 node training/hunt-edit-record.mjs
 JOBS=4 node training/closing-record.mjs ../evidence/hunt/closing/model.json ../evidence/hunt/closing/tune.json ../evidence/hunt/closing/test.json
 SPLIT=1 JOBS=4 node training/closing-record.mjs ../evidence/hunt/cut/model.json ../evidence/hunt/cut/tune.json ../evidence/hunt/cut/test.json
+JOBS=4 node training/surge-record.mjs
 node training/hunt-replay.mjs results results/Pack_replay.html
 npm run test:hunt:replay -- results/Pack_replay.html
 ```

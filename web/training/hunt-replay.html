@@ -176,6 +176,33 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
   #forecasts section{padding-inline:5px}
   #forecasts td,#forecasts th{padding:6px 2px;font-size:10px}
 }
+#surgeTip{margin:-3px 0 12px;font-size:13px;color:#c8d8d9}
+#findPair{padding:4px 9px;font-size:12px;min-height:28px;margin:0 6px 4px 0;border-color:#438372;color:#a8edda}
+#surgeTip b{color:#ffd275}#surgeTip strong{color:#70eacb}
+.readout.pack{background:#152724;border-top-color:#35544e}
+.readout.pack b{color:#fae4ae}.readout.pack span{color:#c2ded5}
+.readout.pack button{background:#22433b;border-color:#386358}.readout.pack button:hover{background:#315a51}
+canvas.runChart{height:45px;aspect-ratio:auto;background:#10211f}
+@media(max-width:750px){#surgeTip{font-size:12px}canvas.runChart{height:38px}}
+canvas.runChart[hidden]{display:none}
+#afterPair{border:1px solid var(--line);border-radius:12px;background:var(--box);margin-bottom:16px;scroll-margin:12px}
+@media(max-width:750px){#afterPair{scroll-margin-top:112px}}
+#afterPair summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:680}
+#afterPair p{margin:0 14px 12px;font-size:12px;color:var(--mid)}
+#afterPair .anchor{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px;align-items:center}
+#afterPair .anchor select{max-width:100%;min-width:0;text-overflow:ellipsis;flex:1 1 285px;font-size:12px;color:#a8edda}
+#afterPair button{font-size:12px;min-height:30px;padding:5px 9px}
+#pairResults{margin:0 14px 12px}
+#pairResults section{padding:12px;border-radius:8px;background:#0e191c;min-width:0}
+#pairResults h3{margin:0;font-size:13px}
+#pairResults small{display:block;color:var(--mid);font-size:12px;padding:5px 0}
+#pairResults small.linked{color:#70eacb}
+#pairResults .track{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line);padding-top:5px;margin-top:5px;min-height:34px;font-size:12px}
+#pairResults .track b{display:flex;align-items:center;gap:5px;font-weight:580;flex:1;min-width:0;overflow-wrap:anywhere}
+#pairResults .track em{font:600 11px var(--mono);color:var(--tint)}
+#pairResults .track span{color:#a6bcbc}
+#pairResults .track button{color:#ffcfaa;font-variant-numeric:tabular-nums}
+@media(max-width:410px){#pairResults section{padding:8px}#pairResults{margin:0 7px 8px}#pairResults button{font-size:11px;padding:4px}}
 </style>
 </head>
 <body>
@@ -201,6 +228,7 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <p id="tip" hidden>Change a personality below either map to swap two roles. The start and each body's individual traits stay fixed.</p>
 <p id="singleTip" hidden>Choose a role for <strong id="subject"></strong> above each map. The other 25 zombies keep their roles.</p>
 <p id="forecastTip" hidden><button type="button" id="backTo"></button>Follow any <b>C</b> and use the arrows below either map to step between its choices. The <b>◇</b> marks where it expects the player to go. Choose <b>First hit</b> to jump to its attack.</p>
+<p id="surgeTip" hidden><button type="button" id="findPair">Find pair</button><b>Gold</b> marks a zombie accelerating towards the player. A <strong>mint line</strong> links it to a nearby runner. Follow one to see its speed below. Select a bar to jump in time, or use the arrows to find another pair.</p>
 <div class="panes" id="maps"></div>
 <section class="controls" aria-label="Playback">
 <button id="play" type="button">▶ Play</button>
@@ -211,6 +239,16 @@ header{margin:0 0 12px}.brand{font-size:17px}.rack,.legend{gap:6px}.rack{margin:
 <button id="zoom" type="button" aria-pressed="true">Close</button>
 <button id="paths" type="button" aria-pressed="true">Paths</button>
 </section>
+<details id="afterPair" hidden>
+<summary>Did either runner land a hit?</summary>
+<div class="anchor">
+  <select id="pairPick" aria-label="Two runners to compare at the same time on both maps"></select>
+  <button id="pairReturn" type="button">Back to rush</button>
+</div>
+<p id="pairRange"></p>
+<div class="panes" id="pairResults"></div>
+<p>A and B mark the maps where the two zombies were rushing together. Pick a time to return to the rush or a hit to see the contact. The comparison stays on that pair as the chase plays. Damage stops at 100 HP.</p>
+</details>
 <details id="forecasts" hidden>
 <summary>What did the network expect?</summary>
 <p>Each map shows the last decision by the zombie you follow. The <strong>highlight</strong> marks the move it actually tried. <span id="sourceNote">Only Learned timing follows the recommendation.</span> Each comparison uses the view from that map at that instant.</p>
@@ -245,6 +283,11 @@ const colours=['#ff8877','#ffdc71','#65ebcc','#c2a1ff','#bdc9cd'];
 const roles=['Aggressive','Fast','Boisterous','Clever','Original'];
 const types={mouth:'Bite',hand:'Hand hit',parry:'Parry',grip:'Grab',shove:'Shove'};
 const methods={
+  private:['Solo timing','The same learned gates follow each zombie’s own rhythm. Calls still pass between neighbours.'],
+  model:['Shared timing','Nearby walkers exchange timing signals. Two learned gates set how much to speed up or ease off.'],
+  simple:['Fixed · shared','Walkers share their rhythm with fixed strengths for rushing and easing off.'],
+  individual:['Fixed · solo','The same fixed strengths with independent timing.'],
+  transfer:['Full swings','The district rhythm goes to the physical walkers at its original strength, subject to traffic and balance checks.'],
   usual:['Usual approach','Clever pursuers follow their normal forecast.'],
   previous:['Earlier timing','The first model can change the lead only when it accelerates.'],
   learned:['Learned timing','A network chooses when to accelerate and how far to lead the player.'],
@@ -310,12 +353,26 @@ function panel(side){
   const arrow=d=>{
     const button=el('button','',d<0?'←':'→');button.type='button';
     button.title=(d<0?'Previous':'Next')+' choice on map '+side;
-    button.setAttribute('aria-label',button.title);button.onclick=()=>jumpChoice(obj,d);
+    button.setAttribute('aria-label',button.title);button.onclick=()=>set.surge?rushStep(obj,d):jumpChoice(obj,d);
     return button;
   };
   obj.prev=arrow(-1);obj.next=arrow(1);
   obj.prevEstimate=arrow(-1);obj.nextEstimate=arrow(1);
   obj.strip.append(text,obj.prev,obj.next);page.append(obj.strip);
+  obj.chart=el('canvas','runChart');obj.chart.hidden=true;obj.chart.tabIndex=0;
+  obj.chart.setAttribute('role','slider');
+  obj.chart.setAttribute('aria-valuemin','0');
+  obj.chart.title='Speed over time · gold marks a rush, mint marks a pair. Click to seek.';
+  obj.chart.onclick=e=>{
+    const b=obj.chart.getBoundingClientRect();
+    pause();t=Math.round(scene.seconds*5*clamp((e.clientX-b.left-12)/(b.width-24),0,1))/5;paint();
+  };
+  obj.chart.onkeydown=e=>{
+    if(['ArrowDown','ArrowUp','Home','End'].includes(e.code)){
+      e.preventDefault();pause();
+      t=e.code==='Home'?0:e.code==='End'?scene.seconds:clamp(t+(e.code==='ArrowUp'?.2:-.2),0,scene.seconds);paint();
+    }
+  };
   obj.members=Array.from({length:4},(_,i)=>{
     const box=el('label'),name=el('span'),picker=el('select');
     choices(picker,roles.slice(0,4).map((r,j)=>[j,r]));
@@ -404,15 +461,27 @@ function load(){
   $('guard').setAttribute('aria-pressed',String(guarded));
   $('guard').textContent=guarded?'Defence on':'Defence off';
   $('guard').title=$('guard').disabled?'One defence setting recorded for this start':'Switch defence on this start';
-  $('context').textContent=set.n+' zombies  ·  '+((set.single||set.closing)?(scene.mode==='wild'?'Wild':'Mixed')+'  ·  '+scene.seed+'  ·  ':'')+(patterns[scene.pattern]||(
+  $('context').textContent=set.n+' zombies  ·  '+((set.single||set.closing||set.surge)?(scene.mode==='wild'?'Wild':'Mixed')+'  ·  '+scene.seed+'  ·  ':'')+(patterns[scene.pattern]||(
     scene.team!==undefined?['Stalker team','Farmer team','Giant team'][scene.team]:
     scene.scatter?'Scattered':'Grouped'));
   for(const p of panels){
     p.key=p.select.value;p.data=record[p.key];p.lastEvent=-2;
     p.select.title=methods[p.key][1];p.h2.textContent=p.side+'  ·  '+methods[p.key][0];
-    p.strip.hidden=!set.closing;
+    p.strip.hidden=!set.closing&&!set.surge;
+    p.strip.classList.toggle('pack',!!set.surge);
+    p.mate=-1;p.rise=null;p.chart.hidden=true;
+    if(!set.surge)p.chart.remove();
+    if(set.surge){
+      p.strip.after(p.chart);
+      p.times=changesOfPair(p.data.strides);
+      p.chart.setAttribute('aria-valuemax',String(scene.seconds));
+    }
+    for(const [arrow,dir] of [[p.prev,'Previous'],[p.next,'Next']]){
+      arrow.title=dir+(set.surge?' pair':' choice')+' on map '+p.side;
+      arrow.setAttribute('aria-label',arrow.title);
+    }
     p.first=null;p.tracked=null;
-    if(set.closing){
+    if(set.closing||set.surge){
       p.first=new Map();
       let dealt=0;
       for(const [ms,i,,damage] of p.data.events){
@@ -451,7 +520,9 @@ function load(){
     if(!p.buttons.length)p.list.append(el('p','empty','No contacts were recorded in this run.'));
   }
   compareDraws();
-  $('meaning').textContent=set.split?
+  if(set.surge)matchedRushes();
+  $('meaning').textContent=set.surge?
+    'The speed bars compare two 0.8 second intervals, updated every 0.2 seconds from 3 s. Gold marks a gain above 0.22 m/s with a speed above 0.62 m/s and more than 0.42 m/s towards the player. A mint underline marks a pair. One is the other’s nearest eligible neighbour within three metres with a clear line between them, and both rushed. Gaps exclude falls, crawlers, contact and the attack zone. The maps start with the same roles, traits and poses. Four examples favour shared timing on pack damage and four favour solo timing.':set.split?
     'Pace and lead compares two networks on a matched start. Every eligible Clever walker can adjust its approach. The later network can change the lead without a burst, or use an intermediate stride on any line. Four examples show a hit gained by the featured zombie and four show a hit lost compared with Earlier timing. Each opens on a move the earlier network could not choose.':set.closing?
     'All 26 roles and starting poses stay fixed. Every eligible Clever walker can change course. An opening allows up to one second of quicker pursuit, with the same lead, a shorter lead or a wider turn. The fixed choice repeats the same response at every opening. Random timing uses the frequencies measured in separate chases. Four examples show the featured zombie gaining a hit with learned timing and four show it losing one.':set.single?
     'For each of the 26 bodies we chose a start and two roles that illustrate a change in who struck the player. These examples favour large differences. The other two roles and both defence settings are available on the same layout.':
@@ -491,6 +562,13 @@ function layout(index){
     panels[0].select.value=scene.mixed;
     panels[1].select.value=[...scene.mixed].map(c=>'fbca'['afbc'.indexOf(c)]).join('');
   }
+  $('surgeTip').hidden=$('afterPair').hidden=!set.surge;
+  if(!set.surge)$('afterPair').open=false;
+  else marked=[scene.at,scene.who,scene.other];
+  if(set.surge){
+    panels.forEach((p,j)=>p.select.value=set.modes[j]);
+    t=scene.at/1000;
+  }
   $('forecastTip').hidden=$('forecasts').hidden=!set.closing;
   if(!set.closing)$('forecasts').open=false;
   if(set.closing){
@@ -502,12 +580,13 @@ function layout(index){
   singleView();
   if(!scene.routes[+guarded])guarded=!guarded;
   $('scrubber').max=scene.seconds;
-  t=Math.min(t,scene.seconds);focus=(set.single||set.closing)?scene.who:-1;
+  t=Math.min(t,scene.seconds);focus=(set.single||set.closing||set.surge)?scene.who:-1;
   choices($('follow'),[[-1,'All zombies'],...scene.names.map((name,j)=>[j,name])],focus+1);
   load();
 }
 function change(index){
   set=sets[index];$('set').selectedIndex=index;
+  methods.usual=set.surge?['Usual pace','The ordinary full-cast pursuit without the timing signal.']:['Usual approach','Clever pursuers follow their normal forecast.'];
   if(set.closing){
     tactics=set.split?splitTactics:basicTactics;
     methods.learned[0]=set.split?'Split timing':'Learned timing';
@@ -519,9 +598,9 @@ function change(index){
       'Only Learned timing follows the recommendation.';
   }
   $('sceneType').textContent=set.single?'Edit role for':'Start';
-  $('set').closest('.rack').classList.toggle('single',!!(set.single||set.closing));
+  $('set').closest('.rack').classList.toggle('single',!!(set.single||set.closing||set.surge));
   $('scene').setAttribute('aria-label',set.single?'Change one zombie':'Layout');
-  choices($('scene'),set.entries.map(({seed,pattern,names,who},i)=>[i,set.closing?(i+1)+'  ·  '+names[who]:set.single?names[who]:(pattern?patterns[pattern]:'Seed')+'  '+seed]));
+  choices($('scene'),set.entries.map(({seed,pattern,names,who},i)=>[i,(set.closing||set.surge)?(i+1)+'  ·  '+names[who]:set.single?names[who]:(pattern?patterns[pattern]:'Seed')+'  '+seed]));
   panels.forEach((p,i)=>choices(p.select,set.modes.map(k=>[k,methods[k][0]]),i));
   layout(0);
 }
@@ -532,6 +611,182 @@ const basicTactics=['Usual line','Same line, faster','Shorter lead','Wider turn'
 const splitTactics=['Usual · same','Burst · same','Burst · short','Burst · wide',
   'Usual · short','Usual · wide','Medium · same','Medium · short','Medium · wide'];
 let tactics=basicTactics;
+function rushAt(row,i){
+  return i>=0&&!!(row&&(row[0]&(1<<i)));
+}
+function partner(row,i){
+  if(!rushAt(row,i))return -1;
+  const j=row[1][i][3];
+  return rushAt(row,j)?j:-1;
+}
+function linkedTo(row,i){
+  if(!rushAt(row,i))return -1;
+  const other=partner(row,i);
+  if(other>=0)return other;
+  return row[1].findIndex((_,j)=>partner(row,j)===i);
+}
+// Keep the same clock and two identities on both sides, even when
+// only one side has a simultaneous rush. Seeking a hit leaves it pinned.
+let marked;
+function stamp(ms,i,j){return [ms,Math.min(i,j),Math.max(i,j)].join('/')}
+function later(data,at,i,j){
+  let hp=100,start=100;
+  const results=new Map([[i,{loss:0}],[j,{loss:0}]]);
+  for(const [ms,who,,damage] of data.events){
+    if(ms>at+4000||!hp)break;
+    const loss=Math.min(hp,damage);hp-=loss;
+    if(ms<=at){start=hp;continue}
+    const part=results.get(who);
+    if(part&&loss){part.loss+=loss;part.first??=ms}
+  }
+  const row=data.strides[at/200];
+  return {linked:partner(row,i)===j||partner(row,j)===i,hp,start,results};
+}
+function matchedRushes(){
+  const times=new Map();
+  const add=(key,side)=>{
+    if(!times.has(key))times.set(key,new Set());
+    if(side)times.get(key).add(side);
+  };
+  const here=stamp(...marked);
+  add(here);
+  for(const p of panels)for(const [k,row] of p.data.strides.entries()){
+    if(!row)continue;
+    for(let i=0;i<set.n;i++){
+      const j=partner(row,i);
+      if(j>=0)add(stamp(k*200,i,j),p.side);
+    }
+  }
+  const options=[];
+  for(const [key,sides] of times){
+    const [ms,i,j]=key.split('/').map(Number);
+    const maps=sides.size?[...sides].join(' + '):'Neither';
+    options.push([key,(ms/1000).toFixed(1)+' s · '+scene.names[i]+' + '+scene.names[j]+' · '+maps,ms]);
+  }
+  options.sort((a,b)=>a[2]-b[2]);
+  choices($('pairPick'),options,options.findIndex(x=>x[0]===here));
+  showAfter();
+}
+function showAfter(){
+  const [at,i,j]=marked,end=Math.min(scene.seconds*1000,at+4000);
+  const shorter=end<at+4000;
+  $('pairRange').textContent='From '+(at/1000).toFixed(1)+' to '+(end/1000).toFixed(1)+' s'+
+    (shorter?' · Recording ends before four seconds have elapsed.':' · First hit and total damage per runner over the next four seconds.');
+  const dest=$('pairResults');
+  dest.replaceChildren();
+  for(const p of panels){
+    const {start,hp,results,linked}=later(p.data,at,i,j);
+    const card=el('section');
+    card.append(el('h3','',p.side+' · '+methods[p.key][0]),
+      el('small',linked?'linked':'',(linked?'Rushing together':'No link')+' · '+(start?'Player '+start+' → '+hp+' HP':'Player already at 0 HP')));
+    for(const [who,r] of results){
+      const line=el('div','track'),label=el('b'),role=p.data.roles[who];
+      label.style.setProperty('--tint',colours[role]);
+      label.title=roles[role];
+      label.append(el('em','',chips[role]),scene.names[who]);line.append(label);
+      if(r.loss){
+        const go=el('button','',(r.first/1000).toFixed(3)+' s ↗ · −'+r.loss+' HP');
+        go.title='Follow '+scene.names[who]+' to the first hit after the rush on map '+p.side;
+        go.onclick=()=>{
+          pause();t=r.first/1000;follow(who);
+          p.chart.closest('article').scrollIntoView({block:'center'});
+        };
+        line.append(go);
+      }else line.append(el('span','',start?'No damage':'—'));
+      card.append(line);
+    }
+    dest.append(card);
+  }
+}
+function revisit(){
+  pause();t=marked[0]/1000;follow(marked[1]);
+}
+$('pairReturn').onclick=()=>{
+  revisit();
+  const [at,i,j]=marked;
+  const p=panels.find(p=>later(p.data,at,i,j).linked)??panels[1];
+  p.chart.closest('article').scrollIntoView({block:'center'});
+};
+$('pairPick').onchange=()=>{
+  marked=$('pairPick').value.split('/').map(Number);
+  showAfter();revisit();
+};
+function changesOfPair(rows){
+  const times=[];
+  for(let k=1;k<rows.length;k++){
+    if(!rows[k])continue;
+    for(let i=0;i<set.n;i++){
+      const j=partner(rows[k],i);
+      if(j>=0&&partner(rows[k-1],i)!==j&&partner(rows[k-1],j)!==i){
+        times.push([k*200,i]);break;
+      }
+    }
+  }
+  return times;
+}
+function rushStep(p,d){
+  const at=Math.round(t*1000);
+  const item=d<0?p.times.findLast(x=>x[0]<at):p.times.find(x=>x[0]>at);
+  if(item){
+    const [ms,i]=item;
+    marked=[ms,i,partner(p.data.strides[ms/200],i)];
+    $('pairPick').value=stamp(...marked);
+    showAfter();revisit();
+  }
+}
+function showSurge(p){
+  const now=Math.round(t*1000),k=Math.floor(now/200),row=p.data.strides[k];
+  p.rise=row;p.mate=linkedTo(row,focus);
+  p.prev.disabled=!p.times.length||now<=p.times[0][0];
+  p.next.disabled=!p.times.length||now>=p.times.at(-1)[0];
+  const v=row?.[1][focus];
+  const count=scene.names.reduce((n,_,i)=>n+Number(rushAt(row,i)),0);
+  const all=count+' rushing';
+  p.chart.hidden=focus<0;
+  if(!row){
+    p.choice.textContent='Measuring motion';
+    p.forecast.textContent='First reading at 3.00 s';
+  }else if(focus<0){
+    p.choice.textContent=all;
+    p.forecast.textContent='Pick a zombie to track its speed';
+  }else if(!v){
+    p.choice.textContent='Outside the approach';
+    p.forecast.textContent=all+' in the pack';
+  }else{
+    const show=n=>(n/1000).toFixed(2);
+    p.choice.textContent=show(v[0])+' m/s  ·  '+(v[1]>=0?'+':'−')+show(Math.abs(v[1]))+' m/s';
+    const label=p.mate>=0?'With '+scene.names[p.mate]:rushAt(row,focus)?'Solo rush':'No pair';
+    p.forecast.textContent=label+'  ·  '+all;
+  }
+}
+function graph(p,top){
+  if(p.chart.hidden)return;
+  const c=p.chart,w=c.clientWidth,h=c.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(!w||!h)return;
+  if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){
+    c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);
+  }
+  const ctx=c.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const step=(w-24)/(p.data.strides.length-1);
+  ctx.fillStyle='#2b423f';ctx.fillRect(11,h-6,w-22,1);
+  for(const [i,row] of p.data.strides.entries()){
+    const speed=row?.[1][focus]?.[0];
+    if(speed==null)continue;
+    const height=Math.max(1,(h-13)*speed/top);
+    const x=12+(i-.5)*step;
+    ctx.fillStyle=rushAt(row,focus)?'#ffce70':'#628685';
+    ctx.fillRect(x,h-6-height,Math.max(1,step-1),height);
+    if(linkedTo(row,focus)>=0){
+      ctx.fillStyle='#69f2d0';ctx.fillRect(x,h-5,Math.max(1,step-.6),3);
+    }
+  }
+  const cursor=12+t*5*step;
+  ctx.fillStyle='#fffce8';ctx.fillRect(cursor-1,3,2,h-6);
+  ctx.beginPath();ctx.arc(cursor,4,2.6,0,Math.PI*2);ctx.fill();
+  c.setAttribute('aria-valuenow',t.toFixed(3));
+  c.setAttribute('aria-valuetext',t.toFixed(2)+' seconds · '+p.choice.textContent+' · '+p.forecast.textContent);
+}
 function jumpChoice(panel,d){
   const row=panel.data.steps[focus]?.filter(s=>d<0?s[0]<Math.round(t*1000):s[0]>Math.round(t*1000));
   const step=row?.at(d<0?-1:0);
@@ -609,7 +864,9 @@ function camera(){
       xmin=Math.min(xmin,p.mark[0]);xmax=Math.max(xmax,p.mark[0]);
       ymin=Math.min(ymin,p.mark[1]);ymax=Math.max(ymax,p.mark[1]);
     }
-    for(const z of focus===-1?[0]:[0,2*(focus+1)]){
+    const points=focus===-1?[0]:[0,2*(focus+1)];
+    if(p.mate>=0)points.push(2*(p.mate+1));
+    for(const z of points){
       xmin=Math.min(xmin,a[z]);xmax=Math.max(xmax,a[z]);
       ymin=Math.min(ymin,a[z+1]);ymax=Math.max(ymax,a[z+1]);
     }
@@ -667,7 +924,7 @@ function draw(p,cam){
   ctx.lineJoin='round';ctx.lineCap='round';
   for(let i=-1;i<scene.names.length;i++){
     const j=2*i+2,selected=focus>=0&&i===focus;
-    ctx.strokeStyle=colour(i);ctx.globalAlpha=i<0?.82:focus>=0&&!selected?.09:selected?.95:.64;
+    ctx.strokeStyle=colour(i);ctx.globalAlpha=i<0?.82:focus>=0&&!selected&&p.mate!==i?.09:selected?.95:.64;
     ctx.lineWidth=selected?3.4:i<0?2.8:1.65;
     ctx.beginPath();
     for(let k=from;k<=end;k++){
@@ -681,6 +938,19 @@ function draw(p,cam){
   const size=clamp(w/54,6.9,12)*(close?1:.91)*(set.n>11?.85:1);
   const order=scene.names.map((_,i)=>i);
   if(focus!==-1)order.push(...order.splice(order.indexOf(focus),1));
+  if(p.rise){
+    const done=new Set();
+    for(const i of order){
+      const j=partner(p.rise,i);
+      if(j<0||done.has(j*set.n+i))continue;
+      done.add(i*set.n+j);
+      const x=X(a[2*i+2]),y=Y(a[2*i+3]),u=X(a[2*j+2]),v=Y(a[2*j+3]);
+      ctx.globalAlpha=focus===-1||focus===i||focus===j?1:.49;
+      ctx.lineWidth=5.1;ctx.strokeStyle='#0a2521';line(x,y,u,v);
+      ctx.lineWidth=2.6;ctx.strokeStyle='#67f2c9';line(x,y,u,v);
+    }
+    ctx.globalAlpha=1;
+  }
   p.hit=[];
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const i of order){
@@ -688,7 +958,13 @@ function draw(p,cam){
     p.hit[i]=[x,y];
     if(x< -16||x>w+16||y< -16||y>h+16)continue;
     const r=size*(active?1.24:1);
-    ctx.globalAlpha=focus>=0&&!active?.34:1;
+    const run=rushAt(p.rise,i);
+    ctx.globalAlpha=focus>=0&&!active&&p.mate!==i?(run?.79:.34):1;
+    if(run){
+      const radius=r+(active?7.8:4.4);
+      point(x,y,radius);ctx.strokeStyle='#301f09';ctx.lineWidth=4.8;ctx.stroke();
+      ctx.strokeStyle='#ffce6b';ctx.lineWidth=2.7;ctx.stroke();
+    }
     if(active){point(x,y,r+4);ctx.strokeStyle=colour(i);ctx.lineWidth=2;ctx.stroke()}
     ctx.fillStyle=colour(i);ctx.strokeStyle='#0e191e';ctx.lineWidth=1.7;
     ctx.beginPath();ctx.roundRect(x-r,y-r,2*r,2*r,r*.64);ctx.fill();ctx.stroke();
@@ -746,14 +1022,23 @@ function paint(){
   for(const p of panels){
     p.pos=poses(p.data,t);
     p.mark=set.closing?decision(p):undefined;
+    if(set.surge)showSurge(p);
     if(p.tracked!==focus){
       p.tracked=focus;p.when=p.first?.get(focus);
-      p.count.hidden=!!set.closing&&focus>=0;p.strike.hidden=!p.count.hidden;
+      p.count.hidden=!!(set.closing||set.surge)&&focus>=0;p.strike.hidden=!p.count.hidden;
       p.strike.disabled=p.when==null;
       const stamp=p.when==null?'':(p.when/1000).toFixed(3)+' s';
       p.strike.textContent=stamp?'First hit · '+stamp+' ↗':'No HP taken';
       p.strike.title=focus<0?'':stamp?'Jump to the first hit by '+scene.names[focus]+' on map '+p.side:scene.names[focus]+' dealt no damage while the player had HP';
       p.strike.setAttribute('aria-label',p.strike.title+(stamp?' at '+stamp:''));
+    }
+  }
+  if(set.surge&&focus>=0){
+    let top=1300;
+    for(const p of panels)for(const row of p.data.strides)top=Math.max(top,row?.[1][focus]?.[0]??0);
+    for(const p of panels){
+      p.chart.setAttribute('aria-label','Speed of '+scene.names[focus]+' on map '+p.side+' · seek in time');
+      graph(p,top);
     }
   }
   const cam=camera();
@@ -776,6 +1061,7 @@ function toggle(){
   playing=true;last=performance.now();$('play').textContent='Ⅱ Pause';
   request=requestAnimationFrame(animate);
 }
+$('findPair').onclick=()=>{pause();layout($('scene').selectedIndex)};
 $('backTo').onclick=()=>{pause();t=scene.at/1000;follow(scene.who)};
 $('play').onclick=toggle;
 $('reset').onclick=()=>{pause();t=0;paint()};
@@ -797,7 +1083,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',paint);
 choices($('set'),sets.map((s,i)=>[i,s.n+'  ·  '+s.title]));
-const first=location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#pace'?sets.findIndex(s=>s.split):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
+const first=location.hash==='#surges'?sets.findIndex(s=>s.surge):location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#pace'?sets.findIndex(s=>s.split):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
 change(Math.max(0,first));
 </script>
 </body>

@@ -8,6 +8,8 @@ import {obstacles,HX,HY} from '../src/arena.ts';
 import {nameOf} from '../src/roster.ts';
 import {laboratory} from './hunt-yard.mjs';
 import {selectScenes,verifyScenes} from './hunt-edit-record.mjs';
+import {verifySurges} from './surge-record.mjs';
+import {fetchStudy} from './surge-release.mjs';
 import {verifyReplay} from './closing-record.mjs';
 
 const [folder='results',dest='../evidence/hunt/Pack_replay.html',full='finalCast']=process.argv.slice(2);
@@ -100,6 +102,9 @@ const splitTest=JSON.parse(await readFile(new URL('../../evidence/hunt/cut/test.
 assert.equal(choices.split,undefined);assert.equal(pace.split,true);
 verifyReplay(pace,splitTest.rows,splitTest.selection);
 sets.push(pace);
+const charges=JSON.parse(await readFile(join(folder,'surge-record.json'),'utf8'));
+verifySurges(charges,await fetchStudy());
+sets.push(charges);
 const data={sets,obstacles,hx:HX,hy:HY};
 const raw=JSON.stringify(data).replaceAll('<','\\u003c');
 const source=await readFile(new URL('./hunt-replay.html',import.meta.url),'utf8');

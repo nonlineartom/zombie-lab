@@ -53,7 +53,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[114,w,w]);
+    assert.deepEqual(r,[122,w,w]);
     const review=await ev(`(()=>{
       change(sets.findIndex(s=>s.edit));
       const click=s=>document.querySelector(s).click();
@@ -215,6 +215,104 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       assert.deepEqual(closing.slice(0,3),[8,4,split?40:32]);assert.ok(closing[3]>0);
       if(prefix)await page.shot(prefix+(split?'pace':'closing')+w+'.jpg');
     }
+    const rush=await ev(`(()=>{
+      change(sets.findIndex(s=>s.surge));
+      const [a,b]=panels;
+      const link=(p,i)=>linkedTo(p.rise,i);
+      const stable=()=>{
+        if(document.body.scrollWidth>innerWidth)throw Error('Wide surge panel');
+        if($('surgeTip').hidden||!$('forecasts').hidden||!$('take').hidden)throw Error('Unexpected panel');
+        for(const p of panels){
+          if(!p.chart.isConnected||p.chart.hidden||!p.chart.width||p.strip.hidden)throw Error('Missing speed bars');
+          if(p.chart.getAttribute('aria-valuenow')!==t.toFixed(3))throw Error('Speed cursor');
+        }
+      };
+      let links=0,hits=0;
+      for(let j=0;j<set.entries.length;j++){
+        layout(j);stable();
+        const at=scene.at/1000;
+        const check=()=>{
+          if(a.key!==set.modes[0]||b.key!==set.modes[1]||t!==at||focus!==scene.who)throw Error('Opening pair');
+          if(b.mate!==scene.other||link(a,focus)===scene.other)throw Error('Unmatched rush');
+          if(!b.forecast.textContent.includes(scene.names[scene.other]))throw Error('Wrong partner');
+        };
+        check();
+        if($('afterPair').hidden)throw Error('Missing paired attack check');
+        $('afterPair').open=true;
+        const inspect=()=>{
+          if($('pairPick').value!==stamp(...marked))throw Error('Unsynchronised pair');
+          const [ms,x,y]=marked;
+          for(const [z,p] of panels.entries()){
+            const box=$('pairResults').children[z];
+            if(!box||box.querySelectorAll('.track').length!==2)throw Error('Missing names');
+            const rows=box.querySelectorAll('.track');
+            const entries=p.data.events;
+            for(const [k,i] of [x,y].entries()){
+              const row=rows[k],go=row.querySelector('button');
+              if(!row.textContent.includes(scene.names[i]))throw Error('Wrong identity');
+              let hp=0,amount=0,when;
+              for(const [at,who,,loss] of entries){
+                if(who===i&&at>ms&&at<=ms+4000&&hp<100&&loss){amount+=Math.min(100-hp,loss);when??=at}
+                hp+=loss;
+              }
+              if(!!go!==!!amount)throw Error('Missing hit');
+              if(go){
+                if(!go.textContent.endsWith('−'+amount+' HP'))throw Error('Damage mismatch');
+                go.click();
+                if(focus!==i||Math.round(t*1000)!==when)throw Error('Wrong contact');
+              }
+            }
+          }
+          $('pairReturn').click();
+          if(Math.round(t*1000)!==ms||focus!==x)throw Error('Lost start of rush');
+          stable();
+        };
+        inspect();
+        const pick=$('pairPick');
+        for(const n of [0,Math.floor(pick.length/2),pick.length-1]){
+          pick.selectedIndex=n;pick.dispatchEvent(new Event('change'));
+          inspect();
+        }
+        $('findPair').click();check();
+        const credit=p=>Math.min(100,p.data.events.reduce((s,e)=>s+e[3],0));
+        if(((credit(b)>credit(a))!==(j%2===0)))throw Error('Outcome balance');
+        for(const key of set.modes){
+          b.select.value=key;b.select.onchange();
+          stable();
+          const r=b.chart.getBoundingClientRect();
+          b.chart.dispatchEvent(new MouseEvent('click',{clientX:r.left+r.width/2}));
+          if(t!==scene.seconds/2)throw Error('Seek to speed');
+          b.chart.dispatchEvent(new KeyboardEvent('keydown',{code:'Home'}));
+          if(t!==0||b.choice.textContent!=='Measuring motion')throw Error('Warmup');
+          if(b.times.length){
+            b.next.click();
+            if(Math.round(t*1000)!==b.times[0][0]||b.mate<0)throw Error('Next pair');
+            inspect();
+            links++;
+            b.chart.dispatchEvent(new KeyboardEvent('keydown',{code:'End'}));
+            if(t!==scene.seconds)throw Error('End of speed bars');
+            if(b.times.some(([ms])=>ms<t*1000)){
+              b.prev.click();if(b.mate<0||t===scene.seconds)throw Error('Previous pair');
+            }
+          }
+          if(b.first.size){
+            const [i,when]=b.first.entries().next().value;
+            follow(i);b.strike.click();if(when!==Math.round(t*1000))throw Error('Hit after surge');
+            hits++;
+          }
+          $('findPair').click();check();
+        }
+        follow(-1);
+        if(!a.chart.hidden||!b.chart.hidden||a.count.hidden||!a.strike.hidden)throw Error('Pack summary');
+        $('findPair').click();check();stable();
+      }
+      change(0);
+      if(!$('afterPair').hidden||!$('surgeTip').hidden||document.querySelector('.runChart')||panels.some(p=>p.rise))throw Error('Surge markers leaked');
+      change(sets.findIndex(s=>s.surge));window.scrollTo(0,0);
+      return [set.entries.length,links,hits];
+    })()`);
+    assert.equal(rush[0],8);assert.ok(rush[1]>=rush[0]&&rush[2]>=rush[0]);
+    if(prefix)await page.shot(prefix+'surge'+w+'.jpg');
     if(w===340){
       for(const width of [320,340,351,390,391,400,410,411,425]){
         await page.send('Emulation.setDeviceMetricsOverride',{width,height:h,deviceScaleFactor:1,mobile:false});
@@ -227,6 +325,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
             pause();
             return same&&document.body.scrollWidth<=innerWidth;
           };
+          $('afterPair').open=true;
           return state(9995)&&state(10000)&&state(15900);
         })()`);
         assert.ok(steady,'Playback controls moved at '+width+' px');

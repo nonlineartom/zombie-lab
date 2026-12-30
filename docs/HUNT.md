@@ -2,7 +2,11 @@
 
 [![A farmer, a fast runner, a caller and a flanker converge on the player](../evidence/hunt/Pack_hunt.jpg)](../evidence/hunt/Pack_hunt.mp4)
 
-**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 114 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 122 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+
+Choose **Yard surges** to compare a matched 26-body chase. Gold marks a zombie speeding up towards the player. A mint line connects two nearby runners. Use **Find pair** to see the featured rush. Select a speed bar to seek or use the arrows to find another pair.
+
+Open **Did either runner land a hit?** under the controls. The same two zombies stay selected on both maps. The time button jumps to the first hit by that runner after the rush, alongside the damage they dealt over the next four seconds. **Back to rush** returns to the same instant on both maps. Four sample chases favour shared timing on pack damage, and four favour solo timing.
 
 Choose **Edit one role** to change a single zombie in a group of 26. Pick a body, set a role above each map and press Play. Under the maps, select a teammate whose damage changed to follow them on both sides. Each example was chosen for a visible difference. The [full experiment](../evidence/hunt/edit.json) covers all 416 starts.
 
@@ -208,6 +212,22 @@ In another [288 full layouts](../evidence/hunt/contact-reply.json), the clean-hi
 In a [fresh comparison of the simpler hand controller](../evidence/hunt/presence-check.json) on 44 other pairings, both attackers hit on 40.3% of starts with ordinary hands and 41.4% with the new controller. In 10,560 matched approaches, average damage rose by 0.50 HP [0.26, 0.74]. The interval resamples whole body pairings. Hits within 800 ms of a teammate's strike rose from 36.8% to 37.7% of approaches.
 
 That gain did not carry over to [complete chases](../evidence/hunt/contact-presence.json). On 288 new layouts, each played with and without defence, the player lost 40.23 HP with the usual hands and 39.94 with the proximity response. The difference was −0.29 HP [−1.97, +1.29]. The share of chases with a quick second attacker went from 50.0% to 50.5%. The game keeps the existing hands.
+
+### Can two runners time a rush?
+
+In the first [26-body timing test](../evidence/hunt/surges/test.json), the Mini played 1,000 fresh layouts for 16 seconds each. When a zombie rushed towards the player, how often was its nearest eligible neighbour also rushing? We counted nearby upright walkers with a clear line of sight to each other, then averaged the result over layouts. **Solo** kept the calls and each walker's own rhythm. **Shared** let neighbours exchange timing signals.
+
+| Pace | Rushing together | HP lost | Falls per pack |
+| --- | ---: | ---: | ---: |
+| Usual pursuit | 4.2% | 52.46 | 11.91 |
+| Learned strength, solo | 11.9% | 51.28 | 12.43 |
+| Learned strength, shared | 23.5% | 51.23 | 12.70 |
+| Fixed strength, solo | 12.2% | 52.69 | 12.64 |
+| Fixed strength, shared | 25.0% | 52.69 | 12.73 |
+
+Sharing added 11.59 percentage points [10.92, 12.24] with learned strengths. The effect persisted after accounting for the overall level of activity on each frame. It changed the first attacker on 472 of 953 starts where both versions landed a hit. Shared timing cost the player 1.23 HP less than ordinary pursuit [−3.16, +0.79 for the change in damage]. Both shared versions added more falls than our limit of 0.65 per pack. These versions are available in the replay only.
+
+In **Yard surges**, pick start **7**. At 11 seconds the teenager in a hoodie and the knuckle brute rush together. They strike at 12.790 and 12.865 seconds, 75 ms apart. Neither lands a hit in the solo run. The next start shows the opposite outcome for the pack. Total damage drops from 16 to 3 HP.
 
 ### District crowds
 
