@@ -66,7 +66,7 @@ if(isMainThread&&import.meta.main){
   assert.equal(new Set(teams.map(key)).size,teams.length);
   const seen=new Set(used.map(key));for(const t of teams)assert.ok(!seen.has(key(t)));
   const frozen=await model();
-  const cfg={start,n,seconds,moves,teams,smoke,generation:130};
+  const cfg={start:start+(smoke?0:19),n,seconds,moves,teams,smoke,generation:130};
   await mkdir(folder,{recursive:true});
   const setup=join(folder,'setup.json');
   if(process.env.RESUME)assert.deepEqual(await read(setup),{cfg,frozen});
@@ -75,7 +75,7 @@ if(isMainThread&&import.meta.main){
   const all=[],groups=[];
   try{
     for(const [j,pair] of teams.entries()){
-      const tasks=Array.from({length:n},(_,k)=>({pair,seed:start+37*(j*n+k),
+      const tasks=Array.from({length:n},(_,k)=>({pair,seed:cfg.start+37*(j*n+k),
         move:moves[Math.floor(k/2)%moves.length],guard:!!(k%2),swap:!!(Math.floor(k/12)%2),replay:k===0}));
       const path=join(folder,'pair-'+j+'.json');
       let rows;

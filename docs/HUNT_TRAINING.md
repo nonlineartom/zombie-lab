@@ -304,6 +304,12 @@ The first comparison suggested that the independently trained proximity-only pol
 (cd web && JOBS=5 node training/presence-check.mjs results/presence ../evidence/hunt/presence-check.json)
 ```
 
+Then check the frozen controller against normal play in all three yards. Each uses 96 fresh starts played with both defence settings. In a quarter of the starts the player follows recorded-style commands. In the eleven- and 26-body yards, half the starts use Wild groups and the rest use Mixed. Each trial compares the same cast and draw before and after enabling the candidate. The [whole-chase criteria](../web/training/contact-check.mjs) also require a pass on the independently reserved partner bank. The four-body comparison lasts ten seconds and the two larger ones last sixteen.
+
+```sh
+(cd web && JOBS=5 node training/contact-check.mjs presence results/contact-presence ../evidence/hunt/contact-presence.json)
+```
+
 ### Learning a local rush
 
 The [rhythm network](../web/src/packPulse.ts) gives each distant walker its own phase and natural pace. Neighbours within three metres exchange phase through the flock's existing visibility check. The sender's call affects the weight. Three small learned heads change the clock rate, the strength and sign of coupling and the size of the pace change. They never move bodies directly. The travel controller, collisions, physical promotions and close-range lunge take precedence.
