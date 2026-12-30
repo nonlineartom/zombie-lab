@@ -367,6 +367,7 @@ The loss includes the error in ranking assignments **within the same start**. Us
 
 ```sh
 (cd web && JOBS=6 node training/formation-sample.mjs results/formation1 120571003)
+train/.venv/bin/python train/hunt/formation_spread.py web/results/formation1 evidence/hunt/formation-spread.json
 train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation1 --threads 3
 train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation2 --threads 3 --independent
 train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation3 --threads 3 --no-geometry
@@ -377,6 +378,8 @@ train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/fo
   node training/formation-release.mjs
 )
 ```
+
+The spread report uses only the two test groups. Each start has 276 distinct unordered pairs of assignments, including 72 single swaps and 108 changes of all four roles. Convert the roles that landed hits back to body IDs before comparing sets. The report includes the change in damage capped at 35 HP, the absolute shift in first-hit time among pairs where both hit and the chance that an individual whose role stayed fixed went from hitting to missing or vice versa. The intervals use 2,500 resamples of entire starts. The six assignments per body and role also give a marginal hit rate. Changing that role also changes at least one teammate.
 
 Use `RESUME=1` for interrupted sampling or evaluation with unchanged inputs. The release script checks the PyTorch and TypeScript outputs, then rebuilds the report from the individual trials before publishing any weights.
 
