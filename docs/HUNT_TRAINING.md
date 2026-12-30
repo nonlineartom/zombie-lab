@@ -621,6 +621,15 @@ Keep a checkpoint every twelve updates. Compare all twelve checkpoints with seve
 
 A candidate needs a gain of at least four percentage points in simultaneous rushing over its independent control. The lower bounds must exceed zero for that gain, the change in excess pairs and the change in covariance of speed changes. Against ordinary pursuit it must increase the frequency of rushing by at least a point and produce more slowdown and rush cycles. Retain at least 97% of forward speed and 93% of nearby pressure. Allow up to 0.30 s extra time to the first hit, two points fewer chases with damage, 0.20 fewer distinct attackers, four points fewer rapid follow-ups, 1.5 HP less damage and 0.65 extra falls per pack. The lower bound for damage must be at least −3.5 HP. Check the two candidates in the order chosen on calibration. Only a passing candidate can be written with `node training/surge-release.mjs --export`. Use `node training/surge-release.mjs --verify` to recompute the decision.
 
+To resume from the [saved training state](../evidence/hunt/surges/fit.json), use a fresh folder. The checkpoint carries the two sets of weights, their optimiser moments and the recorded scores. The loop alternates the two models and stops at 72 updates each. If both are complete, continue with `surge-match.mjs` to reproduce selection.
+
+```sh
+cd web
+mkdir results/surge-resumed
+cp ../evidence/hunt/surges/fit.json results/surge-resumed/state.json
+RESUME=1 JOBS=8 node training/surge-learn.mjs results/surge-resumed
+```
+
 The [attack audit](../web/training/surge-attacks.mjs) reruns all six trials on every test layout and checks the movement and attack scores before tracing damage. For each simultaneous rush from 3 through 12 s, ask whether one or both members deal damage in the next four seconds. The player must still have health at the observation. Exclude the observation instant itself. Both partners must hit within the same window, and each strike can contribute HP only once even when windows overlap. Cap damage at 100 HP in solver order. These are associations with earlier motion. To measure the effect of enabling the controller, compare the whole matched chases, including those without a paired rush.
 
 ## Recheck a release
