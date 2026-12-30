@@ -6,31 +6,46 @@ import {createFastPolicy} from './fastPolicy.ts';
 
 const clip=(v:number)=>Math.max(0,Math.min(1,v));
 type Rig={id:string;policy:Policy};
+type Runner={engine:ReturnType<typeof createFastPolicy>;top:number;bundle:PolicyBundle;source:string};
+const stamp=(b:PolicyBundle,id:string)=>(b.meta.model_sha256 as Record<string,string>|undefined)?.[id];
+function runner(bundle:PolicyBundle,terrain:boolean):Runner{
+  const policy=new Policy(bundle);
+  if(bundle.policy_id!==(terrain?'hunt_dash':'hunt_rush')||bundle.meta.assist_level!==0||
+    (bundle.terrain??0)!==(terrain?51:0)||bundle.obs_version!==2||
+    bundle.obs_dim!==(terrain?168:117)||bundle.act_dim!==26||
+    !bundle.context||!bundle.test_vectors.length||!(policy.selfTest()<2e-4))throw Error('Invalid pursuit policy');
+  const top=Math.min(bundle.context.trained.speed[1],bundle.speed_cmd);
+  if(!(Number.isFinite(top)&&top>0))throw Error('Invalid pursuit speed');
+  return {engine:createFastPolicy(policy),top,bundle,source:terrain?'cast2_people5':'family_preview'};
+}
+function compatible(a:Runner,{id,policy:{bundle:b}}:Rig){
+  const w=a.bundle;
+  return b.policy_id===a.source&&stamp(b,id)&&stamp(b,id)===stamp(w,id)&&
+    w.bodies?.includes(id)&&b.action_filter===w.action_filter&&
+    b.context?.layout.join(',')===w.context?.layout.join(',')&&
+    b.obs_dim===w.obs_dim&&b.act_dim===w.act_dim&&(b.terrain??0)===(w.terrain??0)&&
+    b.tone===w.tone&&b.stoop===w.stoop&&b.stun===w.stun&&b.feeble===w.feeble&&
+    b.vig_muscle===w.vig_muscle&&b.limp_flex===w.limp_flex;
+}
 
-// Warm-started PPO actor. Supervises only a fast runner's open, forward
-// strides. The ordinary policy always handles a grip, a fall or a hard turn.
+// Warm-started PPO actors for two groups with different observation layouts.
+// An open forward approach can use a burst. Leave grips, falls, hard turns
+// and the last two metres to the ordinary gait and close attack policies.
 export class Rush {
-  private readonly engine:ReturnType<typeof createFastPolicy>;
-  private readonly capable:Uint8Array;
+  private readonly runners:(Runner|undefined)[];
+  readonly capable:Uint8Array;
   readonly blend:Float32Array;
-  private readonly top:number;
-  constructor(rigs:Rig[],bundle:PolicyBundle){
-    const stamp=(b:PolicyBundle,id:string)=>(b.meta.model_sha256 as Record<string,string>|undefined)?.[id];
-    const policy=new Policy(bundle);
-    if(bundle.policy_id!=='hunt_rush'||bundle.meta.assist_level!==0||bundle.terrain||
-      bundle.obs_version!==2||bundle.obs_dim!==117||bundle.act_dim!==26||
-      !bundle.context||!bundle.test_vectors.length||!(policy.selfTest()<2e-4))throw Error('Invalid pursuit policy');
-    this.top=Math.min(bundle.context.trained.speed[1],bundle.speed_cmd);
-    this.engine=createFastPolicy(policy);
+  constructor(rigs:Rig[],flat?:PolicyBundle,terrain?:PolicyBundle){
+    const pool:Runner[]=[];
+    if(flat)pool.push(runner(flat,false));
+    if(terrain)pool.push(runner(terrain,true));
+    this.runners=rigs.map(r=>pool.find(a=>compatible(a,r)));
     this.blend=new Float32Array(rigs.length);
-    this.capable=Uint8Array.from(rigs.map(({id,policy:{bundle:b}})=>+!!(
-      b.policy_id==='family_preview'&&stamp(b,id)&&stamp(b,id)===stamp(bundle,id)&&
-      bundle.bodies?.includes(id)&&b.action_filter===bundle.action_filter&&
-      b.context?.layout.join(',')===bundle.context?.layout.join(',')&&
-      b.obs_dim===bundle.obs_dim&&b.act_dim===bundle.act_dim)));
+    this.capable=Uint8Array.from(this.runners,x=>+!!x);
   }
   run(i:number,z:Sim,a:Actor,p:Motion,m:PhysicalHunt,obs:Float32Array,action:Float32Array){
-    if(!this.capable[i]||m.roles[i]!==1||!a.up||a.touching||a.supported||z.out>0||obs[105]<=0){
+    const net=this.runners[i];
+    if(!net||m.roles[i]!==1||!a.up||a.touching||a.supported||z.out>0||obs[105]<=0){
       this.blend[i]=0;return;
     }
     const dist=Math.hypot(a.x-p.x,a.y-p.y);
@@ -41,8 +56,8 @@ export class Rush {
     // Use the exact same observation and change only the speed channel.
     // Taking a second observation could update muscle tone twice.
     const original=obs[105];
-    obs[105]=Math.min(this.top,1.38+.53*demand)*z.speedScale;
-    const quick=this.engine.act(obs);
+    obs[105]=Math.min(net.top,1.38+.53*demand)*z.speedScale;
+    const quick=net.engine.act(obs);
     obs[105]=original;
     for(let j=0;j<action.length;j++)action[j]+=gate*(quick[j]-action[j]);
   }

@@ -198,7 +198,7 @@ export class Horde {
       this.fight?.setAttack(this.hunt.roles,options.hunt.attack,options.hunt.strike);
       const lunges=options.hunt.lunges;
       if(lunges)this.fight?.setLunges(this.cast.map(c=>lunges[c.id]));
-      if(options.hunt.rush)this.rush=new Rush(this.cast,options.hunt.rush);
+      if(options.hunt.rush||options.hunt.dash)this.rush=new Rush(this.cast,options.hunt.rush,options.hunt.dash);
     }
     if(options.autoDefense&&this.fight)this.defense=new DefensePolicy(this.fight);
     this.floor=mj.mj_name2id(pack.model,5,'floor');

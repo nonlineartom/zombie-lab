@@ -1,4 +1,4 @@
-// Compare the same six bodies, same random starts, old and new speed requests.
+// Compare the same bodies, same random starts, old and new speed requests.
 // node training/rush-bench.mjs results/rush.json <repeats per rig> <policy.json>...
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -14,7 +14,7 @@ import {random} from './interaction-rollout.mjs';
 const [output,n='10',...files]=process.argv.slice(2);
 assert.ok(files.length);
 const [mj,{cast,manifest,spec}]=await Promise.all([loadMujoco(),
-  loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'))]);
+  loadCast(f=>readFile(new URL('../public/lab/'+f,import.meta.url),'utf8'),true)]);
 const candidates=[];
 for(const name of files){
   const p=new Policy(JSON.parse(await readFile(name)));
@@ -26,8 +26,14 @@ for(const name of files){
 const rows=[];
 const trials=Number(n),first=Number(process.env.SEED||883112);
 const rigs=cast.filter(b=>candidates[0].p.bundle.bodies.includes(b.id));
+assert.ok(rigs.length&&rigs.length===candidates[0].p.bundle.bodies.length);
 for(const [k,{id,xml,policy:base}] of rigs.entries()){
+  for(const {p} of candidates){
+    assert.ok(p.bodies.includes(id)&&p.bundle.obs_dim===base.bundle.obs_dim&&
+      p.bundle.act_dim===base.bundle.act_dim&&p.bundle.meta.model_sha256[id]===base.bundle.meta.model_sha256[id]);
+  }
   const pack=new Pack(mj,spec,[{xml,opts:base.simOptions}]),s=pack.sims[0];
+  if(base.bundle.terrain)s.ground=()=>0;
   const fight=new Interaction(pack);
   const t=new Traits(base.bundle,new URLSearchParams(),manifest.characters);
   t.fit(s,id);

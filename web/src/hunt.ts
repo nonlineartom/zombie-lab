@@ -14,6 +14,7 @@ export interface HuntConfig {
   rally?: readonly number[];
   strike?: import('./strike.ts').StrikeOptions;
   rush?: import('./policy.ts').PolicyBundle;
+  dash?: import('./policy.ts').PolicyBundle;
   mix?: Temperament;
   shuffle?: number;
   quiet?: boolean;

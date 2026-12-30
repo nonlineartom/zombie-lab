@@ -16,7 +16,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,stride,rally,trail,lunges,pincer,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,pincer,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -32,6 +32,7 @@ export async function laboratory({crowd=0,all=false,near=23,attack,rush,strike,s
       pincer:['steer','blind','forecast','independent'].includes(mode)?undefined:pincer,
       trail:['steer','blind','short'].includes(mode)?undefined:trail,
       rally:mode==='steer'||mode==='forecast'?undefined:rally,
+      dash:['steer','blind','walk','forecast','flat'].includes(mode)?undefined:dash,
       rush:mode==='steer'||mode==='blind'||mode==='walk'||mode==='forecast'?undefined:rush,
       steering,attack:['steer','forecast','oldhands'].includes(mode)?undefined:attack,
       approach:mode==='steer'||mode==='blind'?undefined:approachWeights,quiet:mode==='quiet',
@@ -193,7 +194,8 @@ if(workerData?.type==='hunt-yard'){
   if(all&&crowd)throw Error('The extended cast requires the yard');
   const lunges=custom?undefined:production.lunges;
   const pincer=process.env.PINCER?(await file(process.env.PINCER)).weights:custom?undefined:production.pincer;
-  const options={attack,crowd,rush,strike,stride,rally,trail,lunges,pincer,all};
+  const dash=process.env.DASH?await file(process.env.DASH):custom?undefined:production.dash;
+  const options={attack,crowd,rush,dash,strike,stride,rally,trail,lunges,pincer,all};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>{
     const state=process.env.GUARD;
