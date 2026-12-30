@@ -173,7 +173,9 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
       threat:threat/ticks,peak,identities,stats,bodies};
     if(cover)row.cover=cover;
     if(choices)row.choices=choices;
-    if(trace)Object.assign(row,{route,events,distances});
+    // The event collector belongs to this worker's reusable world.
+    // Later attempts must leave earlier traces and replay checks intact.
+    if(trace)Object.assign(row,{route,events:events.slice(),distances});
     return {row,initial,startXY,pose:data.qpos.slice(),ms:elapsed/ticks};
   }
   return {run,close(){for(const {h,pool} of registry.values()){pool?.dispose();h.dispose()}}};
