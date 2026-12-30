@@ -7,6 +7,7 @@ import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
 import type { PackReach } from './packReach.ts';
 import type { Tandem } from './tandem.ts';
+import type { FollowThrough } from './follow.ts';
 
 export type Defense = {parry?:boolean; shove?:boolean; vx?:number; vy?:number} | null;
 export type Hit = {
@@ -87,6 +88,7 @@ export class Interaction {
   private selected?:Int8Array;
   tandem?:Tandem;
   reach?:PackReach;
+  follow?:FollowThrough;
 
   /** Optional learned corrections only. The solver, grip limits, cooldowns
    * and impact thresholds are identical in the two conditions. */
@@ -132,6 +134,7 @@ export class Interaction {
   private disengage(i:number){
     this.tandem?.clear(i);
     this.reach?.clear(i);
+    this.follow?.clear(i);
     this.posture(i)?.clear();
     if(this.selected){
       const prior=this.selected[i];
@@ -139,12 +142,20 @@ export class Interaction {
       this.selected[i]=-1;
     }else this.attack?.clear(i);
   }
-  private plan(i:number){
+  private plan(i:number,dist:number){
     if(!this.planner)return this.attack;
     if(this.selected![i]<0){
       const role=this.roles![i];
       readStrike(this.pack.sims[i],this.arms[i],role,this.temperament[i],this.planner.x);
       this.selected![i]=this.planner.choose(role);
+      this.follow?.start(i,this.planner.x);
+    }else if(this.follow){
+      const old=this.selected![i];
+      const next=this.follow.next(i,this.pack.sims,this.arms,this.roles![i],this.temperament[i],old,dist);
+      if(old!==next){
+        this.experts![old]?.clear(i);
+        this.selected![i]=next;
+      }
     }
     return this.experts![this.selected![i]];
   }
@@ -243,7 +254,7 @@ export class Interaction {
     const R=s.pelvisR(),flank=(R[1]*dx+R[4]*dy)/dist;
     const closing=((v[s.rootV]-v[s.pxV])*dx+(v[s.rootV+1]-v[s.pyV])*dy)/dist;
     const a=this.arms[i],g=d.geom_xpos as Float64Array;
-    const attack=this.plan(i);
+    const attack=this.plan(i,dist);
     let n=0,total=0;
     for(let j=0;j<2;j++){
       const hand=a[j].hand;
@@ -288,6 +299,7 @@ export class Interaction {
   private report(kind:Hit['kind'],c:Contact,damage=0){
     const {i,x,y,z}=c;
     this.event={kind,i,t:this.pack.data.time,x,y,z,damage};
+    this.follow?.observe(this.event);
   }
   private bind(c:Contact,a:Arm,s:Sim,t:number){
     const {xpos:x,xmat:r}=this.pack.data, b=3*c.b,m=9*c.b,p=3*this.player;

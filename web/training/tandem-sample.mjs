@@ -31,8 +31,8 @@ if(workerData?.type==='tandem-sample'){
     parentPort.postMessage(out);
   });
 }
-if(isMainThread&&import.meta.main){
-  const [dir='results/tandem1',size='336',first='91603391']=process.argv.slice(2);
+export async function samplePairs(url,type,[dir,size,first],spec){
+  const {width}=spec;
   const n=+size,start=+first;
   assert.ok(n>0&&n%12===0&&Number.isSafeInteger(start));
   assert.equal(new Set(pairs.map(t=>t.pair.join())).size,pairs.length);
@@ -40,12 +40,12 @@ if(isMainThread&&import.meta.main){
   const unique=new Set(pairs.map(t=>t.pair.slice().sort((a,b)=>a-b).join()));
   assert.equal(unique.size,pairs.length);
   const teams=process.env.SMOKE?pairs.slice(0,3):pairs;
-  const options={pairs:teams,n,start,moves,labels,width,waitTicks,inputs:pairInputs,meta};
+  const options={pairs:teams,n,start,moves,...spec};
   await mkdir(dir,{recursive:true});
   const setup=join(dir,'setup.json'),resume=!!process.env.RESUME;
   if(resume)assert.deepEqual(JSON.parse(await readFile(setup,'utf8')),options);
   else await writeFile(setup,JSON.stringify(options)+'\n',{flag:'wx'});
-  const lab=batch(import.meta.url,'tandem-sample',+(process.env.JOBS||4),{});
+  const lab=batch(url,type,+(process.env.JOBS||4),{});
   const counts=[];
   let records=0;
   try{
@@ -72,4 +72,9 @@ if(isMainThread&&import.meta.main){
     }
     await writeFile(join(dir,'manifest.json'),JSON.stringify({...options,records,counts})+'\n');
   }finally{await lab.close()}
+}
+
+if(isMainThread&&import.meta.main){
+  const [dir='results/tandem1',size='336',first='91603391']=process.argv.slice(2);
+  await samplePairs(import.meta.url,'tandem-sample',[dir,size,first],{labels,width,waitTicks,inputs:pairInputs,meta});
 }

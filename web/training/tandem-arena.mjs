@@ -7,6 +7,7 @@ import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {huntRandom} from '../src/huntRandom.ts';
 import {obstacles} from '../src/arena.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
+import {FollowThrough} from '../src/follow.ts';
 import {PackReach,reachSize} from '../src/packReach.ts';
 import {Tandem,waitTicks} from '../src/tandem.ts';
 
@@ -20,7 +21,12 @@ export async function experiment(){
   const names=assets.cast.map(a=>a.id);
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},rush,dash);
   config.traffic=config.pincer=config.timing=undefined;
-  let h,current,events,decision,selector,timing,reach;
+  let h,current,events,decision,selector,timing,reach,follow,adapt;
+  const reaction=(x,i,prior,reason)=>{
+    const option=adapt(x,i,prior,reason,decision);
+    if(option!==undefined&&!decision)decision={i,x:x.slice(),k:h.ticks,prior,reason,offset:events.length};
+    return option;
+  };
   const control=(x,i)=>{
     if(!selector)return 0;
     const option=selector(x,i,decision);
@@ -40,9 +46,10 @@ export async function experiment(){
       'The follower needs an upright gait and a working hand: '+cast[0].id);
     f.report=(...args)=>{report(...args);events.push(f.event)};
     timing=new Tandem(h.actors,obstacles,control);
+    follow=new FollowThrough(h.actors,obstacles,reaction);
     reach=new PackReach(h.actors,obstacles,Array(reachSize).fill(0));
   }
-  function scatter(rng){
+  function scatter(rng,swap){
     const px=-5.5+.28*rng(),py=.56*rng()-.27;
     for(let k=0;k<120;k++){
       const b=6.2831853*rng(),a=b+(rng()<.5?-1:1)*(.56+2.14*rng());
@@ -53,22 +60,23 @@ export async function experiment(){
       });
       const [u,v]=slots;
       if(Math.hypot(u.x-v.x,u.y-v.y)<1.23)continue;
-      h.pack.reset(px,py,slots);
+      h.pack.reset(px,py,swap?slots.reverse():slots);
       if(!h.overlapAtRest())return;
     }
     throw Error('No clear tandem placement');
   }
-  function run({pair,seed,guard,move,roles,until=120,limit=76,shared,detail=true,gain=1},policy,full=false){
+  function run({pair,seed,guard,move,roles,until=120,limit=76,shared,detail=true,gain=1,swap=false,react},policy,full=false){
     load(pair);
     const rnd=huntRandom(seed^0x49968e3),f=h.fight;
     events=[];decision=null;selector=policy;
     f.tandem=policy?timing:undefined;
+    adapt=react;f.follow=react?follow:undefined;
     f.reach=shared?reach:undefined;
     if(shared){
       assert.equal(shared.length,reachSize);
       reach.weights.set(shared);reach.detail=detail;reach.gain=gain;
     }
-    h.reset(seed);scatter(rnd);
+    h.reset(seed);scatter(rnd,swap);
     h.traits.forEach((t,i)=>t.apply(h.pack.sims[i]));h.sense();
     if(roles)h.hunt.roles.set(roles);
     const yaw=rnd()*Math.PI*2,u=Math.cos(yaw),v=Math.sin(yaw),side=rnd()<.5?-1:1;
@@ -93,17 +101,19 @@ export async function experiment(){
     if(!guard)assert.equal(m.parries+m.shoves,0);
     if(!full&&!decision)return null;
     const start=full?0:decision.k*.02;
-    const scored=events.filter(e=>e.t+1e-8>=start);
+    // Never let the impact which triggered a choice count as its reward.
+    const scored=react&&!full?events.slice(decision.offset):events.filter(e=>e.t+1e-8>=start);
     const hits=scored.filter(e=>e.damage>0),mine=hits.filter(e=>e.i===0);
     const partner=hits.some(e=>e.i===1);
-    const chain=hits.some((e,k)=>hits.slice(0,k).some(a=>a.i!==e.i&&e.t-a.t<.8));
+    const chain=hits.some((e,k)=>hits.slice(0,k).some(a=>a.i!==e.i&&
+      (react&&!full?Math.round((e.t-a.t)*1e6)<800000:e.t-a.t<.8)));
     const damage=group=>group.reduce((s,e)=>s+e.damage,0);
     const y=[+!!mine.length,mine.length?sat(1-(mine[0].t-start)/(until*.02)):0,sat(damage(mine)/26),
       +scored.some(e=>e.i===0&&e.kind==='grip'),+mine.some(e=>e.kind==='mouth'),+(mine.length>=2),
       +partner,+(partner&&mine.length>0),+chain,sat(damage(hits)/40),+(low>=10),
       +scored.some(e=>e.i===0&&(e.kind==='parry'||e.kind==='shove'))];
     assert.ok(y.length===labels.length&&y.every(Number.isFinite));
-    const details=shared||full?[0,1].map(i=>{
+    const details=shared||full||react?[0,1].map(i=>{
       const group=hits.filter(e=>e.i===i);
       return {hit:+!!group.length,damage:damage(group),bite:+group.some(e=>e.kind==='mouth'),
         grip:+scored.some(e=>e.kind==='grip'&&e.i===i),repeat:+(group.length>=2),
