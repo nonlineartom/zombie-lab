@@ -506,6 +506,21 @@ train/.venv/bin/python train/hunt/closing.py web/results/closing scratch/closing
 
 Split 2,400 chases into 1,800 for fitting, 300 for checkpoint selection and 300 for checking the forecasts. [The network](../train/hunt/closing.py) shares two hidden layers across four options. The last layer estimates the usual result and three changes to it. Smaller commands have smaller effects on the estimates. The nine outputs include progress in metres, time near the target, fall and hit probabilities and expected damage capped at 20 HP per window. The [browser implementation](../web/src/closingNet.ts) scores all four options from the same observations. The next step is to compare policies over entire 16-second chases, since a good forecast can still give poor advice about changing course.
 
+Use the [full-yard comparison](../web/training/closing-match.mjs) after training. Always give the final test the fitted model and its corresponding tuning report. `RESUME=1` checks the model and schedule before reusing a saved batch. `READ_ONLY=1` reconstructs a report with no new simulation.
+
+```sh
+cd web
+JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-tune
+JOBS=8 node training/closing-match.mjs ../scratch/closing/model.json results/closing-test results/closing-tune/report.json
+node tests/closing-match.mjs results/closing-tune results/closing-test
+```
+
+On 160 calibration starts, compare the usual approach, each of the three fixed interventions and four ways of weighing the forecasts. A pursuer still needs a sighting, room and a usable stance for any intervention. Calculate the percentage of Clever bodies dealing damage, add 2.5 points per second within 2.25 m while upright or crawling and subtract 25 per fall. Use the mean across Clever bodies on each layout. Include assigned crawlers even though the intervention only affects walkers. For choosing a setting, add 0.2 points per HP lost and subtract 0.45 per fall across the whole pack. Penalise additional Clever falls above 0.07 per pursuer and steering below 85% of its original magnitude. The code gives the exact penalties. Freeze the best learned rule, its four choice frequencies and the strongest fixed intervention.
+
+The final 800 starts are separate from training and calibration. Each compares four policies on the same spawn, traits and roles. The fourth policy samples the frozen frequencies independently at each opportunity. This checks the value of matching the choice to the situation. The actual number and mix of decisions can differ after the trajectories separate.
+
+The release criteria are set before the full test. Among 640 evasive-player starts, require a gain of at least two percentage points in Clever hit rate over the usual approach, with a positive lower bound in a paired 95% bootstrap interval. Across all 800 starts, including 160 with fixed commands, require more close pressure, no drop in mean pack damage, at most 0.07 extra falls per Clever pursuer and at most 0.55 extra falls in the whole group. Keep at least 85% of the original mean absolute steering in the first four seconds. The Clever score must beat both the fixed and random choices on average. Only the primary hit-rate comparison requires its interval to exclude zero. Report the individual outcomes and uncertainty even if the rule misses a release criterion.
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
