@@ -1,0 +1,6692 @@
+{
+  "fitOrder": [
+    317,
+    593,
+    883
+  ],
+  "bootstrapReplicates": 4096,
+  "48-moving": {
+    "starts": 64,
+    "first": 86100,
+    "last": 86163,
+    "trials": 960,
+    "pooled": {
+      "repeat/all": {
+        "n": 9216,
+        "ever": 0.0423177,
+        "held": 0.0321181,
+        "called": 0.0386285,
+        "diverted": 0.0119358,
+        "committed": 0.0118273,
+        "peer": 0.000651,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "repeat/prior": {
+        "n": 9216,
+        "ever": 0.0423177,
+        "held": 0.0321181,
+        "called": 0.0386285,
+        "diverted": 0.0119358,
+        "committed": 0.0118273,
+        "peer": 0.000651,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "repeat/heard": {
+        "n": 9216,
+        "ever": 0.0423177,
+        "held": 0.0321181,
+        "called": 0.0386285,
+        "diverted": 0.0119358,
+        "committed": 0.0118273,
+        "peer": 0.000651,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "repeat/inspected": {
+        "n": 2111,
+        "ever": 0.1023212,
+        "held": 0.0847939,
+        "called": 0.0933207,
+        "diverted": 0.0393179,
+        "committed": 0.0388441,
+        "peer": 0.0014211,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.1013738,
+        "split": 0.0
+      },
+      "repeat/persistent": {
+        "n": 3129,
+        "ever": 0.1067434,
+        "held": 0.0853308,
+        "called": 0.1061042,
+        "diverted": 0.0329179,
+        "committed": 0.0325983,
+        "peer": 0.0019175,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "repeat/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.1067434,
+        "held": 0.0853308,
+        "called": 0.1061042,
+        "diverted": 0.0329179,
+        "committed": 0.0325983,
+        "peer": 0.0019175,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "repeat/gradual": {
+        "n": 3003,
+        "ever": 0.014319,
+        "held": 0.008991,
+        "called": 0.007992,
+        "diverted": 0.002331,
+        "committed": 0.002331,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "repeat/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.014319,
+        "held": 0.008991,
+        "called": 0.007992,
+        "diverted": 0.002331,
+        "committed": 0.002331,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "repeat/quick": {
+        "n": 3084,
+        "ever": 0.0042153,
+        "held": 0.0006485,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "repeat/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0042153,
+        "held": 0.0006485,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "repeat/quickSocial": {
+        "n": 564,
+        "ever": 0.0230496,
+        "held": 0.0035461,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "repeat/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0230496,
+        "held": 0.0035461,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "round1": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.5628255,
+        "held": 0.5260417,
+        "called": 0.5524089,
+        "empty": 0.0990668
+      },
+      "round2": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.2841797,
+        "held": 0.2186415,
+        "called": 0.2666016,
+        "empty": 0.1080729
+      },
+      "round3": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.1013455,
+        "held": 0.0660807,
+        "called": 0.0908203,
+        "empty": 0.0258247
+      },
+      "round4": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0611979,
+        "held": 0.0401476,
+        "called": 0.054579,
+        "empty": 0.0113932
+      },
+      "round5": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0501302,
+        "held": 0.0340712,
+        "called": 0.0456814,
+        "empty": 0.007921
+      },
+      "round6": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0423177,
+        "held": 0.0321181,
+        "called": 0.0386285,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 9216,
+        "ever": 0.0317925,
+        "held": 0.0274523,
+        "called": 0.0021701,
+        "diverted": 0.0108507,
+        "committed": 0.0108507,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "muted/prior": {
+        "n": 9216,
+        "ever": 0.0317925,
+        "held": 0.0274523,
+        "called": 0.0021701,
+        "diverted": 0.0108507,
+        "committed": 0.0108507,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "muted/heard": {
+        "n": 9216,
+        "ever": 0.0317925,
+        "held": 0.0274523,
+        "called": 0.0021701,
+        "diverted": 0.0108507,
+        "committed": 0.0108507,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "muted/inspected": {
+        "n": 2111,
+        "ever": 0.0776883,
+        "held": 0.0724775,
+        "called": 0.0042634,
+        "diverted": 0.0350545,
+        "committed": 0.0350545,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.1013738,
+        "split": 0.0
+      },
+      "muted/persistent": {
+        "n": 3129,
+        "ever": 0.0872483,
+        "held": 0.0751039,
+        "called": 0.0,
+        "diverted": 0.0300415,
+        "committed": 0.0300415,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "muted/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.0872483,
+        "held": 0.0751039,
+        "called": 0.0,
+        "diverted": 0.0300415,
+        "committed": 0.0300415,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "muted/gradual": {
+        "n": 3003,
+        "ever": 0.00666,
+        "held": 0.005994,
+        "called": 0.00666,
+        "diverted": 0.001998,
+        "committed": 0.001998,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "muted/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.00666,
+        "held": 0.005994,
+        "called": 0.00666,
+        "diverted": 0.001998,
+        "committed": 0.001998,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "muted/quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "muted/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "muted/quickSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "muted/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "unfamiliar/all": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "unfamiliar/prior": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "unfamiliar/heard": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "unfamiliar/inspected": {
+        "n": 2111,
+        "ever": 0.2681194,
+        "held": 0.1804832,
+        "called": 0.2648034,
+        "diverted": 0.0611085,
+        "committed": 0.0601611,
+        "peer": 0.0028423,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.1013738,
+        "split": 0.0
+      },
+      "unfamiliar/persistent": {
+        "n": 3129,
+        "ever": 0.1601151,
+        "held": 0.1176095,
+        "called": 0.1588367,
+        "diverted": 0.0402685,
+        "committed": 0.0399489,
+        "peer": 0.0022371,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.1601151,
+        "held": 0.1176095,
+        "called": 0.1588367,
+        "diverted": 0.0402685,
+        "committed": 0.0399489,
+        "peer": 0.0022371,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "unfamiliar/gradual": {
+        "n": 3003,
+        "ever": 0.1295371,
+        "held": 0.0715951,
+        "called": 0.1278721,
+        "diverted": 0.01665,
+        "committed": 0.016317,
+        "peer": 0.000999,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.1295371,
+        "held": 0.0715951,
+        "called": 0.1278721,
+        "diverted": 0.01665,
+        "committed": 0.016317,
+        "peer": 0.000999,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "unfamiliar/quick": {
+        "n": 3084,
+        "ever": 0.1235409,
+        "held": 0.0677691,
+        "called": 0.1225681,
+        "diverted": 0.0100519,
+        "committed": 0.0100519,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 3084,
+        "ever": 0.1235409,
+        "held": 0.0677691,
+        "called": 0.1225681,
+        "diverted": 0.0100519,
+        "committed": 0.0100519,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "unfamiliar/quickSocial": {
+        "n": 564,
+        "ever": 0.2641844,
+        "held": 0.1205674,
+        "called": 0.2588652,
+        "diverted": 0.0124113,
+        "committed": 0.0124113,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 564,
+        "ever": 0.2641844,
+        "held": 0.1205674,
+        "called": 0.2588652,
+        "diverted": 0.0124113,
+        "committed": 0.0124113,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "without/all": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 9216,
+        "ever": 0.1379123,
+        "held": 0.0859375,
+        "called": 0.1366102,
+        "diverted": 0.0224609,
+        "committed": 0.0222439,
+        "peer": 0.0010851,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2522786,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 2111,
+        "ever": 0.2681194,
+        "held": 0.1804832,
+        "called": 0.2648034,
+        "diverted": 0.0611085,
+        "committed": 0.0601611,
+        "peer": 0.0028423,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.1013738,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 3129,
+        "ever": 0.1601151,
+        "held": 0.1176095,
+        "called": 0.1588367,
+        "diverted": 0.0402685,
+        "committed": 0.0399489,
+        "peer": 0.0022371,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.1601151,
+        "held": 0.1176095,
+        "called": 0.1588367,
+        "diverted": 0.0402685,
+        "committed": 0.0399489,
+        "peer": 0.0022371,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2834771,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 3003,
+        "ever": 0.1295371,
+        "held": 0.0715951,
+        "called": 0.1278721,
+        "diverted": 0.01665,
+        "committed": 0.016317,
+        "peer": 0.000999,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.1295371,
+        "held": 0.0715951,
+        "called": 0.1278721,
+        "diverted": 0.01665,
+        "committed": 0.016317,
+        "peer": 0.000999,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2380952,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 3084,
+        "ever": 0.1235409,
+        "held": 0.0677691,
+        "called": 0.1225681,
+        "diverted": 0.0100519,
+        "committed": 0.0100519,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 3084,
+        "ever": 0.1235409,
+        "held": 0.0677691,
+        "called": 0.1225681,
+        "diverted": 0.0100519,
+        "committed": 0.0100519,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2344358,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 564,
+        "ever": 0.2641844,
+        "held": 0.1205674,
+        "called": 0.2588652,
+        "diverted": 0.0124113,
+        "committed": 0.0124113,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 564,
+        "ever": 0.2641844,
+        "held": 0.1205674,
+        "called": 0.2588652,
+        "diverted": 0.0124113,
+        "committed": 0.0124113,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2801418,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0046658,
+        "interval": [
+          0.0022786,
+          0.0075955
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0058594,
+          0.0032552,
+          0.0048828
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.0538194,
+        "interval": [
+          -0.0630425,
+          -0.0452474
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0621745,
+          -0.0553385,
+          -0.0439453
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.0538194,
+        "interval": [
+          -0.0630425,
+          -0.0452474
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0621745,
+          -0.0553385,
+          -0.0439453
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0046658,
+        "interval": [
+          0.0022786,
+          0.0075955
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0058594,
+          0.0032552,
+          0.0048828
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.0538194,
+        "interval": [
+          -0.0630425,
+          -0.0452474
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0621745,
+          -0.0553385,
+          -0.0439453
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.0538194,
+        "interval": [
+          -0.0630425,
+          -0.0452474
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0621745,
+          -0.0553385,
+          -0.0439453
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0035461,
+        "interval": [
+          0.0,
+          0.0085911
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0053191,
+          0.0,
+          0.0053191
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": -0.1170213,
+        "interval": [
+          -0.1600718,
+          -0.0773651
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1382979,
+          -0.1223404,
+          -0.0904255
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": -0.1170213,
+        "interval": [
+          -0.1600718,
+          -0.0773651
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1382979,
+          -0.1223404,
+          -0.0904255
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0010851,
+        "interval": [
+          0.0,
+          0.0023872
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0016276,
+          0.0009766,
+          0.000651
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -0.0105252,
+        "interval": [
+          -0.0138889,
+          -0.007487
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0100911,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -0.0105252,
+        "interval": [
+          -0.0138889,
+          -0.007487
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0100911,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0010851,
+        "interval": [
+          0.0,
+          0.0023872
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0016276,
+          0.0009766,
+          0.000651
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -0.0105252,
+        "interval": [
+          -0.0138889,
+          -0.007487
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0100911,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -0.0105252,
+        "interval": [
+          -0.0138889,
+          -0.007487
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0100911,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0124113,
+        "interval": [
+          -0.0278687,
+          -0.0017271
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0159574,
+          -0.0106383,
+          -0.0106383
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0124113,
+        "interval": [
+          -0.0278687,
+          -0.0017271
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0159574,
+          -0.0106383,
+          -0.0106383
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0009766,
+        "interval": [
+          0.0,
+          0.0022786
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0016276,
+          0.000651,
+          0.000651
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0104167,
+        "interval": [
+          -0.0137804,
+          -0.0073785
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0097656,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0104167,
+        "interval": [
+          -0.0137804,
+          -0.0073785
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0097656,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0009766,
+        "interval": [
+          0.0,
+          0.0022786
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0016276,
+          0.000651,
+          0.000651
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -0.0104167,
+        "interval": [
+          -0.0137804,
+          -0.0073785
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0097656,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -0.0104167,
+        "interval": [
+          -0.0137804,
+          -0.0073785
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0120443,
+          -0.0097656,
+          -0.0094401
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": -0.0124113,
+        "interval": [
+          -0.0278687,
+          -0.0017271
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0159574,
+          -0.0106383,
+          -0.0106383
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": -0.0124113,
+        "interval": [
+          -0.0278687,
+          -0.0017271
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0159574,
+          -0.0106383,
+          -0.0106383
+        ]
+      }
+    ]
+  },
+  "48-fixed": {
+    "starts": 64,
+    "first": 86100,
+    "last": 86163,
+    "trials": 960,
+    "pooled": {
+      "repeat/all": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.0050998,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "repeat/prior": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.0050998,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "repeat/heard": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.0050998,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "repeat/inspected": {
+        "n": 1279,
+        "ever": 0.0046912,
+        "held": 0.0,
+        "called": 0.0046912,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.0680219,
+        "split": 0.0
+      },
+      "repeat/persistent": {
+        "n": 3129,
+        "ever": 0.0143816,
+        "held": 0.0003196,
+        "called": 0.0143816,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "repeat/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.0143816,
+        "held": 0.0003196,
+        "called": 0.0143816,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "repeat/gradual": {
+        "n": 3003,
+        "ever": 0.00333,
+        "held": 0.0,
+        "called": 0.000666,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "repeat/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.00333,
+        "held": 0.0,
+        "called": 0.000666,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "repeat/quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "repeat/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "repeat/quickSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "repeat/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "round1": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.4492188,
+        "held": 0.1535373,
+        "called": 0.3614366,
+        "empty": 0.061849
+      },
+      "round2": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.148329,
+        "held": 0.0136719,
+        "called": 0.1294488,
+        "empty": 0.0681424
+      },
+      "round3": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0336372,
+        "held": 0.0028212,
+        "called": 0.031033,
+        "empty": 0.0130208
+      },
+      "round4": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0138889,
+        "held": 0.0013021,
+        "called": 0.0126953,
+        "empty": 0.0036892
+      },
+      "round5": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0105252,
+        "held": 0.0013021,
+        "called": 0.0091146,
+        "empty": 0.0015191
+      },
+      "round6": {
+        "n": 9216,
+        "heard": 1.0,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.0050998,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.000217,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "muted/prior": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.000217,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "muted/heard": {
+        "n": 9216,
+        "ever": 0.0059679,
+        "held": 0.0001085,
+        "called": 0.000217,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "muted/inspected": {
+        "n": 1279,
+        "ever": 0.0046912,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.0680219,
+        "split": 0.0
+      },
+      "muted/persistent": {
+        "n": 3129,
+        "ever": 0.0143816,
+        "held": 0.0003196,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "muted/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.0143816,
+        "held": 0.0003196,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "muted/gradual": {
+        "n": 3003,
+        "ever": 0.00333,
+        "held": 0.0,
+        "called": 0.000666,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "muted/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.00333,
+        "held": 0.0,
+        "called": 0.000666,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "muted/quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "muted/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "muted/quickSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "muted/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "unfamiliar/all": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "unfamiliar/prior": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "unfamiliar/heard": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "unfamiliar/inspected": {
+        "n": 1279,
+        "ever": 0.0093823,
+        "held": 0.0031274,
+        "called": 0.0093823,
+        "diverted": 0.0023456,
+        "committed": 0.0023456,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.0680219,
+        "split": 0.0
+      },
+      "unfamiliar/persistent": {
+        "n": 3129,
+        "ever": 0.0169383,
+        "held": 0.0028763,
+        "called": 0.0169383,
+        "diverted": 0.0009588,
+        "committed": 0.0009588,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.0169383,
+        "held": 0.0028763,
+        "called": 0.0169383,
+        "diverted": 0.0009588,
+        "committed": 0.0009588,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "unfamiliar/gradual": {
+        "n": 3003,
+        "ever": 0.014652,
+        "held": 0.001665,
+        "called": 0.014652,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.014652,
+        "held": 0.001665,
+        "called": 0.014652,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "unfamiliar/quick": {
+        "n": 3084,
+        "ever": 0.0097276,
+        "held": 0.0,
+        "called": 0.0097276,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0097276,
+        "held": 0.0,
+        "called": 0.0097276,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "unfamiliar/quickSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "without/all": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 9216,
+        "ever": 0.0137804,
+        "held": 0.0015191,
+        "called": 0.0137804,
+        "diverted": 0.0003255,
+        "committed": 0.0003255,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1482205,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 1279,
+        "ever": 0.0093823,
+        "held": 0.0031274,
+        "called": 0.0093823,
+        "diverted": 0.0023456,
+        "committed": 0.0023456,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 1.0680219,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 3129,
+        "ever": 0.0169383,
+        "held": 0.0028763,
+        "called": 0.0169383,
+        "diverted": 0.0009588,
+        "committed": 0.0009588,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 3129,
+        "ever": 0.0169383,
+        "held": 0.0028763,
+        "called": 0.0169383,
+        "diverted": 0.0009588,
+        "committed": 0.0009588,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1425376,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 3003,
+        "ever": 0.014652,
+        "held": 0.001665,
+        "called": 0.014652,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3003,
+        "ever": 0.014652,
+        "held": 0.001665,
+        "called": 0.014652,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1455211,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 3084,
+        "ever": 0.0097276,
+        "held": 0.0,
+        "called": 0.0097276,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 3084,
+        "ever": 0.0097276,
+        "held": 0.0,
+        "called": 0.0097276,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1566148,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 564,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1985816,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.0014106,
+        "interval": [
+          -0.0027127,
+          -0.0003255
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0016276,
+          -0.0009766,
+          -0.0016276
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.0014106,
+        "interval": [
+          -0.0027127,
+          -0.0003255
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0016276,
+          -0.0009766,
+          -0.0016276
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.0014106,
+        "interval": [
+          -0.0027127,
+          -0.0003255
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0016276,
+          -0.0009766,
+          -0.0016276
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.0014106,
+        "interval": [
+          -0.0027127,
+          -0.0003255
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0016276,
+          -0.0009766,
+          -0.0016276
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -0.0003255,
+        "interval": [
+          -0.0009766,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003255,
+          -0.0003255,
+          -0.0003255
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "1000-moving": {
+    "starts": 12,
+    "first": 88200,
+    "last": 88211,
+    "trials": 180,
+    "pooled": {
+      "repeat/all": {
+        "n": 36000,
+        "ever": 0.2364722,
+        "held": 0.2066944,
+        "called": 0.15,
+        "diverted": 0.0060278,
+        "committed": 0.0059722,
+        "peer": 0.0071111,
+        "hears": 0.8356667,
+        "prior": 2.8125,
+        "inspections": 0.0605556,
+        "split": 0.0027778
+      },
+      "repeat/prior": {
+        "n": 12052,
+        "ever": 0.2624461,
+        "held": 0.2346499,
+        "called": 0.1786425,
+        "diverted": 0.00307,
+        "committed": 0.0029041,
+        "peer": 0.0124461,
+        "hears": 0.9998341,
+        "prior": 5.0,
+        "inspections": 0.1658646,
+        "split": 0.0017424
+      },
+      "repeat/heard": {
+        "n": 30084,
+        "ever": 0.2819771,
+        "held": 0.246676,
+        "called": 0.1794974,
+        "diverted": 0.0072131,
+        "committed": 0.0071467,
+        "peer": 0.0075123,
+        "hears": 1.0,
+        "prior": 3.3613549,
+        "inspections": 0.0724638,
+        "split": 0.003324
+      },
+      "repeat/inspected": {
+        "n": 1793,
+        "ever": 0.4601227,
+        "held": 0.4366983,
+        "called": 0.321807,
+        "diverted": 0.006135,
+        "committed": 0.006135,
+        "peer": 0.0507529,
+        "hears": 1.0,
+        "prior": 4.8851088,
+        "inspections": 1.2158394,
+        "split": 0.0033463
+      },
+      "repeat/persistent": {
+        "n": 12153,
+        "ever": 0.343372,
+        "held": 0.3063441,
+        "called": 0.2911215,
+        "diverted": 0.0091335,
+        "committed": 0.0090513,
+        "peer": 0.0055953,
+        "hears": 0.8464577,
+        "prior": 2.8515593,
+        "inspections": 0.0692833,
+        "split": 0.0038674
+      },
+      "repeat/experienced_persistent": {
+        "n": 4130,
+        "ever": 0.4268765,
+        "held": 0.3869249,
+        "called": 0.405569,
+        "diverted": 0.005569,
+        "committed": 0.0053269,
+        "peer": 0.0094431,
+        "hears": 0.9997579,
+        "prior": 5.0,
+        "inspections": 0.1861985,
+        "split": 0.0029056
+      },
+      "repeat/gradual": {
+        "n": 11928,
+        "ever": 0.2168846,
+        "held": 0.1851945,
+        "called": 0.1184608,
+        "diverted": 0.0060362,
+        "committed": 0.0060362,
+        "peer": 0.0077968,
+        "hears": 0.8297284,
+        "prior": 2.7641683,
+        "inspections": 0.0601107,
+        "split": 0.0017606
+      },
+      "repeat/experienced_gradual": {
+        "n": 3807,
+        "ever": 0.2319412,
+        "held": 0.1983189,
+        "called": 0.1213554,
+        "diverted": 0.0026267,
+        "committed": 0.0026267,
+        "peer": 0.0144471,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1731022,
+        "split": 0.000788
+      },
+      "repeat/quick": {
+        "n": 11919,
+        "ever": 0.1470761,
+        "held": 0.1266046,
+        "called": 0.0376709,
+        "diverted": 0.0028526,
+        "committed": 0.0027687,
+        "peer": 0.0079705,
+        "hears": 0.8306066,
+        "prior": 2.821042,
+        "inspections": 0.0521017,
+        "split": 0.0026848
+      },
+      "repeat/experienced_quick": {
+        "n": 4115,
+        "ever": 0.1256379,
+        "held": 0.1154313,
+        "called": 0.0038882,
+        "diverted": 0.0009721,
+        "committed": 0.000729,
+        "peer": 0.0136087,
+        "hears": 0.999757,
+        "prior": 5.0,
+        "inspections": 0.1387606,
+        "split": 0.0014581
+      },
+      "repeat/quickSocial": {
+        "n": 2505,
+        "ever": 0.4758483,
+        "held": 0.4343313,
+        "called": 0.0223553,
+        "diverted": 0.0103792,
+        "committed": 0.00998,
+        "peer": 0.0367265,
+        "hears": 0.8295409,
+        "prior": 2.798004,
+        "inspections": 0.0634731,
+        "split": 0.0051896
+      },
+      "repeat/experiencedSocial": {
+        "n": 853,
+        "ever": 0.5709261,
+        "held": 0.5392732,
+        "called": 0.0,
+        "diverted": 0.0046893,
+        "committed": 0.003517,
+        "peer": 0.0656506,
+        "hears": 0.9988277,
+        "prior": 5.0,
+        "inspections": 0.1676436,
+        "split": 0.0023447
+      },
+      "round1": {
+        "n": 36000,
+        "heard": 0.3403333,
+        "ever": 0.2270833,
+        "held": 0.1940556,
+        "called": 0.1370833,
+        "empty": 0.0089167
+      },
+      "round2": {
+        "n": 36000,
+        "heard": 0.4486667,
+        "ever": 0.2271944,
+        "held": 0.19675,
+        "called": 0.1563056,
+        "empty": 0.0101944
+      },
+      "round3": {
+        "n": 36000,
+        "heard": 0.5724444,
+        "ever": 0.2389444,
+        "held": 0.2063333,
+        "called": 0.1601111,
+        "empty": 0.014
+      },
+      "round4": {
+        "n": 36000,
+        "heard": 0.6805278,
+        "ever": 0.2405833,
+        "held": 0.2086667,
+        "called": 0.1583056,
+        "empty": 0.014
+      },
+      "round5": {
+        "n": 36000,
+        "heard": 0.7705278,
+        "ever": 0.2374444,
+        "held": 0.2086667,
+        "called": 0.1538889,
+        "empty": 0.0134444
+      },
+      "round6": {
+        "n": 36000,
+        "heard": 0.8356667,
+        "ever": 0.2364722,
+        "held": 0.2066944,
+        "called": 0.15,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 36000,
+        "ever": 0.1719167,
+        "held": 0.1383056,
+        "called": 0.0461111,
+        "diverted": 0.0042222,
+        "committed": 0.0041944,
+        "peer": 0.0041667,
+        "hears": 0.8356111,
+        "prior": 2.8125,
+        "inspections": 0.0605556,
+        "split": 0.0027778
+      },
+      "muted/prior": {
+        "n": 12052,
+        "ever": 0.183455,
+        "held": 0.1421341,
+        "called": 0.0328576,
+        "diverted": 0.0022403,
+        "committed": 0.0021573,
+        "peer": 0.0077995,
+        "hears": 0.9998341,
+        "prior": 5.0,
+        "inspections": 0.1658646,
+        "split": 0.0017424
+      },
+      "muted/heard": {
+        "n": 30082,
+        "ever": 0.2051393,
+        "held": 0.1652151,
+        "called": 0.0551825,
+        "diverted": 0.0050529,
+        "committed": 0.0050196,
+        "peer": 0.004388,
+        "hears": 1.0,
+        "prior": 3.3615451,
+        "inspections": 0.0724686,
+        "split": 0.0033242
+      },
+      "muted/inspected": {
+        "n": 1793,
+        "ever": 0.3474624,
+        "held": 0.2716118,
+        "called": 0.0624651,
+        "diverted": 0.0044618,
+        "committed": 0.0044618,
+        "peer": 0.0234244,
+        "hears": 1.0,
+        "prior": 4.8851088,
+        "inspections": 1.2158394,
+        "split": 0.0033463
+      },
+      "muted/persistent": {
+        "n": 12153,
+        "ever": 0.2816588,
+        "held": 0.2351683,
+        "called": 0.0,
+        "diverted": 0.0064182,
+        "committed": 0.0063359,
+        "peer": 0.0037028,
+        "hears": 0.8463754,
+        "prior": 2.8515593,
+        "inspections": 0.0692833,
+        "split": 0.0038674
+      },
+      "muted/experienced_persistent": {
+        "n": 4130,
+        "ever": 0.3520581,
+        "held": 0.2898305,
+        "called": 0.0,
+        "diverted": 0.0043584,
+        "committed": 0.0041162,
+        "peer": 0.0070218,
+        "hears": 0.9997579,
+        "prior": 5.0,
+        "inspections": 0.1861985,
+        "split": 0.0029056
+      },
+      "muted/gradual": {
+        "n": 11928,
+        "ever": 0.1514923,
+        "held": 0.1182931,
+        "called": 0.1037894,
+        "diverted": 0.0046948,
+        "committed": 0.0046948,
+        "peer": 0.0040241,
+        "hears": 0.8296445,
+        "prior": 2.7641683,
+        "inspections": 0.0601107,
+        "split": 0.0017606
+      },
+      "muted/experienced_gradual": {
+        "n": 3807,
+        "ever": 0.1513002,
+        "held": 0.1092724,
+        "called": 0.0990281,
+        "diverted": 0.0023641,
+        "committed": 0.0023641,
+        "peer": 0.0076175,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1731022,
+        "split": 0.000788
+      },
+      "muted/quick": {
+        "n": 11919,
+        "ever": 0.0804598,
+        "held": 0.0595688,
+        "called": 0.0354057,
+        "diverted": 0.0015102,
+        "committed": 0.0015102,
+        "peer": 0.0047823,
+        "hears": 0.8306066,
+        "prior": 2.821042,
+        "inspections": 0.0521017,
+        "split": 0.0026848
+      },
+      "muted/experienced_quick": {
+        "n": 4115,
+        "ever": 0.0439854,
+        "held": 0.0243013,
+        "called": 0.0046173,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0087485,
+        "hears": 0.999757,
+        "prior": 5.0,
+        "inspections": 0.1387606,
+        "split": 0.0014581
+      },
+      "muted/quickSocial": {
+        "n": 2505,
+        "ever": 0.1676647,
+        "held": 0.1149701,
+        "called": 0.0095808,
+        "diverted": 0.003992,
+        "committed": 0.003992,
+        "peer": 0.0219561,
+        "hears": 0.8295409,
+        "prior": 2.798004,
+        "inspections": 0.0634731,
+        "split": 0.0051896
+      },
+      "muted/experiencedSocial": {
+        "n": 853,
+        "ever": 0.1793669,
+        "held": 0.0973036,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.042204,
+        "hears": 0.9988277,
+        "prior": 5.0,
+        "inspections": 0.1676436,
+        "split": 0.0023447
+      },
+      "unfamiliar/all": {
+        "n": 36000,
+        "ever": 0.362,
+        "held": 0.3286389,
+        "called": 0.2979167,
+        "diverted": 0.0105,
+        "committed": 0.0101667,
+        "peer": 0.0039167,
+        "hears": 0.8356667,
+        "prior": 2.8125,
+        "inspections": 0.0605556,
+        "split": 0.0027778
+      },
+      "unfamiliar/prior": {
+        "n": 12052,
+        "ever": 0.4247428,
+        "held": 0.3910554,
+        "called": 0.401925,
+        "diverted": 0.0053933,
+        "committed": 0.0050614,
+        "peer": 0.0038168,
+        "hears": 0.9998341,
+        "prior": 5.0,
+        "inspections": 0.1658646,
+        "split": 0.0017424
+      },
+      "unfamiliar/heard": {
+        "n": 30084,
+        "ever": 0.4319572,
+        "held": 0.392501,
+        "called": 0.3565018,
+        "diverted": 0.0125648,
+        "committed": 0.0121659,
+        "peer": 0.003457,
+        "hears": 1.0,
+        "prior": 3.3614214,
+        "inspections": 0.0724638,
+        "split": 0.003324
+      },
+      "unfamiliar/inspected": {
+        "n": 1793,
+        "ever": 0.6681539,
+        "held": 0.6530954,
+        "called": 0.649749,
+        "diverted": 0.0111545,
+        "committed": 0.0105968,
+        "peer": 0.0083659,
+        "hears": 1.0,
+        "prior": 4.8851088,
+        "inspections": 1.2158394,
+        "split": 0.0033463
+      },
+      "unfamiliar/persistent": {
+        "n": 12153,
+        "ever": 0.3819633,
+        "held": 0.3501193,
+        "called": 0.3177816,
+        "diverted": 0.0119312,
+        "committed": 0.0115198,
+        "peer": 0.0034559,
+        "hears": 0.8464577,
+        "prior": 2.8515593,
+        "inspections": 0.0692833,
+        "split": 0.0038674
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 4130,
+        "ever": 0.4617433,
+        "held": 0.4302663,
+        "called": 0.4389831,
+        "diverted": 0.0072639,
+        "committed": 0.0072639,
+        "peer": 0.0031477,
+        "hears": 0.9997579,
+        "prior": 5.0,
+        "inspections": 0.1861985,
+        "split": 0.0029056
+      },
+      "unfamiliar/gradual": {
+        "n": 11928,
+        "ever": 0.34834,
+        "held": 0.313548,
+        "called": 0.285882,
+        "diverted": 0.0103119,
+        "committed": 0.0101442,
+        "peer": 0.0044433,
+        "hears": 0.8297284,
+        "prior": 2.7641683,
+        "inspections": 0.0601107,
+        "split": 0.0017606
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3807,
+        "ever": 0.4071447,
+        "held": 0.3719464,
+        "called": 0.3853428,
+        "diverted": 0.0039401,
+        "committed": 0.0039401,
+        "peer": 0.0047281,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1731022,
+        "split": 0.000788
+      },
+      "unfamiliar/quick": {
+        "n": 11919,
+        "ever": 0.355315,
+        "held": 0.3218391,
+        "called": 0.2897055,
+        "diverted": 0.009229,
+        "committed": 0.0088095,
+        "peer": 0.0038594,
+        "hears": 0.8306066,
+        "prior": 2.821042,
+        "inspections": 0.0521017,
+        "split": 0.0026848
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 4115,
+        "ever": 0.4038882,
+        "held": 0.3693803,
+        "called": 0.3800729,
+        "diverted": 0.0048603,
+        "committed": 0.0038882,
+        "peer": 0.0036452,
+        "hears": 0.999757,
+        "prior": 5.0,
+        "inspections": 0.1387606,
+        "split": 0.0014581
+      },
+      "unfamiliar/quickSocial": {
+        "n": 2505,
+        "ever": 0.702994,
+        "held": 0.6746507,
+        "called": 0.4694611,
+        "diverted": 0.0179641,
+        "committed": 0.0179641,
+        "peer": 0.0167665,
+        "hears": 0.8295409,
+        "prior": 2.798004,
+        "inspections": 0.0634731,
+        "split": 0.0051896
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 853,
+        "ever": 0.8159437,
+        "held": 0.8007034,
+        "called": 0.7479484,
+        "diverted": 0.0093787,
+        "committed": 0.0093787,
+        "peer": 0.0164127,
+        "hears": 0.9988277,
+        "prior": 5.0,
+        "inspections": 0.1676436,
+        "split": 0.0023447
+      },
+      "without/all": {
+        "n": 36000,
+        "ever": 0.362,
+        "held": 0.3286389,
+        "called": 0.2979167,
+        "diverted": 0.0105,
+        "committed": 0.0101667,
+        "peer": 0.0039167,
+        "hears": 0.8356667,
+        "prior": 2.8125,
+        "inspections": 0.0605556,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 12052,
+        "ever": 0.4247428,
+        "held": 0.3910554,
+        "called": 0.401925,
+        "diverted": 0.0053933,
+        "committed": 0.0050614,
+        "peer": 0.0038168,
+        "hears": 0.9998341,
+        "prior": 5.0,
+        "inspections": 0.1658646,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 30084,
+        "ever": 0.4319572,
+        "held": 0.392501,
+        "called": 0.3565018,
+        "diverted": 0.0125648,
+        "committed": 0.0121659,
+        "peer": 0.003457,
+        "hears": 1.0,
+        "prior": 3.3614214,
+        "inspections": 0.0724638,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 1793,
+        "ever": 0.6681539,
+        "held": 0.6530954,
+        "called": 0.649749,
+        "diverted": 0.0111545,
+        "committed": 0.0105968,
+        "peer": 0.0083659,
+        "hears": 1.0,
+        "prior": 4.8851088,
+        "inspections": 1.2158394,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 12153,
+        "ever": 0.3819633,
+        "held": 0.3501193,
+        "called": 0.3177816,
+        "diverted": 0.0119312,
+        "committed": 0.0115198,
+        "peer": 0.0034559,
+        "hears": 0.8464577,
+        "prior": 2.8515593,
+        "inspections": 0.0692833,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 4130,
+        "ever": 0.4617433,
+        "held": 0.4302663,
+        "called": 0.4389831,
+        "diverted": 0.0072639,
+        "committed": 0.0072639,
+        "peer": 0.0031477,
+        "hears": 0.9997579,
+        "prior": 5.0,
+        "inspections": 0.1861985,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 11928,
+        "ever": 0.34834,
+        "held": 0.313548,
+        "called": 0.285882,
+        "diverted": 0.0103119,
+        "committed": 0.0101442,
+        "peer": 0.0044433,
+        "hears": 0.8297284,
+        "prior": 2.7641683,
+        "inspections": 0.0601107,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3807,
+        "ever": 0.4071447,
+        "held": 0.3719464,
+        "called": 0.3853428,
+        "diverted": 0.0039401,
+        "committed": 0.0039401,
+        "peer": 0.0047281,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1731022,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 11919,
+        "ever": 0.355315,
+        "held": 0.3218391,
+        "called": 0.2897055,
+        "diverted": 0.009229,
+        "committed": 0.0088095,
+        "peer": 0.0038594,
+        "hears": 0.8306066,
+        "prior": 2.821042,
+        "inspections": 0.0521017,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 4115,
+        "ever": 0.4038882,
+        "held": 0.3693803,
+        "called": 0.3800729,
+        "diverted": 0.0048603,
+        "committed": 0.0038882,
+        "peer": 0.0036452,
+        "hears": 0.999757,
+        "prior": 5.0,
+        "inspections": 0.1387606,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 2505,
+        "ever": 0.702994,
+        "held": 0.6746507,
+        "called": 0.4694611,
+        "diverted": 0.0179641,
+        "committed": 0.0179641,
+        "peer": 0.0167665,
+        "hears": 0.8295409,
+        "prior": 2.798004,
+        "inspections": 0.0634731,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 853,
+        "ever": 0.8159437,
+        "held": 0.8007034,
+        "called": 0.7479484,
+        "diverted": 0.0093787,
+        "committed": 0.0093787,
+        "peer": 0.0164127,
+        "hears": 0.9988277,
+        "prior": 5.0,
+        "inspections": 0.1676436,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0683889,
+        "interval": [
+          0.0625833,
+          0.0731667
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0694167,
+          0.0691667,
+          0.0665833
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.1219444,
+        "interval": [
+          -0.1307396,
+          -0.1129549
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.12175,
+          -0.1236667,
+          -0.1204167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.1219444,
+        "interval": [
+          -0.1307396,
+          -0.1129549
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.12175,
+          -0.1236667,
+          -0.1204167
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0925158,
+        "interval": [
+          0.0796292,
+          0.1060304
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0962114,
+          0.0911582,
+          0.0901863
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.1564056,
+        "interval": [
+          -0.1696707,
+          -0.1437687
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1602692,
+          -0.1536737,
+          -0.1552795
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.1564056,
+        "interval": [
+          -0.1696707,
+          -0.1437687
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1602692,
+          -0.1536737,
+          -0.1552795
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.3193613,
+        "interval": [
+          0.2826471,
+          0.3514518
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.3317365,
+          0.3281437,
+          0.2982036
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": -0.2403194,
+        "interval": [
+          -0.2643207,
+          -0.215553
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.2371257,
+          -0.2251497,
+          -0.2586826
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": -0.2403194,
+        "interval": [
+          -0.2643207,
+          -0.215553
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.2371257,
+          -0.2251497,
+          -0.2586826
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0018056,
+        "interval": [
+          0.0009722,
+          0.0026944
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0021667,
+          0.0013333,
+          0.0019167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -0.0044722,
+        "interval": [
+          -0.0056944,
+          -0.0033889
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0035,
+          -0.0053333,
+          -0.0045833
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -0.0044722,
+        "interval": [
+          -0.0056944,
+          -0.0033889
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0035,
+          -0.0053333,
+          -0.0045833
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0008297,
+        "interval": [
+          0.0,
+          0.0018758
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0007478,
+          0.0009963,
+          0.0007453
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -0.0023233,
+        "interval": [
+          -0.0047888,
+          -0.0006726
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0017448,
+          -0.0017435,
+          -0.0034783
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -0.0023233,
+        "interval": [
+          -0.0047888,
+          -0.0006726
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0017448,
+          -0.0017435,
+          -0.0034783
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0063872,
+        "interval": [
+          0.0031563,
+          0.0104381
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0083832,
+          0.0011976,
+          0.0095808
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0075848,
+        "interval": [
+          -0.0107204,
+          -0.0047401
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.005988,
+          -0.0095808,
+          -0.0071856
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0075848,
+        "interval": [
+          -0.0107204,
+          -0.0047401
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.005988,
+          -0.0095808,
+          -0.0071856
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0017778,
+        "interval": [
+          0.0009722,
+          0.0026389
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.00225,
+          0.00125,
+          0.0018333
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0041944,
+        "interval": [
+          -0.0053333,
+          -0.0031944
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.003,
+          -0.00525,
+          -0.0043333
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0041944,
+        "interval": [
+          -0.0053333,
+          -0.0031944
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.003,
+          -0.00525,
+          -0.0043333
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0007468,
+        "interval": [
+          0.0,
+          0.0017793
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.000997,
+          0.0007472,
+          0.0004969
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -0.0021573,
+        "interval": [
+          -0.0045874,
+          -0.0005541
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.000997,
+          -0.0017435,
+          -0.0037267
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -0.0021573,
+        "interval": [
+          -0.0045874,
+          -0.0005541
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.000997,
+          -0.0017435,
+          -0.0037267
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.005988,
+        "interval": [
+          0.0026781,
+          0.0101684
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0083832,
+          0.0011976,
+          0.0083832
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": -0.007984,
+        "interval": [
+          -0.0116679,
+          -0.0047904
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.005988,
+          -0.0095808,
+          -0.0083832
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": -0.007984,
+        "interval": [
+          -0.0116679,
+          -0.0047904
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.005988,
+          -0.0095808,
+          -0.0083832
+        ]
+      }
+    ]
+  },
+  "1000-fixed": {
+    "starts": 12,
+    "first": 88200,
+    "last": 88211,
+    "trials": 180,
+    "pooled": {
+      "repeat/all": {
+        "n": 36000,
+        "ever": 0.0485833,
+        "held": 0.0231944,
+        "called": 0.0294444,
+        "diverted": 0.0053611,
+        "committed": 0.0045278,
+        "peer": 0.00125,
+        "hears": 0.7294444,
+        "prior": 2.4265833,
+        "inspections": 0.0559444,
+        "split": 0.0009722
+      },
+      "repeat/prior": {
+        "n": 9911,
+        "ever": 0.07416,
+        "held": 0.0314802,
+        "called": 0.0493391,
+        "diverted": 0.0096862,
+        "committed": 0.0087781,
+        "peer": 0.0022198,
+        "hears": 0.9987892,
+        "prior": 5.0,
+        "inspections": 0.1893855,
+        "split": 0.0022198
+      },
+      "repeat/heard": {
+        "n": 26260,
+        "ever": 0.0663366,
+        "held": 0.0316832,
+        "called": 0.0403656,
+        "diverted": 0.0073496,
+        "committed": 0.0062072,
+        "peer": 0.0014471,
+        "hears": 1.0,
+        "prior": 3.3072734,
+        "inspections": 0.0766946,
+        "split": 0.0013328
+      },
+      "repeat/inspected": {
+        "n": 1643,
+        "ever": 0.2081558,
+        "held": 0.0973828,
+        "called": 0.1521607,
+        "diverted": 0.0620816,
+        "committed": 0.0547778,
+        "peer": 0.0158247,
+        "hears": 1.0,
+        "prior": 4.9013999,
+        "inspections": 1.2258065,
+        "split": 0.0
+      },
+      "repeat/persistent": {
+        "n": 12153,
+        "ever": 0.0853287,
+        "held": 0.0445158,
+        "called": 0.0664034,
+        "diverted": 0.0122603,
+        "committed": 0.0111907,
+        "peer": 0.0015634,
+        "hears": 0.7412162,
+        "prior": 2.4643298,
+        "inspections": 0.0706821,
+        "split": 0.0004114
+      },
+      "repeat/experienced_persistent": {
+        "n": 3366,
+        "ever": 0.1562686,
+        "held": 0.0701129,
+        "called": 0.1369578,
+        "diverted": 0.0252525,
+        "committed": 0.0240642,
+        "peer": 0.0029709,
+        "hears": 0.9997029,
+        "prior": 5.0,
+        "inspections": 0.238265,
+        "split": 0.0008913
+      },
+      "repeat/gradual": {
+        "n": 11928,
+        "ever": 0.0389001,
+        "held": 0.0160966,
+        "called": 0.0155936,
+        "diverted": 0.0025151,
+        "committed": 0.0015929,
+        "peer": 0.0008384,
+        "hears": 0.7193997,
+        "prior": 2.3781858,
+        "inspections": 0.0529846,
+        "split": 0.0010899
+      },
+      "repeat/experienced_gradual": {
+        "n": 3203,
+        "ever": 0.0521386,
+        "held": 0.0199813,
+        "called": 0.0087418,
+        "diverted": 0.0021855,
+        "committed": 0.001561,
+        "peer": 0.0009366,
+        "hears": 0.998439,
+        "prior": 5.0,
+        "inspections": 0.1798314,
+        "split": 0.0028099
+      },
+      "repeat/quick": {
+        "n": 11919,
+        "ever": 0.0208071,
+        "held": 0.0085578,
+        "called": 0.0056213,
+        "diverted": 0.0011746,
+        "committed": 0.0006712,
+        "peer": 0.0013424,
+        "hears": 0.7274939,
+        "prior": 2.4365299,
+        "inspections": 0.0438795,
+        "split": 0.0014263
+      },
+      "repeat/experienced_quick": {
+        "n": 3342,
+        "ever": 0.0125673,
+        "held": 0.0035907,
+        "called": 0.0,
+        "diverted": 0.0011969,
+        "committed": 0.0002992,
+        "peer": 0.002693,
+        "hears": 0.9982047,
+        "prior": 5.0,
+        "inspections": 0.1493118,
+        "split": 0.0029922
+      },
+      "repeat/quickSocial": {
+        "n": 2505,
+        "ever": 0.045509,
+        "held": 0.0171657,
+        "called": 0.0,
+        "diverted": 0.0027944,
+        "committed": 0.001996,
+        "peer": 0.0063872,
+        "hears": 0.7265469,
+        "prior": 2.4083832,
+        "inspections": 0.053493,
+        "split": 0.0007984
+      },
+      "repeat/experiencedSocial": {
+        "n": 690,
+        "ever": 0.0608696,
+        "held": 0.0173913,
+        "called": 0.0,
+        "diverted": 0.0014493,
+        "committed": 0.0014493,
+        "peer": 0.0130435,
+        "hears": 0.9971014,
+        "prior": 5.0,
+        "inspections": 0.1782609,
+        "split": 0.0028986
+      },
+      "round1": {
+        "n": 36000,
+        "heard": 0.2844722,
+        "ever": 0.15,
+        "held": 0.1229722,
+        "called": 0.0735556,
+        "empty": 0.00875
+      },
+      "round2": {
+        "n": 36000,
+        "heard": 0.3845556,
+        "ever": 0.11675,
+        "held": 0.0701944,
+        "called": 0.0653056,
+        "empty": 0.0111944
+      },
+      "round3": {
+        "n": 36000,
+        "heard": 0.4896944,
+        "ever": 0.0957222,
+        "held": 0.05075,
+        "called": 0.0536944,
+        "empty": 0.0136111
+      },
+      "round4": {
+        "n": 36000,
+        "heard": 0.5919722,
+        "ever": 0.0745833,
+        "held": 0.0368333,
+        "called": 0.0450278,
+        "empty": 0.0120278
+      },
+      "round5": {
+        "n": 36000,
+        "heard": 0.6758889,
+        "ever": 0.0578889,
+        "held": 0.0290278,
+        "called": 0.0350833,
+        "empty": 0.0103611
+      },
+      "round6": {
+        "n": 36000,
+        "heard": 0.7294444,
+        "ever": 0.0485833,
+        "held": 0.0231944,
+        "called": 0.0294444,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 36000,
+        "ever": 0.03725,
+        "held": 0.0170556,
+        "called": 0.0067778,
+        "diverted": 0.0035833,
+        "committed": 0.0031667,
+        "peer": 0.0001111,
+        "hears": 0.7294167,
+        "prior": 2.4265833,
+        "inspections": 0.0559444,
+        "split": 0.0009722
+      },
+      "muted/prior": {
+        "n": 9911,
+        "ever": 0.0508526,
+        "held": 0.0189688,
+        "called": 0.0022198,
+        "diverted": 0.0062557,
+        "committed": 0.005953,
+        "peer": 0.0,
+        "hears": 0.9987892,
+        "prior": 5.0,
+        "inspections": 0.1893855,
+        "split": 0.0022198
+      },
+      "muted/heard": {
+        "n": 26259,
+        "ever": 0.050992,
+        "held": 0.0233444,
+        "called": 0.0092921,
+        "diverted": 0.0049126,
+        "committed": 0.0043414,
+        "peer": 7.62e-05,
+        "hears": 1.0,
+        "prior": 3.3073994,
+        "inspections": 0.0766975,
+        "split": 0.0013329
+      },
+      "muted/inspected": {
+        "n": 1643,
+        "ever": 0.1405965,
+        "held": 0.0547778,
+        "called": 0.0073037,
+        "diverted": 0.0419963,
+        "committed": 0.0395618,
+        "peer": 0.0,
+        "hears": 1.0,
+        "prior": 4.9013999,
+        "inspections": 1.2258065,
+        "split": 0.0
+      },
+      "muted/persistent": {
+        "n": 12153,
+        "ever": 0.0713404,
+        "held": 0.0346417,
+        "called": 0.0,
+        "diverted": 0.0094627,
+        "committed": 0.0087221,
+        "peer": 0.0001646,
+        "hears": 0.7412162,
+        "prior": 2.4643298,
+        "inspections": 0.0706821,
+        "split": 0.0004114
+      },
+      "muted/experienced_persistent": {
+        "n": 3366,
+        "ever": 0.1256684,
+        "held": 0.0475342,
+        "called": 0.0,
+        "diverted": 0.0181224,
+        "committed": 0.0175282,
+        "peer": 0.0,
+        "hears": 0.9997029,
+        "prior": 5.0,
+        "inspections": 0.238265,
+        "split": 0.0008913
+      },
+      "muted/gradual": {
+        "n": 11928,
+        "ever": 0.0272468,
+        "held": 0.0103957,
+        "called": 0.0146714,
+        "diverted": 0.0008384,
+        "committed": 0.0004192,
+        "peer": 8.38e-05,
+        "hears": 0.7193159,
+        "prior": 2.3781858,
+        "inspections": 0.0529846,
+        "split": 0.0010899
+      },
+      "muted/experienced_gradual": {
+        "n": 3203,
+        "ever": 0.0252888,
+        "held": 0.0087418,
+        "called": 0.0068686,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 0.998439,
+        "prior": 5.0,
+        "inspections": 0.1798314,
+        "split": 0.0028099
+      },
+      "muted/quick": {
+        "n": 11919,
+        "ever": 0.012501,
+        "held": 0.0057891,
+        "called": 0.0057891,
+        "diverted": 0.0003356,
+        "committed": 0.0002517,
+        "peer": 8.39e-05,
+        "hears": 0.7274939,
+        "prior": 2.4365299,
+        "inspections": 0.0438795,
+        "split": 0.0014263
+      },
+      "muted/experienced_quick": {
+        "n": 3342,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0002992,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 0.9982047,
+        "prior": 5.0,
+        "inspections": 0.1493118,
+        "split": 0.0029922
+      },
+      "muted/quickSocial": {
+        "n": 2505,
+        "ever": 0.0087824,
+        "held": 0.0055888,
+        "called": 0.0,
+        "diverted": 0.0003992,
+        "committed": 0.0003992,
+        "peer": 0.0003992,
+        "hears": 0.7265469,
+        "prior": 2.4083832,
+        "inspections": 0.053493,
+        "split": 0.0007984
+      },
+      "muted/experiencedSocial": {
+        "n": 690,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "hears": 0.9971014,
+        "prior": 5.0,
+        "inspections": 0.1782609,
+        "split": 0.0028986
+      },
+      "unfamiliar/all": {
+        "n": 36000,
+        "ever": 0.08975,
+        "held": 0.0499722,
+        "called": 0.0628056,
+        "diverted": 0.0111944,
+        "committed": 0.0103056,
+        "peer": 0.0018611,
+        "hears": 0.7295556,
+        "prior": 2.4265833,
+        "inspections": 0.0559444,
+        "split": 0.0009722
+      },
+      "unfamiliar/prior": {
+        "n": 9911,
+        "ever": 0.1616386,
+        "held": 0.0798103,
+        "called": 0.1199677,
+        "diverted": 0.0180607,
+        "committed": 0.0166482,
+        "peer": 0.0034305,
+        "hears": 0.9987892,
+        "prior": 5.0,
+        "inspections": 0.1893855,
+        "split": 0.0022198
+      },
+      "unfamiliar/heard": {
+        "n": 26264,
+        "ever": 0.1227155,
+        "held": 0.0683826,
+        "called": 0.0860874,
+        "diverted": 0.0153442,
+        "committed": 0.0141258,
+        "peer": 0.0022464,
+        "hears": 1.0,
+        "prior": 3.3069601,
+        "inspections": 0.0766829,
+        "split": 0.0013326
+      },
+      "unfamiliar/inspected": {
+        "n": 1643,
+        "ever": 0.3621424,
+        "held": 0.1984175,
+        "called": 0.2884967,
+        "diverted": 0.093731,
+        "committed": 0.0870359,
+        "peer": 0.025563,
+        "hears": 1.0,
+        "prior": 4.9013999,
+        "inspections": 1.2258065,
+        "split": 0.0
+      },
+      "unfamiliar/persistent": {
+        "n": 12153,
+        "ever": 0.1021147,
+        "held": 0.0598206,
+        "called": 0.0743026,
+        "diverted": 0.0166214,
+        "committed": 0.0151403,
+        "peer": 0.0015634,
+        "hears": 0.7412984,
+        "prior": 2.4643298,
+        "inspections": 0.0706821,
+        "split": 0.0004114
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 3366,
+        "ever": 0.1928105,
+        "held": 0.1013072,
+        "called": 0.1556744,
+        "diverted": 0.0338681,
+        "committed": 0.0317885,
+        "peer": 0.0035651,
+        "hears": 0.9997029,
+        "prior": 5.0,
+        "inspections": 0.238265,
+        "split": 0.0008913
+      },
+      "unfamiliar/gradual": {
+        "n": 11928,
+        "ever": 0.0829142,
+        "held": 0.0447686,
+        "called": 0.0570926,
+        "diverted": 0.0093897,
+        "committed": 0.0086351,
+        "peer": 0.0020121,
+        "hears": 0.7194836,
+        "prior": 2.3781858,
+        "inspections": 0.0529846,
+        "split": 0.0010899
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3203,
+        "ever": 0.1489229,
+        "held": 0.0755542,
+        "called": 0.1064627,
+        "diverted": 0.0109273,
+        "committed": 0.0099906,
+        "peer": 0.0024977,
+        "hears": 0.998439,
+        "prior": 5.0,
+        "inspections": 0.1798314,
+        "split": 0.0028099
+      },
+      "unfamiliar/quick": {
+        "n": 11919,
+        "ever": 0.0839836,
+        "held": 0.045138,
+        "called": 0.0568001,
+        "diverted": 0.0074671,
+        "committed": 0.0070476,
+        "peer": 0.0020136,
+        "hears": 0.7276617,
+        "prior": 2.4365299,
+        "inspections": 0.0438795,
+        "split": 0.0014263
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 3342,
+        "ever": 0.1424297,
+        "held": 0.0622382,
+        "called": 0.0969479,
+        "diverted": 0.0089767,
+        "committed": 0.0077798,
+        "peer": 0.0041891,
+        "hears": 0.9982047,
+        "prior": 5.0,
+        "inspections": 0.1493118,
+        "split": 0.0029922
+      },
+      "unfamiliar/quickSocial": {
+        "n": 2505,
+        "ever": 0.1329341,
+        "held": 0.0822355,
+        "called": 0.0383234,
+        "diverted": 0.0115768,
+        "committed": 0.0115768,
+        "peer": 0.0095808,
+        "hears": 0.7265469,
+        "prior": 2.4083832,
+        "inspections": 0.053493,
+        "split": 0.0007984
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 690,
+        "ever": 0.2768116,
+        "held": 0.1478261,
+        "called": 0.0768116,
+        "diverted": 0.015942,
+        "committed": 0.015942,
+        "peer": 0.0202899,
+        "hears": 0.9971014,
+        "prior": 5.0,
+        "inspections": 0.1782609,
+        "split": 0.0028986
+      },
+      "without/all": {
+        "n": 36000,
+        "ever": 0.08975,
+        "held": 0.0499722,
+        "called": 0.0628056,
+        "diverted": 0.0111944,
+        "committed": 0.0103056,
+        "peer": 0.0018611,
+        "hears": 0.7295556,
+        "prior": 2.4265833,
+        "inspections": 0.0559444,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 9911,
+        "ever": 0.1616386,
+        "held": 0.0798103,
+        "called": 0.1199677,
+        "diverted": 0.0180607,
+        "committed": 0.0166482,
+        "peer": 0.0034305,
+        "hears": 0.9987892,
+        "prior": 5.0,
+        "inspections": 0.1893855,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 26264,
+        "ever": 0.1227155,
+        "held": 0.0683826,
+        "called": 0.0860874,
+        "diverted": 0.0153442,
+        "committed": 0.0141258,
+        "peer": 0.0022464,
+        "hears": 1.0,
+        "prior": 3.3069601,
+        "inspections": 0.0766829,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 1643,
+        "ever": 0.3621424,
+        "held": 0.1984175,
+        "called": 0.2884967,
+        "diverted": 0.093731,
+        "committed": 0.0870359,
+        "peer": 0.025563,
+        "hears": 1.0,
+        "prior": 4.9013999,
+        "inspections": 1.2258065,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 12153,
+        "ever": 0.1021147,
+        "held": 0.0598206,
+        "called": 0.0743026,
+        "diverted": 0.0166214,
+        "committed": 0.0151403,
+        "peer": 0.0015634,
+        "hears": 0.7412984,
+        "prior": 2.4643298,
+        "inspections": 0.0706821,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 3366,
+        "ever": 0.1928105,
+        "held": 0.1013072,
+        "called": 0.1556744,
+        "diverted": 0.0338681,
+        "committed": 0.0317885,
+        "peer": 0.0035651,
+        "hears": 0.9997029,
+        "prior": 5.0,
+        "inspections": 0.238265,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 11928,
+        "ever": 0.0829142,
+        "held": 0.0447686,
+        "called": 0.0570926,
+        "diverted": 0.0093897,
+        "committed": 0.0086351,
+        "peer": 0.0020121,
+        "hears": 0.7194836,
+        "prior": 2.3781858,
+        "inspections": 0.0529846,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3203,
+        "ever": 0.1489229,
+        "held": 0.0755542,
+        "called": 0.1064627,
+        "diverted": 0.0109273,
+        "committed": 0.0099906,
+        "peer": 0.0024977,
+        "hears": 0.998439,
+        "prior": 5.0,
+        "inspections": 0.1798314,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 11919,
+        "ever": 0.0839836,
+        "held": 0.045138,
+        "called": 0.0568001,
+        "diverted": 0.0074671,
+        "committed": 0.0070476,
+        "peer": 0.0020136,
+        "hears": 0.7276617,
+        "prior": 2.4365299,
+        "inspections": 0.0438795,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 3342,
+        "ever": 0.1424297,
+        "held": 0.0622382,
+        "called": 0.0969479,
+        "diverted": 0.0089767,
+        "committed": 0.0077798,
+        "peer": 0.0041891,
+        "hears": 0.9982047,
+        "prior": 5.0,
+        "inspections": 0.1493118,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 2505,
+        "ever": 0.1329341,
+        "held": 0.0822355,
+        "called": 0.0383234,
+        "diverted": 0.0115768,
+        "committed": 0.0115768,
+        "peer": 0.0095808,
+        "hears": 0.7265469,
+        "prior": 2.4083832,
+        "inspections": 0.053493,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 690,
+        "ever": 0.2768116,
+        "held": 0.1478261,
+        "called": 0.0768116,
+        "diverted": 0.015942,
+        "committed": 0.015942,
+        "peer": 0.0202899,
+        "hears": 0.9971014,
+        "prior": 5.0,
+        "inspections": 0.1782609,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0061389,
+        "interval": [
+          0.0045833,
+          0.0076944
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0040833,
+          0.0081667,
+          0.0061667
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.0267778,
+        "interval": [
+          -0.031684,
+          -0.022
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.02475,
+          -0.0285,
+          -0.0270833
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.0267778,
+        "interval": [
+          -0.031684,
+          -0.022
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.02475,
+          -0.0285,
+          -0.0270833
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0125114,
+        "interval": [
+          0.0082994,
+          0.0172196
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0075689,
+          0.0184792,
+          0.0114908
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.0483301,
+        "interval": [
+          -0.0548734,
+          -0.0407566
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0472298,
+          -0.049076,
+          -0.0486846
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.0483301,
+        "interval": [
+          -0.0548734,
+          -0.0407566
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0472298,
+          -0.049076,
+          -0.0486846
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0115768,
+        "interval": [
+          0.0077369,
+          0.0153106
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.005988,
+          0.0179641,
+          0.0107784
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": -0.0650699,
+        "interval": [
+          -0.0851848,
+          -0.0437936
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0622754,
+          -0.0670659,
+          -0.0658683
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": -0.0650699,
+        "interval": [
+          -0.0851848,
+          -0.0437936
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0622754,
+          -0.0670659,
+          -0.0658683
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0017778,
+        "interval": [
+          0.0009722,
+          0.0027222
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0008333,
+          0.0025833,
+          0.0019167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -0.0058333,
+        "interval": [
+          -0.0075833,
+          -0.0041667
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0043333,
+          -0.0064167,
+          -0.00675
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -0.0058333,
+        "interval": [
+          -0.0075833,
+          -0.0041667
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0043333,
+          -0.0064167,
+          -0.00675
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0034305,
+        "interval": [
+          0.0015267,
+          0.0057086
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0015138,
+          0.004847,
+          0.0039311
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -0.0083745,
+        "interval": [
+          -0.0126139,
+          -0.0048969
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0057523,
+          -0.009997,
+          -0.0093741
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -0.0083745,
+        "interval": [
+          -0.0126139,
+          -0.0048969
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0057523,
+          -0.009997,
+          -0.0093741
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0023952,
+        "interval": [
+          0.0008075,
+          0.0041876
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0011976,
+          0.0047904,
+          0.0011976
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0087824,
+        "interval": [
+          -0.0159726,
+          -0.0035823
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0071856,
+          -0.0095808,
+          -0.0095808
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0087824,
+        "interval": [
+          -0.0159726,
+          -0.0035823
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0071856,
+          -0.0095808,
+          -0.0095808
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0013611,
+        "interval": [
+          0.0007222,
+          0.0020729
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0005833,
+          0.0020833,
+          0.0014167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0057778,
+        "interval": [
+          -0.0076389,
+          -0.0040556
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.00425,
+          -0.0065833,
+          -0.0065
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0057778,
+        "interval": [
+          -0.0076389,
+          -0.0040556
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.00425,
+          -0.0065833,
+          -0.0065
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0028251,
+        "interval": [
+          0.0012976,
+          0.0045124
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0009083,
+          0.0045441,
+          0.0030239
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -0.00787,
+        "interval": [
+          -0.0115487,
+          -0.0048618
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0051468,
+          -0.009694,
+          -0.0087693
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -0.00787,
+        "interval": [
+          -0.0115487,
+          -0.0048618
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0051468,
+          -0.009694,
+          -0.0087693
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0015968,
+        "interval": [
+          0.0004028,
+          0.0028045
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0011976,
+          0.0035928,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": -0.0095808,
+        "interval": [
+          -0.016759,
+          -0.0043309
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0071856,
+          -0.0107784,
+          -0.0107784
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": -0.0095808,
+        "interval": [
+          -0.016759,
+          -0.0043309
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0071856,
+          -0.0107784,
+          -0.0107784
+        ]
+      }
+    ]
+  },
+  "6000-moving": {
+    "starts": 8,
+    "first": 89200,
+    "last": 89207,
+    "trials": 120,
+    "pooled": {
+      "repeat/all": {
+        "n": 144000,
+        "ever": 0.1100972,
+        "held": 0.0952708,
+        "called": 0.0632292,
+        "diverted": 0.0003125,
+        "committed": 0.0003056,
+        "peer": 0.0054444,
+        "hears": 0.2945208,
+        "prior": 0.7947917,
+        "inspections": 0.0162014,
+        "split": 0.0007083
+      },
+      "repeat/prior": {
+        "n": 11339,
+        "ever": 0.2892671,
+        "held": 0.2625452,
+        "called": 0.1889055,
+        "diverted": 0.0002646,
+        "committed": 0.0002646,
+        "peer": 0.0118176,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.176647,
+        "split": 0.0013229
+      },
+      "repeat/heard": {
+        "n": 42411,
+        "ever": 0.367664,
+        "held": 0.3204593,
+        "called": 0.2146849,
+        "diverted": 0.0010375,
+        "committed": 0.0010139,
+        "peer": 0.0123317,
+        "hears": 1.0,
+        "prior": 2.6927448,
+        "inspections": 0.0550093,
+        "split": 0.002405
+      },
+      "repeat/inspected": {
+        "n": 1638,
+        "ever": 0.486569,
+        "held": 0.4517705,
+        "called": 0.3131868,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.047619,
+        "hears": 1.0,
+        "prior": 4.8076923,
+        "inspections": 1.4242979,
+        "split": 0.0006105
+      },
+      "repeat/persistent": {
+        "n": 48072,
+        "ever": 0.1372525,
+        "held": 0.1215052,
+        "called": 0.1029913,
+        "diverted": 0.0004784,
+        "committed": 0.0004784,
+        "peer": 0.0047013,
+        "hears": 0.2939341,
+        "prior": 0.7998627,
+        "inspections": 0.0168913,
+        "split": 0.0007697
+      },
+      "repeat/experienced_persistent": {
+        "n": 3835,
+        "ever": 0.4425033,
+        "held": 0.4119948,
+        "called": 0.4205997,
+        "diverted": 0.0005215,
+        "committed": 0.0005215,
+        "peer": 0.0062581,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1848761,
+        "split": 0.0023468
+      },
+      "repeat/gradual": {
+        "n": 47895,
+        "ever": 0.1119324,
+        "held": 0.0952918,
+        "called": 0.0597348,
+        "diverted": 0.0002505,
+        "committed": 0.0002505,
+        "peer": 0.0060132,
+        "hears": 0.2970039,
+        "prior": 0.8005011,
+        "inspections": 0.016223,
+        "split": 0.000689
+      },
+      "repeat/experienced_gradual": {
+        "n": 3814,
+        "ever": 0.2753015,
+        "held": 0.2307289,
+        "called": 0.1384373,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0102255,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1780283,
+        "split": 0.0
+      },
+      "repeat/quick": {
+        "n": 48033,
+        "ever": 0.0810901,
+        "held": 0.0689942,
+        "called": 0.026919,
+        "diverted": 0.0002082,
+        "committed": 0.0001874,
+        "peer": 0.0056211,
+        "hears": 0.2926321,
+        "prior": 0.7840235,
+        "inspections": 0.0154894,
+        "split": 0.0006662
+      },
+      "repeat/experienced_quick": {
+        "n": 3690,
+        "ever": 0.1444444,
+        "held": 0.1401084,
+        "called": 0.000271,
+        "diverted": 0.000271,
+        "committed": 0.000271,
+        "peer": 0.0192412,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1666667,
+        "split": 0.001626
+      },
+      "repeat/quickSocial": {
+        "n": 9666,
+        "ever": 0.2341196,
+        "held": 0.2130147,
+        "called": 0.0120008,
+        "diverted": 0.0005173,
+        "committed": 0.0005173,
+        "peer": 0.0256569,
+        "hears": 0.2954687,
+        "prior": 0.8049866,
+        "inspections": 0.0222429,
+        "split": 0.0006207
+      },
+      "repeat/experiencedSocial": {
+        "n": 808,
+        "ever": 0.6522277,
+        "held": 0.634901,
+        "called": 0.0,
+        "diverted": 0.0012376,
+        "committed": 0.0012376,
+        "peer": 0.0878713,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2153465,
+        "split": 0.0
+      },
+      "round1": {
+        "n": 144000,
+        "heard": 0.079625,
+        "ever": 0.0500139,
+        "held": 0.0435972,
+        "called": 0.0320972,
+        "empty": 0.0017708
+      },
+      "round2": {
+        "n": 144000,
+        "heard": 0.1118958,
+        "ever": 0.0578819,
+        "held": 0.0494097,
+        "called": 0.0382708,
+        "empty": 0.0026389
+      },
+      "round3": {
+        "n": 144000,
+        "heard": 0.1545486,
+        "ever": 0.0688611,
+        "held": 0.0584653,
+        "called": 0.044125,
+        "empty": 0.0033403
+      },
+      "round4": {
+        "n": 144000,
+        "heard": 0.2007917,
+        "ever": 0.0821944,
+        "held": 0.0692361,
+        "called": 0.0508542,
+        "empty": 0.0037986
+      },
+      "round5": {
+        "n": 144000,
+        "heard": 0.2479306,
+        "ever": 0.0963333,
+        "held": 0.0821042,
+        "called": 0.0570278,
+        "empty": 0.0046528
+      },
+      "round6": {
+        "n": 144000,
+        "heard": 0.2945208,
+        "ever": 0.1100972,
+        "held": 0.0952708,
+        "called": 0.0632292,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 144000,
+        "ever": 0.0912778,
+        "held": 0.0748194,
+        "called": 0.0274236,
+        "diverted": 0.0001944,
+        "committed": 0.0001875,
+        "peer": 0.003375,
+        "hears": 0.2945069,
+        "prior": 0.7947917,
+        "inspections": 0.0162014,
+        "split": 0.0007153
+      },
+      "muted/prior": {
+        "n": 11339,
+        "ever": 0.2133345,
+        "held": 0.1686216,
+        "called": 0.040127,
+        "diverted": 8.82e-05,
+        "committed": 8.82e-05,
+        "peer": 0.0081136,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.176647,
+        "split": 0.0013229
+      },
+      "muted/heard": {
+        "n": 42409,
+        "ever": 0.3060907,
+        "held": 0.2524464,
+        "called": 0.093117,
+        "diverted": 0.0006602,
+        "committed": 0.0006367,
+        "peer": 0.0076163,
+        "hears": 1.0,
+        "prior": 2.6928954,
+        "inspections": 0.0550119,
+        "split": 0.0024287
+      },
+      "muted/inspected": {
+        "n": 1638,
+        "ever": 0.3864469,
+        "held": 0.3150183,
+        "called": 0.0805861,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.03663,
+        "hears": 1.0,
+        "prior": 4.8076923,
+        "inspections": 1.4242979,
+        "split": 0.0006105
+      },
+      "muted/persistent": {
+        "n": 48072,
+        "ever": 0.1208812,
+        "held": 0.1031994,
+        "called": 0.0,
+        "diverted": 0.0002704,
+        "committed": 0.0002704,
+        "peer": 0.0032451,
+        "hears": 0.2938717,
+        "prior": 0.7998627,
+        "inspections": 0.0168913,
+        "split": 0.0007697
+      },
+      "muted/experienced_persistent": {
+        "n": 3835,
+        "ever": 0.3801825,
+        "held": 0.3322034,
+        "called": 0.0,
+        "diverted": 0.0002608,
+        "committed": 0.0002608,
+        "peer": 0.0065189,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1848761,
+        "split": 0.0023468
+      },
+      "muted/gradual": {
+        "n": 47895,
+        "ever": 0.0901138,
+        "held": 0.0723875,
+        "called": 0.0556217,
+        "diverted": 0.0002088,
+        "committed": 0.0002088,
+        "peer": 0.0038209,
+        "hears": 0.2970247,
+        "prior": 0.8005011,
+        "inspections": 0.016223,
+        "split": 0.000689
+      },
+      "muted/experienced_gradual": {
+        "n": 3814,
+        "ever": 0.1874672,
+        "held": 0.1258521,
+        "called": 0.1192973,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0086523,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1780283,
+        "split": 0.0
+      },
+      "muted/quick": {
+        "n": 48033,
+        "ever": 0.062811,
+        "held": 0.0488414,
+        "called": 0.0267524,
+        "diverted": 0.0001041,
+        "committed": 8.33e-05,
+        "peer": 0.0030604,
+        "hears": 0.2926321,
+        "prior": 0.7840235,
+        "inspections": 0.0154894,
+        "split": 0.000687
+      },
+      "muted/experienced_quick": {
+        "n": 3690,
+        "ever": 0.0666667,
+        "held": 0.0428184,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0092141,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1666667,
+        "split": 0.001626
+      },
+      "muted/quickSocial": {
+        "n": 9666,
+        "ever": 0.147217,
+        "held": 0.1148355,
+        "called": 0.0101386,
+        "diverted": 0.0003104,
+        "committed": 0.0002069,
+        "peer": 0.013863,
+        "hears": 0.2955721,
+        "prior": 0.8049866,
+        "inspections": 0.0222429,
+        "split": 0.0006207
+      },
+      "muted/experiencedSocial": {
+        "n": 808,
+        "ever": 0.299505,
+        "held": 0.1943069,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0420792,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2153465,
+        "split": 0.0
+      },
+      "unfamiliar/all": {
+        "n": 144000,
+        "ever": 0.1466458,
+        "held": 0.1313681,
+        "called": 0.1086319,
+        "diverted": 0.0004097,
+        "committed": 0.0004097,
+        "peer": 0.0054722,
+        "hears": 0.2945347,
+        "prior": 0.7947917,
+        "inspections": 0.0162014,
+        "split": 0.0007083
+      },
+      "unfamiliar/prior": {
+        "n": 11339,
+        "ever": 0.462651,
+        "held": 0.4283447,
+        "called": 0.434518,
+        "diverted": 0.0003528,
+        "committed": 0.0003528,
+        "peer": 0.0028221,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.176647,
+        "split": 0.0013229
+      },
+      "unfamiliar/heard": {
+        "n": 42413,
+        "ever": 0.4914767,
+        "held": 0.4427416,
+        "called": 0.3688256,
+        "diverted": 0.0013675,
+        "committed": 0.0013675,
+        "peer": 0.0121661,
+        "hears": 1.0,
+        "prior": 2.6926178,
+        "inspections": 0.0550067,
+        "split": 0.0024049
+      },
+      "unfamiliar/inspected": {
+        "n": 1638,
+        "ever": 0.6868132,
+        "held": 0.6746032,
+        "called": 0.6666667,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0018315,
+        "hears": 1.0,
+        "prior": 4.8076923,
+        "inspections": 1.4242979,
+        "split": 0.0006105
+      },
+      "unfamiliar/persistent": {
+        "n": 48072,
+        "ever": 0.1469046,
+        "held": 0.1307206,
+        "called": 0.1094816,
+        "diverted": 0.0004993,
+        "committed": 0.0004993,
+        "peer": 0.0052213,
+        "hears": 0.2939341,
+        "prior": 0.7998627,
+        "inspections": 0.0168913,
+        "split": 0.0007697
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 3835,
+        "ever": 0.4816167,
+        "held": 0.4466754,
+        "called": 0.4531943,
+        "diverted": 0.0007823,
+        "committed": 0.0007823,
+        "peer": 0.0028683,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1848761,
+        "split": 0.0023468
+      },
+      "unfamiliar/gradual": {
+        "n": 47895,
+        "ever": 0.1481365,
+        "held": 0.1341476,
+        "called": 0.1087587,
+        "diverted": 0.0003549,
+        "committed": 0.0003549,
+        "peer": 0.0061802,
+        "hears": 0.2970039,
+        "prior": 0.8005011,
+        "inspections": 0.016223,
+        "split": 0.000689
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3814,
+        "ever": 0.4512323,
+        "held": 0.4216046,
+        "called": 0.4237021,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0028841,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1780283,
+        "split": 0.0
+      },
+      "unfamiliar/quick": {
+        "n": 48033,
+        "ever": 0.1449004,
+        "held": 0.1292445,
+        "called": 0.1076552,
+        "diverted": 0.0003747,
+        "committed": 0.0003747,
+        "peer": 0.0050174,
+        "hears": 0.2926738,
+        "prior": 0.7840235,
+        "inspections": 0.0154894,
+        "split": 0.0006662
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 3690,
+        "ever": 0.4547425,
+        "held": 0.4162602,
+        "called": 0.4262873,
+        "diverted": 0.000271,
+        "committed": 0.000271,
+        "peer": 0.00271,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1666667,
+        "split": 0.001626
+      },
+      "unfamiliar/quickSocial": {
+        "n": 9666,
+        "ever": 0.2765363,
+        "held": 0.258742,
+        "called": 0.1446307,
+        "diverted": 0.0007242,
+        "committed": 0.0007242,
+        "peer": 0.022036,
+        "hears": 0.2955721,
+        "prior": 0.8049866,
+        "inspections": 0.0222429,
+        "split": 0.0006207
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 808,
+        "ever": 0.8514851,
+        "held": 0.8168317,
+        "called": 0.769802,
+        "diverted": 0.0012376,
+        "committed": 0.0012376,
+        "peer": 0.0111386,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2153465,
+        "split": 0.0
+      },
+      "without/all": {
+        "n": 144000,
+        "ever": 0.1466458,
+        "held": 0.1313681,
+        "called": 0.1086319,
+        "diverted": 0.0004097,
+        "committed": 0.0004097,
+        "peer": 0.0054722,
+        "hears": 0.2945347,
+        "prior": 0.7947917,
+        "inspections": 0.0162014,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 11339,
+        "ever": 0.462651,
+        "held": 0.4283447,
+        "called": 0.434518,
+        "diverted": 0.0003528,
+        "committed": 0.0003528,
+        "peer": 0.0028221,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.176647,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 42413,
+        "ever": 0.4914767,
+        "held": 0.4427416,
+        "called": 0.3688256,
+        "diverted": 0.0013675,
+        "committed": 0.0013675,
+        "peer": 0.0121661,
+        "hears": 1.0,
+        "prior": 2.6926178,
+        "inspections": 0.0550067,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 1638,
+        "ever": 0.6868132,
+        "held": 0.6746032,
+        "called": 0.6666667,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0018315,
+        "hears": 1.0,
+        "prior": 4.8076923,
+        "inspections": 1.4242979,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 48072,
+        "ever": 0.1469046,
+        "held": 0.1307206,
+        "called": 0.1094816,
+        "diverted": 0.0004993,
+        "committed": 0.0004993,
+        "peer": 0.0052213,
+        "hears": 0.2939341,
+        "prior": 0.7998627,
+        "inspections": 0.0168913,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 3835,
+        "ever": 0.4816167,
+        "held": 0.4466754,
+        "called": 0.4531943,
+        "diverted": 0.0007823,
+        "committed": 0.0007823,
+        "peer": 0.0028683,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1848761,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 47895,
+        "ever": 0.1481365,
+        "held": 0.1341476,
+        "called": 0.1087587,
+        "diverted": 0.0003549,
+        "committed": 0.0003549,
+        "peer": 0.0061802,
+        "hears": 0.2970039,
+        "prior": 0.8005011,
+        "inspections": 0.016223,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3814,
+        "ever": 0.4512323,
+        "held": 0.4216046,
+        "called": 0.4237021,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0028841,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1780283,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 48033,
+        "ever": 0.1449004,
+        "held": 0.1292445,
+        "called": 0.1076552,
+        "diverted": 0.0003747,
+        "committed": 0.0003747,
+        "peer": 0.0050174,
+        "hears": 0.2926738,
+        "prior": 0.7840235,
+        "inspections": 0.0154894,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 3690,
+        "ever": 0.4547425,
+        "held": 0.4162602,
+        "called": 0.4262873,
+        "diverted": 0.000271,
+        "committed": 0.000271,
+        "peer": 0.00271,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1666667,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 9666,
+        "ever": 0.2765363,
+        "held": 0.258742,
+        "called": 0.1446307,
+        "diverted": 0.0007242,
+        "committed": 0.0007242,
+        "peer": 0.022036,
+        "hears": 0.2955721,
+        "prior": 0.8049866,
+        "inspections": 0.0222429,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 808,
+        "ever": 0.8514851,
+        "held": 0.8168317,
+        "called": 0.769802,
+        "diverted": 0.0012376,
+        "committed": 0.0012376,
+        "peer": 0.0111386,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2153465,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0204514,
+        "interval": [
+          0.018401,
+          0.0222613
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.020625,
+          0.0213125,
+          0.0194167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.0360972,
+        "interval": [
+          -0.0380139,
+          -0.0343819
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.035,
+          -0.0372708,
+          -0.0360208
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.0360972,
+        "interval": [
+          -0.0380139,
+          -0.0343819
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.035,
+          -0.0372708,
+          -0.0360208
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0939236,
+        "interval": [
+          0.0757636,
+          0.1139383
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1011385,
+          0.0896351,
+          0.0910053
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.1657995,
+        "interval": [
+          -0.1807999,
+          -0.1509867
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1683876,
+          -0.1668429,
+          -0.1621693
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.1657995,
+        "interval": [
+          -0.1807999,
+          -0.1509867
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1683876,
+          -0.1668429,
+          -0.1621693
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0981792,
+        "interval": [
+          0.0876921,
+          0.1086957
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0968343,
+          0.100869,
+          0.0968343
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": -0.0457273,
+        "interval": [
+          -0.0521322,
+          -0.0410233
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0456238,
+          -0.0471757,
+          -0.0443824
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": -0.0457273,
+        "interval": [
+          -0.0521322,
+          -0.0410233
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0456238,
+          -0.0471757,
+          -0.0443824
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0001181,
+        "interval": [
+          4.17e-05,
+          0.0001736
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          8.33e-05,
+          0.0001458,
+          0.000125
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -9.72e-05,
+        "interval": [
+          -0.0001667,
+          -3.47e-05
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -6.25e-05,
+          -0.000125,
+          -0.0001042
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -9.72e-05,
+        "interval": [
+          -0.0001667,
+          -3.47e-05
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -6.25e-05,
+          -0.000125,
+          -0.0001042
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0001764,
+        "interval": [
+          0.0,
+          0.0004253
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0002648,
+          0.0,
+          0.0002646
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -8.82e-05,
+        "interval": [
+          -0.0002521,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0002644,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -8.82e-05,
+        "interval": [
+          -0.0002521,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0002644,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0002069,
+        "interval": [
+          0.0,
+          0.0005057
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0003104,
+          0.0,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0002069,
+        "interval": [
+          -0.0004209,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003104,
+          0.0,
+          -0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0002069,
+        "interval": [
+          -0.0004209,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003104,
+          0.0,
+          -0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0001181,
+        "interval": [
+          4.17e-05,
+          0.0001806
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          8.33e-05,
+          0.0001458,
+          0.000125
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0001042,
+        "interval": [
+          -0.0001806,
+          -3.47e-05
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -6.25e-05,
+          -0.0001458,
+          -0.0001042
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0001042,
+        "interval": [
+          -0.0001806,
+          -3.47e-05
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -6.25e-05,
+          -0.0001458,
+          -0.0001042
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0001764,
+        "interval": [
+          0.0,
+          0.0004253
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0002648,
+          0.0,
+          0.0002646
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -8.82e-05,
+        "interval": [
+          -0.0002521,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0002644,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -8.82e-05,
+        "interval": [
+          -0.0002521,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0002644,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0003104,
+        "interval": [
+          0.0,
+          0.0007195
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0003104,
+          0.0003104,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": -0.0002069,
+        "interval": [
+          -0.0004209,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003104,
+          0.0,
+          -0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": -0.0002069,
+        "interval": [
+          -0.0004209,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003104,
+          0.0,
+          -0.0003104
+        ]
+      }
+    ]
+  },
+  "6000-fixed": {
+    "starts": 8,
+    "first": 89200,
+    "last": 89207,
+    "trials": 120,
+    "pooled": {
+      "repeat/all": {
+        "n": 144000,
+        "ever": 0.0414792,
+        "held": 0.0223333,
+        "called": 0.02025,
+        "diverted": 0.0002639,
+        "committed": 0.0002292,
+        "peer": 0.0020347,
+        "hears": 0.2336736,
+        "prior": 0.6637083,
+        "inspections": 0.0152708,
+        "split": 0.0002014
+      },
+      "repeat/prior": {
+        "n": 9114,
+        "ever": 0.1256309,
+        "held": 0.047619,
+        "called": 0.0680272,
+        "diverted": 0.0002194,
+        "committed": 0.0002194,
+        "peer": 0.0041694,
+        "hears": 0.9998903,
+        "prior": 5.0,
+        "inspections": 0.2032039,
+        "split": 0.0010972
+      },
+      "repeat/heard": {
+        "n": 33649,
+        "ever": 0.1747452,
+        "held": 0.094505,
+        "called": 0.0866593,
+        "diverted": 0.0011293,
+        "committed": 0.0009807,
+        "peer": 0.0059437,
+        "hears": 1.0,
+        "prior": 2.8102172,
+        "inspections": 0.0653511,
+        "split": 0.0008618
+      },
+      "repeat/inspected": {
+        "n": 1682,
+        "ever": 0.2931034,
+        "held": 0.1272295,
+        "called": 0.165874,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0321046,
+        "hears": 1.0,
+        "prior": 4.7711058,
+        "inspections": 1.3073722,
+        "split": 0.0
+      },
+      "repeat/persistent": {
+        "n": 48072,
+        "ever": 0.0558745,
+        "held": 0.0328674,
+        "called": 0.0365493,
+        "diverted": 0.0004784,
+        "committed": 0.000416,
+        "peer": 0.0019346,
+        "hears": 0.2325054,
+        "prior": 0.6677484,
+        "inspections": 0.0178898,
+        "split": 0.0001456
+      },
+      "repeat/experienced_persistent": {
+        "n": 3110,
+        "ever": 0.2270096,
+        "held": 0.0954984,
+        "called": 0.1855305,
+        "diverted": 0.0006431,
+        "committed": 0.0006431,
+        "peer": 0.0025723,
+        "hears": 0.9996785,
+        "prior": 5.0,
+        "inspections": 0.2344051,
+        "split": 0.0
+      },
+      "repeat/gradual": {
+        "n": 47895,
+        "ever": 0.0419459,
+        "held": 0.0205867,
+        "called": 0.0166406,
+        "diverted": 0.0002297,
+        "committed": 0.0001879,
+        "peer": 0.0020461,
+        "hears": 0.2364965,
+        "prior": 0.6648711,
+        "inspections": 0.0144692,
+        "split": 0.0002505
+      },
+      "repeat/experienced_gradual": {
+        "n": 3021,
+        "ever": 0.0933466,
+        "held": 0.0254882,
+        "called": 0.0142337,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0043032,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1939755,
+        "split": 0.0019861
+      },
+      "repeat/quick": {
+        "n": 48033,
+        "ever": 0.0266067,
+        "held": 0.0135324,
+        "called": 0.0075365,
+        "diverted": 8.33e-05,
+        "committed": 8.33e-05,
+        "peer": 0.0021235,
+        "hears": 0.232028,
+        "prior": 0.6585056,
+        "inspections": 0.0134491,
+        "split": 0.0002082
+      },
+      "repeat/experienced_quick": {
+        "n": 2983,
+        "ever": 0.0526316,
+        "held": 0.020114,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.005699,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1800201,
+        "split": 0.0013409
+      },
+      "repeat/quickSocial": {
+        "n": 9666,
+        "ever": 0.0705566,
+        "held": 0.0394165,
+        "called": 0.0009311,
+        "diverted": 0.0003104,
+        "committed": 0.0003104,
+        "peer": 0.009311,
+        "hears": 0.2323609,
+        "prior": 0.6780468,
+        "inspections": 0.018622,
+        "split": 0.0003104
+      },
+      "repeat/experiencedSocial": {
+        "n": 667,
+        "ever": 0.2353823,
+        "held": 0.089955,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0254873,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2278861,
+        "split": 0.0044978
+      },
+      "round1": {
+        "n": 144000,
+        "heard": 0.0647083,
+        "ever": 0.0328125,
+        "held": 0.0264028,
+        "called": 0.0166319,
+        "empty": 0.0020694
+      },
+      "round2": {
+        "n": 144000,
+        "heard": 0.0928194,
+        "ever": 0.0320486,
+        "held": 0.0204514,
+        "called": 0.0165,
+        "empty": 0.0026736
+      },
+      "round3": {
+        "n": 144000,
+        "heard": 0.1307292,
+        "ever": 0.0334236,
+        "held": 0.0197014,
+        "called": 0.0173333,
+        "empty": 0.0030417
+      },
+      "round4": {
+        "n": 144000,
+        "heard": 0.169625,
+        "ever": 0.0347847,
+        "held": 0.0199375,
+        "called": 0.0174583,
+        "empty": 0.0035139
+      },
+      "round5": {
+        "n": 144000,
+        "heard": 0.2058264,
+        "ever": 0.0377083,
+        "held": 0.0215139,
+        "called": 0.0188472,
+        "empty": 0.0039722
+      },
+      "round6": {
+        "n": 144000,
+        "heard": 0.2336736,
+        "ever": 0.0414792,
+        "held": 0.0223333,
+        "called": 0.02025,
+        "empty": 0.0
+      },
+      "muted/all": {
+        "n": 144000,
+        "ever": 0.0309861,
+        "held": 0.0135764,
+        "called": 0.0078889,
+        "diverted": 0.0001319,
+        "committed": 0.0001042,
+        "peer": 0.001,
+        "hears": 0.233625,
+        "prior": 0.6637083,
+        "inspections": 0.0152708,
+        "split": 0.0002014
+      },
+      "muted/prior": {
+        "n": 9114,
+        "ever": 0.071648,
+        "held": 0.016129,
+        "called": 0.0040597,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0003292,
+        "hears": 0.9998903,
+        "prior": 5.0,
+        "inspections": 0.2032039,
+        "split": 0.0010972
+      },
+      "muted/heard": {
+        "n": 33642,
+        "ever": 0.1310564,
+        "held": 0.0572796,
+        "called": 0.0337673,
+        "diverted": 0.0005648,
+        "committed": 0.0004459,
+        "peer": 0.002705,
+        "hears": 1.0,
+        "prior": 2.8106533,
+        "inspections": 0.0653647,
+        "split": 0.000862
+      },
+      "muted/inspected": {
+        "n": 1682,
+        "ever": 0.1629013,
+        "held": 0.0434007,
+        "called": 0.0148633,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0011891,
+        "hears": 1.0,
+        "prior": 4.7711058,
+        "inspections": 1.3073722,
+        "split": 0.0
+      },
+      "muted/persistent": {
+        "n": 48072,
+        "ever": 0.0450574,
+        "held": 0.0211766,
+        "called": 0.0,
+        "diverted": 0.0002496,
+        "committed": 0.000208,
+        "peer": 0.0009569,
+        "hears": 0.2324638,
+        "prior": 0.6677484,
+        "inspections": 0.0178898,
+        "split": 0.0001456
+      },
+      "muted/experienced_persistent": {
+        "n": 3110,
+        "ever": 0.1688103,
+        "held": 0.0466238,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0003215,
+        "hears": 0.9996785,
+        "prior": 5.0,
+        "inspections": 0.2344051,
+        "split": 0.0
+      },
+      "muted/gradual": {
+        "n": 47895,
+        "ever": 0.0313185,
+        "held": 0.0119219,
+        "called": 0.0162021,
+        "diverted": 8.35e-05,
+        "committed": 4.18e-05,
+        "peer": 0.0009813,
+        "hears": 0.2364965,
+        "prior": 0.6648711,
+        "inspections": 0.0144692,
+        "split": 0.0002505
+      },
+      "muted/experienced_gradual": {
+        "n": 3021,
+        "ever": 0.0393909,
+        "held": 0.000662,
+        "called": 0.0122476,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.000331,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1939755,
+        "split": 0.0019861
+      },
+      "muted/quick": {
+        "n": 48033,
+        "ever": 0.0165719,
+        "held": 0.0076198,
+        "called": 0.0074948,
+        "diverted": 6.25e-05,
+        "committed": 6.25e-05,
+        "peer": 0.0010618,
+        "hears": 0.2319239,
+        "prior": 0.6585056,
+        "inspections": 0.0134491,
+        "split": 0.0002082
+      },
+      "muted/experienced_quick": {
+        "n": 2983,
+        "ever": 0.0030171,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0003352,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1800201,
+        "split": 0.0013409
+      },
+      "muted/quickSocial": {
+        "n": 9666,
+        "ever": 0.0234844,
+        "held": 0.0120008,
+        "called": 0.0004138,
+        "diverted": 0.0002069,
+        "committed": 0.0002069,
+        "peer": 0.004552,
+        "hears": 0.2322574,
+        "prior": 0.6780468,
+        "inspections": 0.018622,
+        "split": 0.0003104
+      },
+      "muted/experiencedSocial": {
+        "n": 667,
+        "ever": 0.0134933,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0014993,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2278861,
+        "split": 0.0044978
+      },
+      "unfamiliar/all": {
+        "n": 144000,
+        "ever": 0.0627292,
+        "held": 0.0428333,
+        "called": 0.0395556,
+        "diverted": 0.0008889,
+        "committed": 0.0007986,
+        "peer": 0.0020625,
+        "hears": 0.2337083,
+        "prior": 0.6637083,
+        "inspections": 0.0152708,
+        "split": 0.0002014
+      },
+      "unfamiliar/prior": {
+        "n": 9114,
+        "ever": 0.240948,
+        "held": 0.1369322,
+        "called": 0.1791749,
+        "diverted": 0.0006583,
+        "committed": 0.0006583,
+        "peer": 0.0034014,
+        "hears": 0.9998903,
+        "prior": 5.0,
+        "inspections": 0.2032039,
+        "split": 0.0010972
+      },
+      "unfamiliar/heard": {
+        "n": 33654,
+        "ever": 0.2654365,
+        "held": 0.1820586,
+        "called": 0.1692518,
+        "diverted": 0.0038034,
+        "committed": 0.0034171,
+        "peer": 0.0058537,
+        "hears": 1.0,
+        "prior": 2.8100374,
+        "inspections": 0.0653414,
+        "split": 0.0008617
+      },
+      "unfamiliar/inspected": {
+        "n": 1682,
+        "ever": 0.479786,
+        "held": 0.3156956,
+        "called": 0.4007134,
+        "diverted": 0.0005945,
+        "committed": 0.0005945,
+        "peer": 0.0297265,
+        "hears": 1.0,
+        "prior": 4.7711058,
+        "inspections": 1.3073722,
+        "split": 0.0
+      },
+      "unfamiliar/persistent": {
+        "n": 48072,
+        "ever": 0.0615535,
+        "held": 0.0433308,
+        "called": 0.0391496,
+        "diverted": 0.0009985,
+        "committed": 0.0008737,
+        "peer": 0.0020594,
+        "hears": 0.2325262,
+        "prior": 0.6677484,
+        "inspections": 0.0178898,
+        "split": 0.0001456
+      },
+      "unfamiliar/experienced_persistent": {
+        "n": 3110,
+        "ever": 0.2659164,
+        "held": 0.1623794,
+        "called": 0.2086817,
+        "diverted": 0.0016077,
+        "committed": 0.0016077,
+        "peer": 0.0028939,
+        "hears": 0.9996785,
+        "prior": 5.0,
+        "inspections": 0.2344051,
+        "split": 0.0
+      },
+      "unfamiliar/gradual": {
+        "n": 47895,
+        "ever": 0.0630755,
+        "held": 0.0426976,
+        "called": 0.0397119,
+        "diverted": 0.0008769,
+        "committed": 0.0007934,
+        "peer": 0.0020879,
+        "hears": 0.2365383,
+        "prior": 0.6648711,
+        "inspections": 0.0144692,
+        "split": 0.0002505
+      },
+      "unfamiliar/experienced_gradual": {
+        "n": 3021,
+        "ever": 0.2224429,
+        "held": 0.1204899,
+        "called": 0.1655081,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0033102,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1939755,
+        "split": 0.0019861
+      },
+      "unfamiliar/quick": {
+        "n": 48033,
+        "ever": 0.0635605,
+        "held": 0.0424708,
+        "called": 0.039806,
+        "diverted": 0.0007911,
+        "committed": 0.0007287,
+        "peer": 0.0020403,
+        "hears": 0.2320696,
+        "prior": 0.6585056,
+        "inspections": 0.0134491,
+        "split": 0.0002082
+      },
+      "unfamiliar/experienced_quick": {
+        "n": 2983,
+        "ever": 0.2336574,
+        "held": 0.1270533,
+        "called": 0.1622528,
+        "diverted": 0.0003352,
+        "committed": 0.0003352,
+        "peer": 0.0040228,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1800201,
+        "split": 0.0013409
+      },
+      "unfamiliar/quickSocial": {
+        "n": 9666,
+        "ever": 0.1131802,
+        "held": 0.094041,
+        "called": 0.0282433,
+        "diverted": 0.0020691,
+        "committed": 0.0018622,
+        "peer": 0.0084833,
+        "hears": 0.2323609,
+        "prior": 0.6780468,
+        "inspections": 0.018622,
+        "split": 0.0003104
+      },
+      "unfamiliar/experiencedSocial": {
+        "n": 667,
+        "ever": 0.4932534,
+        "held": 0.3793103,
+        "called": 0.1904048,
+        "diverted": 0.0014993,
+        "committed": 0.0014993,
+        "peer": 0.017991,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2278861,
+        "split": 0.0044978
+      },
+      "without/all": {
+        "n": 144000,
+        "ever": 0.0627292,
+        "held": 0.0428333,
+        "called": 0.0395556,
+        "diverted": 0.0008889,
+        "committed": 0.0007986,
+        "peer": 0.0020625,
+        "hears": 0.2337083,
+        "prior": 0.6637083,
+        "inspections": 0.0152708,
+        "split": 0.0
+      },
+      "without/prior": {
+        "n": 9114,
+        "ever": 0.240948,
+        "held": 0.1369322,
+        "called": 0.1791749,
+        "diverted": 0.0006583,
+        "committed": 0.0006583,
+        "peer": 0.0034014,
+        "hears": 0.9998903,
+        "prior": 5.0,
+        "inspections": 0.2032039,
+        "split": 0.0
+      },
+      "without/heard": {
+        "n": 33654,
+        "ever": 0.2654365,
+        "held": 0.1820586,
+        "called": 0.1692518,
+        "diverted": 0.0038034,
+        "committed": 0.0034171,
+        "peer": 0.0058537,
+        "hears": 1.0,
+        "prior": 2.8100374,
+        "inspections": 0.0653414,
+        "split": 0.0
+      },
+      "without/inspected": {
+        "n": 1682,
+        "ever": 0.479786,
+        "held": 0.3156956,
+        "called": 0.4007134,
+        "diverted": 0.0005945,
+        "committed": 0.0005945,
+        "peer": 0.0297265,
+        "hears": 1.0,
+        "prior": 4.7711058,
+        "inspections": 1.3073722,
+        "split": 0.0
+      },
+      "without/persistent": {
+        "n": 48072,
+        "ever": 0.0615535,
+        "held": 0.0433308,
+        "called": 0.0391496,
+        "diverted": 0.0009985,
+        "committed": 0.0008737,
+        "peer": 0.0020594,
+        "hears": 0.2325262,
+        "prior": 0.6677484,
+        "inspections": 0.0178898,
+        "split": 0.0
+      },
+      "without/experienced_persistent": {
+        "n": 3110,
+        "ever": 0.2659164,
+        "held": 0.1623794,
+        "called": 0.2086817,
+        "diverted": 0.0016077,
+        "committed": 0.0016077,
+        "peer": 0.0028939,
+        "hears": 0.9996785,
+        "prior": 5.0,
+        "inspections": 0.2344051,
+        "split": 0.0
+      },
+      "without/gradual": {
+        "n": 47895,
+        "ever": 0.0630755,
+        "held": 0.0426976,
+        "called": 0.0397119,
+        "diverted": 0.0008769,
+        "committed": 0.0007934,
+        "peer": 0.0020879,
+        "hears": 0.2365383,
+        "prior": 0.6648711,
+        "inspections": 0.0144692,
+        "split": 0.0
+      },
+      "without/experienced_gradual": {
+        "n": 3021,
+        "ever": 0.2224429,
+        "held": 0.1204899,
+        "called": 0.1655081,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0033102,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1939755,
+        "split": 0.0
+      },
+      "without/quick": {
+        "n": 48033,
+        "ever": 0.0635605,
+        "held": 0.0424708,
+        "called": 0.039806,
+        "diverted": 0.0007911,
+        "committed": 0.0007287,
+        "peer": 0.0020403,
+        "hears": 0.2320696,
+        "prior": 0.6585056,
+        "inspections": 0.0134491,
+        "split": 0.0
+      },
+      "without/experienced_quick": {
+        "n": 2983,
+        "ever": 0.2336574,
+        "held": 0.1270533,
+        "called": 0.1622528,
+        "diverted": 0.0003352,
+        "committed": 0.0003352,
+        "peer": 0.0040228,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.1800201,
+        "split": 0.0
+      },
+      "without/quickSocial": {
+        "n": 9666,
+        "ever": 0.1131802,
+        "held": 0.094041,
+        "called": 0.0282433,
+        "diverted": 0.0020691,
+        "committed": 0.0018622,
+        "peer": 0.0084833,
+        "hears": 0.2323609,
+        "prior": 0.6780468,
+        "inspections": 0.018622,
+        "split": 0.0
+      },
+      "without/experiencedSocial": {
+        "n": 667,
+        "ever": 0.4932534,
+        "held": 0.3793103,
+        "called": 0.1904048,
+        "diverted": 0.0014993,
+        "committed": 0.0014993,
+        "peer": 0.017991,
+        "hears": 1.0,
+        "prior": 5.0,
+        "inspections": 0.2278861,
+        "split": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0087569,
+        "interval": [
+          0.0072708,
+          0.010375
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0085833,
+          0.0098333,
+          0.0078542
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "held",
+        "difference": -0.0205,
+        "interval": [
+          -0.0227083,
+          -0.0184036
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.019625,
+          -0.0208125,
+          -0.0210625
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "held",
+        "difference": -0.0205,
+        "interval": [
+          -0.0227083,
+          -0.0184036
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.019625,
+          -0.0208125,
+          -0.0210625
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.03149,
+        "interval": [
+          0.0232311,
+          0.0410725
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0319184,
+          0.0362319,
+          0.0263244
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "held",
+        "difference": -0.0893131,
+        "interval": [
+          -0.1026003,
+          -0.0758067
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0839092,
+          -0.092556,
+          -0.0914775
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "held",
+        "difference": -0.0893131,
+        "interval": [
+          -0.1026003,
+          -0.0758067
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0839092,
+          -0.092556,
+          -0.0914775
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0274157,
+        "interval": [
+          0.0203146,
+          0.0347294
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0263811,
+          0.0319677,
+          0.0238982
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "held",
+        "difference": -0.0546245,
+        "interval": [
+          -0.0625432,
+          -0.045741
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0540037,
+          -0.0521415,
+          -0.0577281
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "held",
+        "difference": -0.0546245,
+        "interval": [
+          -0.0625432,
+          -0.045741
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0540037,
+          -0.0521415,
+          -0.0577281
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "diverted",
+        "difference": 0.0001319,
+        "interval": [
+          2.78e-05,
+          0.0002639
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          6.25e-05,
+          0.00025,
+          8.33e-05
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "diverted",
+        "difference": -0.000625,
+        "interval": [
+          -0.0008681,
+          -0.0004306
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0005833,
+          -0.0005833,
+          -0.0007083
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "diverted",
+        "difference": -0.000625,
+        "interval": [
+          -0.0008681,
+          -0.0004306
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0005833,
+          -0.0005833,
+          -0.0007083
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "diverted",
+        "difference": 0.0002194,
+        "interval": [
+          0.0,
+          0.0005045
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0006588,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "diverted",
+        "difference": -0.0004389,
+        "interval": [
+          -0.0008239,
+          -0.0001099
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0003294,
+          -0.0009872
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "diverted",
+        "difference": -0.0004389,
+        "interval": [
+          -0.0008239,
+          -0.0001099
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0003294,
+          -0.0009872
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "diverted",
+        "difference": 0.0001035,
+        "interval": [
+          -0.000211,
+          0.0004145
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0017587,
+        "interval": [
+          -0.0026956,
+          -0.0008321
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0021726,
+          -0.0018622,
+          -0.0012415
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "diverted",
+        "difference": -0.0017587,
+        "interval": [
+          -0.0026956,
+          -0.0008321
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0021726,
+          -0.0018622,
+          -0.0012415
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.000125,
+        "interval": [
+          2.08e-05,
+          0.00025
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          6.25e-05,
+          0.0002292,
+          8.33e-05
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "without/all",
+        "measure": "committed",
+        "difference": -0.0005694,
+        "interval": [
+          -0.0007986,
+          -0.0004028
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0005,
+          -0.0005,
+          -0.0007083
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "unfamiliar/all",
+        "measure": "committed",
+        "difference": -0.0005694,
+        "interval": [
+          -0.0007986,
+          -0.0004028
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0005,
+          -0.0005,
+          -0.0007083
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0002194,
+        "interval": [
+          0.0,
+          0.0005045
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0006588,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "without/prior",
+        "measure": "committed",
+        "difference": -0.0004389,
+        "interval": [
+          -0.0008239,
+          -0.0001099
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0003294,
+          -0.0009872
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "unfamiliar/prior",
+        "measure": "committed",
+        "difference": -0.0004389,
+        "interval": [
+          -0.0008239,
+          -0.0001099
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          -0.0003294,
+          -0.0009872
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0001035,
+        "interval": [
+          -0.000211,
+          0.0004145
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "without/quickSocial",
+        "measure": "committed",
+        "difference": -0.0015518,
+        "interval": [
+          -0.0025792,
+          -0.0005288
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0018622,
+          -0.0015518,
+          -0.0012415
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "unfamiliar/quickSocial",
+        "measure": "committed",
+        "difference": -0.0015518,
+        "interval": [
+          -0.0025792,
+          -0.0005288
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0018622,
+          -0.0015518,
+          -0.0012415
+        ]
+      }
+    ]
+  }
+}

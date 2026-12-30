@@ -1,0 +1,4514 @@
+{
+  "fitOrder": [
+    317,
+    593,
+    883
+  ],
+  "bootstrapReplicates": 4096,
+  "moving": {
+    "starts": 128,
+    "first": 82000,
+    "last": 82127,
+    "trials": 11136,
+    "pooled": {
+      "fresh": {
+        "n": 18432,
+        "ever": 0.5805664,
+        "held": 0.5473633,
+        "called": 0.5668945,
+        "diverted": 0.3064236,
+        "committed": 0.281033,
+        "peer": 0.0009766,
+        "direct": 0.5805664,
+        "seen": 0.5805664,
+        "calls": 0.2299912,
+        "away": 0.6907944,
+        "closer": 1.1351316,
+        "expected": 0.0
+      },
+      "fresh/quick": {
+        "n": 6060,
+        "ever": 0.5919142,
+        "held": 0.5617162,
+        "called": 0.5785479,
+        "diverted": 0.3094059,
+        "committed": 0.2823432,
+        "peer": 0.0023102,
+        "direct": 0.5919142,
+        "seen": 0.5919142,
+        "calls": 0.2334851,
+        "away": 0.6940515,
+        "closer": 1.1606364,
+        "expected": 0.0
+      },
+      "fresh/persistent": {
+        "n": 6066,
+        "ever": 0.5689087,
+        "held": 0.5341246,
+        "called": 0.552753,
+        "diverted": 0.3094296,
+        "committed": 0.2782723,
+        "peer": 0.0006594,
+        "direct": 0.5689087,
+        "seen": 0.5689087,
+        "calls": 0.2246046,
+        "away": 0.6959759,
+        "closer": 1.1302226,
+        "expected": 0.0
+      },
+      "fresh/gradual": {
+        "n": 6306,
+        "ever": 0.5808754,
+        "held": 0.5463051,
+        "called": 0.5692991,
+        "diverted": 0.300666,
+        "committed": 0.2824294,
+        "peer": 0.0,
+        "direct": 0.5808754,
+        "seen": 0.5808754,
+        "calls": 0.2318151,
+        "away": 0.6826801,
+        "closer": 1.1153439,
+        "expected": 0.0
+      },
+      "fresh/social": {
+        "n": 3654,
+        "ever": 0.9261084,
+        "held": 0.8883415,
+        "called": 0.8981938,
+        "diverted": 0.4430761,
+        "committed": 0.438971,
+        "peer": 0.0049261,
+        "direct": 0.9261084,
+        "seen": 0.9261084,
+        "calls": 0.1673412,
+        "away": 0.966945,
+        "closer": 1.5297529,
+        "expected": 0.0
+      },
+      "fresh/instigator": {
+        "n": 3672,
+        "ever": 0.9662309,
+        "held": 0.961329,
+        "called": 0.9662309,
+        "diverted": 0.5266885,
+        "committed": 0.5220588,
+        "peer": 0.0,
+        "direct": 0.9662309,
+        "seen": 0.9662309,
+        "calls": 0.7715804,
+        "away": 1.1721937,
+        "closer": 1.84152,
+        "expected": 0.0
+      },
+      "fresh/others": {
+        "n": 14760,
+        "ever": 0.4846206,
+        "held": 0.4443767,
+        "called": 0.4675474,
+        "diverted": 0.251626,
+        "committed": 0.2210705,
+        "peer": 0.0012195,
+        "direct": 0.4846206,
+        "seen": 0.4846206,
+        "calls": 0.0952543,
+        "away": 0.5710317,
+        "closer": 0.9593959,
+        "expected": 0.0
+      },
+      "fresh/quickSocial": {
+        "n": 1209,
+        "ever": 0.9437552,
+        "held": 0.917287,
+        "called": 0.9114971,
+        "diverted": 0.4474773,
+        "committed": 0.445823,
+        "peer": 0.0115798,
+        "direct": 0.9437552,
+        "seen": 0.9437552,
+        "calls": 0.1714711,
+        "away": 1.0112588,
+        "closer": 1.5860863,
+        "expected": 0.0
+      },
+      "fresh/impulsive": {
+        "n": 3729,
+        "ever": 0.9654063,
+        "held": 0.850362,
+        "called": 0.9654063,
+        "diverted": 0.4473049,
+        "committed": 0.4368463,
+        "peer": 0.0,
+        "direct": 0.9654063,
+        "seen": 0.9654063,
+        "calls": 0.2108097,
+        "away": 1.0163827,
+        "closer": 1.6101413,
+        "expected": 0.0
+      },
+      "fresh/obsessive": {
+        "n": 3669,
+        "ever": 0.0343418,
+        "held": 0.0286182,
+        "called": 0.0051785,
+        "diverted": 0.0640501,
+        "committed": 0.0065413,
+        "peer": 0.0,
+        "direct": 0.0343418,
+        "seen": 0.0343418,
+        "calls": 0.0020567,
+        "away": 0.1622309,
+        "closer": 0.3394118,
+        "expected": 0.0
+      },
+      "fresh/suspicious": {
+        "n": 3708,
+        "ever": 0.0115965,
+        "held": 0.0099784,
+        "called": 0.0,
+        "diverted": 0.0517799,
+        "committed": 0.0016181,
+        "peer": 0.0,
+        "direct": 0.0115965,
+        "seen": 0.0115965,
+        "calls": 0.0002248,
+        "away": 0.137512,
+        "closer": 0.3563776,
+        "expected": 0.0
+      },
+      "one": {
+        "n": 18432,
+        "ever": 0.2935113,
+        "held": 0.2454427,
+        "called": 0.2243924,
+        "diverted": 0.1228299,
+        "committed": 0.1088867,
+        "peer": 0.0003798,
+        "direct": 0.2935113,
+        "seen": 0.2935113,
+        "calls": 0.0919694,
+        "away": 0.2841977,
+        "closer": 0.4814984,
+        "expected": -0.6647648
+      },
+      "one/quick": {
+        "n": 6060,
+        "ever": 0.0933993,
+        "held": 0.0686469,
+        "called": 0.000495,
+        "diverted": 0.0367987,
+        "committed": 0.0214521,
+        "peer": 0.000495,
+        "direct": 0.0933993,
+        "seen": 0.0933993,
+        "calls": 0.004007,
+        "away": 0.0969456,
+        "closer": 0.2024403,
+        "expected": -0.6648075
+      },
+      "one/persistent": {
+        "n": 6066,
+        "ever": 0.5014837,
+        "held": 0.4495549,
+        "called": 0.4861523,
+        "diverted": 0.2228816,
+        "committed": 0.2098582,
+        "peer": 0.0001649,
+        "direct": 0.5014837,
+        "seen": 0.5014837,
+        "calls": 0.2002972,
+        "away": 0.5030507,
+        "closer": 0.8203129,
+        "expected": -0.6647686
+      },
+      "one/gradual": {
+        "n": 6306,
+        "ever": 0.2857596,
+        "held": 0.2189978,
+        "called": 0.1877577,
+        "diverted": 0.109261,
+        "committed": 0.0957818,
+        "peer": 0.0004757,
+        "direct": 0.2857596,
+        "seen": 0.2857596,
+        "calls": 0.0722954,
+        "away": 0.2536214,
+        "closer": 0.4237508,
+        "expected": -0.6647202
+      },
+      "two": {
+        "n": 18432,
+        "ever": 0.2531467,
+        "held": 0.2082791,
+        "called": 0.1908095,
+        "diverted": 0.1008572,
+        "committed": 0.0906576,
+        "peer": 0.0003255,
+        "direct": 0.2531467,
+        "seen": 0.2531467,
+        "calls": 0.0793424,
+        "away": 0.2403404,
+        "closer": 0.4084761,
+        "expected": -0.8455757
+      },
+      "two/quick": {
+        "n": 6060,
+        "ever": 0.0764026,
+        "held": 0.050165,
+        "called": 0.0,
+        "diverted": 0.0264026,
+        "committed": 0.0150165,
+        "peer": 0.00033,
+        "direct": 0.0764026,
+        "seen": 0.0764026,
+        "calls": 0.0014909,
+        "away": 0.0745389,
+        "closer": 0.1621922,
+        "expected": -0.8456115
+      },
+      "two/persistent": {
+        "n": 6066,
+        "ever": 0.4830201,
+        "held": 0.4263106,
+        "called": 0.4675239,
+        "diverted": 0.209034,
+        "committed": 0.1971645,
+        "peer": 0.0001649,
+        "direct": 0.4830201,
+        "seen": 0.4830201,
+        "calls": 0.1948784,
+        "away": 0.4705707,
+        "closer": 0.7701025,
+        "expected": -0.8455867
+      },
+      "two/gradual": {
+        "n": 6306,
+        "ever": 0.2018712,
+        "held": 0.1504916,
+        "called": 0.1079924,
+        "diverted": 0.0683476,
+        "committed": 0.0608944,
+        "peer": 0.0004757,
+        "direct": 0.2018712,
+        "seen": 0.2018712,
+        "calls": 0.0430182,
+        "away": 0.178206,
+        "closer": 0.297289,
+        "expected": -0.8455308
+      },
+      "three": {
+        "n": 18432,
+        "ever": 0.2419705,
+        "held": 0.1994358,
+        "called": 0.1828885,
+        "diverted": 0.0954861,
+        "committed": 0.0859375,
+        "peer": 0.0001628,
+        "direct": 0.2419705,
+        "seen": 0.2419705,
+        "calls": 0.0762157,
+        "away": 0.2295427,
+        "closer": 0.3915909,
+        "expected": -0.8995907
+      },
+      "three/quick": {
+        "n": 6060,
+        "ever": 0.0739274,
+        "held": 0.0473597,
+        "called": 0.0,
+        "diverted": 0.0234323,
+        "committed": 0.0138614,
+        "peer": 0.00033,
+        "direct": 0.0739274,
+        "seen": 0.0739274,
+        "calls": 0.0010033,
+        "away": 0.0695257,
+        "closer": 0.1542087,
+        "expected": -0.8996289
+      },
+      "three/persistent": {
+        "n": 6066,
+        "ever": 0.4780745,
+        "held": 0.4226838,
+        "called": 0.4627432,
+        "diverted": 0.2047478,
+        "committed": 0.1945269,
+        "peer": 0.0001649,
+        "direct": 0.4780745,
+        "seen": 0.4780745,
+        "calls": 0.1932813,
+        "away": 0.4614524,
+        "closer": 0.7584171,
+        "expected": -0.8995939
+      },
+      "three/gradual": {
+        "n": 6306,
+        "ever": 0.17634,
+        "held": 0.1308278,
+        "called": 0.0894386,
+        "diverted": 0.0596258,
+        "committed": 0.0507453,
+        "peer": 0.0,
+        "direct": 0.17634,
+        "seen": 0.17634,
+        "calls": 0.035884,
+        "away": 0.1602338,
+        "closer": 0.2668474,
+        "expected": -0.8995509
+      },
+      "four": {
+        "n": 18432,
+        "ever": 0.2363281,
+        "held": 0.1946072,
+        "called": 0.1791992,
+        "diverted": 0.0928277,
+        "committed": 0.0836589,
+        "peer": 0.0001628,
+        "direct": 0.2363281,
+        "seen": 0.2363281,
+        "calls": 0.0748393,
+        "away": 0.2237088,
+        "closer": 0.3822683,
+        "expected": -0.9237324
+      },
+      "four/quick": {
+        "n": 6060,
+        "ever": 0.0714521,
+        "held": 0.0458746,
+        "called": 0.0,
+        "diverted": 0.0219472,
+        "committed": 0.0130363,
+        "peer": 0.00033,
+        "direct": 0.0714521,
+        "seen": 0.0714521,
+        "calls": 0.000808,
+        "away": 0.0668792,
+        "closer": 0.1490163,
+        "expected": -0.923776
+      },
+      "four/persistent": {
+        "n": 6066,
+        "ever": 0.4744477,
+        "held": 0.4183976,
+        "called": 0.4591164,
+        "diverted": 0.2027695,
+        "committed": 0.1923838,
+        "peer": 0.0001649,
+        "direct": 0.4744477,
+        "seen": 0.4744477,
+        "calls": 0.1925195,
+        "away": 0.4557558,
+        "closer": 0.7504917,
+        "expected": -0.9237458
+      },
+      "four/gradual": {
+        "n": 6306,
+        "ever": 0.1657152,
+        "held": 0.1222645,
+        "called": 0.082144,
+        "diverted": 0.0551855,
+        "committed": 0.0469394,
+        "peer": 0.0,
+        "direct": 0.1657152,
+        "seen": 0.1657152,
+        "calls": 0.0327812,
+        "away": 0.151205,
+        "closer": 0.2522118,
+        "expected": -0.9236775
+      },
+      "five": {
+        "n": 18432,
+        "ever": 0.2352973,
+        "held": 0.1937391,
+        "called": 0.1787652,
+        "diverted": 0.0922309,
+        "committed": 0.0832248,
+        "peer": 0.0001628,
+        "direct": 0.2352973,
+        "seen": 0.2352973,
+        "calls": 0.0745266,
+        "away": 0.2227693,
+        "closer": 0.3803921,
+        "expected": -0.9317559
+      },
+      "five/quick": {
+        "n": 6060,
+        "ever": 0.0711221,
+        "held": 0.0458746,
+        "called": 0.0,
+        "diverted": 0.0214521,
+        "committed": 0.0130363,
+        "peer": 0.00033,
+        "direct": 0.0711221,
+        "seen": 0.0711221,
+        "calls": 0.0007538,
+        "away": 0.0665119,
+        "closer": 0.1482146,
+        "expected": -0.931803
+      },
+      "five/persistent": {
+        "n": 6066,
+        "ever": 0.474118,
+        "held": 0.4180679,
+        "called": 0.4589515,
+        "diverted": 0.2024398,
+        "committed": 0.1920541,
+        "peer": 0.0001649,
+        "direct": 0.474118,
+        "seen": 0.474118,
+        "calls": 0.1923865,
+        "away": 0.4552637,
+        "closer": 0.7491296,
+        "expected": -0.9317749
+      },
+      "five/gradual": {
+        "n": 6306,
+        "ever": 0.1633365,
+        "held": 0.1200444,
+        "called": 0.0810339,
+        "diverted": 0.0542341,
+        "committed": 0.0459879,
+        "peer": 0.0,
+        "direct": 0.1633365,
+        "seen": 0.1633365,
+        "calls": 0.0320472,
+        "away": 0.1492853,
+        "closer": 0.2488086,
+        "expected": -0.9316924
+      },
+      "five/social": {
+        "n": 3654,
+        "ever": 0.4334975,
+        "held": 0.334428,
+        "called": 0.1767926,
+        "diverted": 0.1201423,
+        "committed": 0.1119321,
+        "peer": 0.000821,
+        "direct": 0.4334975,
+        "seen": 0.4334975,
+        "calls": 0.0363579,
+        "away": 0.261104,
+        "closer": 0.4607188,
+        "expected": -0.9316957
+      },
+      "five/instigator": {
+        "n": 3672,
+        "ever": 0.4033224,
+        "held": 0.3929739,
+        "called": 0.4033224,
+        "diverted": 0.2045207,
+        "committed": 0.2017974,
+        "peer": 0.0,
+        "direct": 0.4033224,
+        "seen": 0.4033224,
+        "calls": 0.2803089,
+        "away": 0.4653685,
+        "closer": 0.7367368,
+        "expected": -0.9317347
+      },
+      "five/others": {
+        "n": 14760,
+        "ever": 0.1934959,
+        "held": 0.1441734,
+        "called": 0.1228997,
+        "diverted": 0.0642954,
+        "committed": 0.0537263,
+        "peer": 0.0002033,
+        "direct": 0.1934959,
+        "seen": 0.1934959,
+        "calls": 0.023332,
+        "away": 0.1624154,
+        "closer": 0.2917405,
+        "expected": -0.9317612
+      },
+      "five/quickSocial": {
+        "n": 1209,
+        "ever": 0.356493,
+        "held": 0.2299421,
+        "called": 0.0,
+        "diverted": 0.0777502,
+        "committed": 0.0653433,
+        "peer": 0.0016543,
+        "direct": 0.356493,
+        "seen": 0.356493,
+        "calls": 0.0037785,
+        "away": 0.1806916,
+        "closer": 0.3222127,
+        "expected": -0.9317319
+      },
+      "five/impulsive": {
+        "n": 3729,
+        "ever": 0.3317243,
+        "held": 0.2367927,
+        "called": 0.3113435,
+        "diverted": 0.1094127,
+        "committed": 0.100295,
+        "peer": 0.0,
+        "direct": 0.3317243,
+        "seen": 0.3317243,
+        "calls": 0.056261,
+        "away": 0.2787586,
+        "closer": 0.4738359,
+        "expected": -0.9318065
+      },
+      "five/obsessive": {
+        "n": 3669,
+        "ever": 0.007359,
+        "held": 0.004906,
+        "called": 0.0019079,
+        "diverted": 0.0160807,
+        "committed": 0.002453,
+        "peer": 0.0,
+        "direct": 0.007359,
+        "seen": 0.007359,
+        "calls": 0.0004213,
+        "away": 0.0571183,
+        "closer": 0.1146974,
+        "expected": -0.9317856
+      },
+      "five/suspicious": {
+        "n": 3708,
+        "ever": 0.0021575,
+        "held": 0.0013484,
+        "called": 0.0,
+        "diverted": 0.0115965,
+        "committed": 0.0002697,
+        "peer": 0.0,
+        "direct": 0.0021575,
+        "seen": 0.0021575,
+        "calls": 5e-05,
+        "away": 0.0523515,
+        "closer": 0.1172775,
+        "expected": -0.931756
+      },
+      "six": {
+        "n": 18432,
+        "ever": 0.235026,
+        "held": 0.1935221,
+        "called": 0.1785482,
+        "diverted": 0.0921224,
+        "committed": 0.0830621,
+        "peer": 0.0001628,
+        "direct": 0.235026,
+        "seen": 0.235026,
+        "calls": 0.0744687,
+        "away": 0.222434,
+        "closer": 0.3799712,
+        "expected": -0.9325325
+      },
+      "six/quick": {
+        "n": 6060,
+        "ever": 0.0711221,
+        "held": 0.0457096,
+        "called": 0.0,
+        "diverted": 0.0214521,
+        "committed": 0.0130363,
+        "peer": 0.00033,
+        "direct": 0.0711221,
+        "seen": 0.0711221,
+        "calls": 0.0007497,
+        "away": 0.0665079,
+        "closer": 0.148136,
+        "expected": -0.9325644
+      },
+      "six/persistent": {
+        "n": 6066,
+        "ever": 0.4739532,
+        "held": 0.4179031,
+        "called": 0.4587867,
+        "diverted": 0.202275,
+        "committed": 0.1918892,
+        "peer": 0.0001649,
+        "direct": 0.4739532,
+        "seen": 0.4739532,
+        "calls": 0.1923424,
+        "away": 0.4547281,
+        "closer": 0.7486296,
+        "expected": -0.9325369
+      },
+      "six/gradual": {
+        "n": 6306,
+        "ever": 0.1627022,
+        "held": 0.1197272,
+        "called": 0.0805582,
+        "diverted": 0.0540755,
+        "committed": 0.0456708,
+        "peer": 0.0,
+        "direct": 0.1627022,
+        "seen": 0.1627022,
+        "calls": 0.0319244,
+        "away": 0.1488242,
+        "closer": 0.2481348,
+        "expected": -0.9324977
+      },
+      "sameKey": {
+        "n": 18432,
+        "ever": 0.2352973,
+        "held": 0.1937391,
+        "called": 0.1787652,
+        "diverted": 0.0922309,
+        "committed": 0.0832248,
+        "peer": 0.0001628,
+        "direct": 0.2352973,
+        "seen": 0.2352973,
+        "calls": 0.0745266,
+        "away": 0.2227693,
+        "closer": 0.3803921,
+        "expected": -0.9317559
+      },
+      "similar": {
+        "n": 18432,
+        "ever": 0.2390408,
+        "held": 0.1965061,
+        "called": 0.1808811,
+        "diverted": 0.094184,
+        "committed": 0.0846354,
+        "peer": 0.0001628,
+        "direct": 0.2390408,
+        "seen": 0.2390408,
+        "calls": 0.0754149,
+        "away": 0.2264935,
+        "closer": 0.386197,
+        "expected": -0.9133358
+      },
+      "novel": {
+        "n": 18432,
+        "ever": 0.5805664,
+        "held": 0.5473633,
+        "called": 0.5668945,
+        "diverted": 0.3064236,
+        "committed": 0.281033,
+        "peer": 0.0009766,
+        "direct": 0.5805664,
+        "seen": 0.5805664,
+        "calls": 0.2299979,
+        "away": 0.6908057,
+        "closer": 1.135139,
+        "expected": 3.5e-06
+      },
+      "novel/quick": {
+        "n": 6060,
+        "ever": 0.5919142,
+        "held": 0.5617162,
+        "called": 0.5785479,
+        "diverted": 0.3094059,
+        "committed": 0.2823432,
+        "peer": 0.0023102,
+        "direct": 0.5919142,
+        "seen": 0.5919142,
+        "calls": 0.2335052,
+        "away": 0.694076,
+        "closer": 1.1606594,
+        "expected": 3.5e-06
+      },
+      "novel/persistent": {
+        "n": 6066,
+        "ever": 0.5689087,
+        "held": 0.5341246,
+        "called": 0.552753,
+        "diverted": 0.3094296,
+        "committed": 0.2782723,
+        "peer": 0.0006594,
+        "direct": 0.5689087,
+        "seen": 0.5689087,
+        "calls": 0.2246046,
+        "away": 0.6959801,
+        "closer": 1.1302241,
+        "expected": 3.5e-06
+      },
+      "novel/gradual": {
+        "n": 6306,
+        "ever": 0.5808754,
+        "held": 0.5463051,
+        "called": 0.5692991,
+        "diverted": 0.300666,
+        "committed": 0.2824294,
+        "peer": 0.0,
+        "direct": 0.5808754,
+        "seen": 0.5808754,
+        "calls": 0.2318154,
+        "away": 0.6826853,
+        "closer": 1.1153419,
+        "expected": 3.5e-06
+      },
+      "elsewhere": {
+        "n": 18432,
+        "ever": 0.3064779,
+        "held": 0.2569444,
+        "called": 0.2352973,
+        "diverted": 0.129286,
+        "committed": 0.1148003,
+        "peer": 0.0003798,
+        "direct": 0.3064779,
+        "seen": 0.3064779,
+        "calls": 0.0961477,
+        "away": 0.298203,
+        "closer": 0.5047278,
+        "expected": -0.6127607
+      },
+      "missing": {
+        "n": 18432,
+        "ever": 0.241428,
+        "held": 0.1982422,
+        "called": 0.1825629,
+        "diverted": 0.0949436,
+        "committed": 0.0854492,
+        "peer": 0.0002713,
+        "direct": 0.241428,
+        "seen": 0.241428,
+        "calls": 0.0759259,
+        "away": 0.2281264,
+        "closer": 0.3889377,
+        "expected": -0.9056391
+      },
+      "unchecked": {
+        "n": 18432,
+        "ever": 0.2923177,
+        "held": 0.2431641,
+        "called": 0.223253,
+        "diverted": 0.1222331,
+        "committed": 0.1085612,
+        "peer": 0.0003798,
+        "direct": 0.2923177,
+        "seen": 0.2923177,
+        "calls": 0.0914848,
+        "away": 0.2826159,
+        "closer": 0.4786712,
+        "expected": -0.6683319
+      },
+      "unchecked/quick": {
+        "n": 6060,
+        "ever": 0.0927393,
+        "held": 0.0660066,
+        "called": 0.000495,
+        "diverted": 0.0364686,
+        "committed": 0.0212871,
+        "peer": 0.000495,
+        "direct": 0.0927393,
+        "seen": 0.0927393,
+        "calls": 0.0038642,
+        "away": 0.0958888,
+        "closer": 0.2003048,
+        "expected": -0.6684072
+      },
+      "unchecked/persistent": {
+        "n": 6066,
+        "ever": 0.4996703,
+        "held": 0.4474118,
+        "called": 0.4851632,
+        "diverted": 0.2242005,
+        "committed": 0.2106825,
+        "peer": 0.0001649,
+        "direct": 0.4996703,
+        "seen": 0.4996703,
+        "calls": 0.1999972,
+        "away": 0.5020383,
+        "closer": 0.8177092,
+        "expected": -0.6683576
+      },
+      "unchecked/gradual": {
+        "n": 6306,
+        "ever": 0.2846495,
+        "held": 0.2169363,
+        "called": 0.185379,
+        "diverted": 0.1065652,
+        "committed": 0.094196,
+        "peer": 0.0004757,
+        "direct": 0.2846495,
+        "seen": 0.2846495,
+        "calls": 0.071305,
+        "away": 0.2509872,
+        "closer": 0.4200438,
+        "expected": -0.6682349
+      },
+      "confirmed": {
+        "n": 18432,
+        "ever": 0.8243815,
+        "held": 0.8154839,
+        "called": 0.6787652,
+        "diverted": 0.492079,
+        "committed": 0.4731988,
+        "peer": 0.0005425,
+        "direct": 0.8243815,
+        "seen": 0.8243815,
+        "calls": 0.3438504,
+        "away": 1.1264437,
+        "closer": 1.7546565,
+        "expected": 0.9571472
+      },
+      "oneHit": {
+        "n": 18432,
+        "ever": 0.2701823,
+        "held": 0.2227648,
+        "called": 0.203776,
+        "diverted": 0.109158,
+        "committed": 0.0974935,
+        "peer": 0.0003798,
+        "direct": 0.2701823,
+        "seen": 0.2701823,
+        "calls": 0.0842274,
+        "away": 0.2576728,
+        "closer": 0.4373466,
+        "expected": -0.7663865
+      },
+      "twoHits": {
+        "n": 18432,
+        "ever": 0.6472439,
+        "held": 0.6291775,
+        "called": 0.5922309,
+        "diverted": 0.3602973,
+        "committed": 0.3352322,
+        "peer": 0.0005968,
+        "direct": 0.6472439,
+        "seen": 0.6472439,
+        "calls": 0.269674,
+        "away": 0.8047637,
+        "closer": 1.3085034,
+        "expected": 0.2230942
+      },
+      "threeHits": {
+        "n": 18432,
+        "ever": 0.8110894,
+        "held": 0.8011068,
+        "called": 0.6662326,
+        "diverted": 0.4834527,
+        "committed": 0.4626194,
+        "peer": 0.000434,
+        "direct": 0.8110894,
+        "seen": 0.8110894,
+        "calls": 0.334164,
+        "away": 1.1040902,
+        "closer": 1.722164,
+        "expected": 0.827127
+      },
+      "gap30": {
+        "n": 18432,
+        "ever": 0.3074002,
+        "held": 0.2576497,
+        "called": 0.2366536,
+        "diverted": 0.1299371,
+        "committed": 0.1161024,
+        "peer": 0.0003798,
+        "direct": 0.3074002,
+        "seen": 0.3074002,
+        "calls": 0.0965132,
+        "away": 0.2987384,
+        "closer": 0.505318,
+        "expected": -0.6137446
+      },
+      "gap90": {
+        "n": 18432,
+        "ever": 0.5404188,
+        "held": 0.4910482,
+        "called": 0.5099284,
+        "diverted": 0.2677409,
+        "committed": 0.2430556,
+        "peer": 0.0011393,
+        "direct": 0.5404188,
+        "seen": 0.5404188,
+        "calls": 0.1964707,
+        "away": 0.5991244,
+        "closer": 0.9991542,
+        "expected": -0.1238263
+      },
+      "gap180": {
+        "n": 18432,
+        "ever": 0.5762804,
+        "held": 0.5419379,
+        "called": 0.5623915,
+        "diverted": 0.303928,
+        "committed": 0.2785916,
+        "peer": 0.0009223,
+        "direct": 0.5762804,
+        "seen": 0.5762804,
+        "calls": 0.2260617,
+        "away": 0.6819826,
+        "closer": 1.1215304,
+        "expected": -0.0169227
+      },
+      "gap180/quick": {
+        "n": 6060,
+        "ever": 0.5839934,
+        "held": 0.550165,
+        "called": 0.569802,
+        "diverted": 0.3044554,
+        "committed": 0.2772277,
+        "peer": 0.0019802,
+        "direct": 0.5839934,
+        "seen": 0.5839934,
+        "calls": 0.2255142,
+        "away": 0.6784044,
+        "closer": 1.1372658,
+        "expected": -0.0169256
+      },
+      "gap180/persistent": {
+        "n": 6066,
+        "ever": 0.568579,
+        "held": 0.5324761,
+        "called": 0.5522585,
+        "diverted": 0.3087702,
+        "committed": 0.2777778,
+        "peer": 0.0008243,
+        "direct": 0.568579,
+        "seen": 0.568579,
+        "calls": 0.2242584,
+        "away": 0.6931206,
+        "closer": 1.1238357,
+        "expected": -0.0169238
+      },
+      "gap180/gradual": {
+        "n": 6306,
+        "ever": 0.5762766,
+        "held": 0.5431335,
+        "called": 0.5650174,
+        "diverted": 0.2987631,
+        "committed": 0.2806851,
+        "peer": 0.0,
+        "direct": 0.5762766,
+        "seen": 0.5762766,
+        "calls": 0.2283225,
+        "away": 0.6747072,
+        "closer": 1.1041912,
+        "expected": -0.0169188
+      },
+      "zero": {
+        "n": 18432,
+        "ever": 0.5805664,
+        "held": 0.5473633,
+        "called": 0.5668945,
+        "diverted": 0.3064236,
+        "committed": 0.281033,
+        "peer": 0.0009766,
+        "direct": 0.5805664,
+        "seen": 0.5805664,
+        "calls": 0.2299912,
+        "away": 0.6907944,
+        "closer": 1.1351316,
+        "expected": -0.9317559
+      },
+      "quick": {
+        "n": 18432,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9317559
+      },
+      "quick/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9316957
+      },
+      "quick/instigator": {
+        "n": 3672,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9317347
+      },
+      "quick/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9317612
+      },
+      "quick/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9316957
+      },
+      "persistent": {
+        "n": 18432,
+        "ever": 0.5702582,
+        "held": 0.5328234,
+        "called": 0.5558268,
+        "diverted": 0.2980686,
+        "committed": 0.2728407,
+        "peer": 0.0008138,
+        "direct": 0.5702582,
+        "seen": 0.5702582,
+        "calls": 0.2202557,
+        "away": 0.6680553,
+        "closer": 1.1005807,
+        "expected": -0.9317559
+      },
+      "quietPersistent": {
+        "n": 18432,
+        "ever": 0.1551107,
+        "held": 0.1265191,
+        "called": 0.0238715,
+        "diverted": 0.0620117,
+        "committed": 0.0552843,
+        "peer": 0.0,
+        "direct": 0.1551107,
+        "seen": 0.1551107,
+        "calls": 0.0089807,
+        "away": 0.1582765,
+        "closer": 0.2722367,
+        "expected": -0.9317559
+      },
+      "quietPersistent/quick": {
+        "n": 6060,
+        "ever": 0.0033003,
+        "held": 0.0014851,
+        "called": 0.0,
+        "diverted": 0.0056106,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0033003,
+        "seen": 0.0033003,
+        "calls": 2.45e-05,
+        "away": 0.0264488,
+        "closer": 0.0757711,
+        "expected": -0.931803
+      },
+      "quietPersistent/persistent": {
+        "n": 6066,
+        "ever": 0.3796571,
+        "held": 0.3208045,
+        "called": 0.0,
+        "diverted": 0.1567755,
+        "committed": 0.1475437,
+        "peer": 0.0,
+        "direct": 0.3796571,
+        "seen": 0.3796571,
+        "calls": 0.0,
+        "away": 0.3654504,
+        "closer": 0.5923725,
+        "expected": -0.9317749
+      },
+      "quietPersistent/gradual": {
+        "n": 6306,
+        "ever": 0.0849984,
+        "held": 0.0597843,
+        "called": 0.0697748,
+        "diverted": 0.0250555,
+        "committed": 0.0196638,
+        "peer": 0.0,
+        "direct": 0.0849984,
+        "seen": 0.0849984,
+        "calls": 0.0262263,
+        "away": 0.0856725,
+        "closer": 0.1530863,
+        "expected": -0.9316924
+      },
+      "quietPersistent/social": {
+        "n": 3654,
+        "ever": 0.0511768,
+        "held": 0.0311987,
+        "called": 0.0010947,
+        "diverted": 0.0106732,
+        "committed": 0.0051998,
+        "peer": 0.0,
+        "direct": 0.0511768,
+        "seen": 0.0511768,
+        "calls": 0.0006822,
+        "away": 0.0482755,
+        "closer": 0.1107934,
+        "expected": -0.9316957
+      },
+      "quietPersistent/instigator": {
+        "n": 3672,
+        "ever": 0.4166667,
+        "held": 0.4025054,
+        "called": 0.1021242,
+        "diverted": 0.1960784,
+        "committed": 0.1944444,
+        "peer": 0.0,
+        "direct": 0.4166667,
+        "seen": 0.4166667,
+        "calls": 0.0421493,
+        "away": 0.4514128,
+        "closer": 0.7102146,
+        "expected": -0.9317347
+      },
+      "quietPersistent/others": {
+        "n": 14760,
+        "ever": 0.0900407,
+        "held": 0.0578591,
+        "called": 0.0044038,
+        "diverted": 0.0286585,
+        "committed": 0.020664,
+        "peer": 0.0,
+        "direct": 0.0900407,
+        "seen": 0.0900407,
+        "calls": 0.0007289,
+        "away": 0.0853499,
+        "closer": 0.1632763,
+        "expected": -0.9317612
+      },
+      "quietPersistent/quickSocial": {
+        "n": 1209,
+        "ever": 0.0165426,
+        "held": 0.0074442,
+        "called": 0.0,
+        "diverted": 0.0024814,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0165426,
+        "seen": 0.0165426,
+        "calls": 0.0001228,
+        "away": 0.0288602,
+        "closer": 0.084105,
+        "expected": -0.9317319
+      },
+      "quietPersistent/impulsive": {
+        "n": 3729,
+        "ever": 0.2973988,
+        "held": 0.1917404,
+        "called": 0.0163583,
+        "diverted": 0.084473,
+        "committed": 0.0737463,
+        "peer": 0.0,
+        "direct": 0.2973988,
+        "seen": 0.2973988,
+        "calls": 0.0022168,
+        "away": 0.2120653,
+        "closer": 0.3744382,
+        "expected": -0.9318065
+      },
+      "quietPersistent/obsessive": {
+        "n": 3669,
+        "ever": 0.0068138,
+        "held": 0.0054511,
+        "called": 0.0,
+        "diverted": 0.0109022,
+        "committed": 0.0027255,
+        "peer": 0.0,
+        "direct": 0.0068138,
+        "seen": 0.0068138,
+        "calls": 0.0,
+        "away": 0.0434525,
+        "closer": 0.0795636,
+        "expected": -0.9317856
+      },
+      "quietPersistent/suspicious": {
+        "n": 3708,
+        "ever": 0.0021575,
+        "held": 0.0013484,
+        "called": 0.0,
+        "diverted": 0.0078209,
+        "committed": 0.0002697,
+        "peer": 0.0,
+        "direct": 0.0021575,
+        "seen": 0.0021575,
+        "calls": 0.0,
+        "away": 0.0359081,
+        "closer": 0.0854694,
+        "expected": -0.931756
+      },
+      "leaders": {
+        "n": 18432,
+        "ever": 0.3168403,
+        "held": 0.2831489,
+        "called": 0.1923286,
+        "diverted": 0.144043,
+        "committed": 0.1255968,
+        "peer": 0.0011936,
+        "direct": 0.316786,
+        "seen": 0.3168403,
+        "calls": 0.1504868,
+        "away": 0.3352061,
+        "closer": 0.5768082,
+        "expected": -0.9317559
+      },
+      "leaders/social": {
+        "n": 3654,
+        "ever": 0.6280788,
+        "held": 0.4641489,
+        "called": 0.0,
+        "diverted": 0.182266,
+        "committed": 0.1603722,
+        "peer": 0.0060208,
+        "direct": 0.6278051,
+        "seen": 0.6280788,
+        "calls": 0.0060723,
+        "away": 0.3957721,
+        "closer": 0.6847117,
+        "expected": -0.9316957
+      },
+      "leaders/instigator": {
+        "n": 3672,
+        "ever": 0.9654139,
+        "held": 0.9594227,
+        "called": 0.9654139,
+        "diverted": 0.4738562,
+        "committed": 0.4708606,
+        "peer": 0.0,
+        "direct": 0.9654139,
+        "seen": 0.9654139,
+        "calls": 0.749342,
+        "away": 1.0523475,
+        "closer": 1.6865308,
+        "expected": -0.9317347
+      },
+      "leaders/others": {
+        "n": 14760,
+        "ever": 0.1554878,
+        "held": 0.1149051,
+        "called": 0.0,
+        "diverted": 0.0619919,
+        "committed": 0.0397019,
+        "peer": 0.0014905,
+        "direct": 0.1554201,
+        "seen": 0.1554878,
+        "calls": 0.0015033,
+        "away": 0.1567953,
+        "closer": 0.3007309,
+        "expected": -0.9317612
+      },
+      "leaders/quickSocial": {
+        "n": 3654,
+        "ever": 0.6280788,
+        "held": 0.4641489,
+        "called": 0.0,
+        "diverted": 0.182266,
+        "committed": 0.1603722,
+        "peer": 0.0060208,
+        "direct": 0.6278051,
+        "seen": 0.6280788,
+        "calls": 0.0060723,
+        "away": 0.3957721,
+        "closer": 0.6847117,
+        "expected": -0.9316957
+      },
+      "muted": {
+        "n": 18432,
+        "ever": 0.196072,
+        "held": 0.1948242,
+        "called": 0.0,
+        "diverted": 0.1054688,
+        "committed": 0.0929362,
+        "peer": 0.0,
+        "direct": 0.196072,
+        "seen": 0.196072,
+        "calls": 0.0,
+        "away": 0.2487902,
+        "closer": 0.4352982,
+        "expected": -0.9317559
+      },
+      "muted/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0139573,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.050176,
+        "closer": 0.1411825,
+        "expected": -0.9316957
+      },
+      "muted/instigator": {
+        "n": 3672,
+        "ever": 0.9842048,
+        "held": 0.9779412,
+        "called": 0.0,
+        "diverted": 0.4667756,
+        "committed": 0.4665033,
+        "peer": 0.0,
+        "direct": 0.9842048,
+        "seen": 0.9842048,
+        "calls": 0.0,
+        "away": 1.0232719,
+        "closer": 1.6531043,
+        "expected": -0.9317347
+      },
+      "muted/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0155827,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0561143,
+        "closer": 0.1323318,
+        "expected": -0.9317612
+      },
+      "muted/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0139573,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.050176,
+        "closer": 0.1411825,
+        "expected": -0.9316957
+      },
+      "partial": {
+        "n": 18432,
+        "ever": 0.3274197,
+        "held": 0.3122287,
+        "called": 0.1922743,
+        "diverted": 0.156467,
+        "committed": 0.1392687,
+        "peer": 0.1351454,
+        "direct": 0.1922743,
+        "seen": 0.3274197,
+        "calls": 0.1492813,
+        "away": 0.3593787,
+        "closer": 0.6172587,
+        "expected": -0.185619
+      },
+      "partial/social": {
+        "n": 3654,
+        "ever": 0.679803,
+        "held": 0.6102901,
+        "called": 0.0,
+        "diverted": 0.2326218,
+        "committed": 0.2260536,
+        "peer": 0.679803,
+        "direct": 0.0,
+        "seen": 0.679803,
+        "calls": 0.0,
+        "away": 0.4925375,
+        "closer": 0.8407596,
+        "expected": 0.0
+      },
+      "partial/instigator": {
+        "n": 3672,
+        "ever": 0.9651416,
+        "held": 0.958878,
+        "called": 0.9651416,
+        "diverted": 0.4768519,
+        "committed": 0.4738562,
+        "peer": 0.0,
+        "direct": 0.9651416,
+        "seen": 0.9651416,
+        "calls": 0.7493337,
+        "away": 1.0559018,
+        "closer": 1.6994838,
+        "expected": -0.9317347
+      },
+      "partial/others": {
+        "n": 14760,
+        "ever": 0.1687669,
+        "held": 0.151355,
+        "called": 0.0,
+        "diverted": 0.0767615,
+        "committed": 0.0560298,
+        "peer": 0.1687669,
+        "direct": 0.0,
+        "seen": 0.1687669,
+        "calls": 0.0,
+        "away": 0.1860974,
+        "closer": 0.3480222,
+        "expected": 0.0
+      },
+      "partial/quickSocial": {
+        "n": 3654,
+        "ever": 0.679803,
+        "held": 0.6102901,
+        "called": 0.0,
+        "diverted": 0.2326218,
+        "committed": 0.2260536,
+        "peer": 0.679803,
+        "direct": 0.0,
+        "seen": 0.679803,
+        "calls": 0.0,
+        "away": 0.4925375,
+        "closer": 0.8407596,
+        "expected": 0.0
+      },
+      "partialMute": {
+        "n": 18432,
+        "ever": 0.196072,
+        "held": 0.1948242,
+        "called": 0.0,
+        "diverted": 0.1054688,
+        "committed": 0.0929362,
+        "peer": 0.0,
+        "direct": 0.196072,
+        "seen": 0.196072,
+        "calls": 0.0,
+        "away": 0.2487902,
+        "closer": 0.4352982,
+        "expected": -0.185619
+      },
+      "partialMute/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0139573,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.050176,
+        "closer": 0.1411825,
+        "expected": 0.0
+      },
+      "partialMute/instigator": {
+        "n": 3672,
+        "ever": 0.9842048,
+        "held": 0.9779412,
+        "called": 0.0,
+        "diverted": 0.4667756,
+        "committed": 0.4665033,
+        "peer": 0.0,
+        "direct": 0.9842048,
+        "seen": 0.9842048,
+        "calls": 0.0,
+        "away": 1.0232719,
+        "closer": 1.6531043,
+        "expected": -0.9317347
+      },
+      "partialMute/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0155827,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0561143,
+        "closer": 0.1323318,
+        "expected": 0.0
+      },
+      "partialMute/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0139573,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.050176,
+        "closer": 0.1411825,
+        "expected": 0.0
+      },
+      "paired/five/all": {
+        "n": 18432,
+        "gained": 0.0703125,
+        "lost": 0.0030924,
+        "gainedBoth": 0.0303277,
+        "lostBoth": 0.0023872
+      },
+      "paired/five/other": {
+        "n": 14760,
+        "gained": 0.0867886,
+        "lost": 0.0004743,
+        "gainedBoth": 0.0335366,
+        "lostBoth": 0.0004743
+      },
+      "paired/five/social": {
+        "n": 3654,
+        "gained": 0.3037767,
+        "lost": 0.0005473,
+        "gainedBoth": 0.1072797,
+        "lostBoth": 0.0005473
+      },
+      "paired/five/quick": {
+        "n": 6060,
+        "gained": 0.0443894,
+        "lost": 0.0,
+        "gainedBoth": 0.0130363,
+        "lostBoth": 0.0
+      },
+      "paired/five/quickSocial": {
+        "n": 1209,
+        "gained": 0.2224979,
+        "lost": 0.0,
+        "gainedBoth": 0.0653433,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/all": {
+        "n": 18432,
+        "gained": 0.0921224,
+        "lost": 0.0037977,
+        "gainedBoth": 0.0384657,
+        "lostBoth": 0.0058051
+      },
+      "paired/leaders/other": {
+        "n": 14760,
+        "gained": 0.1149051,
+        "lost": 0.0,
+        "gainedBoth": 0.0397019,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/social": {
+        "n": 3654,
+        "gained": 0.4641489,
+        "lost": 0.0,
+        "gainedBoth": 0.1603722,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/quick": {
+        "n": 14760,
+        "gained": 0.1149051,
+        "lost": 0.0,
+        "gainedBoth": 0.0397019,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/quickSocial": {
+        "n": 3654,
+        "gained": 0.4641489,
+        "lost": 0.0,
+        "gainedBoth": 0.1603722,
+        "lostBoth": 0.0
+      },
+      "paired/partial/all": {
+        "n": 18432,
+        "gained": 0.1213108,
+        "lost": 0.0039062,
+        "gainedBoth": 0.0524089,
+        "lostBoth": 0.0060764
+      },
+      "paired/partial/other": {
+        "n": 14760,
+        "gained": 0.151355,
+        "lost": 0.0,
+        "gainedBoth": 0.0560298,
+        "lostBoth": 0.0
+      },
+      "paired/partial/social": {
+        "n": 3654,
+        "gained": 0.6102901,
+        "lost": 0.0,
+        "gainedBoth": 0.2260536,
+        "lostBoth": 0.0
+      },
+      "paired/partial/quick": {
+        "n": 14760,
+        "gained": 0.151355,
+        "lost": 0.0,
+        "gainedBoth": 0.0560298,
+        "lostBoth": 0.0
+      },
+      "paired/partial/quickSocial": {
+        "n": 3654,
+        "gained": 0.6102901,
+        "lost": 0.0,
+        "gainedBoth": 0.2260536,
+        "lostBoth": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "five",
+        "control": "fresh",
+        "measure": "held",
+        "difference": -0.3536241,
+        "interval": [
+          -0.3652344,
+          -0.3419054
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.3556315,
+          -0.3533529,
+          -0.351888
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "quietPersistent",
+        "measure": "held",
+        "difference": 0.0672201,
+        "interval": [
+          0.0600586,
+          0.0745239
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0672201,
+          0.0686849,
+          0.0657552
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "fresh",
+        "measure": "committed",
+        "difference": -0.1978082,
+        "interval": [
+          -0.2081706,
+          -0.1878255
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1980794,
+          -0.199056,
+          -0.1962891
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "quietPersistent",
+        "measure": "committed",
+        "difference": 0.0279405,
+        "interval": [
+          0.0231662,
+          0.0326606
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0289714,
+          0.0284831,
+          0.0263672
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "fresh/persistent",
+        "measure": "held",
+        "difference": -0.1160567,
+        "interval": [
+          -0.1308816,
+          -0.1013015
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1216617,
+          -0.1102868,
+          -0.1162216
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "quietPersistent/persistent",
+        "measure": "held",
+        "difference": 0.0972634,
+        "interval": [
+          0.0834318,
+          0.1105649
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0994065,
+          0.0949555,
+          0.0974283
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "fresh/persistent",
+        "measure": "committed",
+        "difference": -0.0862183,
+        "interval": [
+          -0.0994143,
+          -0.0736174
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0875371,
+          -0.0850643,
+          -0.0860534
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "quietPersistent/persistent",
+        "measure": "committed",
+        "difference": 0.0445104,
+        "interval": [
+          0.0335799,
+          0.0556281
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0459941,
+          0.0445104,
+          0.0430267
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "fresh/gradual",
+        "measure": "held",
+        "difference": -0.4262607,
+        "interval": [
+          -0.4472569,
+          -0.4044071
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.4272122,
+          -0.4272122,
+          -0.4243578
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "quietPersistent/gradual",
+        "measure": "held",
+        "difference": 0.0602601,
+        "interval": [
+          0.0504948,
+          0.0708078
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0589914,
+          0.0627973,
+          0.0589914
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "fresh/gradual",
+        "measure": "committed",
+        "difference": -0.2364415,
+        "interval": [
+          -0.2556066,
+          -0.2172383
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.2364415,
+          -0.2378687,
+          -0.2350143
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "quietPersistent/gradual",
+        "measure": "committed",
+        "difference": 0.0263241,
+        "interval": [
+          0.0196862,
+          0.0334527
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0275928,
+          0.027117,
+          0.0242626
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "fresh/quick",
+        "measure": "held",
+        "difference": -0.5158416,
+        "interval": [
+          -0.5364651,
+          -0.4954621
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.5153465,
+          -0.519802,
+          -0.5123762
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "quietPersistent/quick",
+        "measure": "held",
+        "difference": 0.0443894,
+        "interval": [
+          0.0364181,
+          0.0531373
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0435644,
+          0.0485149,
+          0.0410891
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "fresh/quick",
+        "measure": "committed",
+        "difference": -0.2693069,
+        "interval": [
+          -0.2870649,
+          -0.2512798
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.2688119,
+          -0.2727723,
+          -0.2663366
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "quietPersistent/quick",
+        "measure": "committed",
+        "difference": 0.0130363,
+        "interval": [
+          0.0081846,
+          0.0185374
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0133663,
+          0.0138614,
+          0.0118812
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "fresh/quickSocial",
+        "measure": "held",
+        "difference": -0.6873449,
+        "interval": [
+          -0.7347433,
+          -0.6381282
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.6923077,
+          -0.6674938,
+          -0.7022333
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "quietPersistent/quickSocial",
+        "measure": "held",
+        "difference": 0.2224979,
+        "interval": [
+          0.1836077,
+          0.2639175
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.2183623,
+          0.2431762,
+          0.2059553
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "fresh/quickSocial",
+        "measure": "committed",
+        "difference": -0.3804797,
+        "interval": [
+          -0.4246193,
+          -0.3356231
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.3846154,
+          -0.3746898,
+          -0.382134
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "quietPersistent/quickSocial",
+        "measure": "committed",
+        "difference": 0.0653433,
+        "interval": [
+          0.0412347,
+          0.0941278
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0669975,
+          0.0694789,
+          0.0595533
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "held",
+        "difference": 0.4641489,
+        "interval": [
+          0.4344389,
+          0.4947291
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.4581281,
+          0.4835796,
+          0.4507389
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "held",
+        "difference": 0.1149051,
+        "interval": [
+          0.1075053,
+          0.1224256
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1134146,
+          0.1197154,
+          0.1115854
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "held",
+        "difference": 0.6102901,
+        "interval": [
+          0.5836075,
+          0.6378719
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.6042693,
+          0.6272578,
+          0.5993432
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "held",
+        "difference": 0.151355,
+        "interval": [
+          0.1446987,
+          0.1580789
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1495935,
+          0.1560976,
+          0.148374
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "diverted",
+        "difference": 0.1683087,
+        "interval": [
+          0.1478746,
+          0.1890753
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1691297,
+          0.1773399,
+          0.1584565
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "diverted",
+        "difference": 0.0464092,
+        "interval": [
+          0.0403125,
+          0.0525325
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.046748,
+          0.0489837,
+          0.0434959
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "diverted",
+        "difference": 0.2186645,
+        "interval": [
+          0.197484,
+          0.2398782
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.2200328,
+          0.22578,
+          0.2101806
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "diverted",
+        "difference": 0.0611789,
+        "interval": [
+          0.0547064,
+          0.0677597
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0617886,
+          0.0636179,
+          0.0581301
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "committed",
+        "difference": 0.1603722,
+        "interval": [
+          0.14043,
+          0.1808102
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1609195,
+          0.1699507,
+          0.1502463
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "committed",
+        "difference": 0.0397019,
+        "interval": [
+          0.0347572,
+          0.0447908
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0398374,
+          0.0420732,
+          0.0371951
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "committed",
+        "difference": 0.2260536,
+        "interval": [
+          0.2040298,
+          0.2478502
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.228243,
+          0.2331691,
+          0.2167488
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "committed",
+        "difference": 0.0560298,
+        "interval": [
+          0.0505572,
+          0.0614229
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0565041,
+          0.0579268,
+          0.0536585
+        ]
+      },
+      {
+        "arm": "novel",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.3536241,
+        "interval": [
+          0.3419054,
+          0.3652344
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.3556315,
+          0.3533529,
+          0.351888
+        ]
+      },
+      {
+        "arm": "gap180",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.3481988,
+        "interval": [
+          0.3366089,
+          0.3596802
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.3491211,
+          0.347819,
+          0.3476562
+        ]
+      },
+      {
+        "arm": "similar",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0027669,
+        "interval": [
+          0.0017361,
+          0.0039944
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0014648,
+          0.004069,
+          0.0027669
+        ]
+      },
+      {
+        "arm": "unchecked",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0494249,
+        "interval": [
+          0.0434774,
+          0.0556098
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0538737,
+          0.0540365,
+          0.0403646
+        ]
+      },
+      {
+        "arm": "twoHits",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.4354384,
+        "interval": [
+          0.422526,
+          0.4489475
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.4487305,
+          0.436849,
+          0.4207357
+        ]
+      },
+      {
+        "arm": "sameKey",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  },
+  "fixed": {
+    "starts": 128,
+    "first": 82000,
+    "last": 82127,
+    "trials": 11136,
+    "pooled": {
+      "fresh": {
+        "n": 18432,
+        "ever": 0.440701,
+        "held": 0.1750217,
+        "called": 0.3601345,
+        "diverted": 0.109592,
+        "committed": 0.0715603,
+        "peer": 0.0003798,
+        "direct": 0.440701,
+        "seen": 0.440701,
+        "calls": 0.0633164,
+        "away": 0.3244457,
+        "closer": 0.4490696,
+        "expected": 0.0
+      },
+      "fresh/quick": {
+        "n": 6060,
+        "ever": 0.4475248,
+        "held": 0.1813531,
+        "called": 0.370297,
+        "diverted": 0.1092409,
+        "committed": 0.0712871,
+        "peer": 0.0008251,
+        "direct": 0.4475248,
+        "seen": 0.4475248,
+        "calls": 0.0626187,
+        "away": 0.315396,
+        "closer": 0.4594908,
+        "expected": 0.0
+      },
+      "fresh/persistent": {
+        "n": 6066,
+        "ever": 0.4305968,
+        "held": 0.1678206,
+        "called": 0.3489944,
+        "diverted": 0.1058358,
+        "committed": 0.068579,
+        "peer": 0.0,
+        "direct": 0.4305968,
+        "seen": 0.4305968,
+        "calls": 0.0634156,
+        "away": 0.3265369,
+        "closer": 0.4317066,
+        "expected": 0.0
+      },
+      "fresh/gradual": {
+        "n": 6306,
+        "ever": 0.443863,
+        "held": 0.1758643,
+        "called": 0.3610847,
+        "diverted": 0.1135427,
+        "committed": 0.0746908,
+        "peer": 0.0003172,
+        "direct": 0.443863,
+        "seen": 0.443863,
+        "calls": 0.0638913,
+        "away": 0.3311306,
+        "closer": 0.4557573,
+        "expected": 0.0
+      },
+      "fresh/social": {
+        "n": 3654,
+        "ever": 0.6278051,
+        "held": 0.2972085,
+        "called": 0.2235906,
+        "diverted": 0.1527094,
+        "committed": 0.1141215,
+        "peer": 0.0019157,
+        "direct": 0.6278051,
+        "seen": 0.6278051,
+        "calls": 0.0429231,
+        "away": 0.4157207,
+        "closer": 0.5657473,
+        "expected": 0.0
+      },
+      "fresh/instigator": {
+        "n": 3672,
+        "ever": 0.671024,
+        "held": 0.3011983,
+        "called": 0.671024,
+        "diverted": 0.1977124,
+        "committed": 0.1500545,
+        "peer": 0.0,
+        "direct": 0.671024,
+        "seen": 0.671024,
+        "calls": 0.2180603,
+        "away": 0.5736345,
+        "closer": 0.7305253,
+        "expected": 0.0
+      },
+      "fresh/others": {
+        "n": 14760,
+        "ever": 0.3834011,
+        "held": 0.1436314,
+        "called": 0.2827913,
+        "diverted": 0.0876694,
+        "committed": 0.0520325,
+        "peer": 0.0004743,
+        "direct": 0.3834011,
+        "seen": 0.3834011,
+        "calls": 0.0248191,
+        "away": 0.2624524,
+        "closer": 0.379049,
+        "expected": 0.0
+      },
+      "fresh/quickSocial": {
+        "n": 1209,
+        "ever": 0.617866,
+        "held": 0.3267163,
+        "called": 0.2332506,
+        "diverted": 0.1555004,
+        "committed": 0.1174524,
+        "peer": 0.0041356,
+        "direct": 0.617866,
+        "seen": 0.617866,
+        "calls": 0.046016,
+        "away": 0.4349119,
+        "closer": 0.5922545,
+        "expected": 0.0
+      },
+      "fresh/impulsive": {
+        "n": 3729,
+        "ever": 0.9023867,
+        "held": 0.2772861,
+        "called": 0.9002414,
+        "diverted": 0.1606329,
+        "committed": 0.0941271,
+        "peer": 0.0,
+        "direct": 0.9023867,
+        "seen": 0.9023867,
+        "calls": 0.0561782,
+        "away": 0.4904806,
+        "closer": 0.6352919,
+        "expected": 0.0
+      },
+      "fresh/obsessive": {
+        "n": 3669,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0188062,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0778207,
+        "closer": 0.1532205,
+        "expected": 0.0
+      },
+      "fresh/suspicious": {
+        "n": 3708,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0183387,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0647863,
+        "closer": 0.1608287,
+        "expected": 0.0
+      },
+      "one": {
+        "n": 18432,
+        "ever": 0.1647135,
+        "held": 0.0338542,
+        "called": 0.1173503,
+        "diverted": 0.0239258,
+        "committed": 0.0138346,
+        "peer": 0.0,
+        "direct": 0.1647135,
+        "seen": 0.1647135,
+        "calls": 0.0177398,
+        "away": 0.0857561,
+        "closer": 0.1215235,
+        "expected": -0.6649924
+      },
+      "one/quick": {
+        "n": 6060,
+        "ever": 0.0247525,
+        "held": 0.0026403,
+        "called": 0.0,
+        "diverted": 0.0059406,
+        "committed": 0.0014851,
+        "peer": 0.0,
+        "direct": 0.0247525,
+        "seen": 0.0247525,
+        "calls": 0.0002628,
+        "away": 0.0152645,
+        "closer": 0.0523895,
+        "expected": -0.6650265
+      },
+      "one/persistent": {
+        "n": 6066,
+        "ever": 0.3394329,
+        "held": 0.0938015,
+        "called": 0.3048137,
+        "diverted": 0.0567095,
+        "committed": 0.0385757,
+        "peer": 0.0,
+        "direct": 0.3394329,
+        "seen": 0.3394329,
+        "calls": 0.0487763,
+        "away": 0.1885369,
+        "closer": 0.2386811,
+        "expected": -0.6649946
+      },
+      "one/gradual": {
+        "n": 6306,
+        "ever": 0.1311449,
+        "held": 0.0061846,
+        "called": 0.0497938,
+        "diverted": 0.0096733,
+        "committed": 0.0019029,
+        "peer": 0.0,
+        "direct": 0.1311449,
+        "seen": 0.1311449,
+        "calls": 0.0046797,
+        "away": 0.0546286,
+        "closer": 0.0752618,
+        "expected": -0.6649575
+      },
+      "two": {
+        "n": 18432,
+        "ever": 0.1429036,
+        "held": 0.031467,
+        "called": 0.1048177,
+        "diverted": 0.0216471,
+        "committed": 0.0128581,
+        "peer": 0.0,
+        "direct": 0.1429036,
+        "seen": 0.1429036,
+        "calls": 0.0164172,
+        "away": 0.0775902,
+        "closer": 0.1083826,
+        "expected": -0.8458459
+      },
+      "two/quick": {
+        "n": 6060,
+        "ever": 0.0161716,
+        "held": 0.0016502,
+        "called": 0.0,
+        "diverted": 0.0046205,
+        "committed": 0.0011551,
+        "peer": 0.0,
+        "direct": 0.0161716,
+        "seen": 0.0161716,
+        "calls": 8.11e-05,
+        "away": 0.0112521,
+        "closer": 0.0416194,
+        "expected": -0.8458742
+      },
+      "two/persistent": {
+        "n": 6066,
+        "ever": 0.3311902,
+        "held": 0.0900099,
+        "called": 0.2982196,
+        "diverted": 0.0545664,
+        "committed": 0.0364326,
+        "peer": 0.0,
+        "direct": 0.3311902,
+        "seen": 0.3311902,
+        "calls": 0.0473147,
+        "away": 0.1818062,
+        "closer": 0.227532,
+        "expected": -0.845853
+      },
+      "two/gradual": {
+        "n": 6306,
+        "ever": 0.0835712,
+        "held": 0.0038059,
+        "called": 0.0195052,
+        "diverted": 0.0063432,
+        "committed": 0.0014272,
+        "peer": 0.0,
+        "direct": 0.0835712,
+        "seen": 0.0835712,
+        "calls": 0.0023944,
+        "away": 0.0410907,
+        "closer": 0.0579268,
+        "expected": -0.8458119
+      },
+      "three": {
+        "n": 18432,
+        "ever": 0.1360135,
+        "held": 0.0308702,
+        "called": 0.1016168,
+        "diverted": 0.0213759,
+        "committed": 0.0126953,
+        "peer": 0.0,
+        "direct": 0.1360135,
+        "seen": 0.1360135,
+        "calls": 0.0159835,
+        "away": 0.0745576,
+        "closer": 0.1047865,
+        "expected": -0.8999023
+      },
+      "three/quick": {
+        "n": 6060,
+        "ever": 0.0135314,
+        "held": 0.0009901,
+        "called": 0.0,
+        "diverted": 0.0046205,
+        "committed": 0.0008251,
+        "peer": 0.0,
+        "direct": 0.0135314,
+        "seen": 0.0135314,
+        "calls": 4.65e-05,
+        "away": 0.010577,
+        "closer": 0.0390268,
+        "expected": -0.8999328
+      },
+      "three/persistent": {
+        "n": 6066,
+        "ever": 0.3285526,
+        "held": 0.0890208,
+        "called": 0.2964062,
+        "diverted": 0.0545664,
+        "committed": 0.0364326,
+        "peer": 0.0,
+        "direct": 0.3285526,
+        "seen": 0.3285526,
+        "calls": 0.0467171,
+        "away": 0.1783842,
+        "closer": 0.2243156,
+        "expected": -0.8999003
+      },
+      "three/gradual": {
+        "n": 6306,
+        "ever": 0.0685062,
+        "held": 0.0036473,
+        "called": 0.0118934,
+        "diverted": 0.0055503,
+        "committed": 0.0012686,
+        "peer": 0.0,
+        "direct": 0.0685062,
+        "seen": 0.0685062,
+        "calls": 0.0017348,
+        "away": 0.0361672,
+        "closer": 0.0530011,
+        "expected": -0.8998749
+      },
+      "four": {
+        "n": 18432,
+        "ever": 0.1342773,
+        "held": 0.0307075,
+        "called": 0.1007487,
+        "diverted": 0.0213216,
+        "committed": 0.0124783,
+        "peer": 0.0,
+        "direct": 0.1342773,
+        "seen": 0.1342773,
+        "calls": 0.0158897,
+        "away": 0.0736841,
+        "closer": 0.1037637,
+        "expected": -0.9241024
+      },
+      "four/quick": {
+        "n": 6060,
+        "ever": 0.0133663,
+        "held": 0.0008251,
+        "called": 0.0,
+        "diverted": 0.0046205,
+        "committed": 0.0006601,
+        "peer": 0.0,
+        "direct": 0.0133663,
+        "seen": 0.0133663,
+        "calls": 3.52e-05,
+        "away": 0.0097223,
+        "closer": 0.0379988,
+        "expected": -0.9241381
+      },
+      "four/persistent": {
+        "n": 6066,
+        "ever": 0.3275635,
+        "held": 0.0888559,
+        "called": 0.2952522,
+        "diverted": 0.0547313,
+        "committed": 0.0361029,
+        "peer": 0.0,
+        "direct": 0.3275635,
+        "seen": 0.3275635,
+        "calls": 0.0465893,
+        "away": 0.1776918,
+        "closer": 0.2235695,
+        "expected": -0.9241082
+      },
+      "four/gradual": {
+        "n": 6306,
+        "ever": 0.0645417,
+        "held": 0.0034887,
+        "called": 0.0104662,
+        "diverted": 0.0052331,
+        "committed": 0.0011101,
+        "peer": 0.0,
+        "direct": 0.0645417,
+        "seen": 0.0645417,
+        "calls": 0.0015945,
+        "away": 0.0351014,
+        "closer": 0.0517169,
+        "expected": -0.9240623
+      },
+      "five": {
+        "n": 18432,
+        "ever": 0.1337891,
+        "held": 0.0306532,
+        "called": 0.1004774,
+        "diverted": 0.0213216,
+        "committed": 0.0124783,
+        "peer": 0.0,
+        "direct": 0.1337891,
+        "seen": 0.1337891,
+        "calls": 0.0158526,
+        "away": 0.0733418,
+        "closer": 0.1035586,
+        "expected": -0.9321756
+      },
+      "five/quick": {
+        "n": 6060,
+        "ever": 0.0130363,
+        "held": 0.0008251,
+        "called": 0.0,
+        "diverted": 0.0046205,
+        "committed": 0.0006601,
+        "peer": 0.0,
+        "direct": 0.0130363,
+        "seen": 0.0130363,
+        "calls": 3.13e-05,
+        "away": 0.0095115,
+        "closer": 0.0380342,
+        "expected": -0.9322146
+      },
+      "five/persistent": {
+        "n": 6066,
+        "ever": 0.3275635,
+        "held": 0.0886911,
+        "called": 0.2950874,
+        "diverted": 0.0547313,
+        "committed": 0.0361029,
+        "peer": 0.0,
+        "direct": 0.3275635,
+        "seen": 0.3275635,
+        "calls": 0.0465408,
+        "away": 0.1774859,
+        "closer": 0.2233369,
+        "expected": -0.9321868
+      },
+      "five/gradual": {
+        "n": 6306,
+        "ever": 0.0634317,
+        "held": 0.0034887,
+        "called": 0.0098319,
+        "diverted": 0.0052331,
+        "committed": 0.0011101,
+        "peer": 0.0,
+        "direct": 0.0634317,
+        "seen": 0.0634317,
+        "calls": 0.0015364,
+        "away": 0.0345015,
+        "closer": 0.0513071,
+        "expected": -0.9321274
+      },
+      "five/social": {
+        "n": 3654,
+        "ever": 0.1245211,
+        "held": 0.030925,
+        "called": 0.0136836,
+        "diverted": 0.0210728,
+        "committed": 0.0136836,
+        "peer": 0.0,
+        "direct": 0.1245211,
+        "seen": 0.1245211,
+        "calls": 0.0045789,
+        "away": 0.0540845,
+        "closer": 0.0963219,
+        "expected": -0.9321297
+      },
+      "five/instigator": {
+        "n": 3672,
+        "ever": 0.2148693,
+        "held": 0.0827887,
+        "called": 0.2148693,
+        "diverted": 0.0569172,
+        "committed": 0.0433007,
+        "peer": 0.0,
+        "direct": 0.2148693,
+        "seen": 0.2148693,
+        "calls": 0.062512,
+        "away": 0.1740717,
+        "closer": 0.2022874,
+        "expected": -0.9321562
+      },
+      "five/others": {
+        "n": 14760,
+        "ever": 0.1136179,
+        "held": 0.0176829,
+        "called": 0.072019,
+        "diverted": 0.0124661,
+        "committed": 0.0048103,
+        "peer": 0.0,
+        "direct": 0.1136179,
+        "seen": 0.1136179,
+        "calls": 0.0042447,
+        "away": 0.0482822,
+        "closer": 0.0789968,
+        "expected": -0.9321805
+      },
+      "five/quickSocial": {
+        "n": 1209,
+        "ever": 0.0653433,
+        "held": 0.0041356,
+        "called": 0.0,
+        "diverted": 0.0115798,
+        "committed": 0.0033085,
+        "peer": 0.0,
+        "direct": 0.0653433,
+        "seen": 0.0653433,
+        "calls": 0.0001568,
+        "away": 0.0169229,
+        "closer": 0.0651162,
+        "expected": -0.9321664
+      },
+      "five/impulsive": {
+        "n": 3729,
+        "ever": 0.3277018,
+        "held": 0.0396889,
+        "called": 0.2716546,
+        "diverted": 0.0227943,
+        "committed": 0.0056315,
+        "peer": 0.0,
+        "direct": 0.3277018,
+        "seen": 0.3277018,
+        "calls": 0.0123143,
+        "away": 0.1066755,
+        "closer": 0.1556344,
+        "expected": -0.9322086
+      },
+      "five/obsessive": {
+        "n": 3669,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0035432,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0237208,
+        "closer": 0.0321503,
+        "expected": -0.9322063
+      },
+      "five/suspicious": {
+        "n": 3708,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0024272,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0081434,
+        "closer": 0.0312061,
+        "expected": -0.9321766
+      },
+      "six": {
+        "n": 18432,
+        "ever": 0.1336806,
+        "held": 0.0306532,
+        "called": 0.1004232,
+        "diverted": 0.0212674,
+        "committed": 0.0124783,
+        "peer": 0.0,
+        "direct": 0.1336806,
+        "seen": 0.1336806,
+        "calls": 0.0158506,
+        "away": 0.0731592,
+        "closer": 0.1034355,
+        "expected": -0.9329666
+      },
+      "six/quick": {
+        "n": 6060,
+        "ever": 0.0128713,
+        "held": 0.0008251,
+        "called": 0.0,
+        "diverted": 0.0044554,
+        "committed": 0.0006601,
+        "peer": 0.0,
+        "direct": 0.0128713,
+        "seen": 0.0128713,
+        "calls": 3e-05,
+        "away": 0.0089475,
+        "closer": 0.0376456,
+        "expected": -0.9329923
+      },
+      "six/persistent": {
+        "n": 6066,
+        "ever": 0.3275635,
+        "held": 0.0886911,
+        "called": 0.2950874,
+        "diverted": 0.0547313,
+        "committed": 0.0361029,
+        "peer": 0.0,
+        "direct": 0.3275635,
+        "seen": 0.3275635,
+        "calls": 0.0465399,
+        "away": 0.1774535,
+        "closer": 0.2233336,
+        "expected": -0.9329634
+      },
+      "six/gradual": {
+        "n": 6306,
+        "ever": 0.0632731,
+        "held": 0.0034887,
+        "called": 0.0096733,
+        "diverted": 0.0052331,
+        "committed": 0.0011101,
+        "peer": 0.0,
+        "direct": 0.0632731,
+        "seen": 0.0632731,
+        "calls": 0.0015329,
+        "away": 0.0345411,
+        "closer": 0.0513238,
+        "expected": -0.9329451
+      },
+      "sameKey": {
+        "n": 18432,
+        "ever": 0.1337891,
+        "held": 0.0306532,
+        "called": 0.1004774,
+        "diverted": 0.0213216,
+        "committed": 0.0124783,
+        "peer": 0.0,
+        "direct": 0.1337891,
+        "seen": 0.1337891,
+        "calls": 0.0158526,
+        "away": 0.0733418,
+        "closer": 0.1035586,
+        "expected": -0.9321756
+      },
+      "similar": {
+        "n": 18432,
+        "ever": 0.1350369,
+        "held": 0.0307617,
+        "called": 0.1010742,
+        "diverted": 0.0213759,
+        "committed": 0.0125326,
+        "peer": 0.0,
+        "direct": 0.1350369,
+        "seen": 0.1350369,
+        "calls": 0.0159338,
+        "away": 0.0743081,
+        "closer": 0.1044574,
+        "expected": -0.9137317
+      },
+      "novel": {
+        "n": 18432,
+        "ever": 0.440701,
+        "held": 0.1750217,
+        "called": 0.3601345,
+        "diverted": 0.109592,
+        "committed": 0.0715603,
+        "peer": 0.0003798,
+        "direct": 0.440701,
+        "seen": 0.440701,
+        "calls": 0.0633165,
+        "away": 0.3244461,
+        "closer": 0.4490696,
+        "expected": 3.5e-06
+      },
+      "novel/quick": {
+        "n": 6060,
+        "ever": 0.4475248,
+        "held": 0.1813531,
+        "called": 0.370297,
+        "diverted": 0.1092409,
+        "committed": 0.0712871,
+        "peer": 0.0008251,
+        "direct": 0.4475248,
+        "seen": 0.4475248,
+        "calls": 0.0626189,
+        "away": 0.3153976,
+        "closer": 0.4594911,
+        "expected": 3.4e-06
+      },
+      "novel/persistent": {
+        "n": 6066,
+        "ever": 0.4305968,
+        "held": 0.1678206,
+        "called": 0.3489944,
+        "diverted": 0.1058358,
+        "committed": 0.068579,
+        "peer": 0.0,
+        "direct": 0.4305968,
+        "seen": 0.4305968,
+        "calls": 0.0634157,
+        "away": 0.3265368,
+        "closer": 0.4317061,
+        "expected": 3.5e-06
+      },
+      "novel/gradual": {
+        "n": 6306,
+        "ever": 0.443863,
+        "held": 0.1758643,
+        "called": 0.3610847,
+        "diverted": 0.1135427,
+        "committed": 0.0746908,
+        "peer": 0.0003172,
+        "direct": 0.443863,
+        "seen": 0.443863,
+        "calls": 0.0638914,
+        "away": 0.3311305,
+        "closer": 0.4557574,
+        "expected": 3.5e-06
+      },
+      "elsewhere": {
+        "n": 18432,
+        "ever": 0.1736111,
+        "held": 0.0354818,
+        "called": 0.1233724,
+        "diverted": 0.0246853,
+        "committed": 0.0143229,
+        "peer": 0.0,
+        "direct": 0.1736111,
+        "seen": 0.1736111,
+        "calls": 0.0183089,
+        "away": 0.0895383,
+        "closer": 0.1263346,
+        "expected": -0.6127558
+      },
+      "missing": {
+        "n": 18432,
+        "ever": 0.1355794,
+        "held": 0.0308702,
+        "called": 0.1011827,
+        "diverted": 0.0214301,
+        "committed": 0.0126411,
+        "peer": 0.0,
+        "direct": 0.1355794,
+        "seen": 0.1355794,
+        "calls": 0.0159897,
+        "away": 0.0746744,
+        "closer": 0.1048651,
+        "expected": -0.9061598
+      },
+      "unchecked": {
+        "n": 18432,
+        "ever": 0.1642253,
+        "held": 0.0339084,
+        "called": 0.1172418,
+        "diverted": 0.0237088,
+        "committed": 0.0137261,
+        "peer": 0.0,
+        "direct": 0.1642253,
+        "seen": 0.1642253,
+        "calls": 0.0177718,
+        "away": 0.0858768,
+        "closer": 0.1216465,
+        "expected": -0.6689766
+      },
+      "unchecked/quick": {
+        "n": 6060,
+        "ever": 0.0245875,
+        "held": 0.0026403,
+        "called": 0.0,
+        "diverted": 0.0059406,
+        "committed": 0.0014851,
+        "peer": 0.0,
+        "direct": 0.0245875,
+        "seen": 0.0245875,
+        "calls": 0.0002656,
+        "away": 0.0158819,
+        "closer": 0.0524611,
+        "expected": -0.6690391
+      },
+      "unchecked/persistent": {
+        "n": 6066,
+        "ever": 0.3392681,
+        "held": 0.0942961,
+        "called": 0.3048137,
+        "diverted": 0.056215,
+        "committed": 0.0384108,
+        "peer": 0.0,
+        "direct": 0.3392681,
+        "seen": 0.3392681,
+        "calls": 0.048871,
+        "away": 0.188679,
+        "closer": 0.2395169,
+        "expected": -0.668991
+      },
+      "unchecked/gradual": {
+        "n": 6306,
+        "ever": 0.1300349,
+        "held": 0.0058674,
+        "called": 0.0494767,
+        "diverted": 0.0095147,
+        "committed": 0.0017444,
+        "peer": 0.0,
+        "direct": 0.1300349,
+        "seen": 0.1300349,
+        "calls": 0.0046795,
+        "away": 0.0542515,
+        "closer": 0.0747485,
+        "expected": -0.6689028
+      },
+      "confirmed": {
+        "n": 18432,
+        "ever": 0.7289497,
+        "held": 0.6604818,
+        "called": 0.5798611,
+        "diverted": 0.5106879,
+        "committed": 0.4567057,
+        "peer": 0.0008681,
+        "direct": 0.7289497,
+        "seen": 0.7289497,
+        "calls": 0.2620273,
+        "away": 1.5365201,
+        "closer": 1.8237912,
+        "expected": 0.9574303
+      },
+      "oneHit": {
+        "n": 18432,
+        "ever": 0.1525608,
+        "held": 0.0322808,
+        "called": 0.1096463,
+        "diverted": 0.0222439,
+        "committed": 0.0132378,
+        "peer": 0.0,
+        "direct": 0.1525608,
+        "seen": 0.1525608,
+        "calls": 0.0170183,
+        "away": 0.0813257,
+        "closer": 0.1146323,
+        "expected": -0.7672876
+      },
+      "twoHits": {
+        "n": 18432,
+        "ever": 0.5207791,
+        "held": 0.3371853,
+        "called": 0.4645725,
+        "diverted": 0.2380642,
+        "committed": 0.1871202,
+        "peer": 0.0013021,
+        "direct": 0.5207791,
+        "seen": 0.5207791,
+        "calls": 0.1279119,
+        "away": 0.6610626,
+        "closer": 0.8574775,
+        "expected": 0.2218956
+      },
+      "threeHits": {
+        "n": 18432,
+        "ever": 0.7093641,
+        "held": 0.6355794,
+        "called": 0.5632053,
+        "diverted": 0.488661,
+        "committed": 0.4356011,
+        "peer": 0.0009223,
+        "direct": 0.7093641,
+        "seen": 0.7093641,
+        "calls": 0.2492993,
+        "away": 1.4601029,
+        "closer": 1.7410288,
+        "expected": 0.8275273
+      },
+      "gap30": {
+        "n": 18432,
+        "ever": 0.1731771,
+        "held": 0.0360243,
+        "called": 0.1231554,
+        "diverted": 0.0253906,
+        "committed": 0.0146484,
+        "peer": 0.0,
+        "direct": 0.1731771,
+        "seen": 0.1731771,
+        "calls": 0.0184761,
+        "away": 0.0901437,
+        "closer": 0.1271819,
+        "expected": -0.6145
+      },
+      "gap90": {
+        "n": 18432,
+        "ever": 0.3671875,
+        "held": 0.1054145,
+        "called": 0.2869466,
+        "diverted": 0.0658095,
+        "committed": 0.038303,
+        "peer": 0.0001085,
+        "direct": 0.3671875,
+        "seen": 0.3671875,
+        "calls": 0.0413332,
+        "away": 0.2113687,
+        "closer": 0.2978325,
+        "expected": -0.1239491
+      },
+      "gap180": {
+        "n": 18432,
+        "ever": 0.4320204,
+        "held": 0.163737,
+        "called": 0.3502604,
+        "diverted": 0.1025391,
+        "committed": 0.0658095,
+        "peer": 0.0003798,
+        "direct": 0.4320204,
+        "seen": 0.4320204,
+        "calls": 0.0596249,
+        "away": 0.3060505,
+        "closer": 0.4255404,
+        "expected": -0.0169489
+      },
+      "gap180/quick": {
+        "n": 6060,
+        "ever": 0.4349835,
+        "held": 0.1635314,
+        "called": 0.3519802,
+        "diverted": 0.0986799,
+        "committed": 0.0632013,
+        "peer": 0.0008251,
+        "direct": 0.4349835,
+        "seen": 0.4349835,
+        "calls": 0.0554803,
+        "away": 0.2879699,
+        "closer": 0.4258635,
+        "expected": -0.0169514
+      },
+      "gap180/persistent": {
+        "n": 6066,
+        "ever": 0.42697,
+        "held": 0.1622156,
+        "called": 0.3473459,
+        "diverted": 0.1013848,
+        "committed": 0.0656116,
+        "peer": 0.0,
+        "direct": 0.42697,
+        "seen": 0.42697,
+        "calls": 0.0627291,
+        "away": 0.3155443,
+        "closer": 0.4174109,
+        "expected": -0.0169495
+      },
+      "gap180/gradual": {
+        "n": 6306,
+        "ever": 0.4340311,
+        "held": 0.165398,
+        "called": 0.3514114,
+        "diverted": 0.1073581,
+        "committed": 0.0685062,
+        "peer": 0.0003172,
+        "direct": 0.4340311,
+        "seen": 0.4340311,
+        "calls": 0.0606217,
+        "away": 0.3142934,
+        "closer": 0.4330499,
+        "expected": -0.0169458
+      },
+      "zero": {
+        "n": 18432,
+        "ever": 0.440701,
+        "held": 0.1750217,
+        "called": 0.3601345,
+        "diverted": 0.109592,
+        "committed": 0.0715603,
+        "peer": 0.0003798,
+        "direct": 0.440701,
+        "seen": 0.440701,
+        "calls": 0.0633164,
+        "away": 0.3244457,
+        "closer": 0.4490696,
+        "expected": -0.9321756
+      },
+      "quick": {
+        "n": 18432,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9321756
+      },
+      "quick/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9321297
+      },
+      "quick/instigator": {
+        "n": 3672,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9321562
+      },
+      "quick/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9321805
+      },
+      "quick/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0,
+        "closer": 0.0,
+        "expected": -0.9321297
+      },
+      "persistent": {
+        "n": 18432,
+        "ever": 0.4194878,
+        "held": 0.1479492,
+        "called": 0.3371853,
+        "diverted": 0.0921224,
+        "committed": 0.0569119,
+        "peer": 0.0002713,
+        "direct": 0.4194878,
+        "seen": 0.4194878,
+        "calls": 0.0543996,
+        "away": 0.2784613,
+        "closer": 0.3913114,
+        "expected": -0.9321756
+      },
+      "quietPersistent": {
+        "n": 18432,
+        "ever": 0.1076931,
+        "held": 0.0225694,
+        "called": 0.003418,
+        "diverted": 0.0157878,
+        "committed": 0.0088976,
+        "peer": 0.0,
+        "direct": 0.1076931,
+        "seen": 0.1076931,
+        "calls": 0.0003002,
+        "away": 0.0595897,
+        "closer": 0.0822789,
+        "expected": -0.9321756
+      },
+      "quietPersistent/quick": {
+        "n": 6060,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0028053,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0067158,
+        "closer": 0.0301325,
+        "expected": -0.9322146
+      },
+      "quietPersistent/persistent": {
+        "n": 6066,
+        "ever": 0.2894824,
+        "held": 0.068579,
+        "called": 0.0,
+        "diverted": 0.0430267,
+        "committed": 0.0270359,
+        "peer": 0.0,
+        "direct": 0.2894824,
+        "seen": 0.2894824,
+        "calls": 0.0,
+        "away": 0.1547044,
+        "closer": 0.1830398,
+        "expected": -0.9321868
+      },
+      "quietPersistent/gradual": {
+        "n": 6306,
+        "ever": 0.0363146,
+        "held": 0.0,
+        "called": 0.0099905,
+        "diverted": 0.0020615,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0363146,
+        "seen": 0.0363146,
+        "calls": 0.0008776,
+        "away": 0.0189063,
+        "closer": 0.0354651,
+        "expected": -0.9321274
+      },
+      "quietPersistent/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0030104,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0092156,
+        "closer": 0.0359392,
+        "expected": -0.9321297
+      },
+      "quietPersistent/instigator": {
+        "n": 3672,
+        "ever": 0.2162309,
+        "held": 0.0811547,
+        "called": 0.0098039,
+        "diverted": 0.0533769,
+        "committed": 0.0392157,
+        "peer": 0.0,
+        "direct": 0.2162309,
+        "seen": 0.2162309,
+        "calls": 0.000715,
+        "away": 0.1651704,
+        "closer": 0.1894199,
+        "expected": -0.9321562
+      },
+      "quietPersistent/others": {
+        "n": 14760,
+        "ever": 0.0806911,
+        "held": 0.0079946,
+        "called": 0.0018293,
+        "diverted": 0.0064363,
+        "committed": 0.001355,
+        "peer": 0.0,
+        "direct": 0.0806911,
+        "seen": 0.0806911,
+        "calls": 0.0001971,
+        "away": 0.0333233,
+        "closer": 0.0556243,
+        "expected": -0.9321805
+      },
+      "quietPersistent/quickSocial": {
+        "n": 1209,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0057899,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0033181,
+        "closer": 0.0435506,
+        "expected": -0.9321664
+      },
+      "quietPersistent/impulsive": {
+        "n": 3729,
+        "ever": 0.3193886,
+        "held": 0.0316439,
+        "called": 0.0072405,
+        "diverted": 0.0193081,
+        "committed": 0.0053634,
+        "peer": 0.0,
+        "direct": 0.3193886,
+        "seen": 0.3193886,
+        "calls": 0.00078,
+        "away": 0.096886,
+        "closer": 0.1308217,
+        "expected": -0.9322086
+      },
+      "quietPersistent/obsessive": {
+        "n": 3669,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0010902,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0192496,
+        "closer": 0.0228862,
+        "expected": -0.9322063
+      },
+      "quietPersistent/suspicious": {
+        "n": 3708,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0021575,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0070829,
+        "closer": 0.0317933,
+        "expected": -0.9321766
+      },
+      "leaders": {
+        "n": 18432,
+        "ever": 0.1592339,
+        "held": 0.0565864,
+        "called": 0.1273872,
+        "diverted": 0.0365668,
+        "committed": 0.0240343,
+        "peer": 0.0001085,
+        "direct": 0.1591254,
+        "seen": 0.1592339,
+        "calls": 0.0373948,
+        "away": 0.1177775,
+        "closer": 0.168551,
+        "expected": -0.9321756
+      },
+      "leaders/social": {
+        "n": 3654,
+        "ever": 0.1606459,
+        "held": 0.0259989,
+        "called": 0.0,
+        "diverted": 0.0136836,
+        "committed": 0.0051998,
+        "peer": 0.0005473,
+        "direct": 0.1600985,
+        "seen": 0.1606459,
+        "calls": 0.0004181,
+        "away": 0.0537459,
+        "closer": 0.1112611,
+        "expected": -0.9321297
+      },
+      "leaders/instigator": {
+        "n": 3672,
+        "ever": 0.6394336,
+        "held": 0.2581699,
+        "called": 0.6394336,
+        "diverted": 0.1476035,
+        "committed": 0.1154684,
+        "peer": 0.0,
+        "direct": 0.6394336,
+        "seen": 0.6394336,
+        "calls": 0.187291,
+        "away": 0.4699259,
+        "closer": 0.5671695,
+        "expected": -0.9321562
+      },
+      "leaders/others": {
+        "n": 14760,
+        "ever": 0.0397696,
+        "held": 0.0064363,
+        "called": 0.0,
+        "diverted": 0.0089431,
+        "committed": 0.0012873,
+        "peer": 0.0001355,
+        "direct": 0.0396341,
+        "seen": 0.0397696,
+        "calls": 0.0001035,
+        "away": 0.0301698,
+        "closer": 0.0693825,
+        "expected": -0.9321805
+      },
+      "leaders/quickSocial": {
+        "n": 3654,
+        "ever": 0.1606459,
+        "held": 0.0259989,
+        "called": 0.0,
+        "diverted": 0.0136836,
+        "committed": 0.0051998,
+        "peer": 0.0005473,
+        "direct": 0.1600985,
+        "seen": 0.1606459,
+        "calls": 0.0004181,
+        "away": 0.0537459,
+        "closer": 0.1112611,
+        "expected": -0.9321297
+      },
+      "muted": {
+        "n": 18432,
+        "ever": 0.1306966,
+        "held": 0.0506185,
+        "called": 0.0,
+        "diverted": 0.0335829,
+        "committed": 0.0221897,
+        "peer": 0.0,
+        "direct": 0.1306966,
+        "seen": 0.1306966,
+        "calls": 0.0,
+        "away": 0.1084909,
+        "closer": 0.1533245,
+        "expected": -0.9321756
+      },
+      "muted/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0030104,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.018949,
+        "closer": 0.057338,
+        "expected": -0.9321297
+      },
+      "muted/instigator": {
+        "n": 3672,
+        "ever": 0.6560458,
+        "held": 0.254085,
+        "called": 0.0,
+        "diverted": 0.1454248,
+        "committed": 0.1113834,
+        "peer": 0.0,
+        "direct": 0.6560458,
+        "seen": 0.6560458,
+        "calls": 0.0,
+        "away": 0.4625324,
+        "closer": 0.556882,
+        "expected": -0.9321562
+      },
+      "muted/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0057588,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0204123,
+        "closer": 0.0529273,
+        "expected": -0.9321805
+      },
+      "muted/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0030104,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.018949,
+        "closer": 0.057338,
+        "expected": -0.9321297
+      },
+      "partial": {
+        "n": 18432,
+        "ever": 0.1984592,
+        "held": 0.0772027,
+        "called": 0.1273872,
+        "diverted": 0.0458984,
+        "committed": 0.0313043,
+        "peer": 0.071072,
+        "direct": 0.1273872,
+        "seen": 0.1984592,
+        "calls": 0.037485,
+        "away": 0.148976,
+        "closer": 0.2094883,
+        "expected": -0.185703
+      },
+      "partial/social": {
+        "n": 3654,
+        "ever": 0.3574165,
+        "held": 0.1321839,
+        "called": 0.0,
+        "diverted": 0.0511768,
+        "committed": 0.0358511,
+        "peer": 0.3574165,
+        "direct": 0.0,
+        "seen": 0.3574165,
+        "calls": 0.0,
+        "away": 0.1776056,
+        "closer": 0.2564172,
+        "expected": 0.0
+      },
+      "partial/instigator": {
+        "n": 3672,
+        "ever": 0.6394336,
+        "held": 0.2559913,
+        "called": 0.6394336,
+        "diverted": 0.1546841,
+        "committed": 0.1214597,
+        "peer": 0.0,
+        "direct": 0.6394336,
+        "seen": 0.6394336,
+        "calls": 0.1881602,
+        "away": 0.4791286,
+        "closer": 0.5868419,
+        "expected": -0.9321562
+      },
+      "partial/others": {
+        "n": 14760,
+        "ever": 0.0887534,
+        "held": 0.0327236,
+        "called": 0.0,
+        "diverted": 0.0188347,
+        "committed": 0.0088753,
+        "peer": 0.0887534,
+        "direct": 0.0,
+        "seen": 0.0887534,
+        "calls": 0.0,
+        "away": 0.0668405,
+        "closer": 0.1156101,
+        "expected": 0.0
+      },
+      "partial/quickSocial": {
+        "n": 3654,
+        "ever": 0.3574165,
+        "held": 0.1321839,
+        "called": 0.0,
+        "diverted": 0.0511768,
+        "committed": 0.0358511,
+        "peer": 0.3574165,
+        "direct": 0.0,
+        "seen": 0.3574165,
+        "calls": 0.0,
+        "away": 0.1776056,
+        "closer": 0.2564172,
+        "expected": 0.0
+      },
+      "partialMute": {
+        "n": 18432,
+        "ever": 0.1306966,
+        "held": 0.0506185,
+        "called": 0.0,
+        "diverted": 0.0335829,
+        "committed": 0.0221897,
+        "peer": 0.0,
+        "direct": 0.1306966,
+        "seen": 0.1306966,
+        "calls": 0.0,
+        "away": 0.1084909,
+        "closer": 0.1533245,
+        "expected": -0.185703
+      },
+      "partialMute/social": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0030104,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.018949,
+        "closer": 0.057338,
+        "expected": 0.0
+      },
+      "partialMute/instigator": {
+        "n": 3672,
+        "ever": 0.6560458,
+        "held": 0.254085,
+        "called": 0.0,
+        "diverted": 0.1454248,
+        "committed": 0.1113834,
+        "peer": 0.0,
+        "direct": 0.6560458,
+        "seen": 0.6560458,
+        "calls": 0.0,
+        "away": 0.4625324,
+        "closer": 0.556882,
+        "expected": -0.9321562
+      },
+      "partialMute/others": {
+        "n": 14760,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0057588,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.0204123,
+        "closer": 0.0529273,
+        "expected": 0.0
+      },
+      "partialMute/quickSocial": {
+        "n": 3654,
+        "ever": 0.0,
+        "held": 0.0,
+        "called": 0.0,
+        "diverted": 0.0030104,
+        "committed": 0.0,
+        "peer": 0.0,
+        "direct": 0.0,
+        "seen": 0.0,
+        "calls": 0.0,
+        "away": 0.018949,
+        "closer": 0.057338,
+        "expected": 0.0
+      },
+      "paired/five/all": {
+        "n": 18432,
+        "gained": 0.008138,
+        "lost": 5.43e-05,
+        "gainedBoth": 0.0035807,
+        "lostBoth": 0.0
+      },
+      "paired/five/other": {
+        "n": 14760,
+        "gained": 0.0096883,
+        "lost": 0.0,
+        "gainedBoth": 0.0034553,
+        "lostBoth": 0.0
+      },
+      "paired/five/social": {
+        "n": 3654,
+        "gained": 0.030925,
+        "lost": 0.0,
+        "gainedBoth": 0.0136836,
+        "lostBoth": 0.0
+      },
+      "paired/five/quick": {
+        "n": 6060,
+        "gained": 0.0008251,
+        "lost": 0.0,
+        "gainedBoth": 0.0006601,
+        "lostBoth": 0.0
+      },
+      "paired/five/quickSocial": {
+        "n": 1209,
+        "gained": 0.0041356,
+        "lost": 0.0,
+        "gainedBoth": 0.0033085,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/all": {
+        "n": 18432,
+        "gained": 0.0067274,
+        "lost": 0.0007595,
+        "gainedBoth": 0.0025499,
+        "lostBoth": 0.0007053
+      },
+      "paired/leaders/other": {
+        "n": 14760,
+        "gained": 0.0064363,
+        "lost": 0.0,
+        "gainedBoth": 0.0012873,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/social": {
+        "n": 3654,
+        "gained": 0.0259989,
+        "lost": 0.0,
+        "gainedBoth": 0.0051998,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/quick": {
+        "n": 14760,
+        "gained": 0.0064363,
+        "lost": 0.0,
+        "gainedBoth": 0.0012873,
+        "lostBoth": 0.0
+      },
+      "paired/leaders/quickSocial": {
+        "n": 3654,
+        "gained": 0.0259989,
+        "lost": 0.0,
+        "gainedBoth": 0.0051998,
+        "lostBoth": 0.0
+      },
+      "paired/partial/all": {
+        "n": 18432,
+        "gained": 0.0277235,
+        "lost": 0.0011393,
+        "gainedBoth": 0.0101997,
+        "lostBoth": 0.0010851
+      },
+      "paired/partial/other": {
+        "n": 14760,
+        "gained": 0.0327236,
+        "lost": 0.0,
+        "gainedBoth": 0.0088753,
+        "lostBoth": 0.0
+      },
+      "paired/partial/social": {
+        "n": 3654,
+        "gained": 0.1321839,
+        "lost": 0.0,
+        "gainedBoth": 0.0358511,
+        "lostBoth": 0.0
+      },
+      "paired/partial/quick": {
+        "n": 14760,
+        "gained": 0.0327236,
+        "lost": 0.0,
+        "gainedBoth": 0.0088753,
+        "lostBoth": 0.0
+      },
+      "paired/partial/quickSocial": {
+        "n": 3654,
+        "gained": 0.1321839,
+        "lost": 0.0,
+        "gainedBoth": 0.0358511,
+        "lostBoth": 0.0
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "five",
+        "control": "fresh",
+        "measure": "held",
+        "difference": -0.1443685,
+        "interval": [
+          -0.1554362,
+          -0.1334296
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1347656,
+          -0.1547852,
+          -0.1435547
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "quietPersistent",
+        "measure": "held",
+        "difference": 0.0080838,
+        "interval": [
+          0.0054796,
+          0.011122
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0071615,
+          0.0097656,
+          0.0073242
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "fresh",
+        "measure": "committed",
+        "difference": -0.059082,
+        "interval": [
+          -0.0665148,
+          -0.0520291
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.050944,
+          -0.0675456,
+          -0.0587565
+        ]
+      },
+      {
+        "arm": "five",
+        "control": "quietPersistent",
+        "measure": "committed",
+        "difference": 0.0035807,
+        "interval": [
+          0.0018989,
+          0.0054796
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0032552,
+          0.0037435,
+          0.0037435
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "fresh/persistent",
+        "measure": "held",
+        "difference": -0.0791296,
+        "interval": [
+          -0.0923816,
+          -0.0668023
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0746785,
+          -0.0825915,
+          -0.0801187
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "quietPersistent/persistent",
+        "measure": "held",
+        "difference": 0.0201121,
+        "interval": [
+          0.0138407,
+          0.0271614
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0178042,
+          0.0252226,
+          0.0173096
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "fresh/persistent",
+        "measure": "committed",
+        "difference": -0.0324761,
+        "interval": [
+          -0.041282,
+          -0.0240187
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0262117,
+          -0.0395648,
+          -0.0316518
+        ]
+      },
+      {
+        "arm": "five/persistent",
+        "control": "quietPersistent/persistent",
+        "measure": "committed",
+        "difference": 0.0090669,
+        "interval": [
+          0.0046402,
+          0.0141459
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0084075,
+          0.0093966,
+          0.0093966
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "fresh/gradual",
+        "measure": "held",
+        "difference": -0.1723755,
+        "interval": [
+          -0.1891345,
+          -0.1555135
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1584206,
+          -0.1864891,
+          -0.1722169
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "quietPersistent/gradual",
+        "measure": "held",
+        "difference": 0.0034887,
+        "interval": [
+          0.001105,
+          0.0064987
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0033302,
+          0.0033302,
+          0.0038059
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "fresh/gradual",
+        "measure": "committed",
+        "difference": -0.0735807,
+        "interval": [
+          -0.0855805,
+          -0.0622563
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0627973,
+          -0.0837298,
+          -0.074215
+        ]
+      },
+      {
+        "arm": "five/gradual",
+        "control": "quietPersistent/gradual",
+        "measure": "committed",
+        "difference": 0.0011101,
+        "interval": [
+          0.0,
+          0.0029499
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0009515,
+          0.0014272,
+          0.0009515
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "fresh/quick",
+        "measure": "held",
+        "difference": -0.1805281,
+        "interval": [
+          -0.2001565,
+          -0.1611665
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.170297,
+          -0.1940594,
+          -0.1772277
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "quietPersistent/quick",
+        "measure": "held",
+        "difference": 0.0008251,
+        "interval": [
+          0.0,
+          0.0021426
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.000495,
+          0.0009901,
+          0.0009901
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "fresh/quick",
+        "measure": "committed",
+        "difference": -0.0706271,
+        "interval": [
+          -0.0832763,
+          -0.0585023
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0633663,
+          -0.0787129,
+          -0.069802
+        ]
+      },
+      {
+        "arm": "five/quick",
+        "control": "quietPersistent/quick",
+        "measure": "committed",
+        "difference": 0.0006601,
+        "interval": [
+          0.0,
+          0.001865
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.000495,
+          0.000495,
+          0.0009901
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "fresh/quickSocial",
+        "measure": "held",
+        "difference": -0.3225806,
+        "interval": [
+          -0.3723577,
+          -0.2739762
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.3076923,
+          -0.3399504,
+          -0.3200993
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "quietPersistent/quickSocial",
+        "measure": "held",
+        "difference": 0.0041356,
+        "interval": [
+          0.0,
+          0.010537
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0024814,
+          0.0049628,
+          0.0049628
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "fresh/quickSocial",
+        "measure": "committed",
+        "difference": -0.1141439,
+        "interval": [
+          -0.1498316,
+          -0.0821385
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.1042184,
+          -0.1265509,
+          -0.1116625
+        ]
+      },
+      {
+        "arm": "five/quickSocial",
+        "control": "quietPersistent/quickSocial",
+        "measure": "committed",
+        "difference": 0.0033085,
+        "interval": [
+          0.0,
+          0.0094259
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0024814,
+          0.0024814,
+          0.0049628
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "held",
+        "difference": 0.0259989,
+        "interval": [
+          0.0159253,
+          0.0372692
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0229885,
+          0.0311987,
+          0.0238095
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "held",
+        "difference": 0.0064363,
+        "interval": [
+          0.0039335,
+          0.0092265
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0056911,
+          0.0077236,
+          0.0058943
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "held",
+        "difference": 0.1321839,
+        "interval": [
+          0.1105763,
+          0.1552272
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1165846,
+          0.1477833,
+          0.1321839
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "held",
+        "difference": 0.0327236,
+        "interval": [
+          0.0273619,
+          0.0384716
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0288618,
+          0.0365854,
+          0.0327236
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "diverted",
+        "difference": 0.0106732,
+        "interval": [
+          0.0050445,
+          0.017481
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0106732,
+          0.0114943,
+          0.0098522
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "diverted",
+        "difference": 0.0031843,
+        "interval": [
+          0.0014894,
+          0.0051288
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0028455,
+          0.0034553,
+          0.003252
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "diverted",
+        "difference": 0.0481664,
+        "interval": [
+          0.0355409,
+          0.0619472
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0426929,
+          0.0525452,
+          0.0492611
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "diverted",
+        "difference": 0.0130759,
+        "interval": [
+          0.00954,
+          0.0168686
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0115854,
+          0.0140244,
+          0.0136179
+        ]
+      },
+      {
+        "arm": "leaders/social",
+        "control": "muted/social",
+        "measure": "committed",
+        "difference": 0.0051998,
+        "interval": [
+          0.0013654,
+          0.0101593
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0049261,
+          0.0057471,
+          0.0049261
+        ]
+      },
+      {
+        "arm": "leaders/others",
+        "control": "muted/others",
+        "measure": "committed",
+        "difference": 0.0012873,
+        "interval": [
+          0.0003384,
+          0.0025109
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0012195,
+          0.0014228,
+          0.0012195
+        ]
+      },
+      {
+        "arm": "partial/social",
+        "control": "partialMute/social",
+        "measure": "committed",
+        "difference": 0.0358511,
+        "interval": [
+          0.0249932,
+          0.0476046
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0328407,
+          0.0377668,
+          0.0369458
+        ]
+      },
+      {
+        "arm": "partial/others",
+        "control": "partialMute/others",
+        "measure": "committed",
+        "difference": 0.0088753,
+        "interval": [
+          0.0062237,
+          0.0117829
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0081301,
+          0.0093496,
+          0.0091463
+        ]
+      },
+      {
+        "arm": "novel",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.1443685,
+        "interval": [
+          0.1334296,
+          0.1554362
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1347656,
+          0.1547852,
+          0.1435547
+        ]
+      },
+      {
+        "arm": "gap180",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.1330838,
+        "interval": [
+          0.1226128,
+          0.1435886
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1191406,
+          0.1450195,
+          0.1350911
+        ]
+      },
+      {
+        "arm": "similar",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0001085,
+        "interval": [
+          0.0,
+          0.0002713
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0001628,
+          0.0001628,
+          0.0
+        ]
+      },
+      {
+        "arm": "unchecked",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0032552,
+        "interval": [
+          0.0020616,
+          0.0047201
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0021159,
+          0.0058594,
+          0.0017904
+        ]
+      },
+      {
+        "arm": "twoHits",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.3065321,
+        "interval": [
+          0.295539,
+          0.3175998
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.3168945,
+          0.3160807,
+          0.2866211
+        ]
+      },
+      {
+        "arm": "sameKey",
+        "control": "five",
+        "measure": "held",
+        "difference": 0.0,
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    ]
+  }
+}

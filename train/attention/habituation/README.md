@@ -64,3 +64,55 @@ python train/attention/habituation/sensitisation.py scratch/recall
 node train/attention/habituation/check.mjs
 node train/attention/habituation/rejection.mjs
 ```
+
+## Matched comparisons
+
+The [matched trials](matched.mjs) test the same 48 walkers at the same initial poses against the same competing sighting. Histories are supplied before the test. Previous encounters start eight seconds apart and the last one ends four seconds before the query. All walkers get their own local reading. An empty-site report for everyone is a controlled intervention, not a claim that everyone could reach the site. The [continuous trials](loop.mjs) instead require individual proximity and sight.
+
+Each history and test uses a fresh association key. The test sound has 11 pulses spaced 0.4 s apart, at a fixed point or moving towards the same endpoint. A separate silent control starts from the same poses, roles and solver state. Each model variant covers 128 layouts × 3 fit pairs × 2 trajectories × 29 conditions, including silence. This is 22,272 runs per variant. Replaying these conditions for the [identity counts](changes.mjs) does not increase the number of independent samples.
+
+**Held attention** means the same nonzero focus at six consecutive 5 Hz samples, spanning a second. A choice can be a direct track or a peer bearing. **Detour** means at least 1 m closer to the endpoint and 0.5 m farther from the original target than the same walker in silence, 4.4 s after onset. **Both** requires that walker to meet both tests. This filters out some physical displacement by neighbours. It does not establish a motive by itself.
+
+| Test history | Recall only, moving | Both models, moving | Recall only, fixed | Both models, fixed |
+| --- | ---: | ---: | ---: | ---: |
+| No prior exposure | 54.7% | 54.7% | 17.5% | 17.5% |
+| One empty check | 24.5% | 31.9% | 3.4% | 8.8% |
+| Five exposures, no checks | 24.3% | 39.2% | 3.4% | 18.3% |
+| Five empty checks | 19.4% | 34.7% | 3.1% | 17.0% |
+| Five empty checks, similar signature | 19.7% | 35.1% | 3.1% | 17.3% |
+| Five empty checks, different signature | 54.7% | 54.7% | 17.5% | 17.5% |
+| Five empty checks, 180 s quiet | 54.2% | 54.2% | 16.4% | 16.4% |
+| Three empty checks then two finds | 62.9% | 72.4% | 33.7% | 48.6% |
+
+These are held-attention rates. With both models, a familiar moving sound still held 74.8% of persistent walkers, 20.2% of gradual learners and 9.6% of quick learners after five empty checks. Changing only the track keys made no difference to the final positions. Moving the previous sound 14 m away reduced the effect of familiarity on a fixed test sound. A result at a new site depends on the balance of distrust and excitement.
+
+### The same total can hide different followers
+
+For the fixed cue with both models, 3,226 of 18,432 walker observations held attention at first exposure and 3,132 after five empty checks. Only 1,250 appeared in both sets. Of the first followers, 1,976 dropped out (61.3%). A further 1,882 joined, including 1,646 persistent walkers. The result is an exchange of individuals even with very similar overall rates. Observations repeat the same identities across the three fits.
+
+### When a sceptic follows
+
+In the mixed formation with five empty checks and both models, 48.2% of quick learners with a Social profile held the moving sound. Muting only persistent callers reduced that to 3.8%. The paired difference was 44.4 percentage points (95% layout bootstrap interval 39.5 to 49.7). Requiring both a choice and a detour reduced those rates to 18.6% and 1.2%. Everyone could still hear the sound directly.
+
+In a separate stress test, only Instigators were assigned low sensitivity and only those walkers heard the last sound. Among the other Social walkers, 68.9% held a peer bearing and 26.8% also made the detour. Neither occurred with those Instigators muted. A peer bearing carries no acoustic signature, source coordinates or verified outcome. Walkers cannot infer a familiar false alarm from a direction alone.
+
+[Recall measurements](../../../evidence/hunt/attention/habituation/matched.json) · [Both models](../../../evidence/hunt/attention/habituation/matched-both.json) · [Paired identity changes](../../../evidence/hunt/attention/habituation/changes.json)
+
+## Reproducing the matched comparisons
+
+Use the same environment as the training run. Separate output directories keep the two variants distinct. `report.py` pools counts over walkers and resamples whole layouts 4,096 times, keeping each layout's fits, identities and treatments together. Percentile intervals describe variation across layouts conditional on these three fits. The files include the separate fit effects.
+
+```sh
+lab=train/attention/habituation
+for s in 317 593 883; do
+  for path in moving fixed; do
+    node "$lab/matched.mjs" scratch/recall "$s" 128 "$path" recall
+    node "$lab/matched.mjs" scratch/both "$s" 128 "$path" both
+  done
+  node "$lab/changes.mjs" scratch/both "$s"
+done
+python "$lab/report.py" scratch/recall scratch/results --matched
+python "$lab/report.py" scratch/both scratch/results --matched --changes --both
+```
+
+In the JSON, `pooled` gives rates or per-walker means with `n` observations. `held`, `diverted` and `committed` correspond to the three tests above. `called` counts walkers emitting over 0.2 strength at least once. `paired` entries distinguish gained and lost responses by id. `changes.json` also includes raw counts for the paired transitions.

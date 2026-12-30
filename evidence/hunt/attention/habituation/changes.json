@@ -1,0 +1,930 @@
+{
+  "fitOrder": [
+    317,
+    593,
+    883
+  ],
+  "bootstrapReplicates": 4096,
+  "moving": {
+    "starts": 128,
+    "first": 82000,
+    "last": 82127,
+    "trials": 2304,
+    "pooled": {
+      "firstToSixth/all": {
+        "n": 18432,
+        "heldBoth": 0.2703451,
+        "heldNeither": 0.3760308,
+        "dropped": 0.2770182,
+        "joined": 0.0766059,
+        "first": 0.5473633,
+        "later": 0.346951
+      },
+      "secondToSixth/all": {
+        "n": 18432,
+        "heldBoth": 0.2909071,
+        "heldNeither": 0.6246745,
+        "dropped": 0.0283746,
+        "joined": 0.0560438,
+        "first": 0.3192817,
+        "later": 0.346951
+      },
+      "mutedToCalls/all": {
+        "n": 18432,
+        "heldBoth": 0.2505425,
+        "heldNeither": 0.649197,
+        "dropped": 0.003852,
+        "joined": 0.0964084,
+        "first": 0.2543945,
+        "later": 0.346951
+      },
+      "addExcitement/all": {
+        "n": 18432,
+        "heldBoth": 0.2212457,
+        "heldNeither": 0.6522895,
+        "dropped": 0.0007595,
+        "joined": 0.1257053,
+        "first": 0.2220052,
+        "later": 0.346951
+      },
+      "changeSound/all": {
+        "n": 18432,
+        "heldBoth": 0.2703451,
+        "heldNeither": 0.3760308,
+        "dropped": 0.0766059,
+        "joined": 0.2770182,
+        "first": 0.346951,
+        "later": 0.5473633
+      },
+      "firstToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 0.5197824,
+        "heldNeither": 0.2373887,
+        "dropped": 0.0143422,
+        "joined": 0.2284866,
+        "first": 0.5341246,
+        "later": 0.748269
+      },
+      "secondToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 0.6053412,
+        "heldNeither": 0.2507418,
+        "dropped": 0.0009891,
+        "joined": 0.1429278,
+        "first": 0.6063304,
+        "later": 0.748269
+      },
+      "mutedToCalls/persistent": {
+        "n": 6066,
+        "heldBoth": 0.6697989,
+        "heldNeither": 0.2481042,
+        "dropped": 0.0036268,
+        "joined": 0.0784702,
+        "first": 0.6734257,
+        "later": 0.748269
+      },
+      "addExcitement/persistent": {
+        "n": 6066,
+        "heldBoth": 0.4490603,
+        "heldNeither": 0.2515661,
+        "dropped": 0.0001649,
+        "joined": 0.2992087,
+        "first": 0.4492252,
+        "later": 0.748269
+      },
+      "changeSound/persistent": {
+        "n": 6066,
+        "heldBoth": 0.5197824,
+        "heldNeither": 0.2373887,
+        "dropped": 0.2284866,
+        "joined": 0.0143422,
+        "first": 0.748269,
+        "later": 0.5341246
+      },
+      "firstToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 0.199334,
+        "heldNeither": 0.4511576,
+        "dropped": 0.3469711,
+        "joined": 0.0025373,
+        "first": 0.5463051,
+        "later": 0.2018712
+      },
+      "secondToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 0.1833175,
+        "heldNeither": 0.7239137,
+        "dropped": 0.074215,
+        "joined": 0.0185538,
+        "first": 0.2575325,
+        "later": 0.2018712
+      },
+      "mutedToCalls/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0807168,
+        "heldNeither": 0.7903584,
+        "dropped": 0.0077704,
+        "joined": 0.1211545,
+        "first": 0.0884872,
+        "later": 0.2018712
+      },
+      "addExcitement/gradual": {
+        "n": 6306,
+        "heldBoth": 0.1466857,
+        "heldNeither": 0.7963844,
+        "dropped": 0.0017444,
+        "joined": 0.0551855,
+        "first": 0.1484301,
+        "later": 0.2018712
+      },
+      "changeSound/gradual": {
+        "n": 6306,
+        "heldBoth": 0.199334,
+        "heldNeither": 0.4511576,
+        "dropped": 0.0025373,
+        "joined": 0.3469711,
+        "first": 0.2018712,
+        "later": 0.5463051
+      },
+      "firstToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 0.0945545,
+        "heldNeither": 0.4366337,
+        "dropped": 0.4671617,
+        "joined": 0.0016502,
+        "first": 0.5617162,
+        "later": 0.0962046
+      },
+      "secondToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 0.0881188,
+        "heldNeither": 0.8957096,
+        "dropped": 0.0080858,
+        "joined": 0.0080858,
+        "first": 0.0962046,
+        "later": 0.0962046
+      },
+      "mutedToCalls/quick": {
+        "n": 6060,
+        "heldBoth": 0.0075908,
+        "heldNeither": 0.9037954,
+        "dropped": 0.0,
+        "joined": 0.0886139,
+        "first": 0.0075908,
+        "later": 0.0962046
+      },
+      "addExcitement/quick": {
+        "n": 6060,
+        "heldBoth": 0.0707921,
+        "heldNeither": 0.9034653,
+        "dropped": 0.00033,
+        "joined": 0.0254125,
+        "first": 0.0711221,
+        "later": 0.0962046
+      },
+      "changeSound/quick": {
+        "n": 6060,
+        "heldBoth": 0.0945545,
+        "heldNeither": 0.4366337,
+        "dropped": 0.0016502,
+        "joined": 0.4671617,
+        "first": 0.0962046,
+        "later": 0.5617162
+      },
+      "firstToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.4739454,
+        "heldNeither": 0.0744417,
+        "dropped": 0.4433416,
+        "joined": 0.0082713,
+        "first": 0.917287,
+        "later": 0.4822167
+      },
+      "secondToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.4416873,
+        "heldNeither": 0.4797353,
+        "dropped": 0.038048,
+        "joined": 0.0405294,
+        "first": 0.4797353,
+        "later": 0.4822167
+      },
+      "mutedToCalls/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.038048,
+        "heldNeither": 0.5177833,
+        "dropped": 0.0,
+        "joined": 0.4441687,
+        "first": 0.038048,
+        "later": 0.4822167
+      },
+      "addExcitement/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.3548387,
+        "heldNeither": 0.516129,
+        "dropped": 0.0016543,
+        "joined": 0.127378,
+        "first": 0.356493,
+        "later": 0.4822167
+      },
+      "changeSound/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.4739454,
+        "heldNeither": 0.0744417,
+        "dropped": 0.0082713,
+        "joined": 0.4433416,
+        "first": 0.4822167,
+        "later": 0.917287
+      }
+    },
+    "contrasts": [],
+    "counts": {
+      "firstToSixth/all": {
+        "n": 18432,
+        "heldBoth": 4983,
+        "heldNeither": 6931,
+        "dropped": 5106,
+        "joined": 1412,
+        "first": 10089,
+        "later": 6395
+      },
+      "secondToSixth/all": {
+        "n": 18432,
+        "heldBoth": 5362,
+        "heldNeither": 11514,
+        "dropped": 523,
+        "joined": 1033,
+        "first": 5885,
+        "later": 6395
+      },
+      "mutedToCalls/all": {
+        "n": 18432,
+        "heldBoth": 4618,
+        "heldNeither": 11966,
+        "dropped": 71,
+        "joined": 1777,
+        "first": 4689,
+        "later": 6395
+      },
+      "addExcitement/all": {
+        "n": 18432,
+        "heldBoth": 4078,
+        "heldNeither": 12023,
+        "dropped": 14,
+        "joined": 2317,
+        "first": 4092,
+        "later": 6395
+      },
+      "changeSound/all": {
+        "n": 18432,
+        "heldBoth": 4983,
+        "heldNeither": 6931,
+        "dropped": 1412,
+        "joined": 5106,
+        "first": 6395,
+        "later": 10089
+      },
+      "firstToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 3153,
+        "heldNeither": 1440,
+        "dropped": 87,
+        "joined": 1386,
+        "first": 3240,
+        "later": 4539
+      },
+      "secondToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 3672,
+        "heldNeither": 1521,
+        "dropped": 6,
+        "joined": 867,
+        "first": 3678,
+        "later": 4539
+      },
+      "mutedToCalls/persistent": {
+        "n": 6066,
+        "heldBoth": 4063,
+        "heldNeither": 1505,
+        "dropped": 22,
+        "joined": 476,
+        "first": 4085,
+        "later": 4539
+      },
+      "addExcitement/persistent": {
+        "n": 6066,
+        "heldBoth": 2724,
+        "heldNeither": 1526,
+        "dropped": 1,
+        "joined": 1815,
+        "first": 2725,
+        "later": 4539
+      },
+      "changeSound/persistent": {
+        "n": 6066,
+        "heldBoth": 3153,
+        "heldNeither": 1440,
+        "dropped": 1386,
+        "joined": 87,
+        "first": 4539,
+        "later": 3240
+      },
+      "firstToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 1257,
+        "heldNeither": 2845,
+        "dropped": 2188,
+        "joined": 16,
+        "first": 3445,
+        "later": 1273
+      },
+      "secondToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 1156,
+        "heldNeither": 4565,
+        "dropped": 468,
+        "joined": 117,
+        "first": 1624,
+        "later": 1273
+      },
+      "mutedToCalls/gradual": {
+        "n": 6306,
+        "heldBoth": 509,
+        "heldNeither": 4984,
+        "dropped": 49,
+        "joined": 764,
+        "first": 558,
+        "later": 1273
+      },
+      "addExcitement/gradual": {
+        "n": 6306,
+        "heldBoth": 925,
+        "heldNeither": 5022,
+        "dropped": 11,
+        "joined": 348,
+        "first": 936,
+        "later": 1273
+      },
+      "changeSound/gradual": {
+        "n": 6306,
+        "heldBoth": 1257,
+        "heldNeither": 2845,
+        "dropped": 16,
+        "joined": 2188,
+        "first": 1273,
+        "later": 3445
+      },
+      "firstToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 573,
+        "heldNeither": 2646,
+        "dropped": 2831,
+        "joined": 10,
+        "first": 3404,
+        "later": 583
+      },
+      "secondToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 534,
+        "heldNeither": 5428,
+        "dropped": 49,
+        "joined": 49,
+        "first": 583,
+        "later": 583
+      },
+      "mutedToCalls/quick": {
+        "n": 6060,
+        "heldBoth": 46,
+        "heldNeither": 5477,
+        "dropped": 0,
+        "joined": 537,
+        "first": 46,
+        "later": 583
+      },
+      "addExcitement/quick": {
+        "n": 6060,
+        "heldBoth": 429,
+        "heldNeither": 5475,
+        "dropped": 2,
+        "joined": 154,
+        "first": 431,
+        "later": 583
+      },
+      "changeSound/quick": {
+        "n": 6060,
+        "heldBoth": 573,
+        "heldNeither": 2646,
+        "dropped": 10,
+        "joined": 2831,
+        "first": 583,
+        "later": 3404
+      },
+      "firstToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 573,
+        "heldNeither": 90,
+        "dropped": 536,
+        "joined": 10,
+        "first": 1109,
+        "later": 583
+      },
+      "secondToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 534,
+        "heldNeither": 580,
+        "dropped": 46,
+        "joined": 49,
+        "first": 580,
+        "later": 583
+      },
+      "mutedToCalls/quickSocial": {
+        "n": 1209,
+        "heldBoth": 46,
+        "heldNeither": 626,
+        "dropped": 0,
+        "joined": 537,
+        "first": 46,
+        "later": 583
+      },
+      "addExcitement/quickSocial": {
+        "n": 1209,
+        "heldBoth": 429,
+        "heldNeither": 624,
+        "dropped": 2,
+        "joined": 154,
+        "first": 431,
+        "later": 583
+      },
+      "changeSound/quickSocial": {
+        "n": 1209,
+        "heldBoth": 573,
+        "heldNeither": 90,
+        "dropped": 10,
+        "joined": 536,
+        "first": 583,
+        "later": 1109
+      }
+    }
+  },
+  "fixed": {
+    "starts": 128,
+    "first": 82000,
+    "last": 82127,
+    "trials": 2304,
+    "pooled": {
+      "firstToSixth/all": {
+        "n": 18432,
+        "heldBoth": 0.0678168,
+        "heldNeither": 0.7228733,
+        "dropped": 0.1072049,
+        "joined": 0.102105,
+        "first": 0.1750217,
+        "later": 0.1699219
+      },
+      "secondToSixth/all": {
+        "n": 18432,
+        "heldBoth": 0.0870768,
+        "heldNeither": 0.8289388,
+        "dropped": 0.0011393,
+        "joined": 0.0828451,
+        "first": 0.0882161,
+        "later": 0.1699219
+      },
+      "mutedToCalls/all": {
+        "n": 18432,
+        "heldBoth": 0.1078559,
+        "heldNeither": 0.8289388,
+        "dropped": 0.0011393,
+        "joined": 0.062066,
+        "first": 0.1089952,
+        "later": 0.1699219
+      },
+      "addExcitement/all": {
+        "n": 18432,
+        "heldBoth": 0.0404188,
+        "heldNeither": 0.8299154,
+        "dropped": 0.0001628,
+        "joined": 0.129503,
+        "first": 0.0405816,
+        "later": 0.1699219
+      },
+      "changeSound/all": {
+        "n": 18432,
+        "heldBoth": 0.0678168,
+        "heldNeither": 0.7228733,
+        "dropped": 0.102105,
+        "joined": 0.1072049,
+        "first": 0.1699219,
+        "later": 0.1750217
+      },
+      "firstToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 0.1541378,
+        "heldNeither": 0.5608309,
+        "dropped": 0.0136828,
+        "joined": 0.2713485,
+        "first": 0.1678206,
+        "later": 0.4254863
+      },
+      "secondToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 0.2185955,
+        "heldNeither": 0.5738543,
+        "dropped": 0.0006594,
+        "joined": 0.2068909,
+        "first": 0.2192549,
+        "later": 0.4254863
+      },
+      "mutedToCalls/persistent": {
+        "n": 6066,
+        "heldBoth": 0.3277283,
+        "heldNeither": 0.5710518,
+        "dropped": 0.0034619,
+        "joined": 0.097758,
+        "first": 0.3311902,
+        "later": 0.4254863
+      },
+      "addExcitement/persistent": {
+        "n": 6066,
+        "heldBoth": 0.1025387,
+        "heldNeither": 0.5745137,
+        "dropped": 0.0,
+        "joined": 0.3229476,
+        "first": 0.1025387,
+        "later": 0.4254863
+      },
+      "changeSound/persistent": {
+        "n": 6066,
+        "heldBoth": 0.1541378,
+        "heldNeither": 0.5608309,
+        "dropped": 0.2713485,
+        "joined": 0.0136828,
+        "first": 0.4254863,
+        "later": 0.1678206
+      },
+      "firstToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0261656,
+        "heldNeither": 0.8000317,
+        "dropped": 0.1496987,
+        "joined": 0.024104,
+        "first": 0.1758643,
+        "later": 0.0502696
+      },
+      "secondToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0245798,
+        "heldNeither": 0.9475103,
+        "dropped": 0.0022201,
+        "joined": 0.0256898,
+        "first": 0.0267999,
+        "later": 0.0502696
+      },
+      "mutedToCalls/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0,
+        "heldNeither": 0.9497304,
+        "dropped": 0.0,
+        "joined": 0.0502696,
+        "first": 0.0,
+        "later": 0.0502696
+      },
+      "addExcitement/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0112591,
+        "heldNeither": 0.9497304,
+        "dropped": 0.0,
+        "joined": 0.0390105,
+        "first": 0.0112591,
+        "later": 0.0502696
+      },
+      "changeSound/gradual": {
+        "n": 6306,
+        "heldBoth": 0.0261656,
+        "heldNeither": 0.8000317,
+        "dropped": 0.024104,
+        "joined": 0.1496987,
+        "first": 0.0502696,
+        "later": 0.1758643
+      },
+      "firstToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 0.0247525,
+        "heldNeither": 0.8047855,
+        "dropped": 0.1566007,
+        "joined": 0.0138614,
+        "first": 0.1813531,
+        "later": 0.0386139
+      },
+      "secondToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 0.020462,
+        "heldNeither": 0.9608911,
+        "dropped": 0.000495,
+        "joined": 0.0181518,
+        "first": 0.0209571,
+        "later": 0.0386139
+      },
+      "mutedToCalls/quick": {
+        "n": 6060,
+        "heldBoth": 0.0,
+        "heldNeither": 0.9613861,
+        "dropped": 0.0,
+        "joined": 0.0386139,
+        "first": 0.0,
+        "later": 0.0386139
+      },
+      "addExcitement/quick": {
+        "n": 6060,
+        "heldBoth": 0.0085809,
+        "heldNeither": 0.9608911,
+        "dropped": 0.000495,
+        "joined": 0.030033,
+        "first": 0.0090759,
+        "later": 0.0386139
+      },
+      "changeSound/quick": {
+        "n": 6060,
+        "heldBoth": 0.0247525,
+        "heldNeither": 0.8047855,
+        "dropped": 0.0138614,
+        "joined": 0.1566007,
+        "first": 0.0386139,
+        "later": 0.1813531
+      },
+      "firstToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.1240695,
+        "heldNeither": 0.6038048,
+        "dropped": 0.2026468,
+        "joined": 0.0694789,
+        "first": 0.3267163,
+        "later": 0.1935484
+      },
+      "secondToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.1025641,
+        "heldNeither": 0.8039702,
+        "dropped": 0.0024814,
+        "joined": 0.0909843,
+        "first": 0.1050455,
+        "later": 0.1935484
+      },
+      "mutedToCalls/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.0,
+        "heldNeither": 0.8064516,
+        "dropped": 0.0,
+        "joined": 0.1935484,
+        "first": 0.0,
+        "later": 0.1935484
+      },
+      "addExcitement/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.0430108,
+        "heldNeither": 0.8039702,
+        "dropped": 0.0024814,
+        "joined": 0.1505376,
+        "first": 0.0454921,
+        "later": 0.1935484
+      },
+      "changeSound/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0.1240695,
+        "heldNeither": 0.6038048,
+        "dropped": 0.0694789,
+        "joined": 0.2026468,
+        "first": 0.1935484,
+        "later": 0.3267163
+      }
+    },
+    "contrasts": [],
+    "counts": {
+      "firstToSixth/all": {
+        "n": 18432,
+        "heldBoth": 1250,
+        "heldNeither": 13324,
+        "dropped": 1976,
+        "joined": 1882,
+        "first": 3226,
+        "later": 3132
+      },
+      "secondToSixth/all": {
+        "n": 18432,
+        "heldBoth": 1605,
+        "heldNeither": 15279,
+        "dropped": 21,
+        "joined": 1527,
+        "first": 1626,
+        "later": 3132
+      },
+      "mutedToCalls/all": {
+        "n": 18432,
+        "heldBoth": 1988,
+        "heldNeither": 15279,
+        "dropped": 21,
+        "joined": 1144,
+        "first": 2009,
+        "later": 3132
+      },
+      "addExcitement/all": {
+        "n": 18432,
+        "heldBoth": 745,
+        "heldNeither": 15297,
+        "dropped": 3,
+        "joined": 2387,
+        "first": 748,
+        "later": 3132
+      },
+      "changeSound/all": {
+        "n": 18432,
+        "heldBoth": 1250,
+        "heldNeither": 13324,
+        "dropped": 1882,
+        "joined": 1976,
+        "first": 3132,
+        "later": 3226
+      },
+      "firstToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 935,
+        "heldNeither": 3402,
+        "dropped": 83,
+        "joined": 1646,
+        "first": 1018,
+        "later": 2581
+      },
+      "secondToSixth/persistent": {
+        "n": 6066,
+        "heldBoth": 1326,
+        "heldNeither": 3481,
+        "dropped": 4,
+        "joined": 1255,
+        "first": 1330,
+        "later": 2581
+      },
+      "mutedToCalls/persistent": {
+        "n": 6066,
+        "heldBoth": 1988,
+        "heldNeither": 3464,
+        "dropped": 21,
+        "joined": 593,
+        "first": 2009,
+        "later": 2581
+      },
+      "addExcitement/persistent": {
+        "n": 6066,
+        "heldBoth": 622,
+        "heldNeither": 3485,
+        "dropped": 0,
+        "joined": 1959,
+        "first": 622,
+        "later": 2581
+      },
+      "changeSound/persistent": {
+        "n": 6066,
+        "heldBoth": 935,
+        "heldNeither": 3402,
+        "dropped": 1646,
+        "joined": 83,
+        "first": 2581,
+        "later": 1018
+      },
+      "firstToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 165,
+        "heldNeither": 5045,
+        "dropped": 944,
+        "joined": 152,
+        "first": 1109,
+        "later": 317
+      },
+      "secondToSixth/gradual": {
+        "n": 6306,
+        "heldBoth": 155,
+        "heldNeither": 5975,
+        "dropped": 14,
+        "joined": 162,
+        "first": 169,
+        "later": 317
+      },
+      "mutedToCalls/gradual": {
+        "n": 6306,
+        "heldBoth": 0,
+        "heldNeither": 5989,
+        "dropped": 0,
+        "joined": 317,
+        "first": 0,
+        "later": 317
+      },
+      "addExcitement/gradual": {
+        "n": 6306,
+        "heldBoth": 71,
+        "heldNeither": 5989,
+        "dropped": 0,
+        "joined": 246,
+        "first": 71,
+        "later": 317
+      },
+      "changeSound/gradual": {
+        "n": 6306,
+        "heldBoth": 165,
+        "heldNeither": 5045,
+        "dropped": 152,
+        "joined": 944,
+        "first": 317,
+        "later": 1109
+      },
+      "firstToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 150,
+        "heldNeither": 4877,
+        "dropped": 949,
+        "joined": 84,
+        "first": 1099,
+        "later": 234
+      },
+      "secondToSixth/quick": {
+        "n": 6060,
+        "heldBoth": 124,
+        "heldNeither": 5823,
+        "dropped": 3,
+        "joined": 110,
+        "first": 127,
+        "later": 234
+      },
+      "mutedToCalls/quick": {
+        "n": 6060,
+        "heldBoth": 0,
+        "heldNeither": 5826,
+        "dropped": 0,
+        "joined": 234,
+        "first": 0,
+        "later": 234
+      },
+      "addExcitement/quick": {
+        "n": 6060,
+        "heldBoth": 52,
+        "heldNeither": 5823,
+        "dropped": 3,
+        "joined": 182,
+        "first": 55,
+        "later": 234
+      },
+      "changeSound/quick": {
+        "n": 6060,
+        "heldBoth": 150,
+        "heldNeither": 4877,
+        "dropped": 84,
+        "joined": 949,
+        "first": 234,
+        "later": 1099
+      },
+      "firstToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 150,
+        "heldNeither": 730,
+        "dropped": 245,
+        "joined": 84,
+        "first": 395,
+        "later": 234
+      },
+      "secondToSixth/quickSocial": {
+        "n": 1209,
+        "heldBoth": 124,
+        "heldNeither": 972,
+        "dropped": 3,
+        "joined": 110,
+        "first": 127,
+        "later": 234
+      },
+      "mutedToCalls/quickSocial": {
+        "n": 1209,
+        "heldBoth": 0,
+        "heldNeither": 975,
+        "dropped": 0,
+        "joined": 234,
+        "first": 0,
+        "later": 234
+      },
+      "addExcitement/quickSocial": {
+        "n": 1209,
+        "heldBoth": 52,
+        "heldNeither": 972,
+        "dropped": 3,
+        "joined": 182,
+        "first": 55,
+        "later": 234
+      },
+      "changeSound/quickSocial": {
+        "n": 1209,
+        "heldBoth": 150,
+        "heldNeither": 730,
+        "dropped": 84,
+        "joined": 245,
+        "first": 234,
+        "later": 395
+      }
+    }
+  }
+}
