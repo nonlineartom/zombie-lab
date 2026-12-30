@@ -90,12 +90,11 @@ export class StudentSelector {
   contact(i:number){
     if(i>=0&&i<this.hold.length)this.hold[i]=20;
   }
-  private clear(i:number,ob:Float32Array){
+  private clear(i:number,ob:Float32Array,report?:{x:number;y:number}){
     if(this.hold[i]){this.hold[i]--;return false}
     const s=this.sims[i],q=s.data.qpos as Float64Array;
-    const x=q[s.rootQ]-q[s.pxQ],y=q[s.rootQ+1]-q[s.pyQ];
-    // A routing waypoint in observe() can be metres away from the real
-    // player. Only body-to-player distance governs switching.
+    // Use the observed range, never a routing waypoint or a hidden player's range.
+    const x=q[s.rootQ]-(report?.x??q[s.pxQ]),y=q[s.rootQ+1]-(report?.y??q[s.pyQ]);
     const range=(this.ready[i]?2.2:3)+this.margin[i];
     if(x*x+y*y<range*range)return false;
     const upright=(s.data.xmat as Float64Array)[this.chest[i]];
@@ -110,9 +109,9 @@ export class StudentSelector {
     }
     return true;
   }
-  act(i:number,obs:Float32Array):Float32Array{
+  act(i:number,obs:Float32Array,report?:{x:number;y:number}):Float32Array{
     this.decisions++;
-    const engine=this.students[i],compact=engine&&this.clear(i,obs)?1:0;
+    const engine=this.students[i],compact=engine&&this.clear(i,obs,report)?1:0;
     if(this.ready[i]!==compact){
       this.switches++;this.active+=compact-this.ready[i];this.ready[i]=compact;
     }

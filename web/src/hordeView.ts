@@ -121,7 +121,7 @@ export async function buildView(canvas:HTMLCanvasElement,bind:Binding,progress:(
     world.add(mesh);
     return [{mesh,body:bodies[i].position,small:name.includes('foot')}];
   });
-  const eye=new V(),focus=new V(),desired=new V(),previous=new Q(),next=new Q(),point=new V();
+  const gaze=new V(),eye=new V(),focus=new V(),desired=new V(),previous=new Q(),next=new Q(),point=new V();
   let mode:View='track',instant=true,angle=.58,tilt=.54,zoom=1,heading=deck?Math.PI:0;
   let subject=-1,raise=0,threat=-1;
   // Lift a low lens above the freight container or a crate if it obscures
@@ -161,7 +161,11 @@ export async function buildView(canvas:HTMLCanvasElement,bind:Binding,progress:(
       skins[i].root.visible=!pairOnly&&(inFrame[i]||!!(supports&(1<<i)))&&(!mask||i===5||mask.includes(i));
       if(i===0&&bind.banks)skins[i].update(a.palm,b.palm,alpha,time);
       else skins[i].update();
-      if(i<(bind.passiveFrom??skins.length))skins[i].eyes.update(eye,dt);
+      if(i<(bind.passiveFrom??skins.length)){
+        const s=b.hunt?.search,k=5*i;
+        const target=s?.[k+3]?gaze.set(s[k],s[k+2]+1.62,-s[k+1]):eye;
+        skins[i].eyes.update(target,dt);
+      }
     }
     const speed=Math.hypot(b.vx,b.vy);
     if(speed>.18) heading=Math.atan2(b.vy,b.vx);

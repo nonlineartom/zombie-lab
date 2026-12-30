@@ -304,7 +304,7 @@ export class Sim {
    * A fall knocks the strength out of it for a while. On its feet the spine is loose, and the arms hang dead until the player is near.
    * On the floor both are as before, so it can get up. Motor strength and stiffness only: nothing here touches the body.
    */
-  private tone() {
+  private tone(unaware=false) {
     if (this.crawler || (this.spine >= 1 && this.slack <= 0 && this.stun <= 0 && this.feeble === 0 && this.out <= 0) || this.toned === this.data.time) return;
     this.toned = this.data.time;
     const vk = this.ctxLayout.indexOf('vigour'), h = ((this.data.site_xpos as Float64Array)[3 * this.headRef + 2] - this.groundZ) / this.restHead, p = ((this.data.qpos as Float64Array)[this.rootQ + 2] - this.groundZ) / this.restPelvis;
@@ -314,13 +314,13 @@ export class Sim {
       this.tall = false;
       if (this.stun > 0) this.out = 0.8 + this.stun * (0.7 + 1.3 * (1 - (vk >= 0 ? this.ctx[vk] : 0.5)));
     }
-    this.loosen();
+    this.loosen(unaware);
   }
 
-  private loosen() {
+  private loosen(unaware=false) {
     const q = this.data.qpos as Float64Array, m = this.model, unit = (v: number) => Math.min(Math.max(v, 0), 1), stand = unit(((q[this.rootQ + 2] - this.groundZ) / this.restPelvis - 0.7) / 0.15);
     const g = this.out <= 0 ? 1 : this.out >= 0.8 ? 0.08 : 1 - (0.92 * this.out) / 0.8;
-    const far = unit((Math.hypot(q[this.pxQ] - q[this.rootQ], q[this.pyQ] - q[this.rootQ + 1]) - 1.3) / 0.6) * stand, arm = 1 - this.slack * far;
+    const far = (unaware ? 1 : unit((Math.hypot(q[this.pxQ] - q[this.rootQ], q[this.pyQ] - q[this.rootQ + 1]) - 1.3) / 0.6)) * stand, arm = 1 - this.slack * far;
     this.tell({ l_arm: this.own[0] * arm, r_arm: this.own[1] * arm });
     this.limits([this.own[0] * arm, this.own[1] * arm, this.own[2], this.own[3], this.own[4]], this.overall * g);
     if (this.feeble !== 0) for (let i = 0; i < this.nAct; i++) if (this.limb[i] === -1 || this.limb[i] === 2 || this.limb[i] === 3) this.limit[i] *= 1 - this.feeble * (1 - stand); // near the floor legs and back have less to give, so the arms must help it up
@@ -482,9 +482,9 @@ export class Sim {
     } });
   }
 
-  observe(speedCmd: number, targetX?: number, targetY?: number, targetGround?: number): Float32Array {
+  observe(speedCmd: number, targetX?: number, targetY?: number, targetGround?: number, report?: {vx:number;vy:number}): Float32Array {
     { const q = this.data.qpos as Float64Array; if (this.ground) this.feel(targetX ?? q[this.pxQ], targetY ?? q[this.pyQ]); }
-    if (this.obsVersion === 2) this.tone();
+    if (this.obsVersion === 2) this.tone(!!report);
     const d = this.data, q = d.qpos as Float64Array, v = d.qvel as Float64Array, s = d.sensordata as Float64Array;
     const R = this.pelvisR(), o = this.obs, n = this.nAct, c = this.spec.observation.clip;
     const rq = this.rootQ, rv = this.rootV;
@@ -504,7 +504,7 @@ export class Sim {
     const hd = Math.hypot(tx, ty), nrm = Math.max(Math.sqrt(tx * tx + ty * ty + tz * tz), 1e-6);
     for (let k = 0; k < 3; k++) o[i++] = tl(tx / nrm, ty / nrm, tz / nrm, k);
     o[i++] = Math.min(Math.max(hd - 0.45, 0), 8) / 8;
-    const rx = v[this.pxV] - v[rv], ry = v[this.pyV] - v[rv + 1], rz = -v[rv + 2];
+    const rx = (report?.vx ?? v[this.pxV]) - v[rv], ry = (report?.vy ?? v[this.pyV]) - v[rv + 1], rz = -v[rv + 2];
     for (let k = 0; k < 3; k++) o[i++] = tl(rx, ry, rz, k) * 0.3;
     o[i++] = speedCmd;
     if (this.obsVersion === 2) for (let k = 0; k < this.ctx.length; k++) o[i++] = this.ctx[k];

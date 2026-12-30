@@ -176,7 +176,7 @@ class Traffic {
 
 export class Pursuit {
   flow?:PilotFlow;
-  hunt?:{angle:Float32Array};
+  hunt?:{angle:Float32Array;observation?(i:number):Moving|undefined};
   private traffic?:Traffic;
   private walkers: Routes;
   private giant: Routes;
@@ -373,7 +373,7 @@ export class Pursuit {
   /** A different walker has entered this slot in the capacity study. */
   replace(i:number,z:Pursuer,player:Moving){
     if(!this.minds[i])return;
-    this.minds[i]=this.mind(z,player);
+    this.minds[i]=this.mind(z,this.hunt?.observation?.(i)??player);
     for(const m of this.minds){
       if(m.trial?.blockers.includes(z.id))m.trial=undefined;
       if(m.support?.blockers.includes(z.id))m.support=undefined;
@@ -384,7 +384,7 @@ export class Pursuit {
   step(dt: number, player: Moving, bodies: Pursuer[]) {
     this.elapsed += dt;
     const fresh = this.minds.length !== bodies.length;
-    if (fresh) this.minds = bodies.map(z => this.mind(z,player));
+    if (fresh) this.minds = bodies.map((z,i) => this.mind(z,this.hunt?.observation?.(i)??player));
     this.minds.forEach((m, i) => {
       const t = m.trial;
       if (!t) return;
@@ -394,7 +394,7 @@ export class Pursuit {
     });
     if (fresh || this.elapsed >= 0.1 - 1e-8) {
       this.flee(this.elapsed, player, bodies);
-      this.minds.forEach((m, i) => this.chase(i, this.elapsed, bodies[i], m, player, bodies));
+      this.minds.forEach((m, i) => this.chase(i, this.elapsed, bodies[i], m, this.hunt?.observation?.(i)??player, bodies));
       this.elapsed = 0;
     }
     return { vx: this.vx, vy: this.vy, aims: this.minds.map(m => m.aim), novelty: this.novelty };

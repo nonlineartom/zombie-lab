@@ -18,6 +18,7 @@ window.Worker=class extends StandardWorker{
         const state=replays.at(-1);
         if(!state)continue;
         state.ticks++;
+        state.cover ||= !!f.hunt.search;
         if(state.ticks===51)state.one=[...f.pos,...f.rot,...f.hunt.roles,...f.hunt.call];
         window.pose={t:f.t,x:f.pos[p],y:f.pos[p+1],vx:f.vx,vy:f.vy,ready:f.fight.ready};
         state.guard ||= f.fight.guard>0;
@@ -73,6 +74,13 @@ try{
   await tap('KeyR','r');
   await until('replays[2]?.one');
   assert.deepEqual(await ev('replays[0].one'),await ev('replays[2].one'),'seek or player input leaked into replay');
+  await tap('KeyL','l');
+  await until('replays[3]?.one&&replays[3]?.cover&&location.search.includes("sight=1")');
+  assert.deepEqual(await ev('replays[3].start'),await ev('replays[0].start'),'cover changed initial layout');
+  await tap('KeyL','l');
+  await until('replays[4]?.one&&!location.search.includes("sight=")');
+  assert.equal(await ev('replays[4].cover'),false);
+  assert.deepEqual(await ev('replays[4].one'),await ev('replays[0].one'),'search remained active');
   assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:/.test(s)),[]);
   console.log('Walk, diagonal sprint, parry, shove, autopilot, seek and exact one-second pose replay passed.');
 }finally{await page.close()}

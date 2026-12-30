@@ -1,8 +1,9 @@
-// Small motor residual trained in the same simulator. It sees the real player,
-// even when the locomotion controller is steering toward an intermediate point.
+// Small motor residual trained in the same simulator. Aim at the observation
+// rather than a locomotion waypoint, including a report while searching.
 // Its only outputs are the three neck action channels, before the usual action
 // filter, joint stops, character torque limits and muscle force-speed law.
 import type { Sim } from './sim.ts';
+import type { Estimate } from './search.ts';
 
 const inputs=11;
 export const neckSize=inputs*3;
@@ -43,10 +44,11 @@ class Head {
     if(this.skull<0||this.geom<0||this.axes.some(i=>i<0||i>=sim.nAct))throw Error('Missing neck channels');
   }
 
-  sense(){
+  sense(report?:Estimate){
     const {s}=this,d=s.data,m=d.xmat as Float64Array,p=d.xpos as Float64Array,g=d.geom_xpos as Float64Array;
     const k=9*this.skull,b=3*s.playerBody,j=this.geom*3;
-    const dx=p[b]-g[j],dy=p[b+1]-g[j+1],dz=p[b+2]+s.spec.player.eye_height-g[j+2];
+    const dx=(report?.x??p[b])-g[j],dy=(report?.y??p[b+1])-g[j+1];
+    const dz=(report?.ground??p[b+2])+s.spec.player.eye_height-g[j+2];
     const x=m[k]*dx+m[k+3]*dy+m[k+6]*dz-.7*this.radius;
     const y=m[k+1]*dx+m[k+4]*dy+m[k+7]*dz;
     const z=m[k+2]*dx+m[k+5]*dy+m[k+8]*dz-.07*this.radius;
@@ -75,13 +77,13 @@ export class Attention {
     h.state.fill(0);h.x.fill(0);
     h.sense();
   }
-  modulate(i:number,action:Float32Array){
+  modulate(i:number,action:Float32Array,report?:Estimate){
     const h=this.heads[i],s=h.s,w=this.weights;
     if(!w.length)return action;
     if(s.out>0||!s.posture().up){
       h.state.fill(0);return action;
     }
-    h.sense();
+    h.sense(report);
     const x=h.x,q=s.data.qpos as Float64Array,v=s.data.qvel as Float64Array;
     x[0]=1;
     x[1]=h.up;x[2]=h.side;x[3]=h.forward;

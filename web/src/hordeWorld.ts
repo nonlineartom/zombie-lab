@@ -384,7 +384,10 @@ export class Horde {
     this.footing?.replace(i);
     this.attention?.replace(i);
     this.fight?.replace(i,id,this.seed);
-    this.hunt?.replace(i,id);
+    if(this.hunt){
+      const r=this.pack.sims[i].pelvisR();
+      this.hunt.replace(i,id,a,Math.atan2(r[3],r[0]));
+    }
     if(this.rush)this.rush.blend[i]=0;
     this.navigator.replace(i,a,this.player);
   }
@@ -510,7 +513,10 @@ export class Horde {
       if(!this.measuring)this.burst!.reset();
       this.engaged=true;
     }
-    if(this.hunt&&this.ticks%10===0)this.hunt.sense(this.actors,this.pack.sims,this.traits,this.player);
+    if(this.hunt){
+      if(this.ticks%10===0)this.hunt.sense(this.actors,this.pack.sims,this.traits,this.player);
+      else if(this.hunt.config.sight)this.hunt.guard(this.actors,this.pack.sims,this.player,this.ticks%10*dt);
+    }
     const choice=this.trial?{vx:0,vy:0,aims:this.actors.map((a,i)=>this.trial!.aim(i,a,this.player,this.actors))}:this.navigator.step(dt,this.player,this.actors);
 
     if(this.intents){
@@ -520,20 +526,21 @@ export class Horde {
     const {vx,vy}=!this.trial&&manual&&!manual.assist?manual:choice;
     for(let i=0;i<this.actors.length;i++){
       const z=this.pack.sims[i],p=this.engines[i],t=this.traits[i],aim=choice.aims[i];
+      const report=this.hunt?.observation(i);
       const limit=t.ranges.speed![1];
       const pace=this.hunt?.pace(i,t.values.speed,limit)??t.values.speed;
       const lurch=this.hunt?t.values.lurch*(1-.78*this.hunt.effort[i]):t.values.lurch;
-      const speed=this.urges[i].next(Math.min(limit,pace*aim.speed*(this.fight?.speed(i)??1)),lurch,dt);
+      const speed=this.urges[i].next(Math.min(limit,pace*aim.speed*(this.fight?.speed(i,!!report)??1)),lurch,dt);
       if(this.engaged&&this.surge?.index===i)this.reflex?.sense(z,i,this.actors,this.surge.enabled);
-      const obs=z.observe(speed,aim.x,aim.y);
+      const obs=z.observe(speed,aim.x,aim.y,report?.ground,report);
       if(this.elevation&&!z.groundZ)obs[3]-=this.elevation.level[i];
       const begin=cost?performance.now():0;
-      let action=this.student?this.student.act(i,obs):p.act(obs);
-      this.rush?.run(i,z,this.actors[i],this.player,this.hunt!,obs,action);
+      let action=this.student?this.student.act(i,obs,report):p.act(obs);
+      this.rush?.run(i,z,this.actors[i],report??this.player,this.hunt!,obs,action);
       if(cost)cost.neural+=performance.now()-begin;
       if(this.trial)action=this.trial.modulate(i,action);
       if(this.fight)action=this.fight.modulate(i,action);
-      if(this.attention)action=this.attention.modulate(i,action);
+      if(this.attention)action=this.attention.modulate(i,action,report);
       if(this.footing)action=this.footing.modulate(i,action);
       if(this.fight&&this.hunt)action=this.fight.finish(i,action);
       if(this.extraMotors?.i===i)action=this.extraMotors.act(action);
@@ -573,7 +580,7 @@ export class Horde {
       contacts:this.contacts,reached:this.reached.size,loads:this.loads,climbs:this.climbs.length,
       load:this.lastLoad,over:this.climbs.at(-1),upright:this.actors.filter(a=>a.up).length,
       novelty:this.novelty,discoveries:this.navigator.discoveries,pairs:this.pairs.size,ramp:this.crossedRamp.size,
-      hunt:this.hunt?{...this.hunt.snapshot(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
+      hunt:this.hunt?{...this.hunt.snapshot(),search:this.hunt.observations(),aim:this.hunt.aim?.slice(),plan:this.fight?.choices(),
         blend:this.rush?.blend.slice(),moving:Uint8Array.from(this.actors,a=>+(a.up||a.crawler))}:undefined,
       student:this.student?.stats(),trial:this.trial?.stats(),surge:this.engaged||this.measuring?this.burst!.stats():undefined,fight:this.fight?.stats(),touched:this.actors.map(a=>a.touching)};
   }

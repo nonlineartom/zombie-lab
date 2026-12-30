@@ -223,11 +223,11 @@ export class Interaction {
   }
   /** One evaluation per 20 ms decision. Both arms use the same learned
    * coefficients, in mirror coordinates. A one-armed body never gets a fake hand. */
-  speed(i:number){
+  speed(i:number,unaware=false){
     if(!this.weights.length)return 1;
     const s=this.pack.sims[i],d=this.pack.data,q=d.qpos as Float64Array,v=d.qvel as Float64Array;
     const px=q[s.pxQ],py=q[s.pyQ],dx=px-q[s.rootQ],dy=py-q[s.rootQ+1],dist=Math.max(.01,Math.hypot(dx,dy));
-    const pose=s.posture(),near=cap((1.86-dist)/.68);
+    const pose=s.posture(),near=unaware?0:cap((1.86-dist)/.68);
     if(!near||s.out>0||(!s.crawler&&!pose.up)){
       for(const arm of this.arms[i])arm.signal.fill(0);
       this.disengage(i);

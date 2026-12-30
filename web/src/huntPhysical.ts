@@ -1,3 +1,4 @@
+import {Search} from './search.ts';
 import {Trail} from './trail.ts';
 import {EscapeNet} from './escapeNet.ts';
 import {Pincer} from './pincer.ts';
@@ -17,6 +18,7 @@ const unit=(v:number)=>Math.max(0,Math.min(1,v));
 
 export class PhysicalHunt extends Hunt {
   readonly pincer?:Pincer;
+  private readonly search?:Search;
   readonly stride?:Stride;
   readonly trail?:Trail;
   readonly aim?:Float32Array;
@@ -30,6 +32,7 @@ export class PhysicalHunt extends Hunt {
   constructor(n:number,config:HuntConfig,blocks:readonly Rect[],half:number) {
     super(n,config);
     this.flock=new SwarmFlock(n,0,blocks,half||50);
+    if(config.search||config.sight)this.search=new Search(n,blocks,half,config.search);
     this.risk=new Float32Array(n);
     this.sensors=new ApproachSensors(blocks,half||HX,half||HY);
     if(config.trail){
@@ -54,11 +57,25 @@ export class PhysicalHunt extends Hunt {
     this.flock.reset(seed);
     super.reset(seed);
   }
-  override replace(i:number,id:number){
+  override replace(i:number,id:number,a?:Actor,yaw=0){
+    this.search?.clear(i,a,yaw);
     this.aim?.fill(0,3*i,3*i+3);
     this.pincer?.clear(i);
     this.trail?.clear(i);this.stride?.clear(i);this.flock.adopt(i);this.risk[i]=0;
     super.replace(i,id);
+  }
+  observation(i:number){
+    return this.config.sight?this.search?.target(i):undefined;
+  }
+  observations(){
+    return this.config.sight?this.search?.snapshot():undefined;
+  }
+  guard(actors:Actor[],sims:Sim[],p:Motion,elapsed:number){
+    if(!this.config.sight||!this.search)return;
+    for(let i=0;i<actors.length;i++){
+      const r=sims[i].pelvisR();
+      this.search.guard(i,actors[i],Math.atan2(r[3],r[0]),this.flock,p,elapsed);
+    }
   }
   sense(actors:Actor[],sims:Sim[],traits:Traits[],p:Motion){
     const b=this.bodies;
@@ -73,6 +90,7 @@ export class PhysicalHunt extends Hunt {
     if(this.neighbours)this.flock.exchange(b,this.neighbours);
     this.flock.update(.2,p.x,p.y,b);
     for(let i=0;i<actors.length;i++){
+      if(this.config.sight)this.search?.sample(i,actors[i],b.yaw[i],this.flock);
       this.pincer?.clear(i);
       if(b.floorHeight[i]>0){this.rest(i);this.trail?.clear(i);this.stride?.clear(i);this.risk[i]=0;continue}
       this.decide(i,b,this.flock,traits[i].ranges.speed![1]);

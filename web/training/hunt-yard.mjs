@@ -17,7 +17,7 @@ const publicFile = f => new URL('../public/'+f,import.meta.url);
 const asset = f => readFile(publicFile(f),'utf8');
 const clean = (key,v) => typeof v==='number'?+v.toFixed(6):v;
 const json = x => JSON.stringify(x,clean);
-export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,auto=true}={}) {
+export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,near=23,attack,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,search,auto=true}={}) {
   const [mj,assets,student,extra,bank]=await Promise.all([
     loadMujoco(),loadCast(f=>asset('lab/'+f),all),asset('student.json').then(JSON.parse),
     crowd?asset('specialists.json').then(JSON.parse):[],crowd?readFile(publicFile('promotion.bin')):null,
@@ -26,7 +26,9 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
   const open=(mode,guard,team)=>{
     const key=mode+'/'+guard+'/'+team;
     if(registry.has(key))return registry.get(key);
+    if(mode==='sight'&&!search)throw Error('Missing search estimate');
     const hunt=mode==='baseline'?undefined:{
+      search:mode==='sight'?search:undefined,sight:mode==='sight'||mode==='last',
       stride:mode==='steer'||mode==='blind'||mode==='raw'||mode==='forecast'?undefined:stride,
       strike:['steer','forecast','fixed','oldhands'].includes(mode)?undefined:strike,
       styles:['steer','forecast','oldhands','fixed','withoutLunges','neutral'].includes(mode)?undefined:styles,
@@ -69,6 +71,8 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
     const wasUp=h.actors.map(a=>a.up),up=new Set(),contacted=new Set();
     const distances=h.actors.map(a=>Math.hypot(a.x-p.x,a.y-p.y));
     const route=[];
+    const cover=h.hunt?.config.sight?{active:0,reported:0,roaming:0,losses:0,found:0,error:0,held:0}:null;
+    const seen=new Uint8Array(h.actors.length),since=new Int32Array(h.actors.length).fill(-1);
     let falls=0,upright=0,peak=0,travel=0,nearby=0,pincer=0,threat=0,down=0,firstTouch=null;
     const input=pattern?controls(pattern,seed,h.spec.player):undefined;
     const ticks=Math.round(seconds*50);
@@ -94,6 +98,22 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
         const dx=p.x-a.x,dy=p.y-a.y,d=Math.max(.01,Math.hypot(dx,dy)),b=stats[role];
         if(a.touching&&!contacted.has(i)){b.arrivals++;contacted.add(i);firstTouch??=h.time}
         if(!a.up&&!a.crawler)continue;
+        if(cover&&k%10===0){
+          const q=h.hunt.observation(i);
+          cover.active++;
+          if(q?.kind===1){
+            const f=h.hunt.flock;
+            cover.reported++;
+            cover.error+=Math.hypot(q.x-oldX,q.y-oldY);
+            cover.held+=Math.hypot(f.goalX[i]-oldX,f.goalY[i]-oldY);
+          }else if(q)cover.roaming++;
+          if(seen[i]&&q&&k+100<ticks){since[i]=k;cover.losses++}
+          if(!q&&since[i]>=0){
+            cover.found+=+(k-since[i]<=100);
+            since[i]=-1;
+          }
+          seen[i]=+!q;
+        }
         if(d<2.25){
           count++;bodies[i].pressure++;
           for(const [x,y] of close)if(x*dx+y*dy<0)flanked=true;
@@ -142,6 +162,7 @@ export async function laboratory({crowd=0,all=false,ambush,clearScatter=false,ne
       damage:m.damage,hands:m.hands,bites:m.mouths,latches:m.latches,held:m.held,parries:m.parries,shoves:m.shoves,
       travel,falls,fallen:up.size,upright:upright/(upright+down),nearby:nearby/ticks,pincer:pincer/ticks,
       threat:threat/ticks,peak,identities,stats,bodies};
+    if(cover)row.cover=cover;
     if(trace)Object.assign(row,{route,events,distances});
     return {row,initial,pose:data.qpos.slice(),ms:elapsed/ticks};
   }
@@ -204,7 +225,8 @@ if(workerData?.type==='hunt-yard'){
   const pincer=process.env.PINCER?(await file(process.env.PINCER)).weights:custom?undefined:production.pincer;
   const dash=process.env.DASH?await file(process.env.DASH):custom||!all?undefined:JSON.parse(await asset('hunt-dash.json'));
   const styles=custom?undefined:production.styles;
-  const options={attack,crowd,ambush,clearScatter:!custom,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all};
+  const options={attack,crowd,ambush,clearScatter:!custom,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all,
+    search:production.search};
   const rows=[];
   const jobs=Array.from({length:n},(_,i)=>{
     const state=process.env.GUARD;

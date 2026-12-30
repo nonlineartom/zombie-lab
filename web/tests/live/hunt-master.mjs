@@ -38,11 +38,12 @@ try{
   await toggle('#reshuffle','shuffle=1');
   await toggle('#relay','quiet=1');
   await toggle('#tags','untagged=1');
+  await toggle('#sight','sight=1');
   await toggle('#new','seed=973');
   await toggle('#roles button:first-child','view=close');
   const url=await full(),want=await ev('location.href');
   assert.equal(url.pathname,'/horde.html');
-  for(const field of ['hunt','shuffle','quiet','untagged','view','who','seed']){
+  for(const field of ['hunt','shuffle','quiet','untagged','sight','view','who','seed']){
     const value=new URL(want).searchParams.get(field);
     assert.ok(value);
     assert.equal(url.searchParams.get(field),value);
@@ -80,5 +81,6 @@ try{
   await until('document.querySelector("#load")?.hidden&&document.querySelector("#mix")?.value==="wild"',60000);
   assert.equal(await ev('new URL(location.href).searchParams.get("who")'),url.searchParams.get('who'));
   assert.equal(await ev('document.querySelector("#relay").getAttribute("aria-pressed")'),'false');
+  assert.equal(await ev('document.querySelector("#sight").getAttribute("aria-pressed")'),'true');
   console.log('Master, all four hunts, full-screen link and reload passed',want);
 }finally{await page.close()}

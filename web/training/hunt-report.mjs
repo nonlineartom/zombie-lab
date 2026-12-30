@@ -17,6 +17,13 @@ function summary(rows){
     const subset=rows.filter(r=>r.mode===mode);
     Object.assign(s,average(subset));
     s.peak=Math.max(...subset.map(r=>r.peak));
+    if(subset[0].cover){
+      // The pursuers take different paths, so these are descriptive and
+      // the held estimate is scored again on each model's own sightings.
+      const c=fields(Object.keys(subset[0].cover),k=>subset.reduce((a,r)=>a+r.cover[k],0));
+      s.cover={...c,metres:c.reported?c.error/c.reported:null,heldMetres:c.reported?c.held/c.reported:null,
+        recoveredWithinTwo:c.losses?c.found/c.losses:null};
+    }
     s.byLayout=Object.fromEntries([...group(subset,r=>r.scatter?'scattered':'grouped')]
       .map(([k,q])=>[k,average(q)]));
     if(subset[0].pattern)s.byMovement=Object.fromEntries([...group(subset,r=>r.pattern)]
@@ -50,7 +57,9 @@ function describe(rows){
       assert.equal(r.seconds,arr[0].seconds);
     }
   }
-  return {summary:summary(rows),huntMinus:fields(modes.filter(m=>m!=='hunt'),m=>paired(rows,'hunt',m))};
+  const result={summary:summary(rows),huntMinus:fields(modes.filter(m=>m!=='hunt'),m=>paired(rows,'hunt',m))};
+  if(modes.includes('sight')&&modes.includes('last'))result.sightMinusLast=paired(rows,'sight','last');
+  return result;
 }
 // Route comparisons are always on the same map with identical start poses.
 // The moving player will also react to changed threats via its usual policy.

@@ -17,9 +17,11 @@
 #hunt-tags span{position:absolute;transform:translate(-50%,-100%);box-shadow:0 0 0 1.5px #111b1c,0 2px 6px #0008}
 #hunt-tags span[hidden]{display:none}
 #hunt #listening{display:flex;align-items:center;gap:6px;border-top:1px solid var(--stroke);margin-top:4px;padding-top:5px}
-#listening #relay{height:24px;font-size:11px}
+#listening #relay,#listening #sight{height:24px;font-size:11px;padding:0 5px}
+#listening #sight[aria-pressed=true]{background:#51402a;color:#ffe6ac}
+#forecast.search{border-color:#ffdb91;background:#492f1599;border-radius:50%;box-shadow:0 0 0 2px #271d0d99,0 0 12px #ffca6777}
 #listening #relay[aria-pressed=true]{background:#223c39;color:#86ebd4}
-#listening #readout{margin:0 4px 0 auto;font:600 12px system-ui}
+#listening #readout{margin:0 2px 0 auto;font:600 11px system-ui}
 #forecast{position:absolute;transform:translate(-50%,-50%) rotate(45deg);width:14px;height:14px;border:2px solid #d7bdff;background:#3b206a77;box-shadow:0 0 0 2px #15152899,0 0 12px #dfdeff77}
 #hunt-tags .calling{outline:2px solid var(--role);outline-offset:3px}
 #hunt-tags .following{width:20px;height:20px;font-size:12px;border:2px solid white}

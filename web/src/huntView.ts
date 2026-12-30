@@ -13,11 +13,11 @@ const descriptions=[
   'Call nearby pack mates into a rush',
   'Approach from the side and cut off a moving player'
 ];
-export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean};
+export type HuntSettings={mix:Temperament;shuffle:number;quiet:boolean;sight?:boolean};
 export function huntSettings(q:URLSearchParams):HuntSettings|undefined{
   if(!q.has('hunt'))return;
   return {mix:blend(q.get('hunt'),ambushTeam(q)!==undefined),
-    shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet')};
+    shuffle:Number(q.get('shuffle'))>>>0,quiet:q.has('quiet'),sight:q.has('sight')};
 }
 export function roleName(id:number){return titles[id]}
 type Screen=(x:number,y:number,z:number)=>{x:number;y:number;visible:boolean};
@@ -35,6 +35,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>
   <div id="listening">
     <button id="relay" title="Replay with or without responses to nearby calls (O)"></button>
+    <button id="sight" title="Let the player hide. Pursuers search using sightings, local reports and cover (L)">Cover</button>
     <output id="readout" aria-live="off"></output>
   </div>`;
   const select=panel.querySelector('select')!;
@@ -77,12 +78,14 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle);
     restart();
   };
-  const relay=button('relay'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
+  const relay=button('relay'),sight=button('sight'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
   const setListening=()=>{
+    sight.setAttribute('aria-pressed',String(!!options.sight));
     relay.setAttribute('aria-pressed',String(!options.quiet));
     relay.textContent=options.quiet?'Relay off':'Relay on';
   };
   relay.onclick=()=>{options.quiet=!options.quiet;setListening();restart()};
+  sight.onclick=()=>{options.sight=!options.sight;setListening();restart()};
   setListening();
   const group=document.createElement('div');
   group.id='hunt-tags';group.setAttribute('aria-hidden','true');
@@ -123,6 +126,15 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   forecast.id='forecast';forecast.hidden=true;
   group.append(forecast);
   hud.prepend(group);hud.append(panel);
+  function mark(x:number,y:number,z:number,search=false){
+    if(group.hidden)return;
+    const point=screen(x,y,z);
+    if(!point.visible||point.x<=0||point.x>=stage.width||point.y<=0||point.y>=stage.height)return;
+    forecast.hidden=false;
+    forecast.classList.toggle('search',search);
+    forecast.style.left=100*point.x/stage.width+'%';
+    forecast.style.top=100*point.y/stage.height+'%';
+  }
   const listener=new HuntAudio(binding,sound);
   function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean){
     const h=f.hunt;
@@ -167,18 +179,17 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
         label={hand:'Hand hit',mouth:'Bite',parry:'Parried',shove:'Shoved',grip:'Grabbed player'}[event.kind];
         if(event.damage>0)label+=' · −'+event.damage+' HP';
       }else if(!h.moving[i])label='Down';
-      else if(plan>=0)label=['Reflex','Mixed attack','Grip attempt','Bite attempt'][plan];
+      else if(h.search?.[5*i+3]){
+        const j=5*i,s=h.search;
+        label=s[j+3]===1?'Searching · '+s[j+4].toFixed(1)+' s':'Roaming';
+        if(s[j+3]===1)mark(s[j],s[j+1],s[j+2]+.28,true);
+      }else if(plan>=0)label=['Reflex','Mixed attack','Grip attempt','Bite attempt'][plan];
       else if((h.blend?.[i]??0)>.15)label='Pursuit burst';
       else if(h.call[i]>.55)label='Calling the pack';
       else if(h.aim&&h.aim[3*i+2]>0){
         const a=h.aim,u=a[3*i],v=a[3*i+1];
-        const point=screen(u,v,.28);
         label='Forecast · '+a[3*i+2].toFixed(1)+' s ahead';
-        if(!group.hidden&&point.visible&&point.x>0&&point.x<stage.width&&point.y>0&&point.y<stage.height){
-          forecast.hidden=false;
-          forecast.style.left=100*point.x/stage.width+'%';
-          forecast.style.top=100*point.y/stage.height+'%';
-        }
+        mark(u,v,.28);
       }else if(h.heard[i]>.2)label='Heard a call';
       else label='Pursuit effort · '+Math.round(h.effort[i]*100)+'%';
     }

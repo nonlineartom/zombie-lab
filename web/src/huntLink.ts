@@ -32,7 +32,7 @@ export function huntLink(defaults:string,q:URLSearchParams){
   const view=q.get('view'),who=q.get('who');
   if(view&&['track','close','wide','eyes'].includes(view))base.set('view',view);
   if(view==='close'&&who&&/^\d{1,2}$/.test(who))base.set('who',who);
-  for(const flag of ['quiet','scatter','untagged'])if(q.has(flag))base.set(flag,'1');
+  for(const flag of ['quiet','scatter','untagged','sight'])if(q.has(flag))base.set(flag,'1');
   if(base.get('shuffle')==='0')base.delete('shuffle');
   const diff=new URLSearchParams(),original=new URLSearchParams(defaults);
   base.forEach((value,key)=>{if(original.get(key)!==value)diff.set(key,value)});
