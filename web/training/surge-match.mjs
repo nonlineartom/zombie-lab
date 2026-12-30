@@ -27,9 +27,8 @@ export function validate(rows,tasks){
   }
 }
 
-export async function collect(root,plan,final,quick,workers){
+export async function collect(root,plan,final,quick,workers,tasks=schedule(final,quick)){
   await mkdir(root,{recursive:true});
-  const tasks=schedule(final,quick);
   const spec={tasks,pulseWeights,final,quick};
   const path=join(root,'setup.json');
   const exists=async f=>access(f).then(()=>true,e=>{if(e.code==='ENOENT')return false;throw e});

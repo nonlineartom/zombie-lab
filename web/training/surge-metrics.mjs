@@ -98,7 +98,7 @@ export function criteria(base,actual,usual,privateRun){
   };
 }
 
-export function compare(rows,pick,quick=false){
+export function compare(rows,pick,quick=false,previous='transfer'){
   const totals=entries(Object.keys(rows),k=>summary(rows[k]));
   const check=(k,alone)=>{
     const baseline=paired(rows,k,'usual'),privateRun=paired(rows,k,alone);
@@ -109,5 +109,5 @@ export function compare(rows,pick,quick=false){
   // Both hypotheses and the priority order were fixed before opening test results.
   const order=pick.primary==='model'?['model','simple']:['simple','model'];
   return {totals,tests,order,modelVsFixed:paired(rows,'model','simple'),
-    modelVsTransfer:paired(rows,'model','transfer'),release:order.find(k=>tests[k].passed)??null};
+    [previous==='transfer'?'modelVsTransfer':'modelVsPrevious']:paired(rows,'model',previous),release:order.find(k=>tests[k].passed)??null};
 }

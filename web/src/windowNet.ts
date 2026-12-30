@@ -89,3 +89,20 @@ export function learnedChoice(estimate:WindowNet,rule:WindowRule):DecideRush{
     throw Error('Invalid choice profile');
   return (i,id,x)=>rule.near&&!x[57]?0:selectRush(estimate.predict(id,x),rule);
 }
+
+// All rules act at the same decision times. Even the fixed alternatives
+// retain the ordinary local forecast, traffic cap and 200 ms withdrawal.
+export type FixedRush='always'|'gentle'|'nearby'|'flock'|'careful';
+export type WindowPolicy={fixed:FixedRush}|{model:WindowModel;rule:WindowRule};
+
+export function windowChoice(policy:WindowPolicy):DecideRush{
+  if('model' in policy)return learnedChoice(new WindowNet(policy.model),policy.rule);
+  switch(policy.fixed){
+    case 'always':return ()=>2;
+    case 'gentle':return ()=>1;
+    case 'nearby':return (i,id,x)=>x[57]>0?2:0;
+    case 'flock':return (i,id,x)=>x[57]>0?1:0;
+    case 'careful':return (i,id,x)=>x[57]>0&&x[32]<.085&&x[34]<.12?1:0;
+    default:throw Error('Unknown rush rule');
+  }
+}

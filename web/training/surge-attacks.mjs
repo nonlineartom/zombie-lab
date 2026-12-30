@@ -62,13 +62,14 @@ function solve(arena,t,plan){
   const runs={};
   for(const [key,config] of Object.entries(plan)){
     const links=[],hits=[];
+    const choices=config.policy?Array(26*3).fill(0):undefined;
     const attempt=arena.run({...t,...config},(h,m)=>{
       if(h.ticks<150)return;
       for(let i=0;i<m.near.length;i++){
         const j=m.near[i];
         if(j>=0&&m.rising[i]&&m.rising[j])links.push([h.ticks/10,i,j]);
       }
-    });
+    },undefined,choices?(ms,i,id,x,a)=>{choices[3*i+a]++}:undefined);
     const {r}=attempt;
     initial??=attempt.initial;assert.deepEqual(attempt.initial,initial);
     start??=attempt.startXY;assert.deepEqual(attempt.startXY,start);
@@ -82,13 +83,13 @@ function solve(arena,t,plan){
         hits.push([Math.round(1000*e.t),e.i,loss]);remaining-=loss;
       }
     }
-    runs[key]={links,hits,stats:tidy(attempt.stats)};
+    runs[key]={links,hits,stats:tidy(attempt.stats),...(choices?{choices}:{})};
   }
   return {seed:t.seed,roles,runs};
 }
 
-export function report(data,test,quick=false){
-  const tasks=schedule(true,quick),keys=Object.keys(test.rows);
+export function report(data,test,quick=false,tasks=schedule(true,quick)){
+  const keys=Object.keys(test.rows);
   assert.equal(data.length,tasks.length);
   const totals=by(keys,()=>personas.map(()=>({bodies:0,inPair:0,struck:0,afterPair:0})));
   const rows=data.map(({seed,roles,runs},i)=>{
@@ -126,8 +127,7 @@ if(workerData?.type===tag){
     parentPort.postMessage(tasks.map(t=>solve(arena,t,plan)));
   });
 }
-export async function full(study,plan,quick,workers,dest){
-  const tasks=schedule(true,quick);
+export async function full(study,plan,quick,workers,dest,tasks=schedule(true,quick)){
   await mkdir(dest,{recursive:true});
   const raw=join(dest,'traces.json');
   const state=process.env.RESUME==='1'?await read(raw):{tasks,plan,data:[]};
@@ -151,7 +151,7 @@ export async function full(study,plan,quick,workers,dest){
       console.log(data.length,'of',tasks.length,'layouts with all six policies reproduced.');
     }
   }finally{await bank.close()}
-  const stats=report(data,study.test,quick);
+  const stats=report(data,study.test,quick,tasks);
   return {stats,data};
 }
 

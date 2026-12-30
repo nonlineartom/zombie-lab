@@ -7,7 +7,9 @@ import {liveHunt} from '../src/huntPolicy.ts';
 import {pulseWeights} from '../src/pulseWeights.ts';
 import {surgeSize} from '../src/surgeGate.ts';
 import {SurgeTrace} from '../src/surgeTrace.ts';
-import {obstacles} from '../src/arena.ts';
+import {obstacles,HX,HY} from '../src/arena.ts';
+import {RushWindow} from '../src/rushWindow.ts';
+import {windowChoice} from '../src/windowNet.ts';
 import {laboratory} from './hunt-yard.mjs';
 import {patterns} from './yard-input.mjs';
 import {batch} from './pack-search.mjs';
@@ -29,7 +31,18 @@ export async function surgeArena(){
   const config=liveHunt({mix:'mixed',quiet:false,shuffle:0},await asset('rush'),await asset('dash'),'cast');
   const lab=await laboratory({...config,all:true,clearScatter:true,pulse:pulseWeights,surgeGate:start});
   const motion=new SurgeTrace(n,obstacles);
-  function run({weights=null,linked=true,window=null,...t},observe,frame){
+  function run({weights=null,linked=true,window=null,policy,...t},observe,frame,decision){
+    let world;
+    if(policy){
+      assert.ok(weights&&!window);
+      if(policy.model)assert.deepEqual(policy.model.gates,weights);
+      const choose=windowChoice(policy);
+      window=new RushWindow(n,obstacles,HX,HY,decision?(i,id,x)=>{
+        const action=choose(i,id,x);
+        decision(world.ticks*20,i,id,x,action);
+        return action;
+      }:choose);
+    }
     let frames=0,opportunities=0,elevated=0,edges=0,fast=0,pairs=0,chance=0,control=0;
     let pressure=0,total=0,cov=0,cross=0,solo=0,running=0,cycles=0,far=0,distant=0;
     let positive=0,negative=0,requested=0,first=null;
@@ -88,7 +101,7 @@ export async function surgeArena(){
           assert.ok(m.pulse&&weights.length===surgeSize&&weights.every(Number.isFinite));
           m.surge.weights.set(weights);m.pulse.coupling=+linked;
         }else assert.ok(!m.pulse);
-        motion.reset();
+        world=h;motion.reset();
         sample(h);
       },
       afterTick:(h,k)=>{frame?.(h,k);if(k%10===9)sample(h)}});

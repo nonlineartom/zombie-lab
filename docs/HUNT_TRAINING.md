@@ -651,7 +651,22 @@ cd web
 node tests/window-net.mjs results/window-net
 ```
 
-The [PyTorch model](../train/hunt/window.py) uses the first 1,920 of 2,400 chases for fitting, 240 for checkpoint selection and the last 240 to check prediction errors. Its 64- and 40-unit layers share information across the three alternatives. The seven outputs estimate a fall, the fraction of time down, a rush, a rush alongside another zombie, an upright approach within 2.25 m, contact and displacement along the opening bearing. Movement labels use the second half of the window. Only the observed action contributes to the loss. [Browser inference](../web/src/windowNet.ts) is checked against all 21 outputs on each of 32 examples.
+The [PyTorch model](../train/hunt/window.py) uses the first 1,920 of 2,400 chases for fitting, 240 for checkpoint selection and the last 240 to check prediction errors. Its 64- and 40-unit layers share information across the three alternatives. The seven outputs estimate a fall, the fraction of time down, a rush, a rush alongside another zombie, an upright approach within 2.25 m, contact and displacement along the opening bearing. Rush labels use the second half of the window. Only the observed action contributes to the loss. [Browser inference](../web/src/windowNet.ts) is checked against all 21 outputs on each of 32 examples.
+
+The [choice study](../web/training/window-study.mjs) tests seven combinations of the expected benefit, the cost of falling and the minimum gain that justifies changing pace. Some require an upright neighbour within three metres. Five fixed rules cover full or softened swings, the same pair of choices with a nearby runner required and a cautious version that also checks the existing fall forecasts. All twelve keep the learned phase and strength models. The two reference runs use ordinary pursuit and the earlier continuous response.
+
+Compare all 14 versions on 480 layouts. The score caps the benefit of extra synchrony and penalises excess falls above 0.28 per pack to leave a margin for variation on new ground. The strongest learned rule and strongest fixed rule each get a matched independent timing control. The two reference versions bring the test to six runs on each of 1,600 fresh layouts. Both candidates face the same six release checks as the original study, including the limit of 0.65 additional falls. Test layouts are separate from every calibration and training layout in both rhythm studies.
+
+```sh
+cd web
+node training/window-study.mjs network results/window-net
+JOBS=8 node training/window-study.mjs tune
+JOBS=8 node training/window-study.mjs test
+JOBS=8 node training/window-audit.mjs results/window-audit
+node training/window-audit.mjs --verify
+```
+
+The [audit](../web/training/window-audit.mjs) repeats every chase and checks starting poses, role assignments, movements and contacts. It records the choices per body and the same four-second follow-up measures as before. A choice to join a rush can still lead to a slowdown, a fall or no visible speed change. Only actual displacement counts as a rush.
 
 ## Recheck a release
 
