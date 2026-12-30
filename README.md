@@ -18,7 +18,7 @@ npm --prefix web run build
 npm --prefix web run preview
 ```
 
-Then open the **[master lab](http://localhost:4173/master.html)**. To see how the same zombie fights with four different personalities, open the **[attack comparison](http://localhost:4173/contact.html?body=runner&seed=69437)** and click a timeline mark.
+Then open the **[master lab](http://localhost:4173/master.html)**. To see how the same zombie fights with four different personalities, [watch four matched attacks](evidence/hunt/Four_attacks.mp4) or open the **[attack comparison](http://localhost:4173/contact.html?body=runner&seed=69437)** and click a timeline mark.
 
 | Hunt | What to try |
 | --- | --- |

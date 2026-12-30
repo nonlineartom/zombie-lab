@@ -41,6 +41,8 @@ Try [eleven pursuers on start 193824393](http://localhost:4173/master.html?scene
 
 ## One body, four attacks
 
+**[Watch the four attacks side by side](../evidence/hunt/Four_attacks.mp4)** or [play this exact start](http://localhost:4173/contact.html?body=runner&seed=69610&motion=drift&guard=0). The silent clip runs at half speed and pauses on four contacts. In this example, defence is off. Fast lands a left hand at 1.615 seconds. Boisterous gets a grip 80 ms after its first hit. Aggressive lands an 18 HP bite. Clever hits eight times, though Fast deals the most damage. This start was chosen to show all four differences.
+
 [![Fast strikes with a hand and Aggressive bites in the same approach](../evidence/hunt/Four_attacks.jpg)](http://localhost:4173/contact.html?body=runner&seed=69437)
 
 [Compare all four attacks by the Runner](http://localhost:4173/contact.html?body=runner&seed=69437) or click a followed zombie’s name in the role editor. This runs four fresh 4.4-second simulations in the browser with the same body, starting pose, approach command and player settings. The role changes. Actual movement, defence and impacts can then diverge. This isolates close combat. It doesn't reproduce a particular yard attack or simulate group steering.

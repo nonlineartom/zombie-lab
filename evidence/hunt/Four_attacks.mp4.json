@@ -1,0 +1,279 @@
+{
+  "settings": {
+    "id": "runner",
+    "seed": 69610,
+    "motion": "drift",
+    "defend": false
+  },
+  "query": "body=runner&seed=69610&motion=drift&guard=0",
+  "frames": 441,
+  "fps": 25,
+  "seconds": 17.64,
+  "note": "Silent. Half speed with pauses at four recorded impacts. Poses at an impact use the end of that 20 ms control step.",
+  "moments": [
+    {
+      "frame": 81,
+      "frames": 43,
+      "ms": 1615,
+      "role": 1,
+      "caption": "Fast strikes first with the left hand and takes 8 HP."
+    },
+    {
+      "frame": 131,
+      "frames": 43,
+      "ms": 1750,
+      "role": 2,
+      "caption": "The left hand takes hold 80 ms after the hit."
+    },
+    {
+      "frame": 208,
+      "frames": 43,
+      "ms": 2435,
+      "role": 0,
+      "caption": "One bite takes 18 HP."
+    },
+    {
+      "frame": 311,
+      "frames": 43,
+      "ms": 3640,
+      "role": 3,
+      "caption": "Six hand strikes have taken 28 HP."
+    },
+    {
+      "frame": 391,
+      "frames": 50,
+      "ms": 4400,
+      "role": -1,
+      "caption": "Clever lands eight hits. Fast deals the most damage."
+    }
+  ],
+  "rows": [
+    {
+      "role": "Aggressive",
+      "damage": 26,
+      "events": [
+        {
+          "ms": 2435,
+          "kind": "mouth",
+          "side": 2,
+          "damage": 18,
+          "label": "Bite −18 HP"
+        },
+        {
+          "ms": 3585,
+          "kind": "hand",
+          "side": 1,
+          "damage": 3,
+          "label": "Right hand −3 HP"
+        },
+        {
+          "ms": 4230,
+          "kind": "hand",
+          "side": 0,
+          "damage": 5,
+          "label": "Left hand −5 HP"
+        }
+      ]
+    },
+    {
+      "role": "Fast",
+      "damage": 38,
+      "events": [
+        {
+          "ms": 1615,
+          "kind": "hand",
+          "side": 0,
+          "damage": 8,
+          "label": "Left hand −8 HP"
+        },
+        {
+          "ms": 1965,
+          "kind": "hand",
+          "side": 1,
+          "damage": 9,
+          "label": "Right hand −9 HP"
+        },
+        {
+          "ms": 2570,
+          "kind": "hand",
+          "side": 0,
+          "damage": 8,
+          "label": "Left hand −8 HP"
+        },
+        {
+          "ms": 2650,
+          "kind": "grip",
+          "side": 0,
+          "damage": 0,
+          "label": "Left grip"
+        },
+        {
+          "ms": 3125,
+          "kind": "hand",
+          "side": 1,
+          "damage": 6,
+          "label": "Right hand −6 HP"
+        },
+        {
+          "ms": 3145,
+          "kind": "grip",
+          "side": 0,
+          "damage": 0,
+          "label": "Left grip"
+        },
+        {
+          "ms": 3205,
+          "kind": "grip",
+          "side": 1,
+          "damage": 0,
+          "label": "Right grip"
+        },
+        {
+          "ms": 3655,
+          "kind": "hand",
+          "side": 1,
+          "damage": 5,
+          "label": "Right hand −5 HP"
+        },
+        {
+          "ms": 4135,
+          "kind": "hand",
+          "side": 1,
+          "damage": 2,
+          "label": "Right hand −2 HP"
+        }
+      ]
+    },
+    {
+      "role": "Boisterous",
+      "damage": 29,
+      "events": [
+        {
+          "ms": 1670,
+          "kind": "hand",
+          "side": 0,
+          "damage": 6,
+          "label": "Left hand −6 HP"
+        },
+        {
+          "ms": 1750,
+          "kind": "grip",
+          "side": 0,
+          "damage": 0,
+          "label": "Left grip"
+        },
+        {
+          "ms": 2070,
+          "kind": "hand",
+          "side": 1,
+          "damage": 7,
+          "label": "Right hand −7 HP"
+        },
+        {
+          "ms": 2925,
+          "kind": "hand",
+          "side": 0,
+          "damage": 5,
+          "label": "Left hand −5 HP"
+        },
+        {
+          "ms": 3850,
+          "kind": "hand",
+          "side": 1,
+          "damage": 5,
+          "label": "Right hand −5 HP"
+        },
+        {
+          "ms": 4285,
+          "kind": "hand",
+          "side": 1,
+          "damage": 6,
+          "label": "Right hand −6 HP"
+        }
+      ]
+    },
+    {
+      "role": "Clever",
+      "damage": 36,
+      "events": [
+        {
+          "ms": 1690,
+          "kind": "hand",
+          "side": 0,
+          "damage": 3,
+          "label": "Left hand −3 HP"
+        },
+        {
+          "ms": 2025,
+          "kind": "hand",
+          "side": 0,
+          "damage": 6,
+          "label": "Left hand −6 HP"
+        },
+        {
+          "ms": 2105,
+          "kind": "grip",
+          "side": 0,
+          "damage": 0,
+          "label": "Left grip"
+        },
+        {
+          "ms": 2410,
+          "kind": "hand",
+          "side": 1,
+          "damage": 4,
+          "label": "Right hand −4 HP"
+        },
+        {
+          "ms": 2490,
+          "kind": "grip",
+          "side": 1,
+          "damage": 0,
+          "label": "Right grip"
+        },
+        {
+          "ms": 2720,
+          "kind": "hand",
+          "side": 0,
+          "damage": 5,
+          "label": "Left hand −5 HP"
+        },
+        {
+          "ms": 3325,
+          "kind": "hand",
+          "side": 1,
+          "damage": 2,
+          "label": "Right hand −2 HP"
+        },
+        {
+          "ms": 3640,
+          "kind": "hand",
+          "side": 1,
+          "damage": 8,
+          "label": "Right hand −8 HP"
+        },
+        {
+          "ms": 3720,
+          "kind": "grip",
+          "side": 1,
+          "damage": 0,
+          "label": "Right grip"
+        },
+        {
+          "ms": 3975,
+          "kind": "hand",
+          "side": 0,
+          "damage": 5,
+          "label": "Left hand −5 HP"
+        },
+        {
+          "ms": 4320,
+          "kind": "hand",
+          "side": 0,
+          "damage": 3,
+          "label": "Left hand −3 HP"
+        }
+      ]
+    }
+  ]
+}

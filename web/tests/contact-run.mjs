@@ -6,6 +6,8 @@ import {approach,comparison,motions} from '../src/contactRun.mjs';
 import leadModel from '../../evidence/hunt/lead-neural.json' with {type:'json'};
 import evidence from '../../evidence/hunt/lead.json' with {type:'json'};
 import {liveHunt} from '../src/huntPolicy.ts';
+import {describe} from '../src/huntReview.ts';
+import film from '../../evidence/hunt/Four_attacks.mp4.json' with {type:'json'};
 import {experiment} from '../training/interaction-rollout.mjs';
 
 const read=file=>readFile(new URL('../public/lab/'+file,import.meta.url),'utf8');
@@ -45,6 +47,18 @@ try{
       }
     }
     if(who===0)assert.deepEqual(data,lab.run(scene));
+  }
+  const clip=lab.run(film.settings);
+  assert.equal(clip.rows.length,film.rows.length);
+  for(const {role,damage,events} of clip.rows){
+    assert.equal(damage,film.rows[role].damage);
+    assert.deepEqual(events.map(e=>({ms:Math.round(e.t*1000),kind:e.kind,side:e.side,
+      damage:e.damage,label:describe(e)})),film.rows[role].events);
+  }
+  for(const m of film.moments){
+    if(m.role<0)continue;
+    assert.ok(film.rows[m.role].events.some(e=>m.ms===e.ms));
+    assert.ok(m.frame+m.frames<=film.frames);
   }
   assert.throws(()=>lab.run({id:'bad_id'}));
   assert.throws(()=>lab.run({id:'runner',lead:'bad_side'}),/Unknown lead/);

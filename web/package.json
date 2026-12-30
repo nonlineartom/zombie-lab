@@ -10,6 +10,7 @@
     "test": "tsc --noEmit && node tests/parity_v2.mjs && node tests/feel.mjs && node tests/eyes.mjs && node tests/skin.mjs && node tests/characters.mjs && node tests/page.mjs && node tests/sound.mjs && node tests/autopilot.mjs",
     "hunt:seeds": "node training/hunt-seeds.mjs",
     "hunt:film": "node scripts/pack-film.mjs",
+    "hunt:attacks": "node scripts/contact-film.mjs",
     "hunt:swap": "ROLE_SWAP=1 node scripts/pack-film.mjs",
     "hunt:replay": "node training/hunt-replay.mjs",
     "hunt:surges": "node training/pulse-replay.mjs",
