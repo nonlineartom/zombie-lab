@@ -1,7 +1,8 @@
+import {physicalBudgets} from './physicalBudget.ts';
 import {blend} from './persona.ts';
 
 // Master links can change the pack draw and spectator settings, never
-// replace the frame URL, enable a different solver or inject film options.
+// replace the frame URL or inject film options.
 export function huntLink(defaults:string,q:URLSearchParams){
   const base=new URLSearchParams(defaults);
   if(!base.has('hunt'))throw Error('Expected a pack scene');
@@ -11,7 +12,19 @@ export function huntLink(defaults:string,q:URLSearchParams){
     if(value!==null&&/^\d{1,10}$/.test(value))base.set(key,String(+value>>>0));
   }
   const size=q.get('crowd');
-  if(base.has('crowd')&&size&&['100','500','1000','3000','6000'].includes(size))base.set('crowd',size);
+  if(base.has('crowd')){
+    if(size&&['100','500','1000','3000','6000'].includes(size))base.set('crowd',size);
+    const near=q.get('near');
+    if(near&&physicalBudgets.some(n=>String(n)===near))base.set('near',near);
+    // A missing flag in a shared link means the default. Give changes
+    // that remove a default flag their own round-trippable names.
+    if(q.has('fixed')){
+      base.set('fixed','1');base.delete('handoff');base.delete('forward');
+    }
+    if(q.has('uniform')){
+      base.set('uniform','1');base.delete('waves');
+    }
+  }
   const view=q.get('view'),who=q.get('who');
   if(view&&['track','close','wide','eyes'].includes(view))base.set('view',view);
   if(view==='close'&&who&&/^\d{1,2}$/.test(who))base.set('who',who);

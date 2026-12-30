@@ -715,8 +715,8 @@ function experiments(){
       variants.appendChild(layout);
     }
     variants.appendChild(nextMode);
-    add('Fixed '+near,'crowd='+crowd+'&seed='+seed+'&view=track'+extras,!handoff);
-    add('Proximity','crowd='+crowd+'&seed='+seed+'&view=eyes&handoff&forward'+extras,handoff);
+    add('Fixed '+near,'crowd='+crowd+'&seed='+seed+'&view=track'+extras,!handoff).id='fixed-pool';
+    add('Proximity','crowd='+crowd+'&seed='+seed+'&view=eyes&handoff&forward'+extras,handoff).id='dynamic-pool';
     const watch=document.createElement('button'),pair=document.createElement('button');
     watch.id='watch';watch.textContent='Step cam';watch.title='Follow live step-overs (J)';
     pair.id='pairOnly';pair.textContent='Isolate';pair.title='Show only the walker and the body underfoot';
@@ -731,6 +731,8 @@ function experiments(){
       const a=document.createElement('a');
       const refresh=()=>{
         const u=new URL(url);
+        preserveHunt(u.searchParams);
+        u.searchParams.set('seed',String(seed));
         u.searchParams.set('near',String(n));u.searchParams.set('view',mode);
         a.href=u.href;
       };

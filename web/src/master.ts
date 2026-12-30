@@ -9,7 +9,7 @@ const GROUND: [string, string][] = [['flat', 'Flat'], ['broken', 'Broken slabs']
 const SCENES: { id: string; name: string; what: string; q: string }[] = [
   { id: 'hunt', name: 'Pack hunt', what: 'Eleven pursuers. Shuffle their personalities or follow a runner, caller or flanker.', q: yardHunt },
   { id: 'full-hunt', name: 'Full cast hunt', what: 'All 26 bodies share the yard, from the half crawler to the stilt walker.', q: fullHunt },
-  { id: 'district', name: 'District hunt', what: 'A thousand zombies react to their neighbours. Watch the closest 23 fight for a way in.', q: districtHunt },
+  { id: 'district', name: 'District hunt', what: 'Calls spread through the streets. Switch to first person to meet new attackers as you move.', q: districtHunt },
   { id: 'eleven', name: 'Eleven in pursuit', what: 'The first cast hunts one player across the yard.', q: 'fight&defend&attention&footing&variety&student&seed=972&view=close' },
   { id: 'wild', name: 'Wild draw, 6,000', what: 'Packs with different habits, evolved separately.', q: 'crowd=6000&near=23&seed=81&swarm&waves&strain=draw&fight&defend&travel&attention&footing&specialists&view=track&pulse' },
   { id: 'thousand', name: 'A thousand', what: 'Stepping over each other’s falls.', q: 'crowd=1000&near=23&seed=7&view=track&forward&travel&handoff&footing&fight&defend&attention&specialists' },
@@ -44,6 +44,7 @@ window.addEventListener('message',e=>{
   if(!expected.has('hunt')||!current.searchParams.has('hunt')||
     expected.has('crowd')!==current.searchParams.has('crowd')||
     expected.get('cast')!==current.searchParams.get('cast'))return;
+  if(expected.has('handoff')&&!current.searchParams.has('handoff'))current.searchParams.set('fixed','1');
   draws.set(s.id,current.searchParams);
   shown=crowdLink(s);
 });
