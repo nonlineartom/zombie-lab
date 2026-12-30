@@ -72,6 +72,22 @@ Each row compares the original chase with Mixed pack on matching starts. The pla
 
 **What did it cost?** Ambush falls rose from 0.18 to 0.53 per chase. The full cast initially fell more too. A [neighbour-aware steering model](../evidence/hunt/traffic.json) brought full-cast falls down from 12.19 without that model to 10.75 with it on the same 256 chases. The original chase averaged 11.21. The differences in hit probability in the two larger scenes were small and uncertain.
 
+**Does the pressure last?** In [432 one-minute chases](../evidence/hunt/endurance.json), the evasive player always used automatic defence. Each arena had 48 new layouts with three runs per layout. These are means, except for the number of times the player lost all 100 HP. Each interval compares the same starts with the original chase.
+
+| Pursuers | Pack | HP lost | Change in HP lost | Different attackers dealing damage | Ran out of HP | Falls |
+| --- | --- | --- | --- | --- | --- | --- |
+| 4 | Original | 4.17 | — | 0.60 | 0 of 48 | 3.79 |
+| 4 | Mixed | 20.19 | +16.02 [12.52, 19.56] | 1.56 | 0 of 48 | 4.50 |
+| 4 | Reshuffled | 16.96 | +12.79 [10.04, 15.75] | 1.69 | 0 of 48 | 4.69 |
+| 11 | Original | 15.98 | — | 1.92 | 0 of 48 | 21.31 |
+| 11 | Mixed | 27.06 | +11.08 [5.60, 17.15] | 2.75 | 1 of 48 | 18.85 |
+| 11 | Wild | 27.29 | +11.31 [5.40, 17.00] | 2.73 | 2 of 48 | 17.35 |
+| 26 | Original | 52.60 | — | 4.90 | 9 of 48 | 54.96 |
+| 26 | Mixed | 69.06 | +16.46 [4.06, 27.79] | 6.04 | 13 of 48 | 49.60 |
+| 26 | Wild | 72.81 | +20.21 [8.58, 31.10] | 6.27 | 13 of 48 | 49.69 |
+
+With four attackers, the longest stretch without a zombie within 2.25 metres shortened from 13.19 to 9.71 seconds on average with Mixed. With 26 attackers the player survived an average of 55.9 seconds against the original group, 50.9 against Mixed and 52.0 against Wild, counting survivors as 60 seconds. Both intervals for the change in survival time include zero. Combat scores stop when HP runs out. The simulation continues for the full minute to measure falls and movement.
+
 In [5,200 individual approaches](../evidence/hunt/duels.json) covering all 26 bodies, the hit rate went from 60.8% to 74.0%. In a separate [six-second recovery test](../evidence/hunt/recovery.json) the fraction of trials with a posture loss lasting at least 0.4 seconds rose from 4.5% to 6.2%. Cover makes evasion easier. The local map reduced [position error](../evidence/hunt/search.json), but did not reliably improve [whole-chase hits](../evidence/hunt/sight.json) over holding the last estimate.
 
 **Does waiting help a second attacker?** We trained a timing predictor on 34,230 approaches, each replayed with four possible delays. Seeing a packmate improved the model's forecast, but no delay rule passed validation. On [2,640 additional starts](../evidence/hunt/tandem-check.json) with new partners, both zombies hit in 39.9% of immediate attacks and 39.7% with the experimental rule. The difference was inconclusive. The live game keeps the immediate reach.
