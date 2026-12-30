@@ -2,7 +2,11 @@
 
 [![A farmer, a fast runner, a caller and a flanker converge on the player](../evidence/hunt/Pack_hunt.jpg)](../evidence/hunt/Pack_hunt.mp4)
 
-**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 122 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+**[Watch 55 seconds of gameplay](../evidence/hunt/Pack_hunt.mp4)** or **[download the side-by-side replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/main/evidence/hunt/Pack_replay.html)**. Open the saved HTML in a browser. It includes the recorded movements and hits for 130 layouts and works offline. The replay interpolates positions sampled every 0.2 seconds. The event list uses the solver's contact times.
+
+Choose **Join the rush** to see how one zombie decides whether to speed up with its neighbours. Open **Why join the rush?** and step through its choices with the arrows. Select a time to return to the decision. The highlight shows what it did. Select **More forecasts** to see the expected gain in metres, time down and chance of contact. The two maps can diverge after the first choice, so each forecast uses the conditions on its own map.
+
+Open **Who got past the player’s guard?** to find a parry or shove on either side. Select the defender’s target, then an orange hit to see who else landed a blow before the player could defend again. The delay comes from the physics solver.
 
 Choose **Yard surges** to compare a matched 26-body chase. Gold marks a zombie speeding up towards the player. A mint line connects two nearby runners. Use **Find pair** to see the featured rush. Select a speed bar to seek or use the arrows to find another pair.
 

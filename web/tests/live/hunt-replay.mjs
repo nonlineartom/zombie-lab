@@ -53,7 +53,7 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
       }
       return [checks.length,document.body.scrollWidth,innerWidth];
     })()`);
-    assert.deepEqual(r,[122,w,w]);
+    assert.deepEqual(r,[130,w,w]);
     const review=await ev(`(()=>{
       change(sets.findIndex(s=>s.edit));
       const click=s=>document.querySelector(s).click();
@@ -313,6 +313,90 @@ for(const [w,h] of [[1360,950],[390,844],[340,780]]){
     })()`);
     assert.equal(rush[0],8);assert.ok(rush[1]>=rush[0]&&rush[2]>=rush[0]);
     if(prefix)await page.shot(prefix+'surge'+w+'.jpg');
+    const offers=await ev(`(()=>{
+      change(sets.findIndex(s=>s.windowed));
+      $('forecasts').open=true;
+      $('guardReview').open=true;
+      const [a,b]=panels;
+      const spot=()=>{
+        if(document.body.scrollWidth>innerWidth)throw Error('Decision display overflow');
+        if($('forecasts').hidden||$('windowIntro').hidden||$('windowGloss').hidden||!$('leadGloss').hidden||
+          !$('leadIntro').hidden||$('afterPair').hidden||!$('forecastTip').hidden)throw Error('Rush forecasts');
+        if($('windowVerdict').textContent.includes('optional')!==!!set.release)throw Error('Wrong verdict');
+      };
+      const pick=(p,k)=>{p.select.value=k;p.select.dispatchEvent(new Event('change'))};
+      let inspected=0;
+      for(let j=0;j<set.entries.length;j++){
+        layout(j);
+        if(a.key!==set.modes[0]||b.key!==set.modes[1])throw Error('Wrong default rhythm');
+        spot();
+        for(const k of ['model','private','simple','individual']){
+          pick(b,k);
+          if($('guardReview').hidden||b.defences.length!==b.data.blocks.length)throw Error('Missing defences');
+          for(const [index,defence] of b.defences.entries()){
+            const {ms,i,until,losses}=b.data.blocks[index];
+            const row=defence.row;
+            row.querySelector('.caught').click();
+            if(focus!==i||Math.round(t*1000)!==ms||!row.classList.contains('active'))throw Error('Defence jump');
+            const list=row.querySelectorAll('.passed');
+            if(list.length!==losses.length)throw Error('Missing follow-ups');
+            for(const [pos,hit] of losses.entries()){
+              list[pos].click();
+              if(focus!==hit[1]||Math.round(t*1000)!==hit[0]||!row.classList.contains('active'))throw Error('Opening jump');
+            }
+            t=until/1000;paint();
+            if(row.classList.contains('active'))throw Error('Guard still committed');
+            spot();
+          }
+          const i=b.data.offers.findIndex(rs=>rs.length>1);
+          if(i<0)throw Error('No example pair of decisions');
+          follow(i);
+          const rows=b.data.offers[i],box=$('optionsB');
+          t=0;paint();
+          if(!b.prevEstimate.disabled||b.nextEstimate.disabled||box.querySelector('table'))throw Error('Future leak');
+          b.nextEstimate.click();
+          const check=(n,extra)=>{
+            const row=rows[n],body=box.querySelector('tbody'),tr=body.querySelector('tr.tried');
+            if(Math.round(t*1000)!==row[0]||body.rows.length!==3||+tr.dataset.action!==row[1])throw Error('Wrong action');
+            for(let q=0;q<3;q++){
+              const jump=4+q*7,cells=body.rows[q].cells;
+              const texts=extra?[(row[jump+6]/1000).toFixed(2)+' m',percent(row[jump+1]),percent(row[jump+5])]:
+                [percent(row[jump+2]),percent(row[jump+3]),percent(row[jump+4])];
+              if(cells.length!==5||[...texts,percent(row[jump])].some((v,u)=>cells[u+1].textContent!==v))throw Error('Wrong prediction');
+            }
+            if(!box.querySelector('.offerLine').textContent.includes(scene.names[i]))throw Error('Wrong body');
+            spot();
+            inspected++;
+          };
+          check(0,false);
+          t+=.33;paint();
+          box.querySelector('.when').click();check(0,false);
+          b.nextEstimate.click();check(1,false);
+          $('extraStats').click();check(1,true);
+          $('extraStats').click();b.prevEstimate.click();check(0,false);
+          t=16;paint();if(!b.nextEstimate.disabled)throw Error('Past the last choice');
+        }
+        for(const k of ['usual','previous']){
+          pick(b,k);
+          if($('optionsB').querySelector('table')||!b.prevEstimate.disabled||!b.nextEstimate.disabled)throw Error('Phantom choice');
+          spot();
+        }
+        pick(b,'model');
+        follow(-1);if($('forecasts').querySelector('table'))throw Error('Unfocused choices');
+        $('findPair').click();spot();
+      }
+      const total=set.entries.length;
+      change(sets.findIndex(s=>s.split));
+      if($('guardReview').open||!$('guardReview').hidden)throw Error('Guard review stayed visible');
+      if(!$('windowIntro').hidden||$('leadGloss').hidden||methods.previous[0]!=='Earlier timing')throw Error('Stale forecasts');
+      change(sets.findIndex(s=>s.surge));
+      if(!$('forecasts').hidden||$('forecasts').open||methods.model[0]!=='Shared timing')throw Error('Stale mode');
+      change(sets.findIndex(s=>s.windowed));$('forecasts').open=true;
+      window.scrollTo(0,0);
+      return [total,inspected];
+    })()`);
+    assert.equal(offers[0],8);assert.equal(offers[1],offers[0]*20);
+    if(prefix)await page.shot(prefix+'windows'+w+'.jpg');
     if(w===340){
       for(const width of [320,340,351,390,391,400,410,411,425]){
         await page.send('Emulation.setDeviceMetricsOverride',{width,height:h,deviceScaleFactor:1,mobile:false});

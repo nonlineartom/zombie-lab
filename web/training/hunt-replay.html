@@ -203,6 +203,29 @@ canvas.runChart[hidden]{display:none}
 #pairResults .track span{color:#a6bcbc}
 #pairResults .track button{color:#ffcfaa;font-variant-numeric:tabular-nums}
 @media(max-width:410px){#pairResults section{padding:8px}#pairResults{margin:0 7px 8px}#pairResults button{font-size:11px;padding:4px}}
+#guardReview{border:1px solid var(--line);border-radius:12px;background:var(--box);margin-bottom:16px;scroll-margin:12px}
+#guardReview summary{cursor:pointer;padding:13px 16px;font-size:14px;font-weight:680}
+#guardReview p{margin:0 14px 12px;font-size:12px;color:var(--mid)}
+#guardResults{margin:0 14px 12px}
+#guardResults section{padding:10px;border-radius:8px;background:#0e191c;min-width:0}
+#guardResults h3{margin:0 0 7px;font-size:13px}
+#guardResults small{display:block;margin:3px 0 5px;color:var(--mid);font-size:12px}
+.cooldown{margin-top:8px;border-top:1px solid #293537;padding-top:8px}
+.cooldown button{display:flex;align-items:center;width:100%;padding:6px 8px;gap:6px;font-size:12px;margin:4px 0 0}
+.cooldown .attacker{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.cooldown time{white-space:nowrap;font:600 11px var(--mono)}
+.cooldown button b{color:var(--tint);font:700 12px var(--mono)}
+.cooldown .passed{color:#ffb798;background:#35261f;border-color:#614037}
+.cooldown .passed:hover{background:#442f27}
+.cooldown.active .caught{outline:1px solid #70eacb}
+#guardResults .cooldown.active small{color:#70eacb}
+@media(max-width:750px){#guardReview{scroll-margin-top:110px}}
+@media(max-width:410px){#guardResults{margin:0 6px 8px}#guardResults section{padding:9px}.cooldown button{font-size:11px}}
+#extraStats,#forecasts .when{font-size:12px;padding:4px 8px;min-height:30px;border-color:#856c43;color:#fbd17d}
+#extraStats{margin:0 6px 4px 0}
+#forecasts .offerLine{display:flex;align-items:center;gap:8px}
+#forecasts .when{flex-shrink:0;font-variant-numeric:tabular-nums}
+#forecasts #windowVerdict{padding:8px 11px;border-left:2px solid #70eacb;background:#152a2a;color:#bff5e6}
 </style>
 </head>
 <body>
@@ -249,11 +272,23 @@ canvas.runChart[hidden]{display:none}
 <div class="panes" id="pairResults"></div>
 <p>A and B mark the maps where the two zombies were rushing together. Pick a time to return to the rush or a hit to see the contact. The comparison stays on that pair as the chase plays. Damage stops at 100 HP.</p>
 </details>
+<details id="guardReview" hidden>
+<summary>Who got past the player’s guard?</summary>
+<p>Each parry or shove commits the player to one zombie. Select it to go to the catch. Orange marks a hit by another attacker before the player could defend again. Select a hit to follow that zombie on both maps.</p>
+<div class="panes" id="guardResults"></div>
+<p>Both the catch and the return of the guard must fall inside the recording. Hits exactly at either endpoint are excluded. Damage stops at 100 HP.</p>
+</details>
 <details id="forecasts" hidden>
-<summary>What did the network expect?</summary>
-<p>Each map shows the last decision by the zombie you follow. The <strong>highlight</strong> marks the move it actually tried. <span id="sourceNote">Only Learned timing follows the recommendation.</span> Each comparison uses the view from that map at that instant.</p>
+<summary id="forecastTitle">What did the network expect?</summary>
+<div id="windowIntro" hidden>
+<p id="windowVerdict"></p>
+<p><strong>Usual</strong> skips the timing signal for this choice. <strong>Soft</strong> joins with less slowing between bursts. <strong>Full</strong> uses the whole swing. Each choice lasts up to two seconds and can end early if the zombie loses sight, gets too close, makes contact or falls.</p>
+<p><button type="button" id="extraStats" aria-pressed="false">More forecasts</button> The highlight shows the last choice for the zombie you follow. The network gives estimates on both maps. Only Neural uses them to choose. <span id="windowRule"></span></p>
+</div>
+<p id="leadIntro">Each map shows the last decision by the zombie you follow. The <strong>highlight</strong> marks the move it actually tried. <span id="sourceNote">Only Learned timing follows the recommendation.</span> Each comparison uses the view from that map at that instant.</p>
 <div class="panes"><section id="optionsA"></section><section id="optionsB"></section></div>
-<p>These are estimates over the next two seconds. <strong>Gain</strong> measures how far its own movement brings it towards the player's future position. <strong>Reach</strong> is the chance of getting within 1.42 m in balance. <strong>Fall</strong> and <strong>Hit</strong> estimate loss of balance and damaging contact. The network also weighs early progress, time close, expected damage, nearby attacks and the cost of changing pace.</p>
+<p id="windowGloss" hidden><strong>Rush</strong> estimates the chance of a burst during the last second of the forecast. <strong>Pair</strong> means the nearest eligible neighbour also rushes at that moment. <strong>Reach</strong> means getting within 2.25 m of the player while upright. <strong>Fall</strong> means losing balance at least once in the two seconds. <strong>Gain</strong> measures movement towards the player’s position when the choice began. <strong>Down</strong> is the share of time off balance. <strong>Touch</strong> includes contacts that do no damage.</p>
+<p id="leadGloss">These are estimates over the next two seconds. <strong>Gain</strong> measures how far its own movement brings it towards the player's future position. <strong>Reach</strong> is the chance of getting within 1.42 m in balance. <strong>Fall</strong> and <strong>Hit</strong> estimate loss of balance and damaging contact. The network also weighs early progress, time close, expected damage, nearby attacks and the cost of changing pace.</p>
 </details>
 <section id="take" hidden>
 <h2>Damage by attacker so far</h2>
@@ -308,6 +343,34 @@ const methods={
   sight:['Search cover','When sight breaks the pack estimates the target using reports and the nearby terrain.'],
   last:['Last sighting','The pack searches from the last known position without the learned map.']
 };
+const originalMethods={...methods};
+const rushMethods={
+  model:['Neural · shared','The network weighs progress, contact, nearby bursts and the risk of falling. Nearby zombies exchange timing signals.'],
+  private:['Neural · solo','The network chooses on its own rhythm. Neighbours still pass calls.'],
+  simple:['Rule · shared','A fixed rule chooses the response. Nearby zombies exchange timing signals.'],
+  individual:['Rule · solo','The same rule follows the zombie’s own rhythm. Calls still pass between neighbours.'],
+  previous:['Continuous','The earlier learned gates shape every stride without waiting for an opening.'],
+};
+const ruleText={
+  always:'The rule always selects Full.',
+  gentle:'The rule always selects Soft.',
+  nearby:'The rule selects Full only near an upright neighbour.',
+  flock:'The rule selects Soft only near an upright neighbour.',
+  careful:'The rule selects Soft only near an upright neighbour when both risk checks pass.'
+};
+function offerLabels(){
+  const windowed=!!set.windowed;
+  for(const k in rushMethods)methods[k]=(windowed?rushMethods:originalMethods)[k];
+  $('windowIntro').hidden=$('windowGloss').hidden=!windowed;
+  $('leadIntro').hidden=$('leadGloss').hidden=windowed;
+  $('forecastTitle').textContent=windowed?'Why join the rush?':'What did the network expect?';
+  if(!windowed)return;
+  $('windowVerdict').textContent=set.release?
+    'The optional Surges control uses '+methods[set.release][0]+'. Solo keeps calls and removes the timing exchange.':
+    'These experimental choices are available in this replay. The live pack keeps its usual pursuit.';
+  $('windowRule').textContent=ruleText[set.fixed]+(set.requiresPeer?' Neural also requires a neighbour.':'')+
+    ' A neighbour must be upright, visible and within three metres.';
+}
 const patterns={ramp:'Ramp sprint',sidestep:'Sidestep',charge:'Charge',turn:'Reversal',hold:'Hold ground'};
 const chips=['A','F','B','C','·'];
 for(const [i,k] of [...'afbc'].entries())methods[k]=[roles[i],''];
@@ -358,6 +421,8 @@ function panel(side){
   };
   obj.prev=arrow(-1);obj.next=arrow(1);
   obj.prevEstimate=arrow(-1);obj.nextEstimate=arrow(1);
+  obj.prevEstimate.onclick=()=>jumpChoice(obj,-1);
+  obj.nextEstimate.onclick=()=>jumpChoice(obj,1);
   obj.strip.append(text,obj.prev,obj.next);page.append(obj.strip);
   obj.chart=el('canvas','runChart');obj.chart.hidden=true;obj.chart.tabIndex=0;
   obj.chart.setAttribute('role','slider');
@@ -521,6 +586,7 @@ function load(){
   }
   compareDraws();
   if(set.surge)matchedRushes();
+  guardReview();
   $('meaning').textContent=set.surge?
     'The speed bars compare two 0.8 second intervals, updated every 0.2 seconds from 3 s. Gold marks a gain above 0.22 m/s with a speed above 0.62 m/s and more than 0.42 m/s towards the player. A mint underline marks a pair. One is the other’s nearest eligible neighbour within three metres with a clear line between them, and both rushed. Gaps exclude falls, crawlers, contact and the attack zone. The maps start with the same roles, traits and poses. Four examples favour shared timing on pack damage and four favour solo timing.':set.split?
     'Pace and lead compares two networks on a matched start. Every eligible Clever walker can adjust its approach. The later network can change the lead without a burst, or use an intermediate stride on any line. Four examples show a hit gained by the featured zombie and four show a hit lost compared with Earlier timing. Each opens on a move the earlier network could not choose.':set.closing?
@@ -569,8 +635,9 @@ function layout(index){
     panels.forEach((p,j)=>p.select.value=set.modes[j]);
     t=scene.at/1000;
   }
-  $('forecastTip').hidden=$('forecasts').hidden=!set.closing;
-  if(!set.closing)$('forecasts').open=false;
+  $('forecastTip').hidden=!set.closing;
+  $('forecasts').hidden=!set.closing&&!set.windowed;
+  if($('forecasts').hidden)$('forecasts').open=false;
   if(set.closing){
     panels.forEach((p,j)=>p.select.value=set.modes[j]);
     $('backTo').textContent='Find '+scene.names[scene.who];
@@ -586,6 +653,7 @@ function layout(index){
 }
 function change(index){
   set=sets[index];$('set').selectedIndex=index;
+  offerLabels();
   methods.usual=set.surge?['Usual pace','The ordinary full-cast pursuit without the timing signal.']:['Usual approach','Clever pursuers follow their normal forecast.'];
   if(set.closing){
     tactics=set.split?splitTactics:basicTactics;
@@ -667,6 +735,50 @@ function matchedRushes(){
   choices($('pairPick'),options,options.findIndex(x=>x[0]===here));
   showAfter();
 }
+function guardReview(){
+  const root=$('guardResults');
+  root.replaceChildren();
+  $('guardReview').hidden=!set.windowed;
+  if(!set.windowed){$('guardReview').open=false;return}
+  for(const p of panels){
+    const box=el('section');
+    root.append(box);
+    box.append(el('h3','',p.side+' · '+methods[p.key][0]));
+    const blocks=p.data.blocks;
+    if(!blocks.length)box.append(el('small','','No complete recovery in this recording.'));
+    const at=ms=>(ms/1000).toFixed(3)+' s';
+    function jump(type,ms,i,tag,detail){
+      const button=el('button',type);
+      button.type='button';
+      const role=p.data.roles[i];
+      button.style.setProperty('--tint',colours[role]);
+      button.append(el('time','',tag),el('b','',chips[role]),el('span','attacker',scene.names[i]),el('span','',detail));
+      button.title='Follow '+scene.names[i]+' at '+at(ms)+' on map '+p.side+' · '+roles[role];
+      button.onclick=()=>{
+        pause();t=ms/1000;follow(i);
+        p.chart.closest('article').scrollIntoView({block:'center'});
+      };
+      return button;
+    }
+    p.defences=blocks.map(({ms,until,i,kind,losses})=>{
+      const row=el('div','cooldown');
+      const note='Ready at '+at(until)+' · '+(until-ms)+' ms'+(losses.length?'':' · No follow-up hit');
+      row.append(jump('caught',ms,i,at(ms),types[kind]),el('small','',note));
+      for(const [when,who,type,damage] of losses){
+        row.append(jump('passed',when,who,'+'+(when-ms)+' ms',types[type]+' · −'+damage+' HP'));
+      }
+      box.append(row);return {ms,until,row};
+    });
+  }
+}
+function markDefence(p){
+  if(!$('guardReview').open)return;
+  const now=Math.round(t*1000);
+  for(const {ms,until,row} of p.defences)row.classList.toggle('active',ms<=now&&now<until);
+}
+$('guardReview').ontoggle=()=>{
+  if(set.windowed&&$('guardReview').open)panels.forEach(markDefence);
+};
 function showAfter(){
   const [at,i,j]=marked,end=Math.min(scene.seconds*1000,at+4000);
   const shorter=end<at+4000;
@@ -788,12 +900,67 @@ function graph(p,top){
   c.setAttribute('aria-valuetext',t.toFixed(2)+' seconds · '+p.choice.textContent+' · '+p.forecast.textContent);
 }
 function jumpChoice(panel,d){
-  const row=panel.data.steps[focus]?.filter(s=>d<0?s[0]<Math.round(t*1000):s[0]>Math.round(t*1000));
+  const data=set.windowed?panel.data.offers:panel.data.steps;
+  const row=data?.[focus]?.filter(s=>d<0?s[0]<Math.round(t*1000):s[0]>Math.round(t*1000));
   const step=row?.at(d<0?-1:0);
   if(step){pause();t=step[0]/1000;paint()}
 }
+let extras=false;
+$('extraStats').onclick=()=>{
+  extras=!extras;
+  $('extraStats').textContent=extras?'Main forecasts':'More forecasts';
+  $('extraStats').setAttribute('aria-pressed',String(extras));
+  paint();
+};
+const rhythms=['Usual','Soft','Full'];
+const percent=v=>v===0?'<0.1%':v===1000?'>99.9%':(v/10).toFixed(1)+'%';
+function explainRhythm(p,pick,box,label){
+  const series=p.data.offers?.[focus];
+  if(!pick){
+    const note=focus<0?'Follow a zombie to see its choices.':
+      !p.data.offers?'This pace runs without two-second decisions.':
+      series.length?'First decision at '+(series[0][0]/1000).toFixed(2)+' s.':'No opportunity in this chase.';
+    box.append(el('div','',note));
+    return;
+  }
+  const [ms,choice,near,careful,...values]=pick;
+  const back=el('button','when',(ms/1000).toFixed(2)+' s');
+  back.type='button';
+  back.title='Return to this decision on map '+p.side;
+  back.onclick=()=>{pause();t=ms/1000;paint()};
+  const rule=p.key==='simple'||p.key==='individual';
+  const needs=rule?!['always','gentle'].includes(set.fixed):set.requiresPeer;
+  const why=needs&&!near?'No visible neighbour nearby':
+    rule&&set.fixed==='careful'&&!careful?'Risk check failed':
+    rule?'Fixed rule':choice===0?'Gain too small for the risk':'Best balance of gain and risk';
+  const note=el('div','offerLine');note.append(back,el('span','',scene.names[focus]+' · '+why));box.append(note);
+  const table=el('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+  table.setAttribute('aria-label',label+' forecasts for '+scene.names[focus]);
+  const fields=extras?['Pace','Gain','Down','Touch','Fall']:['Pace','Rush','Pair','Reach','Fall'];
+  for(const title of fields){
+    const cell=el('th','',title);cell.scope='col';head.append(cell);
+  }
+  for(const [i,name] of rhythms.entries()){
+    const row=body.insertRow(),cell=el('th','',name);
+    row.dataset.action=String(i);cell.scope='row';row.append(cell);
+    if(i===choice){
+      row.classList.add('tried');cell.setAttribute('aria-label','Chose '+name);
+    }
+    const [fall,down,rush,pair,reach,touch,gain]=values.slice(i*7);
+    if(extras)row.insertCell().textContent=(gain/1000).toFixed(2)+' m';
+    for(const value of extras?[down,touch,fall]:[rush,pair,reach,fall])row.insertCell().textContent=percent(value);
+  }
+  box.append(table);
+}
+function offerAt(p){
+  const series=p.data.offers?.[focus]||[],now=Math.round(t*1000);
+  explain(p,series.findLast(q=>q[0]<=now));
+  p.prevEstimate.disabled=!series.length||now<=series[0][0];
+  p.nextEstimate.disabled=!series.length||now>=series.at(-1)[0];
+}
 function explain(p,pick){
-  if(p.previous===pick&&p.subject===focus&&p.rule===p.key)return;
+  if(p.previous===pick&&p.subject===focus&&p.rule===p.key&&p.series===p.data&&p.more===extras)return;
+  p.series=p.data;p.more=extras;
   p.previous=pick;p.subject=focus;p.rule=p.key;
   const box=$('options'+p.side);
   const label=p.side+' · '+methods[p.key][0];
@@ -803,6 +970,7 @@ function explain(p,pick){
   }
   p.caption.textContent=label;
   while(box.childElementCount>1)box.lastElementChild.remove();
+  if(set.windowed)return explainRhythm(p,pick,box,label);
   if(!pick){
     box.append(el('div','',focus<0||p.data.roles[focus]!==3?'Follow a Clever zombie to compare its choices.':'No approach decision yet for '+scene.names[focus]+'.'));
     return;
@@ -825,7 +993,7 @@ function explain(p,pick){
       row.classList.add('tried');cell.setAttribute('aria-label','Tried '+tactics[j]);
     }
     row.insertCell().textContent=(gain/100).toFixed(2)+' m';
-    for(const value of probs)row.insertCell().textContent=value===0?'<0.1%':value===1000?'>99.9%':(value/10).toFixed(1)+'%';
+    for(const value of probs)row.insertCell().textContent=percent(value);
   }
   box.append(table);
 }
@@ -1023,6 +1191,7 @@ function paint(){
     p.pos=poses(p.data,t);
     p.mark=set.closing?decision(p):undefined;
     if(set.surge)showSurge(p);
+    if(set.windowed){offerAt(p);markDefence(p)}
     if(p.tracked!==focus){
       p.tracked=focus;p.when=p.first?.get(focus);
       p.count.hidden=!!(set.closing||set.surge)&&focus>=0;p.strike.hidden=!p.count.hidden;
@@ -1083,7 +1252,7 @@ document.addEventListener('keydown',e=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 window.addEventListener('resize',paint);
 choices($('set'),sets.map((s,i)=>[i,s.n+'  ·  '+s.title]));
-const first=location.hash==='#surges'?sets.findIndex(s=>s.surge):location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#pace'?sets.findIndex(s=>s.split):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
+const first=location.hash==='#windows'?sets.findIndex(s=>s.windowed):location.hash==='#surges'?sets.findIndex(s=>s.surge):location.hash==='#swap'?sets.findIndex(s=>s.edit):location.hash==='#one'?sets.findIndex(s=>s.single):location.hash==='#pace'?sets.findIndex(s=>s.split):location.hash==='#closing'?sets.findIndex(s=>s.closing):0;
 change(Math.max(0,first));
 </script>
 </body>

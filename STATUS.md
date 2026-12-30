@@ -12,7 +12,7 @@ Against a simulated evasive player, the share of four-body chases with a damagin
 
 In [1,600 additional layouts](evidence/hunt/windows/test.json), neural Surges raised the rate of nearby paired rushes from 9.55% with solo timing to 17.10% with shared timing. The first attacker changed on 751 of 1,537 starts where both versions hit. Compared with usual pursuit, shared timing added 0.58 falls per pack and reduced mean damage by 0.82 HP. The Wild subset added 0.69 falls. The game starts with Surges off.
 
-The offline replay includes 122 layouts. Select **Yard surges** to compare two runners over the same four seconds in two versions of a chase. **Edit one role** holds 25 of the 26 assignments fixed. **Swap roles** offers all 24 arrangements in a four-body ambush. **Clever choices** and **Pace and lead** show a pursuer deciding whether to accelerate or change course. Use the arrows to step through its forecasts and **First hit** to see whether it reached the player.
+The offline replay includes 130 layouts. **Join the rush** shows the last pace decision for any runner, all three forecasts and who got through while the player recovered from a parry or shove. Select **Yard surges** to compare two runners over the same four seconds in two versions of a chase. **Edit one role** holds 25 of the 26 assignments fixed. **Swap roles** offers all 24 arrangements in a four-body ambush. **Clever choices** and **Pace and lead** show a pursuer deciding whether to accelerate or change course. Use the arrows to step through its forecasts and **First hit** to see whether it reached the player.
 
 ## Second cast and master lab · 29 December 2026
 
