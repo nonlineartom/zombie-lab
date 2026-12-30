@@ -16,14 +16,14 @@ const gap=160,first=40,final=first+5*gap;
 const pose=f=>[f.x.slice(),f.y.slice(),f.vx.slice(),f.vy.slice()];
 const total=v=>v.reduce((s,x)=>s+x,0);
 
-export function continuous(n,seed,w,shape,mode,record=false){
+export function continuous(n,seed,w,shape,mode,record=false,offset=0){
   assert((interventions.includes(mode)||individual.includes(mode))&&['moving','fixed'].includes(shape));
   const open=n===48,rand=rng(seed*139487+400);
   const {a,m,f}=group(n,seed,w,{},open?[]:district,n===6000?waveHalf:50);
   const tx=open?13:0,ty=0;
   const side=open&&seed%2?-1:1;
-  const ex=open?7+rand():14,ey=open?side*(4+rand()):4;
-  const sx=shape==='fixed'?ex:open?ex+8:4;
+  const ex=open?7+rand():14+offset,ey=open?side*(4+rand()):4;
+  const sx=shape==='fixed'?ex:open?ex+8:4+offset;
   const radius=open?36:26,flock=f.swarm.flock;
   if(open){
     const noise=()=>rand()+rand()+rand()-1.5;

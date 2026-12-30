@@ -121,6 +121,25 @@ def individual(folder, shape):
     return s.result(7, tests)
 
 
+def place(folder, offset):
+    s = Study(folder, f"place-{offset}")
+    tests = []
+    fields = ("held", "committed", "laterCommitted", "inward", "outward")
+    for key in ["all", "prior", "quickSocial"]:
+        for field in fields:
+            tests.append(("repeat/"+key, "muted/"+key, field))
+    result = s.result(3, tests)
+    result["source"] = dict(start=[4+offset, 4], end=[14+offset, 4], radius=26)
+    # Keep crowd counts alongside conditional rates. The size of an exposed
+    # subgroup can change when the path moves to a different part of town.
+    result["perRun"] = {k: {field: rounded(s.matrix(k, field).mean()) for field in s.stats[k]}
+                        for k in s.keys}
+    result["runs"] = [dict(fit=SEEDS[i], seed=s.layouts[j], calls=trial["repeat/all"],
+                           muted=trial["muted/all"])
+                      for i, rows in enumerate(s.data) for j, trial in enumerate(rows)]
+    return result
+
+
 def save(path, obj):
     obj = {"fitOrder": SEEDS, "bootstrapReplicates": BOOTSTRAPS, **obj}
     path.write_text(json.dumps(obj, indent=2, allow_nan=False)+"\n")
@@ -136,6 +155,7 @@ if __name__ == "__main__":
                         help="write separate files for the optional renewal model")
     parser.add_argument("--loop", type=int, nargs="+")
     parser.add_argument("--changes", action="store_true")
+    parser.add_argument("--place", action="store_true")
     parser.add_argument("--individual", action="store_true")
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -146,6 +166,8 @@ if __name__ == "__main__":
     if args.changes:
         save(args.out/"changes.json", {scene: transitions(args.folder, scene)
                                       for scene in ("moving", "fixed")})
+    if args.place:
+        save(args.out/"placement.json", {f"offset-{x}": place(args.folder, x) for x in (0, 12, 24)})
     if args.individual:
         save(args.out/"individual.json", {scene: individual(args.folder, scene)
                                          for scene in ("moving", "fixed")})

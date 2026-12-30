@@ -1,0 +1,3335 @@
+{
+  "fitOrder": [
+    317,
+    593,
+    883
+  ],
+  "bootstrapReplicates": 4096,
+  "offset-0": {
+    "starts": 8,
+    "first": 89200,
+    "last": 89207,
+    "trials": 72,
+    "pooled": {
+      "repeat/all": {
+        "n": 144000,
+        "hears": 0.294375,
+        "held": 0.1226181,
+        "diverted": 0.0002917,
+        "committed": 0.0002778,
+        "laterCommitted": 0.0008333,
+        "inward": 0.0022222,
+        "outward": 0.0029097,
+        "inwardChoice": 0.0011806
+      },
+      "repeat/prior": {
+        "n": 11338,
+        "hears": 1.0,
+        "held": 0.4108308,
+        "diverted": 8.82e-05,
+        "committed": 8.82e-05,
+        "laterCommitted": 0.000441,
+        "inward": 0.0002646,
+        "outward": 0.0002646,
+        "inwardChoice": 0.0002646
+      },
+      "repeat/new": {
+        "n": 108142,
+        "hears": 0.0621683,
+        "held": 0.0236911,
+        "diverted": 3.7e-05,
+        "committed": 3.7e-05,
+        "laterCommitted": 0.0001387,
+        "inward": 0.0018772,
+        "outward": 0.001461,
+        "inwardChoice": 0.0008137
+      },
+      "repeat/experienced": {
+        "n": 11338,
+        "hears": 1.0,
+        "held": 0.4108308,
+        "diverted": 8.82e-05,
+        "committed": 8.82e-05,
+        "laterCommitted": 0.000441,
+        "inward": 0.0002646,
+        "outward": 0.0002646,
+        "inwardChoice": 0.0002646
+      },
+      "repeat/quickSocial": {
+        "n": 9666,
+        "hears": 0.2968136,
+        "held": 0.271467,
+        "diverted": 0.0007242,
+        "committed": 0.0007242,
+        "laterCommitted": 0.0015518,
+        "inward": 0.0018622,
+        "outward": 0.0047589,
+        "inwardChoice": 0.0012415
+      },
+      "muted/all": {
+        "n": 144000,
+        "hears": 0.2943333,
+        "held": 0.0986389,
+        "diverted": 0.0002361,
+        "committed": 0.0002222,
+        "laterCommitted": 0.0005972,
+        "inward": 0.0020833,
+        "outward": 0.0024931,
+        "inwardChoice": 0.0011597
+      },
+      "muted/prior": {
+        "n": 11338,
+        "hears": 1.0,
+        "held": 0.3025225,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "laterCommitted": 0.0002646,
+        "inward": 0.0002646,
+        "outward": 8.82e-05,
+        "inwardChoice": 0.0002646
+      },
+      "muted/new": {
+        "n": 108142,
+        "hears": 0.062159,
+        "held": 0.0205748,
+        "diverted": 3.7e-05,
+        "committed": 3.7e-05,
+        "laterCommitted": 8.32e-05,
+        "inward": 0.0016737,
+        "outward": 0.0012484,
+        "inwardChoice": 0.000786
+      },
+      "muted/experienced": {
+        "n": 11338,
+        "hears": 1.0,
+        "held": 0.3025225,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "laterCommitted": 0.0002646,
+        "inward": 0.0002646,
+        "outward": 8.82e-05,
+        "inwardChoice": 0.0002646
+      },
+      "muted/quickSocial": {
+        "n": 9666,
+        "hears": 0.2968136,
+        "held": 0.1515622,
+        "diverted": 0.0006207,
+        "committed": 0.0006207,
+        "laterCommitted": 0.0007242,
+        "inward": 0.0013449,
+        "outward": 0.0042417,
+        "inwardChoice": 0.0012415
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0239792,
+        "interval": [
+          0.0228403,
+          0.0250417
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0234792,
+          0.024375,
+          0.0240833
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 5.56e-05,
+        "interval": [
+          1.39e-05,
+          0.0001016
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -2.08e-05,
+          0.0001042,
+          8.33e-05
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "laterCommitted",
+        "difference": 0.0002361,
+        "interval": [
+          0.0001389,
+          0.0003264
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.00025,
+          0.0001875,
+          0.0002708
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "inward",
+        "difference": 0.0001389,
+        "interval": [
+          1.39e-05,
+          0.0002708
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0002708,
+          4.17e-05,
+          0.0001042
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "outward",
+        "difference": 0.0004167,
+        "interval": [
+          0.0002014,
+          0.0006458
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0001458,
+          0.0005,
+          0.0006042
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.1083083,
+        "interval": [
+          0.0998563,
+          0.1181519
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1106113,
+          0.1047342,
+          0.1095818
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 8.82e-05,
+        "interval": [
+          0.0,
+          0.0002521
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0002645,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "laterCommitted",
+        "difference": 0.0001764,
+        "interval": [
+          -0.0001782,
+          0.0004479
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0005292,
+          0.0002645,
+          -0.0002647
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "inward",
+        "difference": 0.0,
+        "interval": [
+          -0.0002603,
+          0.0002628
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0002646,
+          -0.0002645,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "outward",
+        "difference": 0.0001764,
+        "interval": [
+          -0.0001809,
+          0.0006233
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.000529,
+          0.0
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.1199048,
+        "interval": [
+          0.114455,
+          0.1264676
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.1201117,
+          0.1198014,
+          0.1198014
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0001035,
+        "interval": [
+          0.0,
+          0.0003113
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0003104,
+          0.0003104,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "laterCommitted",
+        "difference": 0.0008276,
+        "interval": [
+          0.0003124,
+          0.0014384
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0012415,
+          0.0006207,
+          0.0006207
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "inward",
+        "difference": 0.0005173,
+        "interval": [
+          -0.0001024,
+          0.0011562
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0003104,
+          0.0009311,
+          0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "outward",
+        "difference": 0.0005173,
+        "interval": [
+          -0.0002067,
+          0.0013326
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0,
+          0.0012415,
+          0.0003104
+        ]
+      }
+    ],
+    "source": {
+      "start": [
+        4,
+        4
+      ],
+      "end": [
+        14,
+        4
+      ],
+      "radius": 26
+    },
+    "perRun": {
+      "repeat/all": {
+        "n": 6000.0,
+        "hears": 1766.25,
+        "held": 735.7083333,
+        "diverted": 1.75,
+        "committed": 1.6666667,
+        "laterCommitted": 5.0,
+        "inward": 13.3333333,
+        "outward": 17.4583333,
+        "inwardChoice": 7.0833333
+      },
+      "repeat/prior": {
+        "n": 472.4166667,
+        "hears": 472.4166667,
+        "held": 194.0833333,
+        "diverted": 0.0416667,
+        "committed": 0.0416667,
+        "laterCommitted": 0.2083333,
+        "inward": 0.125,
+        "outward": 0.125,
+        "inwardChoice": 0.125
+      },
+      "repeat/new": {
+        "n": 4505.9166667,
+        "hears": 280.125,
+        "held": 106.75,
+        "diverted": 0.1666667,
+        "committed": 0.1666667,
+        "laterCommitted": 0.625,
+        "inward": 8.4583333,
+        "outward": 6.5833333,
+        "inwardChoice": 3.6666667
+      },
+      "repeat/experienced": {
+        "n": 472.4166667,
+        "hears": 472.4166667,
+        "held": 194.0833333,
+        "diverted": 0.0416667,
+        "committed": 0.0416667,
+        "laterCommitted": 0.2083333,
+        "inward": 0.125,
+        "outward": 0.125,
+        "inwardChoice": 0.125
+      },
+      "repeat/quickSocial": {
+        "n": 402.75,
+        "hears": 119.5416667,
+        "held": 109.3333333,
+        "diverted": 0.2916667,
+        "committed": 0.2916667,
+        "laterCommitted": 0.625,
+        "inward": 0.75,
+        "outward": 1.9166667,
+        "inwardChoice": 0.5
+      },
+      "muted/all": {
+        "n": 6000.0,
+        "hears": 1766.0,
+        "held": 591.8333333,
+        "diverted": 1.4166667,
+        "committed": 1.3333333,
+        "laterCommitted": 3.5833333,
+        "inward": 12.5,
+        "outward": 14.9583333,
+        "inwardChoice": 6.9583333
+      },
+      "muted/prior": {
+        "n": 472.4166667,
+        "hears": 472.4166667,
+        "held": 142.9166667,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "laterCommitted": 0.125,
+        "inward": 0.125,
+        "outward": 0.0416667,
+        "inwardChoice": 0.125
+      },
+      "muted/new": {
+        "n": 4505.9166667,
+        "hears": 280.0833333,
+        "held": 92.7083333,
+        "diverted": 0.1666667,
+        "committed": 0.1666667,
+        "laterCommitted": 0.375,
+        "inward": 7.5416667,
+        "outward": 5.625,
+        "inwardChoice": 3.5416667
+      },
+      "muted/experienced": {
+        "n": 472.4166667,
+        "hears": 472.4166667,
+        "held": 142.9166667,
+        "diverted": 0.0,
+        "committed": 0.0,
+        "laterCommitted": 0.125,
+        "inward": 0.125,
+        "outward": 0.0416667,
+        "inwardChoice": 0.125
+      },
+      "muted/quickSocial": {
+        "n": 402.75,
+        "hears": 119.5416667,
+        "held": 61.0416667,
+        "diverted": 0.25,
+        "committed": 0.25,
+        "laterCommitted": 0.2916667,
+        "inward": 0.5416667,
+        "outward": 1.7083333,
+        "inwardChoice": 0.5
+      }
+    },
+    "runs": [
+      {
+        "fit": 317,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1784,
+          "held": 767,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 5,
+          "inward": 16,
+          "outward": 11,
+          "inwardChoice": 6
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1783,
+          "held": 613,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 3,
+          "inward": 12,
+          "outward": 10,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1718,
+          "held": 694,
+          "diverted": 6,
+          "committed": 5,
+          "laterCommitted": 10,
+          "inward": 9,
+          "outward": 18,
+          "inwardChoice": 4
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1718,
+          "held": 533,
+          "diverted": 6,
+          "committed": 5,
+          "laterCommitted": 8,
+          "inward": 9,
+          "outward": 17,
+          "inwardChoice": 4
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1641,
+          "held": 707,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 4,
+          "inward": 15,
+          "outward": 26,
+          "inwardChoice": 9
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1641,
+          "held": 569,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 2,
+          "inward": 18,
+          "outward": 23,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1748,
+          "held": 742,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 1,
+          "inward": 22,
+          "outward": 18,
+          "inwardChoice": 14
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1748,
+          "held": 603,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 0,
+          "inward": 22,
+          "outward": 21,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1914,
+          "held": 802,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 2,
+          "inward": 7,
+          "outward": 20,
+          "inwardChoice": 3
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1914,
+          "held": 672,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 3,
+          "inward": 4,
+          "outward": 11,
+          "inwardChoice": 1
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1843,
+          "held": 774,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 5,
+          "inward": 17,
+          "outward": 22,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1843,
+          "held": 637,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 3,
+          "inward": 14,
+          "outward": 17,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1801,
+          "held": 729,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 2,
+          "inward": 15,
+          "outward": 9,
+          "inwardChoice": 5
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1801,
+          "held": 615,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 1,
+          "inward": 11,
+          "outward": 15,
+          "inwardChoice": 6
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1673,
+          "held": 700,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 9,
+          "inward": 16,
+          "outward": 16,
+          "inwardChoice": 11
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1673,
+          "held": 546,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 6,
+          "inward": 14,
+          "outward": 19,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1788,
+          "held": 758,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 5,
+          "inward": 8,
+          "outward": 17,
+          "inwardChoice": 5
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1788,
+          "held": 620,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 4,
+          "inward": 10,
+          "outward": 14,
+          "inwardChoice": 6
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1764,
+          "held": 734,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 8,
+          "inward": 20,
+          "outward": 9,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1763,
+          "held": 569,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 6,
+          "inward": 19,
+          "outward": 7,
+          "inwardChoice": 9
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1641,
+          "held": 666,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 4,
+          "inward": 12,
+          "outward": 17,
+          "inwardChoice": 6
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1640,
+          "held": 511,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 1,
+          "inward": 10,
+          "outward": 15,
+          "inwardChoice": 4
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1714,
+          "held": 747,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 4,
+          "inward": 15,
+          "outward": 17,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1713,
+          "held": 592,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 5,
+          "inward": 13,
+          "outward": 16,
+          "inwardChoice": 9
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1930,
+          "held": 827,
+          "diverted": 6,
+          "committed": 6,
+          "laterCommitted": 7,
+          "inward": 11,
+          "outward": 32,
+          "inwardChoice": 6
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1930,
+          "held": 686,
+          "diverted": 4,
+          "committed": 4,
+          "laterCommitted": 3,
+          "inward": 11,
+          "outward": 24,
+          "inwardChoice": 6
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1837,
+          "held": 781,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 2,
+          "inward": 9,
+          "outward": 19,
+          "inwardChoice": 9
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1837,
+          "held": 636,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 1,
+          "inward": 10,
+          "outward": 15,
+          "inwardChoice": 9
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1793,
+          "held": 743,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 2,
+          "inward": 10,
+          "outward": 18,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1793,
+          "held": 604,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 1,
+          "inward": 12,
+          "outward": 12,
+          "inwardChoice": 9
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1673,
+          "held": 679,
+          "diverted": 5,
+          "committed": 5,
+          "laterCommitted": 4,
+          "inward": 12,
+          "outward": 14,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1673,
+          "held": 547,
+          "diverted": 4,
+          "committed": 4,
+          "laterCommitted": 6,
+          "inward": 10,
+          "outward": 16,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1785,
+          "held": 742,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 8,
+          "inward": 13,
+          "outward": 17,
+          "inwardChoice": 6
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1785,
+          "held": 598,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 4,
+          "inward": 12,
+          "outward": 13,
+          "inwardChoice": 4
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1756,
+          "held": 709,
+          "diverted": 3,
+          "committed": 3,
+          "laterCommitted": 16,
+          "inward": 7,
+          "outward": 37,
+          "inwardChoice": 3
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1756,
+          "held": 550,
+          "diverted": 3,
+          "committed": 3,
+          "laterCommitted": 13,
+          "inward": 7,
+          "outward": 35,
+          "inwardChoice": 3
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1641,
+          "held": 673,
+          "diverted": 3,
+          "committed": 3,
+          "laterCommitted": 3,
+          "inward": 20,
+          "outward": 18,
+          "inwardChoice": 7
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1641,
+          "held": 531,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 1,
+          "inward": 22,
+          "outward": 13,
+          "inwardChoice": 9
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1728,
+          "held": 719,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 6,
+          "inward": 17,
+          "outward": 15,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1727,
+          "held": 579,
+          "diverted": 0,
+          "committed": 0,
+          "laterCommitted": 6,
+          "inward": 15,
+          "outward": 10,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1922,
+          "held": 802,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 2,
+          "inward": 17,
+          "outward": 13,
+          "inwardChoice": 4
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1922,
+          "held": 668,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 1,
+          "inward": 11,
+          "outward": 12,
+          "inwardChoice": 2
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1826,
+          "held": 756,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 4,
+          "inward": 6,
+          "outward": 13,
+          "inwardChoice": 4
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1826,
+          "held": 596,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 4,
+          "inward": 9,
+          "outward": 8,
+          "inwardChoice": 6
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1796,
+          "held": 716,
+          "diverted": 3,
+          "committed": 2,
+          "laterCommitted": 3,
+          "inward": 15,
+          "outward": 8,
+          "inwardChoice": 9
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1795,
+          "held": 591,
+          "diverted": 2,
+          "committed": 1,
+          "laterCommitted": 3,
+          "inward": 13,
+          "outward": 6,
+          "inwardChoice": 7
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1674,
+          "held": 690,
+          "diverted": 2,
+          "committed": 2,
+          "laterCommitted": 4,
+          "inward": 11,
+          "outward": 15,
+          "inwardChoice": 7
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1674,
+          "held": 538,
+          "diverted": 1,
+          "committed": 1,
+          "laterCommitted": 1,
+          "inward": 12,
+          "outward": 10,
+          "inwardChoice": 6
+        }
+      }
+    ]
+  },
+  "offset-12": {
+    "starts": 8,
+    "first": 89200,
+    "last": 89207,
+    "trials": 72,
+    "pooled": {
+      "repeat/all": {
+        "n": 144000,
+        "hears": 0.245625,
+        "held": 0.1029861,
+        "diverted": 0.0291736,
+        "committed": 0.0260625,
+        "laterCommitted": 0.040625,
+        "inward": 0.00625,
+        "outward": 0.0517361,
+        "inwardChoice": 0.0033819
+      },
+      "repeat/prior": {
+        "n": 11779,
+        "hears": 0.9997453,
+        "held": 0.5007216,
+        "diverted": 0.1908481,
+        "committed": 0.1641905,
+        "laterCommitted": 0.2786315,
+        "inward": 0.0041599,
+        "outward": 0.3576704,
+        "inwardChoice": 0.0007641
+      },
+      "repeat/new": {
+        "n": 113029,
+        "hears": 0.0419184,
+        "held": 0.0137841,
+        "diverted": 0.0018048,
+        "committed": 0.0016987,
+        "laterCommitted": 0.0024772,
+        "inward": 0.0025657,
+        "outward": 0.0033443,
+        "inwardChoice": 0.0010263
+      },
+      "repeat/experienced": {
+        "n": 11776,
+        "hears": 1.0,
+        "held": 0.5008492,
+        "diverted": 0.1908967,
+        "committed": 0.1642323,
+        "laterCommitted": 0.2787024,
+        "inward": 0.004161,
+        "outward": 0.3577615,
+        "inwardChoice": 0.0007643
+      },
+      "repeat/quickSocial": {
+        "n": 9666,
+        "hears": 0.2534658,
+        "held": 0.1777364,
+        "diverted": 0.0475895,
+        "committed": 0.0475895,
+        "laterCommitted": 0.07066,
+        "inward": 0.0066211,
+        "outward": 0.075419,
+        "inwardChoice": 0.0052762
+      },
+      "muted/all": {
+        "n": 144000,
+        "hears": 0.2456042,
+        "held": 0.0951111,
+        "diverted": 0.0268333,
+        "committed": 0.0239931,
+        "laterCommitted": 0.036375,
+        "inward": 0.0059931,
+        "outward": 0.0467361,
+        "inwardChoice": 0.0032083
+      },
+      "muted/prior": {
+        "n": 11779,
+        "hears": 0.9997453,
+        "held": 0.4726208,
+        "diverted": 0.1780287,
+        "committed": 0.1534086,
+        "laterCommitted": 0.2483233,
+        "inward": 0.0051787,
+        "outward": 0.321844,
+        "inwardChoice": 0.0005943
+      },
+      "muted/new": {
+        "n": 113029,
+        "hears": 0.0419008,
+        "held": 0.0129347,
+        "diverted": 0.0015837,
+        "committed": 0.0014952,
+        "laterCommitted": 0.0021853,
+        "inward": 0.0025392,
+        "outward": 0.0032293,
+        "inwardChoice": 0.0010263
+      },
+      "muted/experienced": {
+        "n": 11776,
+        "hears": 1.0,
+        "held": 0.4727412,
+        "diverted": 0.178074,
+        "committed": 0.1534477,
+        "laterCommitted": 0.2483865,
+        "inward": 0.00518,
+        "outward": 0.321926,
+        "inwardChoice": 0.0005944
+      },
+      "muted/quickSocial": {
+        "n": 9666,
+        "hears": 0.2533623,
+        "held": 0.1418374,
+        "diverted": 0.0391061,
+        "committed": 0.0384854,
+        "laterCommitted": 0.0577281,
+        "inward": 0.0064142,
+        "outward": 0.06497,
+        "inwardChoice": 0.0042417
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.007875,
+        "interval": [
+          0.00675,
+          0.0088889
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0079375,
+          0.0077708,
+          0.0079167
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0020694,
+        "interval": [
+          0.0016042,
+          0.0024722
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0020208,
+          0.00175,
+          0.0024375
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "laterCommitted",
+        "difference": 0.00425,
+        "interval": [
+          0.003375,
+          0.0051363
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0036875,
+          0.0048542,
+          0.0042083
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "inward",
+        "difference": 0.0002569,
+        "interval": [
+          4.86e-05,
+          0.0004583
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0002292,
+          0.0003333,
+          0.0002083
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "outward",
+        "difference": 0.005,
+        "interval": [
+          0.0043681,
+          0.0056502
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.003875,
+          0.0053125,
+          0.0058125
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.0281009,
+        "interval": [
+          0.0244856,
+          0.0314655
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0295466,
+          0.0275159,
+          0.0272403
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0107819,
+        "interval": [
+          0.0065144,
+          0.0151331
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0091696,
+          0.0096815,
+          0.0134929
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "laterCommitted",
+        "difference": 0.0303082,
+        "interval": [
+          0.0264314,
+          0.0341657
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0259806,
+          0.0351592,
+          0.0297862
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "inward",
+        "difference": -0.0010188,
+        "interval": [
+          -0.0026742,
+          0.0007383
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.001783,
+          -0.0005096,
+          -0.0007637
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "outward",
+        "difference": 0.0358265,
+        "interval": [
+          0.0332024,
+          0.0381507
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0285278,
+          0.037707,
+          0.0412424
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.035899,
+        "interval": [
+          0.0308524,
+          0.0406374
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0353818,
+          0.0344507,
+          0.0378647
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.0091041,
+        "interval": [
+          0.0059072,
+          0.0123384
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0083799,
+          0.009311,
+          0.0096214
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "laterCommitted",
+        "difference": 0.0129319,
+        "interval": [
+          0.0090738,
+          0.0165461
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0108628,
+          0.0124146,
+          0.0155183
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "inward",
+        "difference": 0.0002069,
+        "interval": [
+          -0.0010263,
+          0.0015305
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0006207,
+          0.0003104,
+          -0.0003104
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "outward",
+        "difference": 0.010449,
+        "interval": [
+          0.0076813,
+          0.013127
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0083799,
+          0.0114836,
+          0.0114836
+        ]
+      }
+    ],
+    "source": {
+      "start": [
+        16,
+        4
+      ],
+      "end": [
+        26,
+        4
+      ],
+      "radius": 26
+    },
+    "perRun": {
+      "repeat/all": {
+        "n": 6000.0,
+        "hears": 1473.75,
+        "held": 617.9166667,
+        "diverted": 175.0416667,
+        "committed": 156.375,
+        "laterCommitted": 243.75,
+        "inward": 37.5,
+        "outward": 310.4166667,
+        "inwardChoice": 20.2916667
+      },
+      "repeat/prior": {
+        "n": 490.7916667,
+        "hears": 490.6666667,
+        "held": 245.75,
+        "diverted": 93.6666667,
+        "committed": 80.5833333,
+        "laterCommitted": 136.75,
+        "inward": 2.0416667,
+        "outward": 175.5416667,
+        "inwardChoice": 0.375
+      },
+      "repeat/new": {
+        "n": 4709.5416667,
+        "hears": 197.4166667,
+        "held": 64.9166667,
+        "diverted": 8.5,
+        "committed": 8.0,
+        "laterCommitted": 11.6666667,
+        "inward": 12.0833333,
+        "outward": 15.75,
+        "inwardChoice": 4.8333333
+      },
+      "repeat/experienced": {
+        "n": 490.6666667,
+        "hears": 490.6666667,
+        "held": 245.75,
+        "diverted": 93.6666667,
+        "committed": 80.5833333,
+        "laterCommitted": 136.75,
+        "inward": 2.0416667,
+        "outward": 175.5416667,
+        "inwardChoice": 0.375
+      },
+      "repeat/quickSocial": {
+        "n": 402.75,
+        "hears": 102.0833333,
+        "held": 71.5833333,
+        "diverted": 19.1666667,
+        "committed": 19.1666667,
+        "laterCommitted": 28.4583333,
+        "inward": 2.6666667,
+        "outward": 30.375,
+        "inwardChoice": 2.125
+      },
+      "muted/all": {
+        "n": 6000.0,
+        "hears": 1473.625,
+        "held": 570.6666667,
+        "diverted": 161.0,
+        "committed": 143.9583333,
+        "laterCommitted": 218.25,
+        "inward": 35.9583333,
+        "outward": 280.4166667,
+        "inwardChoice": 19.25
+      },
+      "muted/prior": {
+        "n": 490.7916667,
+        "hears": 490.6666667,
+        "held": 231.9583333,
+        "diverted": 87.375,
+        "committed": 75.2916667,
+        "laterCommitted": 121.875,
+        "inward": 2.5416667,
+        "outward": 157.9583333,
+        "inwardChoice": 0.2916667
+      },
+      "muted/new": {
+        "n": 4709.5416667,
+        "hears": 197.3333333,
+        "held": 60.9166667,
+        "diverted": 7.4583333,
+        "committed": 7.0416667,
+        "laterCommitted": 10.2916667,
+        "inward": 11.9583333,
+        "outward": 15.2083333,
+        "inwardChoice": 4.8333333
+      },
+      "muted/experienced": {
+        "n": 490.6666667,
+        "hears": 490.6666667,
+        "held": 231.9583333,
+        "diverted": 87.375,
+        "committed": 75.2916667,
+        "laterCommitted": 121.875,
+        "inward": 2.5416667,
+        "outward": 157.9583333,
+        "inwardChoice": 0.2916667
+      },
+      "muted/quickSocial": {
+        "n": 402.75,
+        "hears": 102.0416667,
+        "held": 57.125,
+        "diverted": 15.75,
+        "committed": 15.5,
+        "laterCommitted": 23.25,
+        "inward": 2.5833333,
+        "outward": 26.1666667,
+        "inwardChoice": 1.7083333
+      }
+    },
+    "runs": [
+      {
+        "fit": 317,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1574,
+          "held": 708,
+          "diverted": 166,
+          "committed": 144,
+          "laterCommitted": 242,
+          "inward": 28,
+          "outward": 328,
+          "inwardChoice": 13
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1574,
+          "held": 648,
+          "diverted": 147,
+          "committed": 130,
+          "laterCommitted": 217,
+          "inward": 22,
+          "outward": 297,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1337,
+          "held": 582,
+          "diverted": 146,
+          "committed": 136,
+          "laterCommitted": 239,
+          "inward": 16,
+          "outward": 304,
+          "inwardChoice": 7
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1337,
+          "held": 547,
+          "diverted": 141,
+          "committed": 131,
+          "laterCommitted": 231,
+          "inward": 21,
+          "outward": 289,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1350,
+          "held": 532,
+          "diverted": 197,
+          "committed": 172,
+          "laterCommitted": 240,
+          "inward": 52,
+          "outward": 289,
+          "inwardChoice": 30
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1350,
+          "held": 478,
+          "diverted": 178,
+          "committed": 154,
+          "laterCommitted": 205,
+          "inward": 47,
+          "outward": 265,
+          "inwardChoice": 25
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1436,
+          "held": 609,
+          "diverted": 241,
+          "committed": 210,
+          "laterCommitted": 257,
+          "inward": 59,
+          "outward": 287,
+          "inwardChoice": 41
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1436,
+          "held": 542,
+          "diverted": 219,
+          "committed": 190,
+          "laterCommitted": 226,
+          "inward": 64,
+          "outward": 263,
+          "inwardChoice": 45
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1613,
+          "held": 684,
+          "diverted": 166,
+          "committed": 151,
+          "laterCommitted": 253,
+          "inward": 29,
+          "outward": 294,
+          "inwardChoice": 12
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1613,
+          "held": 631,
+          "diverted": 149,
+          "committed": 134,
+          "laterCommitted": 219,
+          "inward": 30,
+          "outward": 275,
+          "inwardChoice": 11
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1580,
+          "held": 659,
+          "diverted": 133,
+          "committed": 123,
+          "laterCommitted": 178,
+          "inward": 46,
+          "outward": 239,
+          "inwardChoice": 22
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1580,
+          "held": 613,
+          "diverted": 124,
+          "committed": 114,
+          "laterCommitted": 154,
+          "inward": 44,
+          "outward": 210,
+          "inwardChoice": 23
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1453,
+          "held": 621,
+          "diverted": 172,
+          "committed": 148,
+          "laterCommitted": 230,
+          "inward": 30,
+          "outward": 310,
+          "inwardChoice": 20
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1453,
+          "held": 587,
+          "diverted": 166,
+          "committed": 144,
+          "laterCommitted": 223,
+          "inward": 31,
+          "outward": 296,
+          "inwardChoice": 24
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1447,
+          "held": 572,
+          "diverted": 176,
+          "committed": 160,
+          "laterCommitted": 261,
+          "inward": 37,
+          "outward": 333,
+          "inwardChoice": 19
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1447,
+          "held": 540,
+          "diverted": 164,
+          "committed": 150,
+          "laterCommitted": 248,
+          "inward": 27,
+          "outward": 303,
+          "inwardChoice": 14
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1541,
+          "held": 667,
+          "diverted": 159,
+          "committed": 148,
+          "laterCommitted": 250,
+          "inward": 37,
+          "outward": 333,
+          "inwardChoice": 19
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1541,
+          "held": 633,
+          "diverted": 152,
+          "committed": 141,
+          "laterCommitted": 214,
+          "inward": 34,
+          "outward": 292,
+          "inwardChoice": 17
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1346,
+          "held": 575,
+          "diverted": 157,
+          "committed": 144,
+          "laterCommitted": 239,
+          "inward": 19,
+          "outward": 301,
+          "inwardChoice": 13
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1346,
+          "held": 535,
+          "diverted": 151,
+          "committed": 136,
+          "laterCommitted": 221,
+          "inward": 19,
+          "outward": 288,
+          "inwardChoice": 11
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1367,
+          "held": 546,
+          "diverted": 205,
+          "committed": 175,
+          "laterCommitted": 243,
+          "inward": 47,
+          "outward": 325,
+          "inwardChoice": 18
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1367,
+          "held": 484,
+          "diverted": 189,
+          "committed": 161,
+          "laterCommitted": 217,
+          "inward": 53,
+          "outward": 299,
+          "inwardChoice": 21
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1442,
+          "held": 611,
+          "diverted": 229,
+          "committed": 207,
+          "laterCommitted": 291,
+          "inward": 52,
+          "outward": 334,
+          "inwardChoice": 33
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1442,
+          "held": 561,
+          "diverted": 218,
+          "committed": 199,
+          "laterCommitted": 274,
+          "inward": 46,
+          "outward": 310,
+          "inwardChoice": 29
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1604,
+          "held": 690,
+          "diverted": 179,
+          "committed": 160,
+          "laterCommitted": 295,
+          "inward": 34,
+          "outward": 345,
+          "inwardChoice": 17
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1604,
+          "held": 626,
+          "diverted": 161,
+          "committed": 143,
+          "laterCommitted": 247,
+          "inward": 30,
+          "outward": 300,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1582,
+          "held": 678,
+          "diverted": 140,
+          "committed": 130,
+          "laterCommitted": 216,
+          "inward": 33,
+          "outward": 255,
+          "inwardChoice": 16
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1580,
+          "held": 625,
+          "diverted": 128,
+          "committed": 119,
+          "laterCommitted": 168,
+          "inward": 29,
+          "outward": 214,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1458,
+          "held": 627,
+          "diverted": 177,
+          "committed": 159,
+          "laterCommitted": 247,
+          "inward": 37,
+          "outward": 336,
+          "inwardChoice": 14
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1458,
+          "held": 588,
+          "diverted": 163,
+          "committed": 145,
+          "laterCommitted": 224,
+          "inward": 32,
+          "outward": 304,
+          "inwardChoice": 13
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1455,
+          "held": 580,
+          "diverted": 171,
+          "committed": 156,
+          "laterCommitted": 250,
+          "inward": 32,
+          "outward": 348,
+          "inwardChoice": 19
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1455,
+          "held": 549,
+          "diverted": 165,
+          "committed": 151,
+          "laterCommitted": 233,
+          "inward": 32,
+          "outward": 315,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1544,
+          "held": 671,
+          "diverted": 174,
+          "committed": 154,
+          "laterCommitted": 247,
+          "inward": 29,
+          "outward": 333,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1544,
+          "held": 620,
+          "diverted": 151,
+          "committed": 131,
+          "laterCommitted": 217,
+          "inward": 30,
+          "outward": 296,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 1381,
+          "held": 583,
+          "diverted": 165,
+          "committed": 152,
+          "laterCommitted": 245,
+          "inward": 21,
+          "outward": 326,
+          "inwardChoice": 13
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1380,
+          "held": 540,
+          "diverted": 150,
+          "committed": 136,
+          "laterCommitted": 220,
+          "inward": 22,
+          "outward": 285,
+          "inwardChoice": 12
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 1370,
+          "held": 541,
+          "diverted": 199,
+          "committed": 166,
+          "laterCommitted": 228,
+          "inward": 50,
+          "outward": 314,
+          "inwardChoice": 27
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1369,
+          "held": 474,
+          "diverted": 173,
+          "committed": 148,
+          "laterCommitted": 199,
+          "inward": 46,
+          "outward": 277,
+          "inwardChoice": 25
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1430,
+          "held": 593,
+          "diverted": 219,
+          "committed": 189,
+          "laterCommitted": 273,
+          "inward": 46,
+          "outward": 322,
+          "inwardChoice": 35
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1430,
+          "held": 557,
+          "diverted": 199,
+          "committed": 177,
+          "laterCommitted": 259,
+          "inward": 44,
+          "outward": 301,
+          "inwardChoice": 31
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1599,
+          "held": 672,
+          "diverted": 143,
+          "committed": 132,
+          "laterCommitted": 263,
+          "inward": 32,
+          "outward": 324,
+          "inwardChoice": 18
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1599,
+          "held": 622,
+          "diverted": 127,
+          "committed": 116,
+          "laterCommitted": 228,
+          "inward": 26,
+          "outward": 289,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1566,
+          "held": 648,
+          "diverted": 166,
+          "committed": 150,
+          "laterCommitted": 205,
+          "inward": 32,
+          "outward": 259,
+          "inwardChoice": 15
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1567,
+          "held": 589,
+          "diverted": 140,
+          "committed": 128,
+          "laterCommitted": 185,
+          "inward": 34,
+          "outward": 213,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 1449,
+          "held": 603,
+          "diverted": 157,
+          "committed": 137,
+          "laterCommitted": 217,
+          "inward": 47,
+          "outward": 290,
+          "inwardChoice": 21
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1449,
+          "held": 567,
+          "diverted": 147,
+          "committed": 129,
+          "laterCommitted": 200,
+          "inward": 48,
+          "outward": 262,
+          "inwardChoice": 23
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 1446,
+          "held": 578,
+          "diverted": 164,
+          "committed": 150,
+          "laterCommitted": 241,
+          "inward": 55,
+          "outward": 321,
+          "inwardChoice": 35
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1446,
+          "held": 540,
+          "diverted": 162,
+          "committed": 148,
+          "laterCommitted": 209,
+          "inward": 52,
+          "outward": 287,
+          "inwardChoice": 33
+        }
+      }
+    ]
+  },
+  "offset-24": {
+    "starts": 8,
+    "first": 89200,
+    "last": 89207,
+    "trials": 72,
+    "pooled": {
+      "repeat/all": {
+        "n": 144000,
+        "hears": 0.1679722,
+        "held": 0.1028958,
+        "diverted": 0.0461875,
+        "committed": 0.0417639,
+        "laterCommitted": 0.0618611,
+        "inward": 0.0048819,
+        "outward": 0.0759444,
+        "inwardChoice": 0.0028056
+      },
+      "repeat/prior": {
+        "n": 12249,
+        "hears": 0.9983672,
+        "held": 0.6104172,
+        "diverted": 0.2992897,
+        "committed": 0.2605927,
+        "laterCommitted": 0.4225651,
+        "inward": 0.0057148,
+        "outward": 0.5371051,
+        "inwardChoice": 0.0008164
+      },
+      "repeat/new": {
+        "n": 120126,
+        "hears": 0.0193547,
+        "held": 0.00954,
+        "diverted": 0.00313,
+        "committed": 0.0030052,
+        "laterCommitted": 0.0040291,
+        "inward": 0.0015733,
+        "outward": 0.0046285,
+        "inwardChoice": 0.0006327
+      },
+      "repeat/experienced": {
+        "n": 12229,
+        "hears": 1.0,
+        "held": 0.6114155,
+        "diverted": 0.2997792,
+        "committed": 0.2610189,
+        "laterCommitted": 0.4232562,
+        "inward": 0.0057241,
+        "outward": 0.5379835,
+        "inwardChoice": 0.0008177
+      },
+      "repeat/quickSocial": {
+        "n": 9666,
+        "hears": 0.1802193,
+        "held": 0.1498034,
+        "diverted": 0.0622802,
+        "committed": 0.0620732,
+        "laterCommitted": 0.091558,
+        "inward": 0.0037244,
+        "outward": 0.0949721,
+        "inwardChoice": 0.0031037
+      },
+      "muted/all": {
+        "n": 144000,
+        "hears": 0.1679444,
+        "held": 0.1000556,
+        "diverted": 0.0444028,
+        "committed": 0.0398472,
+        "laterCommitted": 0.0591806,
+        "inward": 0.0046944,
+        "outward": 0.0730972,
+        "inwardChoice": 0.0026042
+      },
+      "muted/prior": {
+        "n": 12249,
+        "hears": 0.9983672,
+        "held": 0.5963752,
+        "diverted": 0.2890032,
+        "committed": 0.2491632,
+        "laterCommitted": 0.4056658,
+        "inward": 0.0061229,
+        "outward": 0.5170218,
+        "inwardChoice": 0.0003266
+      },
+      "muted/new": {
+        "n": 120126,
+        "hears": 0.0193214,
+        "held": 0.008924,
+        "diverted": 0.0028886,
+        "committed": 0.0027388,
+        "laterCommitted": 0.0036961,
+        "inward": 0.0014651,
+        "outward": 0.0043121,
+        "inwardChoice": 0.0005661
+      },
+      "muted/experienced": {
+        "n": 12229,
+        "hears": 1.0,
+        "held": 0.5973506,
+        "diverted": 0.2894758,
+        "committed": 0.2495707,
+        "laterCommitted": 0.4063292,
+        "inward": 0.006133,
+        "outward": 0.5178674,
+        "inwardChoice": 0.0003271
+      },
+      "muted/quickSocial": {
+        "n": 9666,
+        "hears": 0.1801159,
+        "held": 0.1338713,
+        "diverted": 0.0551417,
+        "committed": 0.0539003,
+        "laterCommitted": 0.0795572,
+        "inward": 0.0041382,
+        "outward": 0.087006,
+        "inwardChoice": 0.0026898
+      }
+    },
+    "contrasts": [
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "held",
+        "difference": 0.0028403,
+        "interval": [
+          0.002375,
+          0.0032917
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0028542,
+          0.0028333,
+          0.0028333
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "committed",
+        "difference": 0.0019167,
+        "interval": [
+          0.0016111,
+          0.0021736
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0023125,
+          0.00175,
+          0.0016875
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "laterCommitted",
+        "difference": 0.0026806,
+        "interval": [
+          0.0021319,
+          0.0032014
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0030208,
+          0.0025,
+          0.0025208
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "inward",
+        "difference": 0.0001875,
+        "interval": [
+          -1.39e-05,
+          0.0003958
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0001042,
+          6.25e-05,
+          0.0003958
+        ]
+      },
+      {
+        "arm": "repeat/all",
+        "control": "muted/all",
+        "measure": "outward",
+        "difference": 0.0028472,
+        "interval": [
+          0.0021736,
+          0.0034722
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0023958,
+          0.0034583,
+          0.0026875
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "held",
+        "difference": 0.014042,
+        "interval": [
+          0.0110696,
+          0.0174448
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0157132,
+          0.011236,
+          0.0151886
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "committed",
+        "difference": 0.0114295,
+        "interval": [
+          0.0090949,
+          0.0136448
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0139946,
+          0.0090376,
+          0.011269
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "laterCommitted",
+        "difference": 0.0168993,
+        "interval": [
+          0.01381,
+          0.0198143
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.018905,
+          0.0139228,
+          0.0178834
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "inward",
+        "difference": -0.0004082,
+        "interval": [
+          -0.0015124,
+          0.0006818
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.000491,
+          -0.000977,
+          0.000245
+        ]
+      },
+      {
+        "arm": "repeat/prior",
+        "control": "muted/prior",
+        "measure": "outward",
+        "difference": 0.0200833,
+        "interval": [
+          0.0169167,
+          0.0232544
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0191505,
+          0.0222277,
+          0.0188633
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "held",
+        "difference": 0.0159321,
+        "interval": [
+          0.0135208,
+          0.0183784
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.016139,
+          0.0152079,
+          0.0164494
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "committed",
+        "difference": 0.008173,
+        "interval": [
+          0.0063639,
+          0.0101817
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0083799,
+          0.0062073,
+          0.0099317
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "laterCommitted",
+        "difference": 0.0120008,
+        "interval": [
+          0.0096573,
+          0.0141844
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0136561,
+          0.0102421,
+          0.0121043
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "inward",
+        "difference": -0.0004138,
+        "interval": [
+          -0.0012597,
+          0.0006146
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          -0.0015518,
+          -0.0003104,
+          0.0006207
+        ]
+      },
+      {
+        "arm": "repeat/quickSocial",
+        "control": "muted/quickSocial",
+        "measure": "outward",
+        "difference": 0.0079661,
+        "interval": [
+          0.0053647,
+          0.010426
+        ],
+        "validResamples": 4096,
+        "byFit": [
+          0.0077592,
+          0.0068281,
+          0.009311
+        ]
+      }
+    ],
+    "source": {
+      "start": [
+        28,
+        4
+      ],
+      "end": [
+        38,
+        4
+      ],
+      "radius": 26
+    },
+    "perRun": {
+      "repeat/all": {
+        "n": 6000.0,
+        "hears": 1007.8333333,
+        "held": 617.375,
+        "diverted": 277.125,
+        "committed": 250.5833333,
+        "laterCommitted": 371.1666667,
+        "inward": 29.2916667,
+        "outward": 455.6666667,
+        "inwardChoice": 16.8333333
+      },
+      "repeat/prior": {
+        "n": 510.375,
+        "hears": 509.5416667,
+        "held": 311.5416667,
+        "diverted": 152.75,
+        "committed": 133.0,
+        "laterCommitted": 215.6666667,
+        "inward": 2.9166667,
+        "outward": 274.125,
+        "inwardChoice": 0.4166667
+      },
+      "repeat/new": {
+        "n": 5005.25,
+        "hears": 96.875,
+        "held": 47.75,
+        "diverted": 15.6666667,
+        "committed": 15.0416667,
+        "laterCommitted": 20.1666667,
+        "inward": 7.875,
+        "outward": 23.1666667,
+        "inwardChoice": 3.1666667
+      },
+      "repeat/experienced": {
+        "n": 509.5416667,
+        "hears": 509.5416667,
+        "held": 311.5416667,
+        "diverted": 152.75,
+        "committed": 133.0,
+        "laterCommitted": 215.6666667,
+        "inward": 2.9166667,
+        "outward": 274.125,
+        "inwardChoice": 0.4166667
+      },
+      "repeat/quickSocial": {
+        "n": 402.75,
+        "hears": 72.5833333,
+        "held": 60.3333333,
+        "diverted": 25.0833333,
+        "committed": 25.0,
+        "laterCommitted": 36.875,
+        "inward": 1.5,
+        "outward": 38.25,
+        "inwardChoice": 1.25
+      },
+      "muted/all": {
+        "n": 6000.0,
+        "hears": 1007.6666667,
+        "held": 600.3333333,
+        "diverted": 266.4166667,
+        "committed": 239.0833333,
+        "laterCommitted": 355.0833333,
+        "inward": 28.1666667,
+        "outward": 438.5833333,
+        "inwardChoice": 15.625
+      },
+      "muted/prior": {
+        "n": 510.375,
+        "hears": 509.5416667,
+        "held": 304.375,
+        "diverted": 147.5,
+        "committed": 127.1666667,
+        "laterCommitted": 207.0416667,
+        "inward": 3.125,
+        "outward": 263.875,
+        "inwardChoice": 0.1666667
+      },
+      "muted/new": {
+        "n": 5005.25,
+        "hears": 96.7083333,
+        "held": 44.6666667,
+        "diverted": 14.4583333,
+        "committed": 13.7083333,
+        "laterCommitted": 18.5,
+        "inward": 7.3333333,
+        "outward": 21.5833333,
+        "inwardChoice": 2.8333333
+      },
+      "muted/experienced": {
+        "n": 509.5416667,
+        "hears": 509.5416667,
+        "held": 304.375,
+        "diverted": 147.5,
+        "committed": 127.1666667,
+        "laterCommitted": 207.0416667,
+        "inward": 3.125,
+        "outward": 263.875,
+        "inwardChoice": 0.1666667
+      },
+      "muted/quickSocial": {
+        "n": 402.75,
+        "hears": 72.5416667,
+        "held": 53.9166667,
+        "diverted": 22.2083333,
+        "committed": 21.7083333,
+        "laterCommitted": 32.0416667,
+        "inward": 1.6666667,
+        "outward": 35.0416667,
+        "inwardChoice": 1.0833333
+      }
+    },
+    "runs": [
+      {
+        "fit": 317,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1156,
+          "held": 718,
+          "diverted": 254,
+          "committed": 232,
+          "laterCommitted": 341,
+          "inward": 28,
+          "outward": 402,
+          "inwardChoice": 17
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1156,
+          "held": 694,
+          "diverted": 234,
+          "committed": 210,
+          "laterCommitted": 324,
+          "inward": 28,
+          "outward": 379,
+          "inwardChoice": 16
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 981,
+          "held": 649,
+          "diverted": 278,
+          "committed": 258,
+          "laterCommitted": 399,
+          "inward": 22,
+          "outward": 487,
+          "inwardChoice": 15
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 981,
+          "held": 629,
+          "diverted": 262,
+          "committed": 241,
+          "laterCommitted": 372,
+          "inward": 21,
+          "outward": 470,
+          "inwardChoice": 14
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 836,
+          "held": 452,
+          "diverted": 236,
+          "committed": 206,
+          "laterCommitted": 315,
+          "inward": 37,
+          "outward": 367,
+          "inwardChoice": 21
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 836,
+          "held": 437,
+          "diverted": 229,
+          "committed": 197,
+          "laterCommitted": 299,
+          "inward": 34,
+          "outward": 356,
+          "inwardChoice": 22
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 995,
+          "held": 604,
+          "diverted": 333,
+          "committed": 293,
+          "laterCommitted": 392,
+          "inward": 37,
+          "outward": 484,
+          "inwardChoice": 24
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 995,
+          "held": 589,
+          "diverted": 321,
+          "committed": 282,
+          "laterCommitted": 391,
+          "inward": 35,
+          "outward": 478,
+          "inwardChoice": 22
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1031,
+          "held": 593,
+          "diverted": 333,
+          "committed": 297,
+          "laterCommitted": 417,
+          "inward": 27,
+          "outward": 510,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1031,
+          "held": 573,
+          "diverted": 314,
+          "committed": 276,
+          "laterCommitted": 389,
+          "inward": 29,
+          "outward": 492,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1095,
+          "held": 650,
+          "diverted": 309,
+          "committed": 274,
+          "laterCommitted": 407,
+          "inward": 18,
+          "outward": 527,
+          "inwardChoice": 7
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1095,
+          "held": 639,
+          "diverted": 301,
+          "committed": 263,
+          "laterCommitted": 385,
+          "inward": 18,
+          "outward": 508,
+          "inwardChoice": 6
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 979,
+          "held": 600,
+          "diverted": 262,
+          "committed": 234,
+          "laterCommitted": 360,
+          "inward": 18,
+          "outward": 441,
+          "inwardChoice": 9
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 979,
+          "held": 589,
+          "diverted": 255,
+          "committed": 226,
+          "laterCommitted": 344,
+          "inward": 21,
+          "outward": 434,
+          "inwardChoice": 11
+        }
+      },
+      {
+        "fit": 317,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 970,
+          "held": 559,
+          "diverted": 241,
+          "committed": 222,
+          "laterCommitted": 345,
+          "inward": 34,
+          "outward": 408,
+          "inwardChoice": 25
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 970,
+          "held": 538,
+          "diverted": 226,
+          "committed": 210,
+          "laterCommitted": 327,
+          "inward": 30,
+          "outward": 394,
+          "inwardChoice": 22
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1156,
+          "held": 758,
+          "diverted": 262,
+          "committed": 246,
+          "laterCommitted": 365,
+          "inward": 25,
+          "outward": 430,
+          "inwardChoice": 15
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1156,
+          "held": 738,
+          "diverted": 252,
+          "committed": 238,
+          "laterCommitted": 354,
+          "inward": 26,
+          "outward": 415,
+          "inwardChoice": 15
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 986,
+          "held": 652,
+          "diverted": 267,
+          "committed": 253,
+          "laterCommitted": 395,
+          "inward": 28,
+          "outward": 469,
+          "inwardChoice": 14
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 987,
+          "held": 637,
+          "diverted": 258,
+          "committed": 243,
+          "laterCommitted": 376,
+          "inward": 27,
+          "outward": 450,
+          "inwardChoice": 13
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 834,
+          "held": 488,
+          "diverted": 244,
+          "committed": 218,
+          "laterCommitted": 309,
+          "inward": 46,
+          "outward": 361,
+          "inwardChoice": 29
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 834,
+          "held": 468,
+          "diverted": 228,
+          "committed": 204,
+          "laterCommitted": 297,
+          "inward": 43,
+          "outward": 348,
+          "inwardChoice": 28
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 1017,
+          "held": 632,
+          "diverted": 316,
+          "committed": 293,
+          "laterCommitted": 413,
+          "inward": 39,
+          "outward": 480,
+          "inwardChoice": 21
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1017,
+          "held": 622,
+          "diverted": 309,
+          "committed": 287,
+          "laterCommitted": 405,
+          "inward": 36,
+          "outward": 470,
+          "inwardChoice": 20
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1023,
+          "held": 605,
+          "diverted": 345,
+          "committed": 302,
+          "laterCommitted": 431,
+          "inward": 18,
+          "outward": 519,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1021,
+          "held": 582,
+          "diverted": 340,
+          "committed": 292,
+          "laterCommitted": 421,
+          "inward": 19,
+          "outward": 495,
+          "inwardChoice": 7
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1088,
+          "held": 675,
+          "diverted": 288,
+          "committed": 257,
+          "laterCommitted": 382,
+          "inward": 20,
+          "outward": 514,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1088,
+          "held": 652,
+          "diverted": 271,
+          "committed": 240,
+          "laterCommitted": 351,
+          "inward": 26,
+          "outward": 479,
+          "inwardChoice": 12
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 992,
+          "held": 630,
+          "diverted": 257,
+          "committed": 238,
+          "laterCommitted": 360,
+          "inward": 28,
+          "outward": 443,
+          "inwardChoice": 16
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 992,
+          "held": 623,
+          "diverted": 253,
+          "committed": 231,
+          "laterCommitted": 350,
+          "inward": 26,
+          "outward": 423,
+          "inwardChoice": 16
+        }
+      },
+      {
+        "fit": 593,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 974,
+          "held": 581,
+          "diverted": 233,
+          "committed": 219,
+          "laterCommitted": 355,
+          "inward": 30,
+          "outward": 443,
+          "inwardChoice": 23
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 974,
+          "held": 563,
+          "diverted": 224,
+          "committed": 207,
+          "laterCommitted": 336,
+          "inward": 28,
+          "outward": 413,
+          "inwardChoice": 19
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89200,
+        "calls": {
+          "n": 6000,
+          "hears": 1168,
+          "held": 753,
+          "diverted": 242,
+          "committed": 222,
+          "laterCommitted": 341,
+          "inward": 32,
+          "outward": 404,
+          "inwardChoice": 24
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1168,
+          "held": 725,
+          "diverted": 231,
+          "committed": 209,
+          "laterCommitted": 326,
+          "inward": 30,
+          "outward": 384,
+          "inwardChoice": 20
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89201,
+        "calls": {
+          "n": 6000,
+          "hears": 985,
+          "held": 654,
+          "diverted": 288,
+          "committed": 261,
+          "laterCommitted": 387,
+          "inward": 30,
+          "outward": 496,
+          "inwardChoice": 16
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 984,
+          "held": 640,
+          "diverted": 274,
+          "committed": 247,
+          "laterCommitted": 367,
+          "inward": 26,
+          "outward": 473,
+          "inwardChoice": 14
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89202,
+        "calls": {
+          "n": 6000,
+          "hears": 847,
+          "held": 478,
+          "diverted": 256,
+          "committed": 226,
+          "laterCommitted": 314,
+          "inward": 46,
+          "outward": 383,
+          "inwardChoice": 25
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 847,
+          "held": 456,
+          "diverted": 249,
+          "committed": 212,
+          "laterCommitted": 297,
+          "inward": 39,
+          "outward": 377,
+          "inwardChoice": 21
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89203,
+        "calls": {
+          "n": 6000,
+          "hears": 993,
+          "held": 619,
+          "diverted": 311,
+          "committed": 275,
+          "laterCommitted": 387,
+          "inward": 45,
+          "outward": 454,
+          "inwardChoice": 26
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 992,
+          "held": 601,
+          "diverted": 302,
+          "committed": 265,
+          "laterCommitted": 374,
+          "inward": 46,
+          "outward": 447,
+          "inwardChoice": 22
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89204,
+        "calls": {
+          "n": 6000,
+          "hears": 1025,
+          "held": 593,
+          "diverted": 322,
+          "committed": 283,
+          "laterCommitted": 415,
+          "inward": 26,
+          "outward": 525,
+          "inwardChoice": 8
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1024,
+          "held": 584,
+          "diverted": 305,
+          "committed": 273,
+          "laterCommitted": 395,
+          "inward": 28,
+          "outward": 504,
+          "inwardChoice": 8
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89205,
+        "calls": {
+          "n": 6000,
+          "hears": 1103,
+          "held": 676,
+          "diverted": 270,
+          "committed": 249,
+          "laterCommitted": 375,
+          "inward": 21,
+          "outward": 506,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 1103,
+          "held": 663,
+          "diverted": 262,
+          "committed": 243,
+          "laterCommitted": 363,
+          "inward": 17,
+          "outward": 493,
+          "inwardChoice": 7
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89206,
+        "calls": {
+          "n": 6000,
+          "hears": 982,
+          "held": 610,
+          "diverted": 266,
+          "committed": 245,
+          "laterCommitted": 344,
+          "inward": 20,
+          "outward": 431,
+          "inwardChoice": 10
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 982,
+          "held": 599,
+          "diverted": 267,
+          "committed": 240,
+          "laterCommitted": 333,
+          "inward": 18,
+          "outward": 420,
+          "inwardChoice": 10
+        }
+      },
+      {
+        "fit": 883,
+        "seed": 89207,
+        "calls": {
+          "n": 6000,
+          "hears": 972,
+          "held": 588,
+          "diverted": 238,
+          "committed": 211,
+          "laterCommitted": 359,
+          "inward": 28,
+          "outward": 452,
+          "inwardChoice": 23
+        },
+        "muted": {
+          "n": 6000,
+          "hears": 972,
+          "held": 567,
+          "diverted": 227,
+          "committed": 202,
+          "laterCommitted": 346,
+          "inward": 25,
+          "outward": 424,
+          "inwardChoice": 22
+        }
+      }
+    ]
+  }
+}

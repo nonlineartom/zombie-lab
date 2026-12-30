@@ -4,18 +4,25 @@
 
 The district crowd can weigh competing disturbances while it still sees
 the original target. Each walker keeps its pursuit role and gains its own
-susceptibility to distraction. These are opt-in research models for the
+susceptibility to distraction. A personal history can dampen interest in
+false alarms. An optional second model lets familiar sounds excite a few
+walkers enough to draw in their neighbours. These are opt-in models for the
 reduced crowd. The default viewer and articulated simulation are unchanged.
 
 | Question | Try it | Measurements |
 | --- | --- | --- |
+| Who stops following a false alarm and who keeps calling? | [Download The sixth alarm](https://github.com/nonlineartom/zombie-lab/raw/d68871f8fe8359bf462cfbb4b8d8bc3046d06623/evidence/hunt/attention/habituation/Repeat_memory.html) | [Matched histories](habituation/README.md#matched-comparisons) · [What one caller changes](habituation/README.md#how-much-can-one-voice-change) |
+| Does a familiar sound move the same people every time? | [Try different histories](habituation/README.md#try-a-different-history) | [Six alarms without resets](habituation/README.md#six-alarms-without-resetting) · [District placement](habituation/README.md#where-the-sound-travels) |
 | Why did this walker turn? | [Download Five ways to turn](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/profiles/Five_profiles.html) | [Five profiles, 10,368 runs](profiles/README.md#what-changed-in-the-crowd) |
 | How long does the change last? | [40-second follow-up](profiles/README.md#how-long-a-diversion-lasts) | [Time series with a matched silent control](../../evidence/hunt/attention/profiles/duration.json) |
 | Can a disturbance draw in the outskirts? | [Compare local and widespread signals](profiles/README.md#transfer-to-the-whole-district) | [108 runs with obstacles](../../evidence/hunt/attention/profiles/district.json) |
 | Which sound path redirects a local group? | [Download Moving a district](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/guidance/District_trails.html) | [3,168 measured paths](guidance/README.md#ranking-24-trails-in-a-new-district) · [192 fresh comparisons](guidance/README.md#reducing-unintended-movement) |
 | How do I run my own trial? | [Inputs and commands](guidance/README.md#compare-actual-routes) | [Integration](profiles/README.md#try-the-controller) · [Attention weights](../../evidence/hunt/attention/profiles/) · [Path weights](../../evidence/hunt/attention/guidance/advisor.json) |
 
-Open the downloaded pages in a modern browser. The replay follows 48
+Open the downloaded pages in a modern browser. In **The sixth alarm**,
+follow #33 in Pack 01 with persistent callers enabled and muted. Both
+versions have the same five earlier encounters and three empty checks.
+The **Five ways to turn** replay follows 48
 individuals through competing sounds, calls and silence. The district
 view compares 24 routes in the same recorded crowd, up to 6,000 walkers.
 
@@ -25,6 +32,8 @@ Use Node 26 at the repository root on `research/crowd-attention`. The
 archived weights are included. No new training is needed for these checks.
 
 ```sh
+node train/attention/habituation/check.mjs
+node train/attention/habituation/probe.mjs --seed 82030 --id 21
 node train/attention/profiles/check.mjs
 node train/attention/guidance/check.mjs
 node train/attention/guidance/choose.mjs --walkers 6000 --seed 58002 --cost 3 --measure
@@ -33,7 +42,7 @@ node train/attention/guidance/choose.mjs --walkers 6000 --seed 58002 --cost 3 --
 The [walker](../../web/src/crowdAttention.ts) receives local estimates,
 sight memory and nearby calls. The optional [adviser](../../web/src/trailAdvisor.ts)
 can inspect a district snapshot and rank proposed disturbances offline.
-Its forecasts never enter an individual's observations. Both studies use
+Its forecasts never enter an individual's observations. The studies use
 synthetic signals. Results depend on the cue timing, source assumptions,
 district geometry and evaluation horizon.
 

@@ -4,6 +4,16 @@
 
 Research only. These weights extend the [five attention profiles](../profiles/) with a personal acoustic history. They do not alter the default scene or pursuit roles.
 
+## What changes with repetition
+
+The same sound can lose one group and recruit another. In a controlled stationary test, 17.5% held attention on first exposure and 17.0% after five empty checks. Of the original followers, 61% dropped out. Newcomers took nearly all their places. This is the result with **both** models enabled.
+
+The first model, **recall**, estimates the value of investigating again. The optional **renewal** model estimates whether the sound will recur. For some individuals, familiarity itself is exciting. A Social walker can expect an empty site and still act on a neighbour's call. Neither model changes its weights during a run. What changes is the experience available to each walker.
+
+- [Change the history from the command line](#try-a-different-history) or [attach the networks](#opting-in).
+- [Follow the same 48 walkers without resetting](#six-alarms-without-resetting) and [test a different part of the district](#where-the-sound-travels).
+- [Read the trial counts and checkpoints](../../../evidence/hunt/attention/habituation/README.md).
+
 ## Try a different history
 
 From the repository root on `research/crowd-attention`, run [the paired probe](probe.mjs) with Node 26. It uses archived weights and prints both counts and the ids that changed their response. Each call runs four matched crowds. The first has no prior history, the second has the requested history, the third mutes only persistent callers after the same history and the fourth gives the silent route for measuring detours.
@@ -17,7 +27,7 @@ node train/attention/habituation/probe.mjs --history 5 --sound novel --json
 node train/attention/habituation/probe.mjs --help
 ```
 
-On 82030, walker 21 is an Instigator that gives up after empty checks. Walker 22 is Social and still takes the detour, but stops holding the choice when persistent callers fall quiet. The two can have a similar negative forecast while responding differently. For a reliable comparison, keep the same seed and fit when changing the history. These are matched tests, with separate starts from the uninterrupted recording above.
+On 82030, walker 21 is an Instigator that gives up after empty checks. Walker 22 is Social and still takes the detour, but stops holding the choice when persistent callers fall quiet. Both give the sound a similar negative forecast. For a reliable comparison, keep the same seed and fit when changing the history. These matched starts are separate from the uninterrupted replay.
 
 ## Fit and verify
 
@@ -117,6 +127,15 @@ In a separate stress test, only Instigators were assigned low sensitivity and on
 
 [Recall measurements](../../../evidence/hunt/attention/habituation/matched.json) · [Both models](../../../evidence/hunt/attention/habituation/matched-both.json) · [Paired identity changes](../../../evidence/hunt/attention/habituation/changes.json)
 
+### How long distrust can last
+
+[The long-history check](soak.mjs) repeats the same locally verified false alarm 100 times, eight seconds apart. Across all three fits the estimate after 100 repetitions was identical to the estimate after six (−0.89 to −0.88). Six verified finds for that sound then brought it to +0.88 to +0.96. Six unrelated sounds instead displaced the old evidence and left the original estimate within 0.001 of zero. This is a controlled network test with unchanged observations. Motion, noise, elapsed time and ongoing calls can still change an individual's decisions in a running crowd.
+
+```sh
+node train/attention/habituation/soak.mjs
+node train/attention/habituation/probe-check.mjs
+```
+
 ## Reproducing the matched comparisons
 
 Use the same environment as the training run. Separate output directories keep the two variants distinct. `report.py` pools counts over walkers and resamples whole layouts 4,096 times, keeping each layout's fits, identities and treatments together. Percentile intervals describe variation across layouts conditional on these three fits. The files include the separate fit effects.
@@ -164,3 +183,63 @@ done
 python "$lab/report.py" scratch/both scratch/results --individual
 node "$lab/replay.mjs" --verify
 ```
+
+## Six alarms without resetting
+
+The [uninterrupted study](loop.mjs) uses six four-second sounds beginning at 2, 10, 18, 26, 34 and 42 s. A gap of four seconds separates the last pulse of each sound from the next onset. During the first five, only walkers within 2.25 m of an empty endpoint, with a clear line of sight and a live local track, can check it. Other listeners retain an unchecked observation. The sixth sound has no supplied outcome during scoring.
+
+We compare arms only after verifying the first five rounds and the sixth starting poses and velocities match. One arm skips the last sound for the physical reference. The others change the sound signature, disable history or mute persistent callers on that last encounter. With both models, we also remove the extra excitement, the extra social reward or both on the last encounter only. Muting suppresses outgoing directional calls while leaving hearing, ordinary movement and contact enabled.
+
+The open formation starts with 48 walkers. All 48 hear each sound. With both models the moving cue held 52.6%, 29.1%, 20.3%, 20.6%, 21.0% and 20.6% over the six alarms. By the sixth, persistent walkers were still at 43.9%, gradual learners at 10.1% and quick learners at 7.2%. The fixed cue fell from 15.4% to 2.1%. These are different conditions from the identical-pose test. Walkers converge on the original sighting, so successive sounds compete with a different view, distance and neighbourhood.
+
+Among quick learners with a Social profile the sixth moving cue held 39.2%, falling to 0.2% with persistent walkers muted (paired difference 39.0 percentage points, 95% layout interval 31.1 to 46.8). This is a subset of the quick learners. For the entire open crowd, 5.4% both held the choice and made the detour at 46.4 s, falling to 3.9% when muted. The difference between a decision and a detour matters.
+
+The district uses the stock obstacles and spawns, a 26 m hearing radius, and a reference at the origin. Its moving sound travels from (4, 4) to (14, 4) in metres. The fixed version stays at the endpoint. Walkers enter and leave earshot. A long interruption can split one broadcast into multiple locally heard bouts. `prior` identifies walkers that heard all five earlier broadcasts. `split` counts where more bouts than broadcasts are available in memory at the start of the sixth sound. A cue heard only via neighbours creates no direct memory.
+
+| Crowd and sound | Held with recall only throughout | Held with both models | Quick Social, calls on → persistent callers muted | Held and detoured at 46.4 s with both models | Held and detoured at 50.4 s with both models |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 48, moving | 3.2% | 20.6% | 39.2% → 0.2% | 5.44% | 5.82% |
+| 48, fixed | 0.01% | 2.1% | 0.9% → 0.0% | 1.27% | 1.30% |
+| 1,000, moving | 20.7% | 31.0% | 68.1% → 22.4% | 0.72% | 1.38% |
+| 1,000, fixed | 2.3% | 7.8% | 13.5% → 0.9% | 2.12% | 1.92% |
+| 6,000, moving | 9.5% | 12.3% | 27.1% → 15.2% | 0.03% | 0.08% |
+| 6,000, fixed | 2.2% | 4.4% | 10.3% → 1.6% | 0.07% | 0.10% |
+
+The sixth-alarm tests use the whole cast as denominator apart from the named Social subset. A walker may enter hearing range for the first time on the final alarm. Both physical columns require sustained attention during the sixth alarm, with the physical criterion checked separately at each time. Staying interested by itself does not mean the walker can get through its neighbours or that the source draws it outwards.
+
+[Recall only](../../../evidence/hunt/attention/habituation/continuous.json) · [Both models and final-alarm interventions](../../../evidence/hunt/attention/habituation/continuous-both.json)
+
+## Where the sound travels
+
+On the central moving path the 6,000-walker district showed many choices and little outward displacement. We repeated all six sounds on two parallel routes farther out. Each route used the same eight layouts, three paired fits, 10 m travel, four-second duration, 26 m radius and 0.98 starting level. The source always moved in the positive x direction at y = 4 m. The changing neighbourhood and its history are part of the comparison. This comparison therefore mixes memory with placement.
+
+| Path, x in metres | Heard on alarm 6 | Held | Held and detoured at 50.4 s | Of these, heard all five earlier alarms | Held and detoured with persistent callers muted | At least 1 m inward, all calls |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 → 14 | 1,766.3 | 735.7 | 5.0 | 0.2 | 3.6 | 13.3 |
+| 16 → 26 | 1,473.8 | 617.9 | 243.8 | 136.8 | 218.3 | 37.5 |
+| 28 → 38 | 1,007.8 | 617.4 | 371.2 | 215.7 | 355.1 | 29.3 |
+
+These are mean walker counts per run. The two outer routes held almost the same number, but the farther route produced about 127 more sustained detours at the later check. On that route 216 of the 371 had heard all five earlier sounds. Muting persistent callers on the last sound reduced the total by 16.1 walkers (95% layout interval 12.8 to 19.2). Each route can also draw other walkers inward. [Counts, matched intervals and all 72 layout and fit comparisons](../../../evidence/hunt/attention/habituation/placement.json).
+
+### Reproduce the uninterrupted runs
+
+These longer studies use 64 open layouts, 12 district layouts at 1,000 walkers and 8 at 6,000, each with three fits and both sound paths. The first command group produces 2,520 recall-only and 4,032 two-model trials. In a paired comparison a change applies only on the sixth alarm. A separate run with the renewal model absent throughout has a different first five encounters. Use the `recallOnly` arm within the two-model study to remove excitement and extra joining reward on the last sound from the same prior state.
+
+```sh
+lab=train/attention/habituation
+for s in 317 593 883; do
+  for type in recall both; do
+    node "$lab/loop.mjs" "scratch/$type" "$s" 64 48 86100 "$type"
+    node "$lab/loop.mjs" "scratch/$type" "$s" 12 1000 88200 "$type"
+    node "$lab/loop.mjs" "scratch/$type" "$s" 8 6000 89200 "$type"
+  done
+  for offset in 0 12 24; do
+    node "$lab/place.mjs" scratch/both "$s" "$offset"
+  done
+done
+python "$lab/report.py" scratch/recall scratch/results --loop 48 1000 6000
+python "$lab/report.py" scratch/both scratch/results --loop 48 1000 6000 --both --place
+node "$lab/check-results.mjs"
+```
+
+The placement run checks the centre route against the earlier recorded counts. All comparisons use synthetic sound readings in the reduced district, fixed simulation steps and the same three paired fits. They do not estimate real hearing thresholds or guarantee a specific diversion on a new map.
