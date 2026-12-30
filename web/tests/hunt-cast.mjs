@@ -6,10 +6,10 @@ import {liveHunt} from '../src/huntPolicy.ts';
 import {persona} from '../src/persona.ts';
 
 const file=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
-const [mj,assets,student,rush]=await Promise.all([loadMujoco(),loadCast(f=>file('lab/'+f),true),
-  file('student.json').then(JSON.parse),file('hunt-rush.json').then(JSON.parse)]);
+const [mj,assets,student,rush,dash]=await Promise.all([loadMujoco(),loadCast(f=>file('lab/'+f),true),
+  file('student.json').then(JSON.parse),file('hunt-rush.json').then(JSON.parse),file('hunt-dash.json').then(JSON.parse)]);
 const h=new Horde(mj,assets,81,undefined,true,0,true,student,true,true,{
-  hunt:liveHunt({mix:'mixed',shuffle:0,quiet:false},rush),autoDefense:true,scheduledTouch:true
+  hunt:liveHunt({mix:'mixed',shuffle:0,quiet:false},rush,dash),autoDefense:true,scheduledTouch:true
 });
 const {sims,data,model}=h.pack;
 try{
@@ -39,14 +39,15 @@ try{
     assert.deepEqual(snap.hunt.roles,Uint8Array.from(sims,(_,i)=>persona(seed,i,h.hunt.config.mix)));
     assert.ok(snap.hunt.call.every(v=>v===0)&&snap.hunt.heard.every(v=>v===0));
     assert.ok(snap.hunt.aim.every(x=>x===0)&&snap.hunt.plan.every(v=>v===-1));
-    let height=false,burst=0,aimed=0;
+    let height=false,burst=0,terrainBurst=0,aimed=0;
     for(let k=0;k<ticks;k++){
       h.tick();
       for(const [i,gate] of h.rush.blend.entries()){
         if(!gate)continue;
-        burst++;
+        const terrain=!!sims[i].ground;
+        if(terrain)terrainBurst++;else burst++;
         assert.equal(h.hunt.roles[i],1);
-        assert.ok(gate>0&&gate<=1&&rush.bodies.includes(h.cast[i].id));
+        assert.ok(gate>0&&gate<=1&&(terrain?dash:rush).bodies.includes(h.cast[i].id));
       }
       if(k%10===0){
         assert.ok(data.qpos.every(Number.isFinite)&&data.qvel.every(Number.isFinite));
@@ -71,11 +72,12 @@ try{
     const f=h.fight.measure;
     assert.ok(f.hands<=f.handContacts&&f.mouths<=f.mouthContacts&&f.maxForce<=650.001);
     assert.ok(snap.hunt.aim.every(x=>x===0)&&snap.hunt.plan.every(v=>v===-1));
-    return {burst,aimed,poses,final:data.qpos.slice(),motion:data.qvel.slice(),scores:{...f}};
+    return {burst,terrainBurst,aimed,poses,final:data.qpos.slice(),motion:data.qvel.slice(),scores:{...f}};
   }
-  assert.equal(h.rush.capable.reduce((a,b)=>a+b,0),6);
+  assert.equal(h.rush.capable.reduce((a,b)=>a+b,0),11);
   h.hunt.config.mix='fast';
-  assert.ok(chase(434,180).burst>0);
+  const fast=chase(434,180);
+  assert.ok(fast.burst>0&&fast.terrainBurst>0,'both gait policies must engage on live approaches');
   h.hunt.config.mix='mixed';
   const a=chase(81,240);
   assert.ok(a.aimed>0,'no visible clever pursuit');

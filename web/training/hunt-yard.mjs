@@ -198,7 +198,7 @@ if(workerData?.type==='hunt-yard'){
   if(all&&crowd)throw Error('The extended cast requires the yard');
   const lunges=custom?undefined:production.lunges;
   const pincer=process.env.PINCER?(await file(process.env.PINCER)).weights:custom?undefined:production.pincer;
-  const dash=process.env.DASH?await file(process.env.DASH):custom?undefined:production.dash;
+  const dash=process.env.DASH?await file(process.env.DASH):custom||!all?undefined:JSON.parse(await asset('hunt-dash.json'));
   const styles=custom?undefined:production.styles;
   const options={attack,crowd,rush,dash,strike,stride,rally,trail,lunges,styles,pincer,all};
   const rows=[];

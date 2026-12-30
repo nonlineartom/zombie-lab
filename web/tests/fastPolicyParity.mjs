@@ -8,7 +8,8 @@ const bin=emitDense();
 const source=await file('../src/fastPolicy.ts');
 assert.ok(source.includes("const COMPACT = '"+Buffer.from(bin).toString('base64')+"';"),'Rebuild compact kernel bytes');
 const dir='../public/lab/policies/';
-const files=[...(await readdir(new URL(dir,import.meta.url))).filter(s=>s.endsWith('.json')).map(s=>dir+s),'../public/student.json'];
+const files=[...(await readdir(new URL(dir,import.meta.url))).filter(s=>s.endsWith('.json')).map(s=>dir+s),
+  '../public/hunt-rush.json','../public/hunt-dash.json','../public/student.json'];
 const models=await Promise.all(files.map(async path=>JSON.parse(await file(path))));
 assert.ok(models.some(m=>m.policy_id.startsWith('student_')));
 assert.ok(models.some(m=>m.policy_id==='family_preview'));

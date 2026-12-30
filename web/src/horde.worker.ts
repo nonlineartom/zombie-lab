@@ -103,14 +103,15 @@ self.onmessage=async ({data:r}:{data:Request})=>{
         // fetch must leave the family usable and vice versa.
         const optional=(file:string)=>fetch(new URL('../'+file,r.base),{cache:'no-cache'})
           .then(res=>res.ok?res.json():undefined).catch(()=>undefined);
-        const [family,extra,rush]=await Promise.all([
+        const [family,extra,rush,dash]=await Promise.all([
           r.student?optional('student.json'):undefined,
           r.student&&r.specialists?optional('specialists.json'):undefined,
-          r.hunt?optional('hunt-rush.json'):undefined
+          r.hunt?optional('hunt-rush.json'):undefined,
+          r.hunt&&r.allCast?optional('hunt-dash.json'):undefined
         ]);
         const student=r.student?[...(family?[family]:[]),...(Array.isArray(extra)?extra:[])]:undefined;
         const pressure=trial&&r.pressure&&!r.raw&&!r.lift?(await (await fetch(new URL(r.brace?'../brace.json':'../pressure.json',r.base))).json()).weights:undefined;
-        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{hunt:r.hunt?liveHunt(r.hunt,rush):undefined,sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
+        h=new Horde(mj,siegeCast(assets,r.rigs??0,r.mixed),r.seed!,trial,!!r.fight,r.crowd,r.attention,student,r.footing,r.variety,{hunt:r.hunt?liveHunt(r.hunt,rush,dash):undefined,sprint,climb,reflex,reserve:r.reserve,senseFeet:r.senseFeet,siege:r.siege,autoDefense:r.autoDefense,travel:r.travel,swarm:r.swarm,waves:r.waves,strain:r.strain,expanded:r.expanded,near:r.near,pressure,scheduledTouch:true,treads:!!r.crowd});
         if(r.crowd){
           const bank=await fetch(new URL('../promotion.bin',r.base));
           if(!bank.ok)throw Error('Missing promotion.bin');

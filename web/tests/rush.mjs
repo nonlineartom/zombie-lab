@@ -6,9 +6,7 @@ import {loadCast} from '../src/hordeWorld.ts';
 const asset=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
 const {cast}=await loadCast(f=>asset('lab/'+f),true);
 const flat=JSON.parse(await asset('hunt-rush.json'));
-// Exercise the compatibility filter independently of the training result.
-const example={...cast.find(c=>c.id==='runner').policy.bundle,policy_id:'hunt_dash'};
-example.meta={...example.meta,assist_level:0};
+const example=JSON.parse(await asset('hunt-dash.json'));
 const together=new Rush(cast,flat,example);
 assert.equal(together.capable.reduce((x,y)=>x+y),11);
 assert.equal(new Rush(cast,undefined,example).capable.reduce((x,y)=>x+y),5);
