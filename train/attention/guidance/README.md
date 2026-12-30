@@ -6,6 +6,8 @@ sighting can turn away while many more distant walkers move closer.
 This offline experiment asks which proposed disturbance would take
 pressure off a location without drawing the rest of the district inward.
 
+[Ranking results](#ranking-24-trails-in-a-new-district) · [Cautious setting](#reducing-unintended-movement) · [Rebuild](#rebuild)
+
 ## What the model sees
 
 [TrailAdvisor](../../../web/src/trailAdvisor.ts) is a read-only tool for
@@ -75,6 +77,80 @@ window, with 24 eligible candidates and a silent run for each start.
 - Test starts are 57001–57096 for 1,000 walkers and 58001–58036 for 6,000.
   Report paired differences with the whole start as the resampling unit.
 
+## Ranking 24 trails in a new district
+
+The [frozen model](https://github.com/nonlineartom/zombie-lab/commit/b65f11f3f1611e2b87d7d04fffc6ff96e6e83171)
+ranked 24 possible paths before any disturbance. The evaluation ran every
+candidate and silence in 132 separate layouts, for 3,300 simulations.
+These are per-layout means. Higher scores indicate greater total movement
+away from the reference among the sighted group after deducting the
+inward movement of all other walkers.
+
+| Walkers | Selection | Score in metres at 8 s | Physically diverted at 6.4 s | Others drawn inward at least 0.5 m at 8 s |
+| ---: | --- | ---: | ---: | ---: |
+| 1,000 | Uniform random, expectation | 18.7 | 23.0 | 28.4 |
+| 1,000 | Most exposure | −17.7 | 21.7 | 57.6 |
+| 1,000 | Geometric rule | 52.4 | 19.2 | 7.4 |
+| 1,000 | Trained ranking | 95.1 | 35.9 | 15.9 |
+| 1,000 | Best measured score | 103.7 | 37.8 | 14.6 |
+| 6,000 | Uniform random, expectation | 28.9 | 32.8 | 36.4 |
+| 6,000 | Most exposure | 3.7 | 33.3 | 70.0 |
+| 6,000 | Geometric rule | 86.8 | 36.1 | 14.6 |
+| 6,000 | Trained ranking | 131.1 | 53.7 | 23.2 |
+| 6,000 | Best measured score | 137.9 | 53.9 | 18.1 |
+
+The adviser selected a positive-scoring trail in 95 of 96 smaller and
+36 of 36 larger starts. On the 6,000-walker tests its advantage over
+the geometric rule was 17.6 physical diversions (paired 95% interval
+10.2–26.0) at the cost of 8.6 additional arrivals at least half a metre
+closer (0.8–17.9). This motivated a second experiment.
+
+[Results and paired intervals](../../../evidence/hunt/attention/guidance/summary.json)
+· [All 3,168 candidates](../../../evidence/hunt/attention/guidance/candidates.csv)
+
+## Reducing unintended movement
+
+After exploring doubled and quadrupled costs on the first results, we
+picked a threefold penalty and tested it on fresh layouts. Use
+`advisor.rank(flow, reference, proposals, 3)` for this setting. The weights
+are unchanged. It subtracts three times the predicted inward metres when
+choosing a path. Reported scores still use a common one-to-one cost.
+
+These trials use 120 starts at 1,000 and 72 at 6,000, equally distributed
+across (0, 0), (−4, 1) and (2, −3) m. All methods select from the same
+24 paths. For this comparison each method must select a path. Identical
+choices reuse the same measured outcome.
+
+| Walkers | Selector | Diverted | Diverted with sight at onset | Others drawn inward at least 0.5 m |
+| ---: | --- | ---: | ---: | ---: |
+| 1,000 | Geometric | 20.1 | 15.2 | 7.7 |
+| 1,000 | Standard | 37.6 | 29.1 | 16.2 |
+| 1,000 | Cautious | 27.2 | 22.9 | 6.6 |
+| 6,000 | Geometric | 33.9 | 27.5 | 10.0 |
+| 6,000 | Standard | 54.9 | 45.0 | 22.5 |
+| 6,000 | Cautious | 43.0 | 38.0 | 8.8 |
+
+With 6,000 walkers the cautious adviser averaged 9.1 more diversions
+than the geometric rule (3.7–14.7). The difference in other walkers
+drawn inward was −1.2 (−5.3 to +2.9), too uncertain to call an improvement
+on that rule. Compared with the standard adviser, the cautious setting
+drew 13.7 fewer bystanders inward (9.1–19.0) and gave up 11.9 diversions
+(7.9–16.4). The results favour a local effect over simply maximising
+the number that react. They apply to synthetic point estimates,
+the tested district and short horizons.
+
+[Fresh test with location breakdown](../../../evidence/hunt/attention/guidance/fresh.json)
+· [Per-layout choices and outcomes](../../../evidence/hunt/attention/guidance/fresh.csv)
+
+Intervals in both comparisons use 10,000 paired resamples of whole starts,
+stratified by location for the fresh test. They are descriptive intervals
+for the fixed fit. CSV proposal indices are zero-based in the deterministic
+order from [paths](world.mjs). Values are metres summed across walkers.
+`net` is change in distance across everyone. `outside` counts initially
+unsighted walkers pulled at least half a metre closer. A physical
+diversion requires at least 1 m gain toward the endpoint and 0.5 m loss
+toward the reference relative to silence.
+
 ## Rebuild
 
 Use the [training environment](../profiles/README.md#rebuild-the-networks)
@@ -91,4 +167,10 @@ for i in 0 1 2 3
 do
   node train/attention/guidance/evaluate.mjs scratch/guidance/held "$i" 4 scratch/guidance/model/advisor.json
 done
+python train/attention/guidance/report.py scratch/guidance/held scratch/guidance/results
+for i in 0 1 2 3
+do
+  node train/attention/guidance/careful.mjs scratch/guidance/fresh "$i"
+done
+python train/attention/guidance/careful.py scratch/guidance/fresh scratch/guidance/results
 ```

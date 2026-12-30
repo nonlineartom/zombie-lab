@@ -1,0 +1,480 @@
+{
+  "1000": {
+    "starts": 120,
+    "firstStart": 61001,
+    "lastStart": 61120,
+    "means": {
+      "radial": {
+        "gain": 65.6346,
+        "inward": 14.2801,
+        "value": 51.3544,
+        "net": 83.0555,
+        "physical": 20.0833,
+        "visibleTurns": 15.1583,
+        "heard": 77.7,
+        "outside": 7.6667
+      },
+      "standard": {
+        "gain": 125.8183,
+        "inward": 26.4713,
+        "value": 99.347,
+        "net": 154.5465,
+        "physical": 37.6417,
+        "visibleTurns": 29.0583,
+        "heard": 145.7583,
+        "outside": 16.1833
+      },
+      "careful": {
+        "gain": 98.6569,
+        "inward": 12.4895,
+        "value": 86.1674,
+        "net": 117.777,
+        "physical": 27.2167,
+        "visibleTurns": 22.9417,
+        "heard": 106.6417,
+        "outside": 6.6167
+      }
+    },
+    "byReference": [
+      {
+        "location": {
+          "x": 0,
+          "y": 0
+        },
+        "means": {
+          "radial": {
+            "gain": 73.4819,
+            "inward": 14.6529,
+            "value": 58.829,
+            "net": 87.1402,
+            "physical": 21.275,
+            "visibleTurns": 17.1,
+            "heard": 77.75,
+            "outside": 8.05
+          },
+          "standard": {
+            "gain": 132.8597,
+            "inward": 26.8561,
+            "value": 106.0036,
+            "net": 163.8788,
+            "physical": 39.575,
+            "visibleTurns": 30.025,
+            "heard": 134.475,
+            "outside": 16.65
+          },
+          "careful": {
+            "gain": 104.8708,
+            "inward": 12.8198,
+            "value": 92.051,
+            "net": 124.4389,
+            "physical": 28.1,
+            "visibleTurns": 23.9,
+            "heard": 104.225,
+            "outside": 7.325
+          }
+        }
+      },
+      {
+        "location": {
+          "x": -4,
+          "y": 1
+        },
+        "means": {
+          "radial": {
+            "gain": 67.0003,
+            "inward": 13.1729,
+            "value": 53.8273,
+            "net": 87.1176,
+            "physical": 20.35,
+            "visibleTurns": 15.225,
+            "heard": 80.375,
+            "outside": 6.775
+          },
+          "standard": {
+            "gain": 122.9739,
+            "inward": 23.7013,
+            "value": 99.2726,
+            "net": 145.9494,
+            "physical": 35.225,
+            "visibleTurns": 28.425,
+            "heard": 138.25,
+            "outside": 14.2
+          },
+          "careful": {
+            "gain": 103.0781,
+            "inward": 12.0218,
+            "value": 91.0563,
+            "net": 124.1841,
+            "physical": 29.2,
+            "visibleTurns": 24.375,
+            "heard": 110.75,
+            "outside": 6.2
+          }
+        }
+      },
+      {
+        "location": {
+          "x": 2,
+          "y": -3
+        },
+        "means": {
+          "radial": {
+            "gain": 56.4216,
+            "inward": 15.0146,
+            "value": 41.407,
+            "net": 74.9087,
+            "physical": 18.625,
+            "visibleTurns": 13.15,
+            "heard": 74.975,
+            "outside": 8.175
+          },
+          "standard": {
+            "gain": 121.6214,
+            "inward": 28.8566,
+            "value": 92.7648,
+            "net": 153.8113,
+            "physical": 38.125,
+            "visibleTurns": 28.725,
+            "heard": 164.55,
+            "outside": 17.7
+          },
+          "careful": {
+            "gain": 88.0217,
+            "inward": 12.6268,
+            "value": 75.395,
+            "net": 104.7081,
+            "physical": 24.35,
+            "visibleTurns": 20.55,
+            "heard": 104.95,
+            "outside": 6.325
+          }
+        }
+      }
+    ],
+    "carefulMinus": {
+      "radial": {
+        "gain": [
+          33.0223,
+          24.5618,
+          41.875
+        ],
+        "inward": [
+          -1.7907,
+          -4.494,
+          0.8731
+        ],
+        "value": [
+          34.813,
+          27.2593,
+          42.6729
+        ],
+        "net": [
+          34.7215,
+          23.3121,
+          46.6303
+        ],
+        "physical": [
+          7.1333,
+          4.4248,
+          10.0333
+        ],
+        "visibleTurns": [
+          7.7833,
+          5.8917,
+          9.8
+        ],
+        "heard": [
+          28.9417,
+          20.1081,
+          38.0167
+        ],
+        "outside": [
+          -1.05,
+          -2.8754,
+          0.7667
+        ]
+      },
+      "standard": {
+        "gain": [
+          -27.1614,
+          -33.6299,
+          -21.1799
+        ],
+        "inward": [
+          -13.9819,
+          -17.6141,
+          -10.6196
+        ],
+        "value": [
+          -13.1796,
+          -18.1198,
+          -8.7267
+        ],
+        "net": [
+          -36.7695,
+          -47.8096,
+          -26.8579
+        ],
+        "physical": [
+          -10.425,
+          -13.3,
+          -7.8998
+        ],
+        "visibleTurns": [
+          -6.1167,
+          -7.6,
+          -4.7167
+        ],
+        "heard": [
+          -39.1167,
+          -48.8923,
+          -29.8333
+        ],
+        "outside": [
+          -9.5667,
+          -12.0583,
+          -7.275
+        ]
+      }
+    }
+  },
+  "6000": {
+    "starts": 72,
+    "firstStart": 62001,
+    "lastStart": 62072,
+    "means": {
+      "radial": {
+        "gain": 101.1024,
+        "inward": 20.1425,
+        "value": 80.96,
+        "net": 126.6798,
+        "physical": 33.9444,
+        "visibleTurns": 27.5278,
+        "heard": 128.5833,
+        "outside": 9.9583
+      },
+      "standard": {
+        "gain": 173.2738,
+        "inward": 41.6925,
+        "value": 131.5813,
+        "net": 201.1607,
+        "physical": 54.9167,
+        "visibleTurns": 45.0417,
+        "heard": 242.0556,
+        "outside": 22.4861
+      },
+      "careful": {
+        "gain": 139.7645,
+        "inward": 20.0117,
+        "value": 119.7529,
+        "net": 161.4659,
+        "physical": 43.0278,
+        "visibleTurns": 38.0139,
+        "heard": 170.0972,
+        "outside": 8.8056
+      }
+    },
+    "byReference": [
+      {
+        "location": {
+          "x": 0,
+          "y": 0
+        },
+        "means": {
+          "radial": {
+            "gain": 132.2598,
+            "inward": 29.5777,
+            "value": 102.682,
+            "net": 165.3223,
+            "physical": 44.375,
+            "visibleTurns": 35.9583,
+            "heard": 156.75,
+            "outside": 15.2917
+          },
+          "standard": {
+            "gain": 181.5243,
+            "inward": 39.2705,
+            "value": 142.2538,
+            "net": 211.5511,
+            "physical": 55.875,
+            "visibleTurns": 47.1667,
+            "heard": 238.0417,
+            "outside": 21.2083
+          },
+          "careful": {
+            "gain": 152.7031,
+            "inward": 19.014,
+            "value": 133.6891,
+            "net": 183.8457,
+            "physical": 47.7083,
+            "visibleTurns": 40.8333,
+            "heard": 181.0417,
+            "outside": 8.2083
+          }
+        }
+      },
+      {
+        "location": {
+          "x": -4,
+          "y": 1
+        },
+        "means": {
+          "radial": {
+            "gain": 80.4583,
+            "inward": 15.5077,
+            "value": 64.9506,
+            "net": 97.5662,
+            "physical": 24.8333,
+            "visibleTurns": 20.3333,
+            "heard": 111.125,
+            "outside": 8.4167
+          },
+          "standard": {
+            "gain": 162.8625,
+            "inward": 40.0748,
+            "value": 122.7877,
+            "net": 187.3858,
+            "physical": 51.75,
+            "visibleTurns": 42.4583,
+            "heard": 245.625,
+            "outside": 21.5
+          },
+          "careful": {
+            "gain": 121.2516,
+            "inward": 17.3881,
+            "value": 103.8634,
+            "net": 132.1015,
+            "physical": 35.5417,
+            "visibleTurns": 32.7917,
+            "heard": 155.7917,
+            "outside": 8.0833
+          }
+        }
+      },
+      {
+        "location": {
+          "x": 2,
+          "y": -3
+        },
+        "means": {
+          "radial": {
+            "gain": 90.5893,
+            "inward": 15.342,
+            "value": 75.2473,
+            "net": 117.1508,
+            "physical": 32.625,
+            "visibleTurns": 26.2917,
+            "heard": 117.875,
+            "outside": 6.1667
+          },
+          "standard": {
+            "gain": 175.4346,
+            "inward": 45.7321,
+            "value": 129.7025,
+            "net": 204.5453,
+            "physical": 57.125,
+            "visibleTurns": 45.5,
+            "heard": 242.5,
+            "outside": 24.75
+          },
+          "careful": {
+            "gain": 145.3389,
+            "inward": 23.6328,
+            "value": 121.7062,
+            "net": 168.4504,
+            "physical": 45.8333,
+            "visibleTurns": 40.4167,
+            "heard": 173.4583,
+            "outside": 10.125
+          }
+        }
+      }
+    ],
+    "carefulMinus": {
+      "radial": {
+        "gain": [
+          38.6621,
+          22.0573,
+          55.5986
+        ],
+        "inward": [
+          -0.1308,
+          -7.0215,
+          6.8791
+        ],
+        "value": [
+          38.7929,
+          25.3982,
+          52.5185
+        ],
+        "net": [
+          34.7861,
+          14.6664,
+          55.3669
+        ],
+        "physical": [
+          9.0833,
+          3.7222,
+          14.667
+        ],
+        "visibleTurns": [
+          10.4861,
+          6.2222,
+          15.0278
+        ],
+        "heard": [
+          41.5139,
+          20.2219,
+          63.5559
+        ],
+        "outside": [
+          -1.1528,
+          -5.2503,
+          2.8618
+        ]
+      },
+      "standard": {
+        "gain": [
+          -33.5093,
+          -44.433,
+          -23.4808
+        ],
+        "inward": [
+          -21.6808,
+          -29.7423,
+          -14.5383
+        ],
+        "value": [
+          -11.8284,
+          -18.0201,
+          -6.0073
+        ],
+        "net": [
+          -39.6949,
+          -53.3162,
+          -27.0359
+        ],
+        "physical": [
+          -11.8889,
+          -16.3615,
+          -7.9302
+        ],
+        "visibleTurns": [
+          -7.0278,
+          -9.8611,
+          -4.5
+        ],
+        "heard": [
+          -71.9583,
+          -93.9726,
+          -51.0552
+        ],
+        "outside": [
+          -13.6806,
+          -18.9861,
+          -9.0691
+        ]
+      }
+    }
+  }
+}

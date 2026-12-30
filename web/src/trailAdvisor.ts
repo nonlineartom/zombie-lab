@@ -35,7 +35,8 @@ export class TrailAdvisor {
     return y;
   }
 
-  forecast(flow:CrowdFlow,ref:Reference,path:Trail):Forecast{
+  forecast(flow:CrowdFlow,ref:Reference,path:Trail,inwardCost=1):Forecast{
+    if(!Number.isFinite(inwardCost)||inwardCost<0)throw Error('Invalid inward cost');
     if(!clearTrail(flow,path)||!Number.isFinite(ref.x)||!Number.isFinite(ref.y))
       throw Error('Invalid or obstructed trail');
     let gain=0,inward=0,diverted=0;
@@ -45,10 +46,10 @@ export class TrailAdvisor {
       else inward+=result[1];
       diverted+=result[2];
     });
-    return {path,gain,inward,diverted,value:gain-inward};
+    return {path,gain,inward,diverted,value:gain-inwardCost*inward};
   }
 
-  rank(flow:CrowdFlow,ref:Reference,paths:readonly Trail[]){
-    return paths.map(path=>this.forecast(flow,ref,path)).sort((p,q)=>q.value-p.value);
+  rank(flow:CrowdFlow,ref:Reference,paths:readonly Trail[],inwardCost=1){
+    return paths.map(path=>this.forecast(flow,ref,path,inwardCost)).sort((p,q)=>q.value-p.value);
   }
 }

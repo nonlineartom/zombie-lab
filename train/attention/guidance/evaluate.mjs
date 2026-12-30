@@ -2,8 +2,8 @@ import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {TrailAdvisor} from '../../../web/src/trailAdvisor.ts';
-import {encodePath} from '../../../web/src/attentionPath.ts';
-import {scenario,reference,paths,finish,diverted} from './world.mjs';
+import {simple,measure} from './measure.mjs';
+import {scenario,reference,paths,finish} from './world.mjs';
 
 const [folder,index='0',shards='4',weights='evidence/hunt/attention/guidance/advisor.json']=process.argv.slice(2);
 assert(folder&&+index>=0&&+index<+shards);
@@ -19,38 +19,6 @@ console.log('Node prediction parity',d.check.x.length,'rows, max error',err);
 assert.throws(()=>new TrailAdvisor({...d,schema:0}));
 assert.throws(()=>new TrailAdvisor({...d,outputs:['wrong']}));
 assert.throws(()=>new TrailAdvisor({...d,weights:{}}));
-
-function simple(flow,path){
-  let exposure=0,radial=0;
-  encodePath(flow,reference,path,(_,x)=>{
-    // Average the three sampled levels and radial bearings. Unseen walkers
-    // only count against a proposal when the sound would draw them inward.
-    for(const k of [17,20,23]){
-      const level=x[k]<.12?0:x[k];
-      exposure+=x[0]*level/3;
-      radial+=level*(x[0]?x[k+2]:Math.min(0,x[k+2]))/3;
-    }
-  });
-  return {exposure,radial};
-}
-
-function measure(flow,silent,sight,p){
-  const n=flow.count,run=finish(flow,p);
-  let gain=0,inward=0,physical=0,visibleTurns=0,heard=0,net=0,outside=0;
-  for(let i=0;i<n;i++){
-    const delta=run.end[i]-silent.end[i];
-    net+=delta;
-    if(sight[i])gain+=delta;
-    else{
-      inward+=Math.max(0,-delta);
-      outside+=+(delta<=-.5);
-    }
-    heard+=run.heard[i];
-    const test=diverted(i,n,silent,run,p);
-    physical+=test;visibleTurns+=test*sight[i];
-  }
-  return {gain,inward,value:gain-inward,net,physical,visibleTurns,heard,outside};
-}
 
 mkdirSync(folder,{recursive:true});
 for(const [n,first,count] of [[1000,57001,96],[6000,58001,36]]){
