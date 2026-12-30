@@ -6,7 +6,7 @@ import {isMainThread,workerData,parentPort} from 'node:worker_threads';
 import {nameOf} from '../src/roster.ts';
 import {draw,letters} from '../src/persona.ts';
 import {closingChoices} from '../src/closingStep.ts';
-import {ClosingNet,closingPick} from '../src/closingNet.ts';
+import {ClosingNet,closingPick,closingHeads} from '../src/closingNet.ts';
 import {closingLab} from './closing-lab.mjs';
 import {deal,damage,profiles,report,select} from './closing-match.mjs';
 import {batch} from './pack-search.mjs';
@@ -26,6 +26,15 @@ export function candidates(rows,learned,mode,scatter,gain){
   }).sort((a,b)=>a.t.seed-b.t.seed);
 }
 
+// Keep the model's alternatives as well as the actual choice. On a control
+// run these are passive forecasts from the state in that run.
+export function forecastOptions(y){
+  return closingChoices.map((_,a)=>{
+    const k=a*closingHeads.length;
+    return [cm(y[k+1]),...[3,5,6].map(j=>Math.round(1000*y[k+j]))];
+  });
+}
+
 export function recorder(lab,model,choice){
   const net=new ClosingNet(model.weights);
   const {learned,fixed,frequency}=choice;
@@ -40,11 +49,12 @@ export function recorder(lab,model,choice){
       const choose=(i,v,h)=>{
         assert.ok(members.has(i));
         const list=steps[i];
-        const action=profiles[key]?closingPick(net.predict(v),profiles[key]):
+        const y=net.predict(v),preferred=closingPick(y,profiles[learned]);
+        const action=profiles[key]?preferred:
           key==='random'?deal(frequency,draw(seed^0x4517a19,i,list.length)):closingChoices.indexOf(key);
         chosen[action]++;
         const a=h.hunt.aim;
-        list.push([20*h.ticks,action,cm(a[i*3]),cm(a[i*3+1]),ms(a[i*3+2])]);
+        list.push([20*h.ticks,action,cm(a[i*3]),cm(a[i*3+1]),ms(a[i*3+2]),preferred,forecastOptions(y)]);
         return action;
       };
       const beforeTick=h=>{
@@ -113,7 +123,16 @@ export function verifyReplay(group,rows,selection){
       for(const [i,series] of r.steps.entries()){
         let last=-1;
         if(series.length)assert.equal(src.roles[i],'c');
-        for(const [when,k,x,y,lead] of series){
+        for(const [when,k,x,y,lead,best,values] of series){
+          assert.ok(Number.isInteger(best)&&best>=0&&best<4);
+          assert.equal(values.length,4);
+          for(const v of values){
+            assert.ok(v.length===4&&v.every(Number.isInteger));
+            assert.ok(v.slice(1).every(p=>p>=0&&p<=1000));
+          }
+          if(key==='learned')assert.equal(k,best);
+          if(key==='usual')assert.equal(k,0);
+          if(key==='fixed')assert.equal(k,closingChoices.indexOf(selection.fixed));
           assert.ok(Number.isInteger(k)&&k>=0&&k<4);
           assert.ok(when>last&&when%200===0&&when<1000*seconds);
           assert.ok(Number.isInteger(x)&&Number.isInteger(y)&&lead>=800&&lead<=2400);

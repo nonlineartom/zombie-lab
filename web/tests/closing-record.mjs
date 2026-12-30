@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
-import {candidates,verifyReplay} from '../training/closing-record.mjs';
+import {candidates,verifyReplay,forecastOptions} from '../training/closing-record.mjs';
+
+const y=new Float32Array(36);
+y[1]=.527;y[3]=.4751;y[5]=.0308;y[6]=.0768;
+y[28]=-.66;y[30]=.18;y[32]=1;
+const forecast=forecastOptions(y);
+assert.deepEqual(forecast,[[53,475,31,77],[0,0,0,0],[0,0,0,0],[-66,180,1000,0]]);
 
 const selection={learned:'steady',fixed:'short'};
 const modes=['usual','learned','fixed','random'];
@@ -14,7 +20,7 @@ for(const mode of ['wild','hunt'])for(const scatter of [true,false])for(const ga
     const hit=j===1?gain:!gain;
     const chosen=[0,0,0,0];chosen[choice]++;
     outcomes[key]={pack:hit?7:0,mask:hit?1<<who:0,chosen};
-    const steps=roles.map((_,i)=>i===who?[[0,choice,42,-918,2000]]:[]);
+    const steps=roles.map((_,i)=>i===who?[[0,choice,42,-918,2000,3,forecast]]:[]);
     routes[modes[j]]={roles,steps,xy:Array(270).fill(0),events:hit?[[245,who,'hand',7,0,0]]:[]};
   }
   src.push({...base,roles:roles.map(x=>x?'c':'a').join(''),guard:true,outcomes});
@@ -31,6 +37,8 @@ for(const mutate of [
   s=>s.routes[1].learned.events[0][1]=2,
   s=>s.routes[1].fixed.steps[0][0][1]=1,
   s=>s.routes[1].random.steps[0][0][0]=70,
+  s=>s.routes[1].learned.steps[0][0][5]=0,
+  s=>s.routes[1].random.steps[0][0][6][1][2]=1001,
   s=>s.routes[1].usual.xy.pop(),
   s=>s.gain=false,
   s=>s.at=200,
