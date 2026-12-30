@@ -35,7 +35,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>
   <div id="listening">
     <button id="relay" title="Replay with or without responses to nearby calls (O)"></button>
-    <button id="sight" title="Let the player hide. Pursuers search using sightings, local reports and cover (L)">Cover</button>
+    <button id="cover-toggle" title="Let the player hide. Pursuers search using sightings, local reports and cover (L)">Cover</button>
     <output id="readout" aria-live="off"></output>
   </div>`;
   const select=panel.querySelector('select')!;
@@ -78,7 +78,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     options.shuffle=team===undefined?(options.shuffle+1)>>>0:ambushShuffle(seed(),options.shuffle);
     restart();
   };
-  const relay=button('relay'),sight=button('sight'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
+  const relay=button('relay'),sight=button('cover-toggle'),status=panel.querySelector<HTMLOutputElement>('#readout')!;
   const setListening=()=>{
     sight.setAttribute('aria-pressed',String(!!options.sight));
     relay.setAttribute('aria-pressed',String(!options.quiet));
@@ -118,6 +118,12 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     return b;
   });
   const heads=binding.rigs.map(r=>binding.names.indexOf('head'+r.suffix));
+  const district=binding.crowd?document.createElement('canvas'):null;
+  if(district){
+    district.id='district-calls';district.hidden=true;group.append(district);
+    panel.querySelector('#roles')!.setAttribute('title','Personalities in the nearby physical group');
+  }
+  const ink=district?.getContext('2d');
   const markers=heads.map(()=>{
     const tag=document.createElement('span');
     group.append(tag);return tag;
@@ -136,30 +142,82 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     forecast.style.top=100*point.y/stage.height+'%';
   }
   const listener=new HuntAudio(binding,sound);
-  function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean){
+  const order=heads.map((_,i)=>i);
+  const placed=new Float32Array(3*heads.length);
+  // In a district overview the whole articulated pool can fit under one
+  // label. Use points for these bodies and show actual calling walkers.
+  function calls(f:Frame){
+    const traces=f.handoff?.traces;
+    if(!district||!ink||!f.hunt)return;
+    if(district.width!==stage.width||district.height!==stage.height){
+      district.width=stage.width;district.height=stage.height;
+    }
+    ink.clearRect(0,0,district.width,district.height);
+    const size=stage.width/Math.max(1,stage.clientWidth);
+    function paint(x:number,y:number,z:number,role:number,lit:boolean){
+      const p=screen(x,y,z);
+      if(!p.visible||p.x<0||p.y<0||p.x>stage.width||p.y>stage.height)return;
+      ink!.beginPath();ink!.arc(p.x,p.y,size*(lit?3.8:1.85),0,2*Math.PI);
+      ink!.strokeStyle='#0b1519';ink!.lineWidth=size*(lit?3.6:1.8);ink!.stroke();
+      if(lit){
+        ink!.strokeStyle=colours[role];ink!.lineWidth=size*2;ink!.stroke();
+      }else{
+        ink!.fillStyle=colours[role];ink!.fill();
+      }
+    }
+    let other=0;
+    if(traces&&f.handoff){
+      const xy=f.handoff.packed;
+      for(let i=0;i<traces.length;i++){
+        if(!(traces[i]&8))continue;
+        other++;paint(xy[i],xy[i+traces.length],1.7,traces[i]&3,true);
+      }
+    }
+    for(let i=0;i<heads.length;i++){
+      const k=3*heads[i];
+      if(k>=0)paint(f.pos[k],f.pos[k+1],f.pos[k+2],f.hunt.roles[i],f.hunt.call[i]>.55);
+    }
+    return traces?other:undefined;
+  }
+  function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean,wide:boolean){
     const h=f.hunt;
     if(!h)return;
     selected=subject;
     for(const ids of members)ids.length=0;
     group.hidden=!showTags||eyes||obscured;
     const x=f.pos;
+    const close=!district||!wide;
+    if(district)district.hidden=close||group.hidden;
+    const outside=close||group.hidden?undefined:calls(f);
     let calling=0,listening=0;
     for(let i=0;i<markers.length;i++){
-      const role=h.roles[i],k=heads[i]*3;
+      const role=h.roles[i];
       members[role].push(i);
       calling+=+(h.call[i]>.55);listening+=+(h.heard[i]>.2);
-      if(k<0)continue;
-      const tag=markers[i],call=h.call[i];
-      if(!group.hidden){
+    }
+    if(!group.hidden){
+      const priority=(i:number)=>i===subject?2:h.call[i]>.55?1:0;
+      order.sort((a,b)=>priority(b)-priority(a)||a-b);
+      let n=0;
+      const pixel=stage.width/Math.max(1,stage.clientWidth);
+      for(const i of order){
+        const tag=markers[i],k=heads[i]*3;
+        if(k<0||!close){tag.hidden=true;continue}
         const at=screen(x[k],x[k+1],x[k+2]+.29);
-        tag.hidden=!at.visible||at.x<0||at.y<0||at.x>stage.width||at.y>stage.height;
-        if(!tag.hidden){
-          const initial=titles[role][0];
-          if(tag.textContent!==initial){tag.textContent=initial;tag.style.setProperty('--role',colours[role])}
-          tag.style.left=100*at.x/stage.width+'%';tag.style.top=100*at.y/stage.height+'%';
-          tag.classList.toggle('calling',call>.55);
-          tag.classList.toggle('following',i===subject);
+        const r=(h.call[i]>.55?14:i===subject?12:10)*pixel;
+        let skip=!at.visible||at.x<0||at.y<0||at.x>stage.width||at.y>stage.height;
+        for(let j=0;j<n&&!skip;j+=3){
+          const gap=placed[j+2]+r;
+          skip=Math.abs(placed[j]-at.x)<gap&&Math.abs(placed[j+1]-at.y)<gap;
         }
+        tag.hidden=skip;
+        if(skip)continue;
+        placed[n++]=at.x;placed[n++]=at.y;placed[n++]=r;
+        const role=h.roles[i],initial=titles[role][0];
+        if(tag.textContent!==initial){tag.textContent=initial;tag.style.setProperty('--role',colours[role])}
+        tag.style.left=100*at.x/stage.width+'%';tag.style.top=100*at.y/stage.height+'%';
+        tag.classList.toggle('calling',h.call[i]>.55);
+        tag.classList.toggle('following',i===subject);
       }
     }
     for(let j=0;j<keys.length;j++){
@@ -168,7 +226,8 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
       b.disabled=!ids.length;
       b.setAttribute('aria-pressed',String(ids.includes(subject)));
     }
-    let label=calling+' calling · '+listening+' listening';
+    let label=outside===undefined?calling+' calling · '+listening+' listening':
+      (outside+calling)+' calls · '+calling+' near';
     let colour='#cddada';
     forecast.hidden=true;
     if(subject>=0&&subject<h.roles.length){

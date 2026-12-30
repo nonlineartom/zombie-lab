@@ -119,6 +119,28 @@ async function trial(q,w,h,count){
       assert.deepEqual(more.pos,start.pos);
       assert.ok(more.roles.filter(i=>i===id).length>count/2);
     }
+    if(count===23){
+      // The crowd inspector and the pack's line-of-sight toggle coexist.
+      assert.equal(await ev('document.querySelectorAll("#sight").length'),1);
+      await tap('KeyL','l');
+      await until('location.search.includes("sight=1")&&samples.length===13&&recentHunt.t>.25');
+      assert.equal(await ev('document.querySelector("#cover-toggle").getAttribute("aria-pressed")'),'true');
+      await ev('document.querySelector("#pulse").click()');
+      await until('!document.querySelector("#sight").hidden&&document.querySelector("#sight").textContent.length>0');
+      assert.equal(await ev('document.querySelector("#cover-toggle").textContent'),'Cover');
+      await ev('document.querySelector("#pulse").click()');
+      await click('#cover-toggle');
+      await until('!location.search.includes("sight=")&&samples.length===14&&recentHunt.t>.25');
+      assert.equal(await ev('document.querySelector("#cover-toggle").getAttribute("aria-pressed")'),'false');
+      await tap('Digit4','4');
+      await until('!document.querySelector("#district-calls").hidden&&document.querySelector("#readout").textContent.includes("calls")');
+      assert.equal(await ev('document.querySelectorAll("#hunt-tags span:not([hidden])").length'),0);
+      await tap('KeyY','y');
+      await until('document.querySelector("#hunt-tags").hidden');
+      await tap('KeyY','y');
+      await tap('Digit1','1');
+      await until('document.querySelector("#district-calls").hidden&&document.querySelectorAll("#hunt-tags span:not([hidden])").length>0');
+    }
     assert.ok(await ev('document.getElementById("load").hidden'));
     assert.deepEqual(page.logs.filter(s=>/EXCEPTION|error:|No sound:/.test(s)),[]);
     console.log(w+'×'+h,count,'rigs, role selection, markers, calls, relay, shuffle and replay passed');

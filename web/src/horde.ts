@@ -345,7 +345,7 @@ function controls(){
     if(e.code==='KeyI')$('info').click();
     if(e.code==='KeyF')document.getElementById('signals')?.click();
     if(e.code==='KeyV')document.getElementById('pulse')?.click();
-    if(e.code==='KeyL')document.getElementById(hunt?'sight':'trialLoop')?.click();
+    if(e.code==='KeyL')document.getElementById(hunt?'cover-toggle':'trialLoop')?.click();
     if(e.code==='KeyP')document.getElementById('paths')?.click();
     if(e.code==='KeyB')document.getElementById('neural')?.click();
     if(e.code==='KeyJ')document.getElementById(siege?'inspectFeet':'watch')?.click();
@@ -930,7 +930,7 @@ let nextMap=0,nextReport=0;
 function paint(){
   if($('hud').hidden){packHud?.hush();return}
   const f=inspecting??current,t=f.t;
-  packHud?.update(f,subject,mode==='eyes',paused||!!inspecting,!overlay.hidden&&!showTrails);
+  packHud?.update(f,subject,mode==='eyes',paused||!!inspecting,!overlay.hidden&&(!showTrails||mode==='wide'),mode==='wide');
   $('drive').textContent=paused?'Paused':manual?'Manual':autoDefense?'Auto defence':'Autopilot';
   $('time').textContent=two(t/60)+':'+two(t%60);
   $('reach').textContent=String(f.reached);$('climb').textContent=String(f.climbs);
