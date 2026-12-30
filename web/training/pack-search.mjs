@@ -54,8 +54,8 @@ export async function search(url,type,{initial,bank,options,defaults={}}){
     for(let step=last?last.step+1:0;step<=steps;step++){
       const data={step};
       if(step>0){
-        const rng=random(503891+step*941),t=(steps-step)/steps;
-        const sigma=.115+.21*t,rate=.023+.10*t;
+        const rng=random((cfg.seed??503891)+step*941),t=(steps-step)/steps;
+        const sigma=(cfg.sigma??1)*(.115+.21*t),rate=(cfg.rate??1)*(.023+.10*t);
         const es=evolve(weights,rng,state);
         const candidates=es.ask(pairs,sigma),scenes=bank(false,step,reps);
         const results=await lab.run(candidates.flatMap(weights=>scenes.map(r=>({...r,weights}))));
