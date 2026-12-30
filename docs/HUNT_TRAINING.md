@@ -338,6 +338,23 @@ The first fit selected generation 100 with messages and 120 without. The [held-o
 
 The [interactive comparison](../evidence/hunt/Pack_rush.html) records four versions of each of two held-out loops, entries 29 and 77. The recorder checks the measurements against the original trials. Before writing the page it reconstructs the centimetre positions from compressed deltas, checks the starts and recounts the marked surges. The browser test checks both crowd sizes and switching from large to small at desktop and phone widths.
 
+### Giving close neighbours more influence
+
+The [second experiment](../web/training/pulse-focus.mjs) learns two additional gates. The first blends the original phase signal with one that falls off faster with distance. The second controls how strongly a walker changes pace when it lacks a clear sighting. Searching walkers still have to find the target. Local pressure still damps the speed request. There are 100 parameters in all.
+
+Train both networks from scratch for 100 generations on crowds of 178 to 1,030. Give extra reward for measured cycles and local motion. Keep all previous test thresholds, require an increase in cycles against the first model and reserve 96 fresh layouts. The eight methods include the first fit and a control in which only the new short-range input is turned off.
+
+```sh
+(
+  cd web
+  export JOBS=2 PAIRS=10 REPS=4 VALID=24 EVERY=10 GENS=100
+  node training/pulse-focus.mjs results/focus1
+  NO_PEERS=1 node training/pulse-focus.mjs results/focus2
+  JOBS=4 node training/pulse-check.mjs results/focus1 results/focus2 results/focus-check
+  node training/pulse-release.mjs results/focus1 results/focus2 results/focus-check
+)
+```
+
 ### Trying a different attack on the same approach
 
 The [follow-up experiment](../web/src/follow.ts) offers a single change of hand technique. The trigger is a resolved parry, shove, damaging hit, released grip or an extended attempt without a result. A miss requires at least 1.26 seconds in reach, or 2.02 seconds if the zombie is still more than 1.1 m away. A working grip takes priority. The original joint smoothing, guard, cooldowns and damage tests remain in force. Crawlers and bodies without hands keep their normal actions.

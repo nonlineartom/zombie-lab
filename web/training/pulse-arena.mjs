@@ -28,6 +28,7 @@ export function flow({n,seed,mix,weights,shuffle=0},mode){
   const f=new CrowdFlow(n,seed,district,true,true,true,true,n>2000?waveHalf:50,undefined,config,23);
   const m=f.hunt;
   if(mode==='free')m.pulse.coupling=0;
+  if(mode==='wide')m.pulse.local=0;
   if(mode==='scramble'){
     // Offline causal control. Keep the real local sender's weight and
     // call intensity, but substitute a different walker's phase.

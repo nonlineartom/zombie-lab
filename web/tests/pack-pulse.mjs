@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {PackPulse,pulseSize} from '../src/packPulse.ts';
+import {first,scenes,score as focusScore,testStart} from '../training/pulse-focus.mjs';
+import {PackPulse,pulseSize,focusSize} from '../src/packPulse.ts';
 import {PackAcceleration} from '../src/packAcceleration.ts';
 import {Hunt} from '../src/hunt.ts';
 import {huntWeights as steering} from '../src/huntWeights.ts';
@@ -77,6 +78,23 @@ const {f:district}=flow(trial,'quiet');
 for(let t=0;t<24;t++)district.step(1/30,0,0);
 assert.ok(district.hunt.heard.every(v=>v===0));
 assert.ok(district.hunt.pulse.pace.some(v=>v!==1));
+const focused={...trial,weights:first};
+assert.equal(first.length,focusSize);
+const focusedRun=run(focused,'coupled',true);
+assert.deepEqual(focusedRun,run(focused,'coupled',true));
+assert.deepEqual(focusedRun.start,a.start);
+assert.ok(Number.isFinite(focusScore(focusedRun.stats)));
+assert.notDeepEqual(focusedRun.x,run(focused,'wide',true).x);
+assert.notDeepEqual(focusedRun.x,run(focused,'free',true).x);
+assert.notDeepEqual(focusedRun.x,run(focused,'scramble',true).x);
+const training=Array.from({length:100},(_,j)=>scenes(false,j+1,4)).flat();
+const validation=scenes(true,0,24);
+const seeds=training.concat(validation).map(t=>t.seed);
+assert.ok(Math.max(...seeds)<testStart);
+assert.equal(new Set(seeds).size,seeds.length);
+for(const count of new Set(validation.map(t=>t.n))){
+  assert.equal(new Set(validation.filter(t=>t.n===count).map(t=>t.mix+t.pose)).size,8);
+}
 const get=async k=>JSON.parse(await readFile(new URL('../../evidence/hunt/'+k+'.json',import.meta.url),'utf8'));
 const report=await get('pulse');
 assert.equal(report.layouts,96);
