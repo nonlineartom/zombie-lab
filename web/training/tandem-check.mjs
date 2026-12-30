@@ -19,6 +19,12 @@ const obj=(keys,f)=>Object.fromEntries(keys.map(k=>[k,f(k)]));
 function summary(trials){
   return obj(modes,k=>obj(fields,f=>mean(trials.map(t=>t[k][f]))));
 }
+export function qualifies({source,overall}){
+  const b=overall.immediate,t=overall.paired;
+  return !source.paired.exploratory&&t.delay>=.04&&t.both>=b.both+.004&&
+    t.chain>=b.chain&&t.any>=b.any-.008&&t.damage>=b.damage*.995&&t.low<=b.low+.006&&
+    t.otherLow<=b.otherLow+.006&&t.first<=b.first+.04;
+}
 if(workerData?.type==='tandem-check'){
   const {paired,solo}=workerData.options;
   const nets={paired:new TandemNet(paired),solo:new TandemNet(solo)};
@@ -81,9 +87,7 @@ if(isMainThread&&import.meta.main){
   const compare=other=>differences(groups,obj(fields,k=>r=>r.paired[k]-r[other][k]));
   const vs=obj(['immediate','solo','fixed'],compare);
   const b=overall.immediate,t=overall.paired;
-  const eligible=!smoke&&!source.paired.exploratory&&t.delay>=.04&&t.both>=b.both+.004&&
-    t.chain>=b.chain&&t.any>=b.any-.008&&t.damage>=b.damage*.995&&t.low<=b.low+.006&&
-    t.otherLow<=b.otherLow+.006&&t.first<=b.first+.04;
+  const eligible=!smoke&&qualifies({source,overall});
   const report={start,teams,source,eligible,n,seconds:3.7,layouts:all.length,overall,vs,groups,
     moves:obj(moves,m=>summary(all.filter(t=>t.move===m))),
     guard:summary(all.filter(t=>t.guard)),open:summary(all.filter(t=>!t.guard))};
