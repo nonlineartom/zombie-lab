@@ -227,7 +227,7 @@ In the first [26-body timing test](../evidence/hunt/surges/test.json), the Mini 
 
 Sharing added 11.59 percentage points [10.92, 12.24] with learned strengths. The effect persisted after accounting for the overall level of activity on each frame. It changed the first attacker on 472 of 953 starts where both versions landed a hit. Shared timing cost the player 1.23 HP less than ordinary pursuit [−3.16, +0.79 for the change in damage]. Both shared versions added more falls than our limit of 0.65 per pack. These versions are available in the replay only.
 
-In **Yard surges**, pick start **7**. At 11 seconds the teenager in a hoodie and the knuckle brute rush together. They strike at 12.790 and 12.865 seconds, 75 ms apart. Neither lands a hit in the solo run. The next start shows the opposite outcome for the pack. Total damage drops from 16 to 3 HP.
+[Watch the two runs at half speed](../evidence/hunt/Yard_surges.mp4) or pick start **7** in **Yard surges**. The [film log](../evidence/hunt/Yard_surges.json) records the camera settings, both identities and every contact in the clip. At 11 seconds the teenager in a hoodie and the knuckle brute rush together. They strike at 12.790 and 12.865 seconds, 75 ms apart. Neither lands a hit in the solo run. The next start shows the opposite outcome for the pack. Total damage drops from 16 to 3 HP.
 
 ### District crowds
 
