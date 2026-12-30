@@ -16,7 +16,7 @@ function object(value:unknown):Record<string,unknown>{
   return value as Record<string,unknown>;
 }
 
-function linear(weights:unknown, bias:unknown, n:number, m:number, silu=false):Layer{
+export function linear(weights:unknown, bias:unknown, n:number, m:number, silu=false):Layer{
   if(!Array.isArray(weights)||weights.length!==m||!weights.every(row=>
     Array.isArray(row)&&row.length===n&&row.every(Number.isFinite))||
     !Array.isArray(bias)||bias.length!==m||!bias.every(Number.isFinite))
