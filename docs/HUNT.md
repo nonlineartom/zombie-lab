@@ -291,6 +291,36 @@ What changes when you turn on **Surges**? Compared with usual pursuit, a hit was
 
 For **Wild** specifically, the 800 starts averaged 53.80 HP at usual pace and 53.81 with Surges. Falls went from 11.92 to 12.61. That increase of 0.69 was larger than the overall limit. Among the 769 Wild layouts where neural solo and shared timing both produced hits, 372 had different first attackers. The 800 Mixed starts averaged 1.65 HP less damage and 0.47 more falls with Surges than at usual pace.
 
+### Does a paired rush turn into an attack?
+
+The Mini [repeated all 9,600 chases](../evidence/hunt/windows/attacks.json) and followed each pair for four seconds. Count a rush only if the player still has health and four seconds of simulation remain. For **both hit**, both runners must damage the player in the four seconds after the same observation. A hit counts once even if the pair appears in several consecutive readings.
+
+| Layouts out of 1,600 | Usual | Neural, solo | Neural, shared |
+| --- | ---: | ---: | ---: |
+| A nearby pair rushed | 511 | 1,382 | 1,498 |
+| At least one runner hit within four seconds | 76 | 275 | 393 |
+| Both hit within four seconds | 21 | 55 | 77 |
+| A runner in that window landed the first hit of the chase | 9 | 78 | 127 |
+
+Sharing timing with a neighbour raised the frequency of at least one runner hitting by 7.38 percentage points [4.88, 9.81] over solo timing. The change for both hitting was smaller at 1.38 points [0.06, 2.75]. The pack made more paired approaches. These counts alone cannot tell us if any particular rush caused a hit, or if sharing made the pack better at converting each opportunity.
+
+### Who catches the player after a block?
+
+With Surges set to Shared, the player successfully parried or shoved a zombie 7,149 times across 1,280 defended starts. These counts exclude recovery periods cut short by the end of a chase. A different zombie dealt damage during 3,161 of those recoveries (44.2%). Its hit had to come strictly after the block and before the player could defend again. In just 51 of those 3,161 cases, the blocked zombie and the first one through had rushed together in the previous four seconds.
+
+At least one such hit occurred on 1,134 of 1,280 starts with Surges and 1,110 with usual pursuit. That difference was +1.88 percentage points [−0.47, +4.14]. Mean damage from other zombies during recovery went from 25.73 HP to 24.68 HP, a change of −1.05 [−2.44, +0.39]. Both intervals include zero. The evidence for shared timing is strongest on the approach.
+
+**The four roles chose different rhythms.** In 142,432 decisions with shared timing, the network kept the usual pace 48.3% of the time. Soft and Full change the swing in speed relative to each zombie's own gait. A Fast zombie can keep its usual pace and still outrun the others.
+
+| Role | Decisions | Usual | Soft | Full | First attacker in a chase | First through during recovery |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Aggressive | 35,832 | 43.3% | 29.8% | 26.9% | 416 | 797 |
+| Fast | 35,069 | 62.4% | 22.2% | 15.4% | 497 | 935 |
+| Boisterous | 36,446 | 50.9% | 25.3% | 23.8% | 356 | 758 |
+| Clever | 35,085 | 36.6% | 41.8% | 21.6% | 307 | 671 |
+
+The first-hit column covers the 1,576 chases with damage. The last column counts one first attacker for each of the 3,161 recoveries where another zombie landed a hit. The roles can have different bodies, positions and opportunities. For a comparison on the same individual, see [Four ways to hunt](#four-ways-to-hunt).
+
 ### District crowds
 
 These are simulated players. The large district uses up to 23 articulated bodies at a time. Other walkers run a cheaper crowd simulation with local sensing, calls and individual temperaments. [Crowd response tests](../evidence/hunt/spread.json) compare their advance with normal calls, muted reception and only the boisterous callers silenced.
