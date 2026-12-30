@@ -50,6 +50,21 @@ for(const [w,h] of [[1360,920],[1024,768],[390,844],[320,800]]){
       change('trace',-1);
       $('next').click();$('back').click();
       require(start===1,'Previous or next');
+      // From a specific body, find each role as an actual first hitter.
+      // Never switch the requested pace or the role assignment rule.
+      for(const k of ['usual','surges'])for(const d of ['fixed','shuffled']){
+        $(k).click();$(d).click();
+        for(const key of 'afbc'){
+          change('trace',7);
+          document.querySelector('.legend button.'+key).click();
+          const selected=data[start][k];
+          const r=active===0?selected.initial:selected[d][active-1];
+          require(pace===k&&setting===d&&trace===-1,'Role filter changed settings');
+          require(r.hits.length&&r.roles[r.hits[0][1]]===key,'Role filter');
+          require($('first').textContent===names[r.hits[0][1]],'Filter target');
+          require(document.body.scrollWidth<=innerWidth,'Width after filter');
+        }
+      }
       const n=innerWidth===1360?data.length:Math.min(8,data.length);
       for(let i=0;i<n;i++){
         change('start',i);

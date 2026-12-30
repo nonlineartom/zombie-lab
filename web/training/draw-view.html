@@ -11,7 +11,7 @@
 *{box-sizing:border-box}
 body{margin:0;color:var(--light);background:radial-gradient(ellipse at 25% -10%,#203439,transparent 53%),#0a1215;font:14px/1.45 system-ui,sans-serif;min-height:100vh}
 main{max-width:1376px;margin:auto;padding:18px clamp(14px,3vw,46px) 36px}
-header,.logo,.flex,.title,.switch,.bar,.event,.about,.foot,.legend,.legend span,.name{display:flex;align-items:center}
+header,.logo,.flex,.title,.switch,.bar,.event,.about,.foot,.legend,.legend button,.name{display:flex;align-items:center}
 header,.title,.bar,.about,.foot{justify-content:space-between;gap:12px}
 header{border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:16px}
 .logo{font-size:18px;font-weight:900;gap:10px;letter-spacing:-.5px}
@@ -45,8 +45,13 @@ button:hover,select:hover,.link:hover{background:#273c41}
 #mix{display:flex;flex-wrap:wrap;align-items:center;gap:16px;color:#d3dfe1}
 .caption{letter-spacing:.6px}
 #conditions{color:var(--muted)}
-.legend{gap:14px}
-.legend span{font-weight:600;font-size:12px;color:#d3dfe1;gap:6px}
+.legend{gap:6px}
+.legend button{font-weight:600;font-size:12px;color:#d3dfe1;gap:5px;padding:2px 8px 2px 5px;background:#152428;border-color:#354b50;min-height:31px}
+.legend button:hover{border-color:var(--ink);color:var(--ink)}
+.legend button:disabled{opacity:.45;cursor:default}
+.legend button .badge{background:var(--ink)}
+.legend small{font-size:12px;color:var(--muted);margin-right:3px}
+@media(min-width:901px) and (max-width:1060px){.about{font-size:12px}.legend{gap:4px}.legend button{font-size:11px}}
 .a{--ink:#ff8f79}.f{--ink:#ffdc71}.b{--ink:#65ebcc}.c{--ink:#c2a1ff}
 .badge{width:19px;height:19px;flex:none;display:inline-grid;place-items:center;border-radius:5px;color:#091517;background:var(--ink);font:bold 12px var(--mono)}
 .columns{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(315px,1fr);gap:16px;align-items:stretch}
@@ -135,7 +140,7 @@ th:first-child,td:first-child{text-align:left}
   #layout{grid-column:span 2}
   .line{grid-template-columns:30px minmax(120px,1fr) 62px 1.6fr 46px}
   .panel{border-radius:10px}
-  .legend{gap:10px}
+  .legend{gap:7px}
   .about,.foot{align-items:flex-start;flex-direction:column;gap:6px}
   .entry{min-height:43px}
   #stamp{display:none}
@@ -156,7 +161,9 @@ th:first-child,td:first-child{text-align:left}
   .about{margin:0 0 10px;font-size:12px}
   #summary{padding:13px 11px 9px;gap:8px;flex-wrap:wrap}
   .legend{justify-content:space-between;gap:4px;width:100%}
-  .legend span{font-size:11px;gap:4px}
+  .legend{flex-wrap:wrap;row-gap:4px}
+  .legend small{width:100%;font-size:11px;margin:0}
+  .legend button{font-size:11px;gap:4px;padding-inline:4px;min-height:32px}
   .badge{height:17px;width:17px;font-size:11px}
   h2{font-size:18px}
   #trace{max-width:100%;width:100%;font-size:12px}
@@ -182,7 +189,7 @@ th:first-child,td:first-child{text-align:left}
 @media(max-width:365px){
   main{padding-inline:9px}
   .meta:before{display:none}
-  .legend span{font-size:10px}
+  .legend button{font-size:10px;padding-inline:3px;gap:3px}
   .line{grid-template-columns:16px minmax(80px,1fr) 44px .8fr 22px;gap:4px}
   .entry{font-size:10px}
   #setup .switch button{font-size:10px}
@@ -209,9 +216,10 @@ th:first-child,td:first-child{text-align:left}
 </section>
 <div class="about">
   <div id="conditions"></div>
-  <div class="legend" aria-label="Role key">
-    <span><b class="badge a">A</b>Aggressive</span><span><b class="badge f">F</b>Fast</span>
-    <span><b class="badge b">B</b>Boisterous</span><span><b class="badge c">C</b>Clever</span>
+  <div class="legend" role="group" aria-label="Find the next draw where a personality strikes first">
+    <small>Find first hit by</small>
+    <button class="a"><b class="badge">A</b>Aggressive</button><button class="f"><b class="badge">F</b>Fast</button>
+    <button class="b"><b class="badge">B</b>Boisterous</button><button class="c"><b class="badge">C</b>Clever</button>
   </div>
 </div>
 <div class="columns">
@@ -231,7 +239,7 @@ th:first-child,td:first-child{text-align:left}
   </section>
   <aside class="panel" id="detail">
     <div id="logTop">
-      <button id="return">↑ Back to draws</button><div class="label" id="number"></div>
+      <button id="return">↑ Back to draws</button><div class="label" aria-live="polite" id="number"></div>
       <div class="bar"><h2 id="first"></h2><span id="lost"></span></div>
       <p id="total"></p>
     </div>
@@ -347,6 +355,26 @@ function goBack(){
   $('summary').scrollIntoView({block:'start'});
 }
 $('return').onclick=goBack;
+function nextByRole(role){
+  const length=8*data.length;
+  for(let ahead=1;ahead<=length;ahead++){
+    const index=(8*start+active+ahead)%length;
+    const layout=Math.floor(index/8),draw=index%8;
+    const v=data[layout][pace],row=draw?v[setting][draw-1]:v.initial;
+    if(row.hits.length&&row.roles[row.hits[0][1]]===role)return {layout,draw};
+  }
+}
+for(const button of document.querySelectorAll('.legend button')){
+  const role=button.className;
+  button.title='Find the next draw where '+(role==='a'?'an ':'a ')+seats[role].toLowerCase()+' zombie strikes first';
+  button.setAttribute('aria-label',button.title);
+  button.onclick=()=>{
+    const q=nextByRole(role);
+    if(!q)return;
+    start=q.layout;active=q.draw;trace=-1;paint();
+    if(singleColumn())$('summary').scrollIntoView({block:'start'});
+  };
+}
 function paint(){
   current=data[start];
   const t=current.task,v=current[pace],focused=trace>=0;
@@ -364,6 +392,7 @@ function paint(){
   text('opening',focused?names[trace]:distinct+' different opening attacker'+(distinct===1?'':'s'));
   text('range',focused?'Hit in '+n+' of 8 draws · '+watched.flat().reduce((a,x)=>a+x[3],0)+' HP across all draws':
     'Hit in '+n+' of 8 draws · '+Math.min(...losses)+'–'+Math.max(...losses)+' HP lost');
+  for(const b of document.querySelectorAll('.legend button'))b.disabled=!nextByRole(b.className);
   text('column',focused?'Tracking':'First attacker');
   text('hint',focused?'The dot marks this zombie’s first hit. Faint bars show other attackers. Choose All attackers to clear.':
     'The dot marks the first strike. Taller bars mean more damage. Select a row to see every hit.');

@@ -6,18 +6,21 @@ import {pathToFileURL} from 'node:url';
 import {open} from './chrome.mjs';
 
 const base=process.env.HUNT_URL||'http://127.0.0.1:4173';
-const file=process.argv[2]||'../evidence/hunt/Eight_draws.html';
+const [file='../evidence/hunt/Eight_draws.html',choice='2']=process.argv.slice(2);
+assert.ok(/^[1-9][0-9]*$/.test(choice)&&Number(choice)<=80);
 async function example(){
-  const app=await open(pathToFileURL(file).href);
+  const app=await open(pathToFileURL(file).href+'#layout='+choice);
   try{
     await app.until('document.querySelector("#jump a")');
+    assert.equal(await app.ev('start+1'),Number(choice));
     return await app.ev('({row:current,url:document.querySelector("#jump a").href})');
   }finally{await app.close()}
 }
 const {row,url}=await example();
 const link=new URL(url);
 assert.equal(link.searchParams.get('seed'),String(row.task.seed));
-assert.equal(row.task.pattern,null);
+assert.equal(row.task.pattern,null,'Choose a layout with an evasive player');
+console.log('Checking layout',choice,'on seed',row.task.seed);
 const before=`window.attempts=[];
 const Standard=window.Worker;
 window.Worker=class extends Standard{
@@ -56,6 +59,7 @@ async function compare(expected,draw,surges=true){
   assert.deepEqual(actual.hits,expected.hits);
   assert.equal(+q.get('shuffle'),draw);
   assert.equal(q.has('surges'),surges);
+  assert.equal(q.has('scatter'),row.task.scatter);
   assert.equal(q.get('roles'),draw?row.surges.initial.roles:null);
   console.log('Draw',draw+1,surges?'surges':'usual',actual.hits.length,'hits · first',actual.hits[0]?.slice(0,3));
   return actual;
