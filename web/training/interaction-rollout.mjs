@@ -4,6 +4,7 @@ import { Worker, parentPort, workerData } from 'node:worker_threads';
 import { readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import loadMujoco from '@mujoco/mujoco';
+import {LeadHand} from '../src/leadHand.ts';
 import {styleFor} from '../src/lunge.ts';
 import {readStrike} from '../src/strike.ts';
 import { DefensePolicy } from '../src/defense.ts';
@@ -24,16 +25,28 @@ export async function experiment(all=false){
     const s=pack.sims[0],fight=new Interaction(pack);
     const t=new Traits(p.bundle,new URLSearchParams(),manifest.characters);
     t.fit(s,id);
-    return data[who]={id,pack,s,fight,t,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
+    // The measurement hook keeps the side of every resolved contact,
+    // even two contacts in a single solver tick. No data reach the policy.
+    const record={sides:null};
+    const report=fight.report.bind(fight);
+    fight.report=(kind,c,damage)=>{
+      report(kind,c,damage);
+      record.sides?.push({kind,side:c.side,t:pack.data.time,damage:damage??0});
+    };
+    return data[who]={id,pack,s,fight,t,record,guard:new DefensePolicy(fight),gaze:new Attention([s]),brain:createFastPolicy(p)};
   }
-  function run({who,seed,weights,defense,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,balance=false,stationary=false,close=false,far=false}){
-    const {id,pack,s,fight,t,brain,guard,gaze}=body(who);
+  function run({who,seed,weights,defense,lead,seconds=3.4,attack,strike,lunge,lunges,styles,probe=false,entry=false,approach=0,role=0,pace=1,attention=false,dodge=0,trace=false,balance=false,stationary=false,close=false,far=false}){
+    if(!Number.isFinite(approach))throw Error('Expected approach distance in metres');
+    const {id,pack,s,fight,t,record,brain,guard,gaze}=body(who);
+    record.sides=lead?[]:null;
     const rnd=random(seed),r=()=>rnd()*2-1;
     const dist=(s.crawler?1.32:close?1.05:far?3.1:1.7+approach)+r()*(s.crawler?.26:.51);
     const y=r()*(s.crawler?.2:.48);
     pack.reset(0,0,[{x:-dist,y,yaw:Math.atan2(-y,dist)+.39*r()}]);
     t.apply(s);fight.reset(seed,weights);
     fight.setAttack(Uint8Array.of(role),attack,strike);
+    fight.lead=lead?.weights?new LeadHand(1,lead.weights,lead.gain):undefined;
+    fight.lead?.assign(0,lead.side,s,fight.arms[0]);
     const special=lunge??lunges?.[id]??styleFor(styles,id,role);
     fight.setLunges(special?[special]:undefined);
     let onset=null,decision=-1;
@@ -124,6 +137,7 @@ export async function experiment(all=false){
       gap:Math.hypot(d.qpos[s.rootQ]-d.qpos[s.pxQ],d.qpos[s.rootQ+1]-d.qpos[s.pyQ]),...(trace?{events,frames}:{}),
       ...(balance?{balance:{losses,returned,longest:longest*.02,low:(ticks-up)*.02,
         firstLow,away:outside*.02,endStreak:streak*.02}}:{})};
+    if(lead)Object.assign(out,{sides:record.sides,lead:fight.lead?.side[0]??-1});
     return out;
   }
   return {run,close:()=>data.forEach(({fight,pack})=>{fight.dispose();pack.dispose()})};

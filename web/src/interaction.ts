@@ -5,6 +5,7 @@ import { Lunge,styleFor,type AttackStyles } from './lunge.ts';
 import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
+import type { LeadHand } from './leadHand.ts';
 import type { PackReach } from './packReach.ts';
 import type { Tandem } from './tandem.ts';
 import type { FollowThrough } from './follow.ts';
@@ -88,6 +89,7 @@ export class Interaction {
   private selected?:Int8Array;
   tandem?:Tandem;
   reach?:PackReach;
+  lead?:LeadHand;
   follow?:FollowThrough;
 
   /** Optional learned corrections only. The solver, grip limits, cooldowns
@@ -134,6 +136,7 @@ export class Interaction {
   private disengage(i:number){
     this.tandem?.clear(i);
     this.reach?.clear(i);
+    this.lead?.clear(i);
     this.follow?.clear(i);
     this.posture(i)?.clear();
     if(this.selected){
@@ -267,6 +270,7 @@ export class Interaction {
       const off=sign*((g[u+1]-py)*dx-(g[u]-px)*dy)/dist,height=g[u+2]-Number(d.xpos[3*this.player+2]);
       const slip=sign*(v[s.pyV]*dx-v[s.pxV]*dy)/dist,deflected=this.holdoff[i]>d.time,since=d.time-a[j].last;
       const correction=attack?.run(i,j,this.roles![i],x,gap,off,height,slip,deflected,since);
+      const handed=this.lead?.move(i,j,s,a,this.roles![i],x,gap,off,height,slip,deflected,since);
       const shared=this.reach?.sense(i,j,this.pack.sims,this.arms,this.roles![i],x,gap,
         off,height,slip,deflected,since);
       const out=a[j].signal;
@@ -275,6 +279,7 @@ export class Interaction {
         for(let f=0;f<INPUTS;f++)value+=x[f]*this.weights[k*INPUTS+f];
         if(correction)value+=correction[k];
         if(shared)value+=shared[k];
+        if(handed&&k<handed.length)value+=handed[k];
         out[k]+=.36*(near*Math.tanh(value)-out[k]);
       }
       n++;total+=out[SPEED];
