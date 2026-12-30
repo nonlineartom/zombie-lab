@@ -10,6 +10,7 @@ reduced crowd. The default viewer and articulated simulation are unchanged.
 | Question | Try it | Measurements |
 | --- | --- | --- |
 | Why did this walker turn? | [Download Five ways to turn](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/profiles/Five_profiles.html) | [Five profiles, 10,368 runs](profiles/README.md#what-changed-in-the-crowd) |
+| How long does the change last? | [40-second follow-up](profiles/README.md#how-long-a-diversion-lasts) | [Time series with a matched silent control](../../evidence/hunt/attention/profiles/duration.json) |
 | Can a disturbance draw in the outskirts? | [Compare local and widespread signals](profiles/README.md#transfer-to-the-whole-district) | [108 runs with obstacles](../../evidence/hunt/attention/profiles/district.json) |
 | Which sound path redirects a local group? | [Download Moving a district](https://github.com/nonlineartom/zombie-lab/raw/9bcca961e05ab6001d1003e21347b7a96f0a269b/evidence/hunt/attention/guidance/District_trails.html) | [3,168 measured paths](guidance/README.md#ranking-24-trails-in-a-new-district) · [192 fresh comparisons](guidance/README.md#reducing-unintended-movement) |
 | How do I run my own trial? | [Inputs and commands](guidance/README.md#compare-actual-routes) | [Integration](profiles/README.md#try-the-controller) · [Attention weights](../../evidence/hunt/attention/profiles/) · [Path weights](../../evidence/hunt/attention/guidance/advisor.json) |

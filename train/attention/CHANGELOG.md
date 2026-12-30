@@ -7,6 +7,14 @@ The linked commits preserve individual experiments and their limitations.
 
 ## 30 December 2026
 
+### Following the crowd after silence
+
+- [Compared 40-second detours](profiles/README.md#how-long-a-diversion-lasts)
+  across 6,048 new trials. When the original sighting crossed behind a
+  screen, 38.8% were within 5 m after a continuing trail, compared with
+  83.6% in the matching silent trial. The final pulse came 26 seconds
+  before that measurement. With uninterrupted sight the separation faded.
+
 ### Choosing a disturbance
 
 - [Added a command and offline district comparison](https://github.com/nonlineartom/zombie-lab/commit/9bcca961e05ab6001d1003e21347b7a96f0a269b)

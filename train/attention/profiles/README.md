@@ -3,7 +3,7 @@
 These are experimental crowd models. The browser loads none of these weights
 by default. Each walker retains a separate pursuit role.
 
-[Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison) · [District](#transfer-to-the-whole-district)
+[Results](#what-changed-in-the-crowd) · [Integration](#try-the-controller) · [Validation](#validation-plan) · [Reproduce](#reproduce-the-comparison) · [District](#transfer-to-the-whole-district) · [40-second follow-up](#how-long-a-diversion-lasts)
 
 [Download the offline replay](https://github.com/nonlineartom/zombie-lab/raw/refs/heads/research/crowd-attention/evidence/hunt/attention/profiles/Five_profiles.html)
 and open it in a modern browser. On start **92002**, compare **Only
@@ -264,4 +264,84 @@ articulated simulation is included.
 
 ```sh
 node train/attention/profiles/district.mjs scratch/profiles/district
+```
+
+## How long a diversion lasts
+
+A second test ran 6,048 matched crowds for 40 seconds. Starts 73001–73096
+are separate from the earlier comparison. Each start used all three fits,
+seven sound conditions and three sight conditions. The original sighting
+starts 13 m east of the formation. It either stays there or moves 9.6 m
+across the formation from 4 to 10 s, away from the sound side. The third
+condition repeats exactly that crossing behind a screen. Each comparison
+uses its own silent run with the same geometry and original motion.
+
+| Signal | Observations | What happens after 6 s |
+| --- | ---: | --- |
+| Short burst | 11 | No more sound |
+| Repeated endpoint | 31 | The last point repeats every 0.4 s |
+| Continuing trail | 31 | The source keeps moving another 16–20 m |
+| Handoffs | 31 | Same path as the continuing trail with fresh track keys at 6.4 and 10.4 s |
+| Stretched burst | 11 | Same eleven locations as the short burst spaced over 12 s |
+| Spaced trail | 11 | Same long path over 12 s with 1.2 s between observations |
+
+All cues begin at 2 s and stop by 14 s. The first four arms are identical
+through the 6.4 s checkpoint. Reassigning keys tests an association
+assumption. It does not change level or geometry. The 1.2 s interval is
+longer than the nominal pulse periods seen in training. The extended
+sequences also exceed the eight-second GRU training horizon.
+
+The table shows **extra metres per walker from the original stimulus
+relative to silence**. At 16.8 s no walker still selected a disturbance
+in any condition. The remaining gap measures the effect of where walkers
+had moved and what they could sense after the trail ended.
+
+| Signal | Stationary at 16.8 s | Stationary at 40 s | Crossing at 40 s | Screened crossing at 40 s |
+| --- | ---: | ---: | ---: | ---: |
+| Short burst | 0.49 | 0.02 | 0.08 | 0.36 |
+| Repeated endpoint | 3.06 | 0.12 | 0.71 | 2.28 |
+| Continuing trail | 5.81 | 0.46 | 1.27 | 4.85 |
+| Handoffs | 5.65 | 0.44 | 1.25 | 4.33 |
+| Spaced trail | 1.64 | 0.14 | 0.50 | 1.70 |
+| Stretched burst | 0.59 | 0.02 | 0.25 | 0.76 |
+
+With the screened crossing, **38.8%** of the walkers were within 5 m at
+40 s after a continuing trail. In matched silence it was **83.6%**. The
+difference was −44.9 percentage points (paired 95% interval −46.5 to
+−43.4). The extra distance of 4.85 m (4.37–5.39) outlasted the last pulse
+by 26 seconds. On the same crossing without the screen the gap was 1.27 m.
+The screen changes both sight and routing, and can muffle sound. These
+measurements do not isolate any one of those mechanisms.
+
+A continuing trail beat repeating the endpoint by 2.57 m at 40 s in the
+screened case (2.17–3.02). Changing track keys partway through the same
+motion reduced the gap by 0.52 m (0.26–0.81). Keeping a consistent track
+helps here. With a stationary, visible stimulus, most of the effect
+wore off by 40 s. The results give no evidence of permanent redirection.
+
+Spacing the same eleven locations over 12 s instead of 4 s traded
+immediate impact for a later detour. In the screened crossing the extra
+distance at 6.4 s fell from 0.94 m to 0.19 m. At 16.8 s it rose from
+1.39 m to 3.12 m. By 40 s the advantage of stretching that sequence
+was only 0.41 m (0.35–0.46). Slower timing also changes the apparent
+speed of the source. With uninterrupted sight and a stationary stimulus
+the difference at 40 s was indistinguishable from zero.
+
+[Time series and paired intervals](../../../evidence/hunt/attention/profiles/duration.json)
+· [Per-start contrasts](../../../evidence/hunt/attention/profiles/duration.csv)
+
+`seen`, `active` and `memory` give the fractions with direct sight, a
+non-default focus and nonzero visual confidence. `meanRange` and
+`extraMetres` are metres per walker. `twoBehind` and `fiveBehind` give
+the fractions at least 2 or 5 m farther from the original stimulus than
+in silence. `withinFive` is the fraction within 5 m of it. `withinDelta`
+subtracts the matched silent fraction. Interval entries are mean, lower
+and upper bounds from 10,000 paired start resamples.
+
+```sh
+for fit in 661 947 1511
+do
+  node train/attention/profiles/duration.mjs scratch/profiles/duration "$fit"
+done
+python train/attention/profiles/duration.py scratch/profiles/duration scratch/profiles/report
 ```
