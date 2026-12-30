@@ -309,10 +309,12 @@ export class Horde {
         const r=extra?6.33+rand()*.26:3.45+rand()*1.85;
         return {x:r*Math.cos(angle),y:r*Math.sin(angle),yaw:angle+Math.PI};
       }));
-    }else if(this.templates===26){
+    }else if(this.cast.some(({id})=>!starts[id])){
+      // Evaluation can load a subset of the extended roster. Only the
+      // original bodies have reserved places in the fixed yard layout.
       this.startDraws=0;
       do{
-        if(++this.startDraws>32)throw Error('Unable to separate all twenty-six starts');
+        if(++this.startDraws>32)throw Error('Unable to separate extended yard starts');
         const {player,slots}=fullStarts(this.cast.map(c=>c.id),rand,disperse);
         this.pack.reset(player.x,player.y,slots,groundZ(player.x,player.y));
       }while(this.overlapAtRest());
