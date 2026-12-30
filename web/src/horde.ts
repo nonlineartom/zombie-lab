@@ -291,6 +291,14 @@ async function start(frame:Frame){
   window.addEventListener('resize',resize);controls();experiments();requestAnimationFrame(animate);
 }
 function controls(){
+  const inspect=(index:number)=>{
+    const item=recent[index];
+    if(!item)return;
+    scrub.value=String(index);
+    inspecting=item.frame;
+    $('back').textContent='−'+(current.t-inspecting.t).toFixed(2)+'s';
+    view.seek(item.stride);
+  };
   const play=()=>{
     paused=!paused; $('pause').innerHTML=paused?'<svg viewBox="0 0 20 20"><path d="M4 2v16l14-8z"/></svg>':'<svg viewBox="0 0 20 20"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>';
     $('pause').setAttribute('aria-label',paused?'Play':'Pause');
@@ -298,8 +306,10 @@ function controls(){
     if(paused){
       scrub.max=String(Math.max(0,(recorded??recent).length-1));scrub.value=recorded?String(Math.round(playhead*50)):scrub.max;
       $('back').textContent='Paused';
-    }else if(inspecting){
-      view.seek(recent.at(-1)?.stride);inspecting=null;
+      packHud?.review?.open(recent,inspect);
+    }else{
+      packHud?.review?.close();
+      if(inspecting){view.seek(recent.at(-1)?.stride);inspecting=null}
     }
   };
   $('pause').onclick=play;
@@ -309,11 +319,8 @@ function controls(){
       playhead=Number(scrub.value)/50;trail.length=0;view.seek();
       $('back').textContent=playhead.toFixed(2)+'s';return;
     }
-    const item=recent[Number(scrub.value)];
-    if(!item)return;
-    inspecting=item.frame;
-    $('back').textContent='−'+(current.t-inspecting.t).toFixed(2)+'s';
-    view.seek(item.stride);
+    inspect(Number(scrub.value));
+    packHud?.review?.scrub(Number(scrub.value));
   };
   $('rate').onclick=()=>{rate=rate===1?.5:rate===.5?.25:1;$('rate').textContent=rate+'×'};
   $('new').onclick=()=>recording?location.assign('horde.html?platform'+(liftTrial?'&lift':'')+'&seed='+((seed+1)>>>0)):restart((seed+1)>>>0);
@@ -913,7 +920,14 @@ function animate(now:number){
     const buffered=bufferCrowd();
     requestBatch(buffered);
     elapsed+=flowClock.advance(dt*rate,queue.length,buffered);
-    while(elapsed>=.02 && queue.length){elapsed-=.02;prev=current;current=queue.shift()!}
+    while(elapsed>=.02 && queue.length){
+      elapsed-=.02;prev=current;current=queue.shift()!;
+      // A slow display can skip complete solver poses. Keep every pose
+      // carrying a hit so that a rapid sequence remains reviewable.
+      if(current.impacts?.length&&elapsed>=.02&&queue.length){
+        recent.push({frame:current,stride:view.stride()});
+      }
+    }
     elapsed=flowClock.bound(elapsed,buffered);
   }else flowClock.reset();
   if(inspecting)view.draw(inspecting,inspecting,1,0);

@@ -2,6 +2,7 @@ import type {Binding,Frame} from './hordeWorld.ts';
 import {ambushTeam,ambushTeams} from './ambush.ts';
 import {nameOf} from './roster.ts';
 import {ambushShuffle,blend,lineup,personas,reassign,type Temperament} from './persona.ts';
+import {huntReview} from './huntReview.ts';
 import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
@@ -174,6 +175,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     forecast.style.left=100*point.x/stage.width+'%';
     forecast.style.top=100*point.y/stage.height+'%';
   }
+  const review=binding.crowd?undefined:huntReview(panel,group,binding,stage,screen,follow,colours,titles);
   const listener=new HuntAudio(binding,sound);
   const order=heads.map((_,i)=>i);
   const placed=new Float32Array(3*heads.length);
@@ -308,7 +310,8 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     }
     if(status.textContent!==label)status.textContent=label;
     status.style.color=colour;
+    if(paused)review?.place();
     listener.update(f,screen,stage.width,paused||document.hidden);
   }
-  return {update,hush:()=>sound.hush()};
+  return {update,review,hush:()=>sound.hush()};
 }

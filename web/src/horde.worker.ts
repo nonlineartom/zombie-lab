@@ -24,9 +24,11 @@ interface Request {
   meter?:boolean;reserve?:boolean;profileStyle?:'tuck'|'flow'|'steer';press?:boolean;transfer?:boolean;carry?:boolean;catchHand?:boolean;replant?:boolean;senseFeet?:boolean;field?:boolean;pace?:boolean;rise?:boolean;mixed?:boolean;drive?:boolean;clutch?:boolean;gain?:number;surge?:boolean;sprintOn?:boolean;rigs?:number;siege?:boolean;autoDefense?:boolean;travel?:boolean;swarm?:boolean;waves?:boolean;strain?:import('./wildCrowd.ts').Strain;expanded?:boolean;near?:number;lift?:boolean;pressure?:boolean;brace?:boolean;
   base?:string;seed?:number;scatter?:boolean;steps?:number;manual?:Manual;skip?:number
 }
+let impacts:NonNullable<Frame['impacts']>=[];
 function frame():Frame{
   const f:Frame=h.frame();
   if(pool)f.handoff=pool.frame();
+  if(impacts.length){f.impacts=impacts;impacts=[]}
   // Each queued frame needs its own snapshot, including when the browser
   // displays only the last one in a batch.
   if(cost)f.cost={...cost};
@@ -118,6 +120,9 @@ self.onmessage=async ({data:r}:{data:Request})=>{
           pool=new Promotion(h,await bank.arrayBuffer(),r.specialists);
         }
       }
+      if(h.hunt&&h.fight&&!h.crowd){
+        h.fight.onImpact=(hit,side)=>impacts.push({...hit,side});
+      }
       self.postMessage({binding:h.binding()});
     }
     if(h.surge&&r.sprintOn!==undefined)h.surge.enabled=r.sprintOn;
@@ -126,6 +131,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
     if(r.profile)cost??={ticks:0,worker:0,neural:0,solve:0,crowd:0,over:0};
     if(r.seed!==undefined){
       if(h.hunt&&r.hunt)Object.assign(h.hunt.config,r.hunt);
+      impacts=[];
       h.reset(r.seed,r.scatter);
       if(r.meter&&h.burst&&!h.surge?.enabled)h.measureWalk();
       pool?.reset(r.seed);frames.push(frame());
@@ -134,6 +140,7 @@ self.onmessage=async ({data:r}:{data:Request})=>{
     if(h.intents?.wild&&r.gain!==undefined)h.intents.wild.gain=r.gain;
     pool?.camera(r.camera);
     for(let i=0;i<(r.skip??0);i++)step();
+    if(r.skip)impacts=[];
     for(let i=0;i<(r.steps??0);i++) {
       step(r.manual);frames.push(frame());
     }

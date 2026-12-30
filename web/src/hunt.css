@@ -4,6 +4,17 @@
 #hunt>div{display:flex;gap:3px}
 #hunt select,#hunt button{font:600 12px/1.2 system-ui;padding:0 7px;height:28px}
 #hunt select{min-width:0;flex:1;color:#fff;background:#283538;border:1px solid var(--stroke);border-radius:5px;cursor:pointer}
+#hunt-review:not([hidden]){border-top:1px solid var(--stroke);padding-top:5px;margin-top:4px}
+#hunt-review>div:not([hidden]){display:flex;align-items:center;gap:5px}
+#hunt #hunt-review select{max-width:none;font:600 11px system-ui;font-variant-numeric:tabular-nums}
+#hunt #hunt-review>div:first-child button{width:30px;font:600 21px/1 system-ui;background:#ffffff0b}
+#hunt-review button:disabled{opacity:.33;cursor:default}
+#impact-detail{padding:4px 0 0 5px;font:600 11px/1.3 system-ui;color:var(--role)}
+#impact-detail span{flex:1}
+#impact-detail small{display:block;color:#cddada;font:500 11px/1.4 system-ui}
+#hunt #impact-detail button{height:25px;color:var(--role);background:color-mix(in srgb,var(--role) 12%,transparent)}
+#impact-point{position:absolute;transform:translate(-50%,-50%);border:2px solid var(--role);width:19px;height:19px;border-radius:50%;box-shadow:0 0 0 2px #101517dd,0 0 15px var(--role)}
+#impact-point:after{content:"";position:absolute;inset:5px;border-radius:50%;background:white;box-shadow:0 0 0 1px #101517}
 #hunt #ambush{border-top:1px solid var(--stroke);margin-top:4px;padding-top:4px}
 #hunt #assign{align-items:center;gap:5px;border-top:1px solid var(--stroke);padding-top:5px;margin-top:4px}
 #hunt #assign[hidden]{display:none}

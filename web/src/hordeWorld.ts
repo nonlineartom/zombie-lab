@@ -591,6 +591,7 @@ export type BankBlock={name:string;pos:[number,number,number];size:[number,numbe
 export type Binding=ReturnType<Horde['binding']> & {passiveFrom?:number;banks?:BankBlock[];climber?:number};
 export type Frame=ReturnType<Horde['frame']> & {
   walkControl?:number[][];
+  impacts?:Array<import('./interaction.ts').Hit & {side:number}>;
   handoff?:PromotionFrame;cost?:TickTotals;
   pile?:{loaded:number;steps:number;box:number;z:number;fall?:number;standing?:boolean;longest?:number};
   ascent?:{supportMask:number;lift:number;best:number;peak:number;span:number;load:number;on:number;supports:{on:number;load:number;x:number;y:number;z:number}[];point?:{x:number;y:number;z:number}};

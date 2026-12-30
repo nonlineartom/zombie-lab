@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {contacts,describe} from '../src/huntReview.ts';
+const row=(i,t,damage=5,kind='hand',side=0)=>({i,t,kind,side,damage});
+const frame=(...impacts)=>({frame:{hunt:{roles:[2,3,0,1]},impacts}});
+const a=row(0,.02),b=row(1,.02),c=row(2,.815),d=row(1,1.615,12,'mouth',2);
+const data=contacts([frame(a,b),frame(),frame(row(1,.30,0,'grip',1)),frame(c),frame(d)]);
+assert.deepEqual(data.map(t=>t.index),[0,0,2,3,4]);
+assert.deepEqual(data.map(t=>t.role),[2,3,3,0,3]);
+assert.deepEqual(data.map(t=>t.partner),[undefined,a,undefined,b,undefined]);
+assert.equal(describe(c),'Left hand −5 HP');
+assert.equal(describe(d),'Bite −12 HP');
+assert.equal(describe(data[2].event),'Right grip');
+assert.equal(contacts([frame(a,row(0,.1))])[1].partner,undefined);
+console.log('Simultaneous attacks, same attacker and the 800 ms cutoff passed.');
