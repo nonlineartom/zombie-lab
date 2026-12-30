@@ -18,7 +18,7 @@ function room(x:number,y:number,blocks:readonly Rect[],width:number,height:numbe
   return clamp((r-.25)*1.7);
 }
 
-function visible(z:Actor,b:Actor,blocks:readonly Rect[]){
+export function visible(z:Actor,b:Actor,blocks:readonly Rect[]){
   const x=b.x-z.x,y=b.y-z.y;
   if(x*x+y*y>=9)return false;
   for(const o of blocks){
