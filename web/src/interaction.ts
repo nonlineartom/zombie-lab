@@ -5,6 +5,7 @@ import { Lunge,styleFor,type AttackStyles } from './lunge.ts';
 import { AttackNet } from './attackNet.ts';
 import type { Pack } from './pack.ts';
 import type { Sim } from './sim.ts';
+import type { Tandem } from './tandem.ts';
 
 export type Defense = {parry?:boolean; shove?:boolean; vx?:number; vy?:number} | null;
 export type Hit = {
@@ -83,6 +84,7 @@ export class Interaction {
   private planner?:StrikeNet;
   private experts?:(AttackNet|undefined)[];
   private selected?:Int8Array;
+  tandem?:Tandem;
 
   /** Optional learned corrections only. The solver, grip limits, cooldowns
    * and impact thresholds are identical in the two conditions. */
@@ -126,6 +128,7 @@ export class Interaction {
     return plans;
   }
   private disengage(i:number){
+    this.tandem?.clear(i);
     this.posture(i)?.clear();
     if(this.selected){
       const prior=this.selected[i];
@@ -233,6 +236,7 @@ export class Interaction {
       this.disengage(i);
       return 1;
     }
+    if(this.tandem?.wait(i,this.pack.sims,this.arms,this.roles![i],this.temperament[i],dist))return 1;
     const R=s.pelvisR(),flank=(R[1]*dx+R[4]*dy)/dist;
     const closing=((v[s.rootV]-v[s.pxV])*dx+(v[s.rootV+1]-v[s.pyV])*dy)/dist;
     const a=this.arms[i],g=d.geom_xpos as Float64Array;
