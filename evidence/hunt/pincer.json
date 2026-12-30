@@ -1,0 +1,3850 @@
+{
+  "cfg": {
+    "pairs": 10,
+    "reps": 8,
+    "steps": 112,
+    "val": 60,
+    "every": 8,
+    "stride": "../evidence/hunt/stride-pilot.json"
+  },
+  "history": [
+    {
+      "step": 0,
+      "validation": {
+        "reward": 11.697836,
+        "pincer": 0.381125,
+        "sides": 0.384235,
+        "threat": 0.82275,
+        "near": 2.136667,
+        "catchup": 0.636852,
+        "hit": 0.816667,
+        "damage": 43.833333,
+        "attackers": 2.083333,
+        "latches": 1.9,
+        "upright": 0.941688,
+        "falls": 0.95,
+        "far": 0.033333
+      },
+      "elapsed": 5.258
+    },
+    {
+      "step": 1,
+      "training": {
+        "reward": 11.996226,
+        "pincer": 0.402359,
+        "sides": 0.397963,
+        "threat": 0.855313,
+        "near": 2.135187,
+        "catchup": 0.640197,
+        "hit": 0.9375,
+        "damage": 46.1375,
+        "attackers": 2.3,
+        "latches": 1.75,
+        "upright": 0.906215,
+        "falls": 1.225,
+        "far": 0.04375
+      },
+      "peak": 13.373555,
+      "elapsed": 16.373
+    },
+    {
+      "step": 2,
+      "training": {
+        "reward": 11.190271,
+        "pincer": 0.330156,
+        "sides": 0.338361,
+        "threat": 0.813484,
+        "near": 1.88675,
+        "catchup": 0.581168,
+        "hit": 0.86875,
+        "damage": 39.95625,
+        "attackers": 2.10625,
+        "latches": 1.8625,
+        "upright": 0.957035,
+        "falls": 0.8125,
+        "far": 0.05
+      },
+      "peak": 11.687247,
+      "elapsed": 26.969
+    },
+    {
+      "step": 3,
+      "training": {
+        "reward": 10.958551,
+        "pincer": 0.30775,
+        "sides": 0.315373,
+        "threat": 0.813078,
+        "near": 2.057906,
+        "catchup": 0.622347,
+        "hit": 0.825,
+        "damage": 34.11875,
+        "attackers": 1.81875,
+        "latches": 1.2625,
+        "upright": 0.96166,
+        "falls": 0.775,
+        "far": 0.03125
+      },
+      "peak": 11.798361,
+      "elapsed": 36.259
+    },
+    {
+      "step": 4,
+      "training": {
+        "reward": 10.644488,
+        "pincer": 0.320062,
+        "sides": 0.323279,
+        "threat": 0.772281,
+        "near": 1.840969,
+        "catchup": 0.566686,
+        "hit": 0.76875,
+        "damage": 28.16875,
+        "attackers": 1.66875,
+        "latches": 1.50625,
+        "upright": 0.955586,
+        "falls": 0.74375,
+        "far": 0.075
+      },
+      "peak": 11.303296,
+      "elapsed": 45.243
+    },
+    {
+      "step": 5,
+      "training": {
+        "reward": 12.13271,
+        "pincer": 0.400516,
+        "sides": 0.393305,
+        "threat": 0.807109,
+        "near": 2.112797,
+        "catchup": 0.61337,
+        "hit": 0.9375,
+        "damage": 46.26875,
+        "attackers": 2.425,
+        "latches": 2.04375,
+        "upright": 0.934922,
+        "falls": 1.00625,
+        "far": 0.03125
+      },
+      "peak": 12.778775,
+      "elapsed": 54.381
+    },
+    {
+      "step": 6,
+      "training": {
+        "reward": 12.2662,
+        "pincer": 0.406734,
+        "sides": 0.417942,
+        "threat": 0.797047,
+        "near": 2.252094,
+        "catchup": 0.654973,
+        "hit": 0.94375,
+        "damage": 49.575,
+        "attackers": 2.50625,
+        "latches": 2.3,
+        "upright": 0.93982,
+        "falls": 1.3,
+        "far": 0.16875
+      },
+      "peak": 13.461013,
+      "elapsed": 63.612
+    },
+    {
+      "step": 7,
+      "training": {
+        "reward": 10.87772,
+        "pincer": 0.323828,
+        "sides": 0.318657,
+        "threat": 0.770406,
+        "near": 1.969719,
+        "catchup": 0.620338,
+        "hit": 0.81875,
+        "damage": 24.76875,
+        "attackers": 1.71875,
+        "latches": 0.8,
+        "upright": 0.965887,
+        "falls": 0.64375,
+        "far": 0.05625
+      },
+      "peak": 12.447939,
+      "elapsed": 72.489
+    },
+    {
+      "step": 8,
+      "training": {
+        "reward": 10.759503,
+        "pincer": 0.313703,
+        "sides": 0.315231,
+        "threat": 0.830594,
+        "near": 2.0385,
+        "catchup": 0.613492,
+        "hit": 0.86875,
+        "damage": 30.15,
+        "attackers": 1.9125,
+        "latches": 1.10625,
+        "upright": 0.914625,
+        "falls": 1.1875,
+        "far": 0.08125
+      },
+      "peak": 11.462045,
+      "validation": {
+        "reward": 11.439256,
+        "pincer": 0.353125,
+        "sides": 0.369536,
+        "threat": 0.819333,
+        "near": 2.120833,
+        "catchup": 0.633762,
+        "hit": 0.9,
+        "damage": 40.15,
+        "attackers": 2.183333,
+        "latches": 1.983333,
+        "upright": 0.928344,
+        "falls": 1.266667,
+        "far": 0.05
+      },
+      "elapsed": 85.318
+    },
+    {
+      "step": 9,
+      "training": {
+        "reward": 9.784509,
+        "pincer": 0.245656,
+        "sides": 0.251616,
+        "threat": 0.796687,
+        "near": 1.650875,
+        "catchup": 0.521898,
+        "hit": 0.84375,
+        "damage": 29.4,
+        "attackers": 1.83125,
+        "latches": 1.09375,
+        "upright": 0.918738,
+        "falls": 1.25625,
+        "far": 0.21875
+      },
+      "peak": 10.422175,
+      "elapsed": 94.823
+    },
+    {
+      "step": 10,
+      "training": {
+        "reward": 12.870945,
+        "pincer": 0.462094,
+        "sides": 0.440604,
+        "threat": 0.848953,
+        "near": 2.440391,
+        "catchup": 0.688647,
+        "hit": 0.9375,
+        "damage": 60.45625,
+        "attackers": 2.68125,
+        "latches": 2.49375,
+        "upright": 0.919695,
+        "falls": 1.34375,
+        "far": 0.075
+      },
+      "peak": 13.786979,
+      "elapsed": 104.46
+    },
+    {
+      "step": 11,
+      "training": {
+        "reward": 11.659622,
+        "pincer": 0.375078,
+        "sides": 0.37583,
+        "threat": 0.856047,
+        "near": 2.204406,
+        "catchup": 0.644631,
+        "hit": 0.86875,
+        "damage": 40.36875,
+        "attackers": 2.2125,
+        "latches": 1.7125,
+        "upright": 0.904723,
+        "falls": 1.225,
+        "far": 0.04375
+      },
+      "peak": 12.542704,
+      "elapsed": 113.806
+    },
+    {
+      "step": 12,
+      "training": {
+        "reward": 10.491483,
+        "pincer": 0.265516,
+        "sides": 0.305325,
+        "threat": 0.850828,
+        "near": 2.078375,
+        "catchup": 0.614251,
+        "hit": 0.7125,
+        "damage": 36.39375,
+        "attackers": 1.73125,
+        "latches": 1.525,
+        "upright": 0.944129,
+        "falls": 0.7875,
+        "far": 0.05625
+      },
+      "peak": 11.269411,
+      "elapsed": 122.833
+    },
+    {
+      "step": 13,
+      "training": {
+        "reward": 11.607168,
+        "pincer": 0.385734,
+        "sides": 0.369217,
+        "threat": 0.813859,
+        "near": 2.183609,
+        "catchup": 0.636859,
+        "hit": 0.9,
+        "damage": 35.95625,
+        "attackers": 1.9875,
+        "latches": 1.1875,
+        "upright": 0.937598,
+        "falls": 0.95625,
+        "far": 0.06875
+      },
+      "peak": 13.132539,
+      "elapsed": 131.856
+    },
+    {
+      "step": 14,
+      "training": {
+        "reward": 10.566108,
+        "pincer": 0.252641,
+        "sides": 0.301271,
+        "threat": 0.8215,
+        "near": 2.085625,
+        "catchup": 0.633609,
+        "hit": 0.8875,
+        "damage": 28.175,
+        "attackers": 1.86875,
+        "latches": 0.94375,
+        "upright": 0.94443,
+        "falls": 0.825,
+        "far": 0.075
+      },
+      "peak": 11.124949,
+      "elapsed": 140.913
+    },
+    {
+      "step": 15,
+      "training": {
+        "reward": 11.676796,
+        "pincer": 0.399266,
+        "sides": 0.388132,
+        "threat": 0.815781,
+        "near": 2.072625,
+        "catchup": 0.604709,
+        "hit": 0.95,
+        "damage": 45.45,
+        "attackers": 2.4,
+        "latches": 2.5625,
+        "upright": 0.87702,
+        "falls": 1.56875,
+        "far": 0.14375
+      },
+      "peak": 12.638027,
+      "elapsed": 150.157
+    },
+    {
+      "step": 16,
+      "training": {
+        "reward": 11.739291,
+        "pincer": 0.360469,
+        "sides": 0.367823,
+        "threat": 0.831031,
+        "near": 2.184625,
+        "catchup": 0.640167,
+        "hit": 0.93125,
+        "damage": 47.48125,
+        "attackers": 2.45625,
+        "latches": 2.51875,
+        "upright": 0.905141,
+        "falls": 1.26875,
+        "far": 0.08125
+      },
+      "peak": 13.021107,
+      "validation": {
+        "reward": 11.401882,
+        "pincer": 0.35975,
+        "sides": 0.374585,
+        "threat": 0.827083,
+        "near": 2.164333,
+        "catchup": 0.637317,
+        "hit": 0.866667,
+        "damage": 40.75,
+        "attackers": 2.066667,
+        "latches": 2.2,
+        "upright": 0.919979,
+        "falls": 1.25,
+        "far": 0.033333
+      },
+      "elapsed": 163.856
+    },
+    {
+      "step": 17,
+      "training": {
+        "reward": 10.628056,
+        "pincer": 0.289281,
+        "sides": 0.296473,
+        "threat": 0.853141,
+        "near": 1.894406,
+        "catchup": 0.587242,
+        "hit": 0.81875,
+        "damage": 34,
+        "attackers": 2.08125,
+        "latches": 1.1375,
+        "upright": 0.929078,
+        "falls": 1.1,
+        "far": 0.09375
+      },
+      "peak": 11.733578,
+      "elapsed": 174.166
+    },
+    {
+      "step": 18,
+      "training": {
+        "reward": 10.594147,
+        "pincer": 0.289047,
+        "sides": 0.340548,
+        "threat": 0.80625,
+        "near": 2.081969,
+        "catchup": 0.613686,
+        "hit": 0.88125,
+        "damage": 38.16875,
+        "attackers": 2,
+        "latches": 1.5625,
+        "upright": 0.898848,
+        "falls": 1.475,
+        "far": 0.1875
+      },
+      "peak": 11.332816,
+      "elapsed": 185.211
+    },
+    {
+      "step": 19,
+      "training": {
+        "reward": 9.955863,
+        "pincer": 0.241313,
+        "sides": 0.258059,
+        "threat": 0.836047,
+        "near": 1.778719,
+        "catchup": 0.55887,
+        "hit": 0.79375,
+        "damage": 33.46875,
+        "attackers": 1.8,
+        "latches": 1.74375,
+        "upright": 0.931613,
+        "falls": 1.05625,
+        "far": 0.08125
+      },
+      "peak": 10.603668,
+      "elapsed": 196.345
+    },
+    {
+      "step": 20,
+      "training": {
+        "reward": 11.931867,
+        "pincer": 0.427328,
+        "sides": 0.412329,
+        "threat": 0.834469,
+        "near": 2.222281,
+        "catchup": 0.627725,
+        "hit": 0.95625,
+        "damage": 39.78125,
+        "attackers": 2.3375,
+        "latches": 1.2875,
+        "upright": 0.86959,
+        "falls": 1.5875,
+        "far": 0.075
+      },
+      "peak": 12.852141,
+      "elapsed": 208.04
+    },
+    {
+      "step": 21,
+      "training": {
+        "reward": 11.650009,
+        "pincer": 0.377328,
+        "sides": 0.398404,
+        "threat": 0.851906,
+        "near": 2.261281,
+        "catchup": 0.649764,
+        "hit": 0.9375,
+        "damage": 45.95,
+        "attackers": 2.34375,
+        "latches": 2.44375,
+        "upright": 0.875777,
+        "falls": 1.69375,
+        "far": 0.1
+      },
+      "peak": 12.860357,
+      "elapsed": 219.837
+    },
+    {
+      "step": 22,
+      "training": {
+        "reward": 10.701266,
+        "pincer": 0.295734,
+        "sides": 0.316855,
+        "threat": 0.818703,
+        "near": 1.894828,
+        "catchup": 0.586856,
+        "hit": 0.91875,
+        "damage": 36.68125,
+        "attackers": 1.9875,
+        "latches": 1.80625,
+        "upright": 0.922102,
+        "falls": 1.0875,
+        "far": 0.11875
+      },
+      "peak": 11.650728,
+      "elapsed": 230.58
+    },
+    {
+      "step": 23,
+      "training": {
+        "reward": 10.292336,
+        "pincer": 0.299922,
+        "sides": 0.29358,
+        "threat": 0.804594,
+        "near": 1.920047,
+        "catchup": 0.589159,
+        "hit": 0.9375,
+        "damage": 24.9875,
+        "attackers": 1.825,
+        "latches": 1.0375,
+        "upright": 0.877578,
+        "falls": 1.58125,
+        "far": 0.16875
+      },
+      "peak": 11.297229,
+      "elapsed": 241.585
+    },
+    {
+      "step": 24,
+      "training": {
+        "reward": 11.47405,
+        "pincer": 0.3555,
+        "sides": 0.37104,
+        "threat": 0.8055,
+        "near": 2.181359,
+        "catchup": 0.638964,
+        "hit": 0.89375,
+        "damage": 33.59375,
+        "attackers": 2,
+        "latches": 1.4375,
+        "upright": 0.946609,
+        "falls": 0.8125,
+        "far": 0.04375
+      },
+      "peak": 12.025553,
+      "validation": {
+        "reward": 11.402137,
+        "pincer": 0.352583,
+        "sides": 0.372605,
+        "threat": 0.822625,
+        "near": 2.151333,
+        "catchup": 0.636406,
+        "hit": 0.9,
+        "damage": 39.45,
+        "attackers": 2.183333,
+        "latches": 1.65,
+        "upright": 0.91774,
+        "falls": 1.3,
+        "far": 0.05
+      },
+      "elapsed": 258.212
+    },
+    {
+      "step": 25,
+      "training": {
+        "reward": 12.024392,
+        "pincer": 0.374359,
+        "sides": 0.385225,
+        "threat": 0.834547,
+        "near": 2.224359,
+        "catchup": 0.648742,
+        "hit": 0.9125,
+        "damage": 50.11875,
+        "attackers": 2.4375,
+        "latches": 2.75625,
+        "upright": 0.936605,
+        "falls": 0.9625,
+        "far": 0.0875
+      },
+      "peak": 12.598684,
+      "elapsed": 270.79
+    },
+    {
+      "step": 26,
+      "training": {
+        "reward": 11.036401,
+        "pincer": 0.313922,
+        "sides": 0.325505,
+        "threat": 0.859641,
+        "near": 2.125609,
+        "catchup": 0.618677,
+        "hit": 0.90625,
+        "damage": 44.5375,
+        "attackers": 2.25,
+        "latches": 2.25625,
+        "upright": 0.891082,
+        "falls": 1.51875,
+        "far": 0.0625
+      },
+      "peak": 11.808519,
+      "elapsed": 283.232
+    },
+    {
+      "step": 27,
+      "training": {
+        "reward": 11.499713,
+        "pincer": 0.381016,
+        "sides": 0.367159,
+        "threat": 0.801141,
+        "near": 2.058312,
+        "catchup": 0.619475,
+        "hit": 0.85625,
+        "damage": 36.53125,
+        "attackers": 2.15625,
+        "latches": 1.625,
+        "upright": 0.939008,
+        "falls": 1.025,
+        "far": 0.1375
+      },
+      "peak": 12.343483,
+      "elapsed": 295.481
+    },
+    {
+      "step": 28,
+      "training": {
+        "reward": 11.078467,
+        "pincer": 0.359953,
+        "sides": 0.364365,
+        "threat": 0.81875,
+        "near": 2.121234,
+        "catchup": 0.629576,
+        "hit": 0.75625,
+        "damage": 26.35,
+        "attackers": 1.775,
+        "latches": 0.99375,
+        "upright": 0.929254,
+        "falls": 1.18125,
+        "far": 0.1125
+      },
+      "peak": 11.735015,
+      "elapsed": 307.367
+    },
+    {
+      "step": 29,
+      "training": {
+        "reward": 10.691623,
+        "pincer": 0.287859,
+        "sides": 0.320044,
+        "threat": 0.842922,
+        "near": 2.035047,
+        "catchup": 0.607822,
+        "hit": 0.86875,
+        "damage": 32.2875,
+        "attackers": 1.85625,
+        "latches": 1.8125,
+        "upright": 0.92707,
+        "falls": 1.04375,
+        "far": 0.05625
+      },
+      "peak": 11.5385,
+      "elapsed": 317.431
+    },
+    {
+      "step": 30,
+      "training": {
+        "reward": 12.297977,
+        "pincer": 0.434844,
+        "sides": 0.443055,
+        "threat": 0.857547,
+        "near": 2.282313,
+        "catchup": 0.656022,
+        "hit": 0.875,
+        "damage": 55.1625,
+        "attackers": 2.575,
+        "latches": 1.75,
+        "upright": 0.888141,
+        "falls": 1.54375,
+        "far": 0.0125
+      },
+      "peak": 13.008502,
+      "elapsed": 330.829
+    },
+    {
+      "step": 31,
+      "training": {
+        "reward": 10.99759,
+        "pincer": 0.318672,
+        "sides": 0.341813,
+        "threat": 0.802656,
+        "near": 1.991375,
+        "catchup": 0.598573,
+        "hit": 0.8875,
+        "damage": 40.29375,
+        "attackers": 2.275,
+        "latches": 1.8,
+        "upright": 0.89698,
+        "falls": 1.3375,
+        "far": 0.05
+      },
+      "peak": 11.425116,
+      "elapsed": 343.401
+    },
+    {
+      "step": 32,
+      "training": {
+        "reward": 11.265729,
+        "pincer": 0.359141,
+        "sides": 0.366824,
+        "threat": 0.800172,
+        "near": 2.101766,
+        "catchup": 0.624169,
+        "hit": 0.9625,
+        "damage": 36.41875,
+        "attackers": 2.01875,
+        "latches": 1.54375,
+        "upright": 0.919645,
+        "falls": 1.2875,
+        "far": 0.15625
+      },
+      "peak": 12.2246,
+      "validation": {
+        "reward": 11.326624,
+        "pincer": 0.353625,
+        "sides": 0.373739,
+        "threat": 0.824417,
+        "near": 2.112,
+        "catchup": 0.623957,
+        "hit": 0.9,
+        "damage": 39.783333,
+        "attackers": 2.183333,
+        "latches": 2.133333,
+        "upright": 0.904885,
+        "falls": 1.433333,
+        "far": 0.133333
+      },
+      "elapsed": 358.867
+    },
+    {
+      "step": 33,
+      "training": {
+        "reward": 10.31981,
+        "pincer": 0.275422,
+        "sides": 0.279781,
+        "threat": 0.795812,
+        "near": 1.889109,
+        "catchup": 0.575232,
+        "hit": 0.9,
+        "damage": 25.46875,
+        "attackers": 1.70625,
+        "latches": 1.05625,
+        "upright": 0.93173,
+        "falls": 0.9125,
+        "far": 0.06875
+      },
+      "peak": 11.13389,
+      "elapsed": 369.735
+    },
+    {
+      "step": 34,
+      "training": {
+        "reward": 10.447432,
+        "pincer": 0.284188,
+        "sides": 0.313469,
+        "threat": 0.805016,
+        "near": 1.887484,
+        "catchup": 0.572672,
+        "hit": 0.7625,
+        "damage": 32.6375,
+        "attackers": 1.95625,
+        "latches": 1.48125,
+        "upright": 0.925648,
+        "falls": 1.10625,
+        "far": 0.16875
+      },
+      "peak": 11.593405,
+      "elapsed": 381.014
+    },
+    {
+      "step": 35,
+      "training": {
+        "reward": 12.410135,
+        "pincer": 0.426609,
+        "sides": 0.437853,
+        "threat": 0.848062,
+        "near": 2.319766,
+        "catchup": 0.657558,
+        "hit": 0.9625,
+        "damage": 44.2625,
+        "attackers": 2.53125,
+        "latches": 1.9125,
+        "upright": 0.905617,
+        "falls": 1.40625,
+        "far": 0.11875
+      },
+      "peak": 13.755108,
+      "elapsed": 392.601
+    },
+    {
+      "step": 36,
+      "training": {
+        "reward": 12.294067,
+        "pincer": 0.465469,
+        "sides": 0.447988,
+        "threat": 0.842047,
+        "near": 2.261219,
+        "catchup": 0.642938,
+        "hit": 0.96875,
+        "damage": 40.7625,
+        "attackers": 2.2875,
+        "latches": 1.9,
+        "upright": 0.883723,
+        "falls": 1.6375,
+        "far": 0.1625
+      },
+      "peak": 13.021813,
+      "elapsed": 404.707
+    },
+    {
+      "step": 37,
+      "training": {
+        "reward": 11.328019,
+        "pincer": 0.371031,
+        "sides": 0.368391,
+        "threat": 0.805266,
+        "near": 2.158187,
+        "catchup": 0.634814,
+        "hit": 0.80625,
+        "damage": 35.95,
+        "attackers": 2.0125,
+        "latches": 1.5625,
+        "upright": 0.922137,
+        "falls": 1.1625,
+        "far": 0.125
+      },
+      "peak": 12.268016,
+      "elapsed": 416.921
+    },
+    {
+      "step": 38,
+      "training": {
+        "reward": 11.205682,
+        "pincer": 0.295172,
+        "sides": 0.343959,
+        "threat": 0.839875,
+        "near": 2.244781,
+        "catchup": 0.648234,
+        "hit": 0.925,
+        "damage": 38.4125,
+        "attackers": 2.11875,
+        "latches": 1.95,
+        "upright": 0.942383,
+        "falls": 0.93125,
+        "far": 0.08125
+      },
+      "peak": 11.972763,
+      "elapsed": 431.006
+    },
+    {
+      "step": 39,
+      "training": {
+        "reward": 11.621197,
+        "pincer": 0.3995,
+        "sides": 0.392001,
+        "threat": 0.805141,
+        "near": 2.157203,
+        "catchup": 0.627313,
+        "hit": 0.875,
+        "damage": 34.4625,
+        "attackers": 2.075,
+        "latches": 1.64375,
+        "upright": 0.924617,
+        "falls": 1.125,
+        "far": 0.23125
+      },
+      "peak": 12.173744,
+      "elapsed": 448.407
+    },
+    {
+      "step": 40,
+      "training": {
+        "reward": 11.714883,
+        "pincer": 0.377688,
+        "sides": 0.386175,
+        "threat": 0.859781,
+        "near": 2.182781,
+        "catchup": 0.633533,
+        "hit": 0.9,
+        "damage": 48.76875,
+        "attackers": 2.21875,
+        "latches": 1.85625,
+        "upright": 0.903437,
+        "falls": 1.2875,
+        "far": 0.175
+      },
+      "peak": 12.73136,
+      "validation": {
+        "reward": 11.911664,
+        "pincer": 0.399792,
+        "sides": 0.410343,
+        "threat": 0.819958,
+        "near": 2.176542,
+        "catchup": 0.644645,
+        "hit": 0.866667,
+        "damage": 45.466667,
+        "attackers": 2.25,
+        "latches": 2.183333,
+        "upright": 0.928677,
+        "falls": 1.016667,
+        "far": 0.133333
+      },
+      "elapsed": 475.616
+    },
+    {
+      "step": 41,
+      "training": {
+        "reward": 11.928088,
+        "pincer": 0.384219,
+        "sides": 0.398434,
+        "threat": 0.862766,
+        "near": 2.285641,
+        "catchup": 0.658107,
+        "hit": 0.9,
+        "damage": 40.9125,
+        "attackers": 2.29375,
+        "latches": 2.025,
+        "upright": 0.907145,
+        "falls": 1.28125,
+        "far": 0.0375
+      },
+      "peak": 12.832841,
+      "elapsed": 493.143
+    },
+    {
+      "step": 42,
+      "training": {
+        "reward": 11.326162,
+        "pincer": 0.356734,
+        "sides": 0.338776,
+        "threat": 0.810875,
+        "near": 2.081828,
+        "catchup": 0.621921,
+        "hit": 0.95625,
+        "damage": 29.75,
+        "attackers": 2.05625,
+        "latches": 1.325,
+        "upright": 0.940898,
+        "falls": 1.08125,
+        "far": 0.25
+      },
+      "peak": 11.745454,
+      "elapsed": 508.999
+    },
+    {
+      "step": 43,
+      "training": {
+        "reward": 10.730601,
+        "pincer": 0.325062,
+        "sides": 0.313578,
+        "threat": 0.825422,
+        "near": 1.948125,
+        "catchup": 0.595192,
+        "hit": 0.90625,
+        "damage": 31.41875,
+        "attackers": 1.95625,
+        "latches": 0.93125,
+        "upright": 0.918832,
+        "falls": 1.41875,
+        "far": 0.3
+      },
+      "peak": 11.42627,
+      "elapsed": 525.12
+    },
+    {
+      "step": 44,
+      "training": {
+        "reward": 9.963224,
+        "pincer": 0.244641,
+        "sides": 0.261025,
+        "threat": 0.822203,
+        "near": 1.869563,
+        "catchup": 0.577362,
+        "hit": 0.83125,
+        "damage": 33.16875,
+        "attackers": 1.73125,
+        "latches": 2.09375,
+        "upright": 0.925637,
+        "falls": 1.00625,
+        "far": 0.19375
+      },
+      "peak": 11.29443,
+      "elapsed": 540.575
+    },
+    {
+      "step": 45,
+      "training": {
+        "reward": 11.860323,
+        "pincer": 0.373953,
+        "sides": 0.361523,
+        "threat": 0.834125,
+        "near": 2.159188,
+        "catchup": 0.628395,
+        "hit": 0.98125,
+        "damage": 44.775,
+        "attackers": 2.39375,
+        "latches": 2.575,
+        "upright": 0.926762,
+        "falls": 1.19375,
+        "far": 0.08125
+      },
+      "peak": 12.752304,
+      "elapsed": 557.009
+    },
+    {
+      "step": 46,
+      "training": {
+        "reward": 12.091345,
+        "pincer": 0.407312,
+        "sides": 0.402702,
+        "threat": 0.863844,
+        "near": 2.227438,
+        "catchup": 0.631833,
+        "hit": 0.94375,
+        "damage": 44.075,
+        "attackers": 2.39375,
+        "latches": 2.2375,
+        "upright": 0.903895,
+        "falls": 1.21875,
+        "far": 0.03125
+      },
+      "peak": 13.126027,
+      "elapsed": 572.837
+    },
+    {
+      "step": 47,
+      "training": {
+        "reward": 11.573704,
+        "pincer": 0.385641,
+        "sides": 0.371683,
+        "threat": 0.810703,
+        "near": 1.964984,
+        "catchup": 0.590538,
+        "hit": 0.91875,
+        "damage": 37.7375,
+        "attackers": 2.19375,
+        "latches": 1.575,
+        "upright": 0.937559,
+        "falls": 0.975,
+        "far": 0.1125
+      },
+      "peak": 12.192856,
+      "elapsed": 589.742
+    },
+    {
+      "step": 48,
+      "training": {
+        "reward": 10.384864,
+        "pincer": 0.299609,
+        "sides": 0.310603,
+        "threat": 0.775078,
+        "near": 1.959891,
+        "catchup": 0.604504,
+        "hit": 0.8625,
+        "damage": 29.4125,
+        "attackers": 1.725,
+        "latches": 1.3125,
+        "upright": 0.916227,
+        "falls": 1.30625,
+        "far": 0.16875
+      },
+      "peak": 11.367503,
+      "validation": {
+        "reward": 11.636724,
+        "pincer": 0.386958,
+        "sides": 0.400938,
+        "threat": 0.827875,
+        "near": 2.107958,
+        "catchup": 0.6251,
+        "hit": 0.866667,
+        "damage": 44.483333,
+        "attackers": 2.25,
+        "latches": 2.4,
+        "upright": 0.908375,
+        "falls": 1.3,
+        "far": 0.1
+      },
+      "elapsed": 611.931
+    },
+    {
+      "step": 49,
+      "training": {
+        "reward": 10.259111,
+        "pincer": 0.269828,
+        "sides": 0.285844,
+        "threat": 0.837141,
+        "near": 1.968484,
+        "catchup": 0.597288,
+        "hit": 0.8125,
+        "damage": 27.69375,
+        "attackers": 1.70625,
+        "latches": 1.525,
+        "upright": 0.909621,
+        "falls": 1.08125,
+        "far": 0.1625
+      },
+      "peak": 11.218846,
+      "elapsed": 627.58
+    },
+    {
+      "step": 50,
+      "training": {
+        "reward": 11.954186,
+        "pincer": 0.421297,
+        "sides": 0.40167,
+        "threat": 0.796328,
+        "near": 1.986703,
+        "catchup": 0.581779,
+        "hit": 0.975,
+        "damage": 41.09375,
+        "attackers": 2.61875,
+        "latches": 1.7625,
+        "upright": 0.888832,
+        "falls": 1.49375,
+        "far": 0.0625
+      },
+      "peak": 12.9595,
+      "elapsed": 644.304
+    },
+    {
+      "step": 51,
+      "training": {
+        "reward": 12.919782,
+        "pincer": 0.498859,
+        "sides": 0.479652,
+        "threat": 0.811125,
+        "near": 2.241328,
+        "catchup": 0.643688,
+        "hit": 0.9125,
+        "damage": 45.975,
+        "attackers": 2.68125,
+        "latches": 1.88125,
+        "upright": 0.907914,
+        "falls": 1.29375,
+        "far": 0.075
+      },
+      "peak": 13.418855,
+      "elapsed": 661.027
+    },
+    {
+      "step": 52,
+      "training": {
+        "reward": 11.10983,
+        "pincer": 0.328531,
+        "sides": 0.328513,
+        "threat": 0.823156,
+        "near": 1.987469,
+        "catchup": 0.604777,
+        "hit": 0.84375,
+        "damage": 35.25,
+        "attackers": 1.84375,
+        "latches": 2.0125,
+        "upright": 0.964648,
+        "falls": 0.8,
+        "far": 0.08125
+      },
+      "peak": 11.807178,
+      "elapsed": 676.592
+    },
+    {
+      "step": 53,
+      "training": {
+        "reward": 10.154233,
+        "pincer": 0.269547,
+        "sides": 0.30721,
+        "threat": 0.822562,
+        "near": 1.893422,
+        "catchup": 0.572646,
+        "hit": 0.83125,
+        "damage": 30.70625,
+        "attackers": 1.825,
+        "latches": 1.4375,
+        "upright": 0.885711,
+        "falls": 1.36875,
+        "far": 0.11875
+      },
+      "peak": 10.775545,
+      "elapsed": 693.049
+    },
+    {
+      "step": 54,
+      "training": {
+        "reward": 10.661644,
+        "pincer": 0.288406,
+        "sides": 0.305538,
+        "threat": 0.797063,
+        "near": 1.983906,
+        "catchup": 0.614634,
+        "hit": 0.85625,
+        "damage": 30.63125,
+        "attackers": 1.975,
+        "latches": 1.44375,
+        "upright": 0.941828,
+        "falls": 1.00625,
+        "far": 0.19375
+      },
+      "peak": 11.646896,
+      "elapsed": 707.862
+    },
+    {
+      "step": 55,
+      "training": {
+        "reward": 13.080853,
+        "pincer": 0.491875,
+        "sides": 0.486213,
+        "threat": 0.857375,
+        "near": 2.371906,
+        "catchup": 0.661284,
+        "hit": 0.90625,
+        "damage": 43.1375,
+        "attackers": 2.625,
+        "latches": 1.65,
+        "upright": 0.915902,
+        "falls": 1.175,
+        "far": 0.03125
+      },
+      "peak": 14.316831,
+      "elapsed": 721.775
+    },
+    {
+      "step": 56,
+      "training": {
+        "reward": 11.807665,
+        "pincer": 0.351687,
+        "sides": 0.369648,
+        "threat": 0.868828,
+        "near": 2.290187,
+        "catchup": 0.648801,
+        "hit": 0.94375,
+        "damage": 43.5,
+        "attackers": 2.4625,
+        "latches": 1.8625,
+        "upright": 0.903859,
+        "falls": 1.2125,
+        "far": 0.06875
+      },
+      "peak": 12.996853,
+      "validation": {
+        "reward": 11.484373,
+        "pincer": 0.363583,
+        "sides": 0.372844,
+        "threat": 0.820292,
+        "near": 2.061417,
+        "catchup": 0.617414,
+        "hit": 0.95,
+        "damage": 40.95,
+        "attackers": 2.25,
+        "latches": 1.85,
+        "upright": 0.912708,
+        "falls": 1.316667,
+        "far": 0.1
+      },
+      "elapsed": 741.667
+    },
+    {
+      "step": 57,
+      "training": {
+        "reward": 11.040614,
+        "pincer": 0.337922,
+        "sides": 0.359611,
+        "threat": 0.794125,
+        "near": 2.039516,
+        "catchup": 0.605016,
+        "hit": 0.79375,
+        "damage": 34.48125,
+        "attackers": 2.08125,
+        "latches": 1.74375,
+        "upright": 0.925422,
+        "falls": 1.16875,
+        "far": 0.13125
+      },
+      "peak": 11.520032,
+      "elapsed": 757.123
+    },
+    {
+      "step": 58,
+      "training": {
+        "reward": 10.110702,
+        "pincer": 0.268922,
+        "sides": 0.298336,
+        "threat": 0.776609,
+        "near": 1.826094,
+        "catchup": 0.562301,
+        "hit": 0.83125,
+        "damage": 32.80625,
+        "attackers": 1.84375,
+        "latches": 1.3125,
+        "upright": 0.909742,
+        "falls": 1.1375,
+        "far": 0.06875
+      },
+      "peak": 10.898124,
+      "elapsed": 772.47
+    },
+    {
+      "step": 59,
+      "training": {
+        "reward": 10.955336,
+        "pincer": 0.327594,
+        "sides": 0.33576,
+        "threat": 0.815016,
+        "near": 2.013594,
+        "catchup": 0.606833,
+        "hit": 0.85,
+        "damage": 28.86875,
+        "attackers": 1.73125,
+        "latches": 1.55625,
+        "upright": 0.952422,
+        "falls": 0.7125,
+        "far": 0.1125
+      },
+      "peak": 11.573839,
+      "elapsed": 789.144
+    },
+    {
+      "step": 60,
+      "training": {
+        "reward": 10.917338,
+        "pincer": 0.339484,
+        "sides": 0.33854,
+        "threat": 0.838234,
+        "near": 1.967953,
+        "catchup": 0.597034,
+        "hit": 0.85625,
+        "damage": 35.1,
+        "attackers": 2.125,
+        "latches": 1.30625,
+        "upright": 0.884551,
+        "falls": 1.60625,
+        "far": 0.05625
+      },
+      "peak": 11.92277,
+      "elapsed": 806.448
+    },
+    {
+      "step": 61,
+      "training": {
+        "reward": 12.529815,
+        "pincer": 0.441906,
+        "sides": 0.446482,
+        "threat": 0.807234,
+        "near": 2.261484,
+        "catchup": 0.660089,
+        "hit": 0.8875,
+        "damage": 46.8875,
+        "attackers": 2.39375,
+        "latches": 2.45,
+        "upright": 0.936758,
+        "falls": 1.00625,
+        "far": 0.0625
+      },
+      "peak": 13.15484,
+      "elapsed": 822.854
+    },
+    {
+      "step": 62,
+      "training": {
+        "reward": 11.143615,
+        "pincer": 0.335172,
+        "sides": 0.339905,
+        "threat": 0.817328,
+        "near": 1.88875,
+        "catchup": 0.590992,
+        "hit": 0.9125,
+        "damage": 39.4125,
+        "attackers": 2.20625,
+        "latches": 2.30625,
+        "upright": 0.937469,
+        "falls": 0.98125,
+        "far": 0.0625
+      },
+      "peak": 12.179068,
+      "elapsed": 839.334
+    },
+    {
+      "step": 63,
+      "training": {
+        "reward": 11.804305,
+        "pincer": 0.405375,
+        "sides": 0.391982,
+        "threat": 0.789141,
+        "near": 2.116281,
+        "catchup": 0.635817,
+        "hit": 0.825,
+        "damage": 40.01875,
+        "attackers": 1.99375,
+        "latches": 1.9875,
+        "upright": 0.964324,
+        "falls": 0.79375,
+        "far": 0.03125
+      },
+      "peak": 12.577862,
+      "elapsed": 856.3
+    },
+    {
+      "step": 64,
+      "training": {
+        "reward": 11.303862,
+        "pincer": 0.347297,
+        "sides": 0.351288,
+        "threat": 0.799188,
+        "near": 2.098703,
+        "catchup": 0.63142,
+        "hit": 0.8625,
+        "damage": 34.625,
+        "attackers": 1.86875,
+        "latches": 1.50625,
+        "upright": 0.95902,
+        "falls": 0.83125,
+        "far": 0.075
+      },
+      "peak": 11.871031,
+      "validation": {
+        "reward": 11.627095,
+        "pincer": 0.376125,
+        "sides": 0.382989,
+        "threat": 0.8125,
+        "near": 2.099875,
+        "catchup": 0.625742,
+        "hit": 0.95,
+        "damage": 38.35,
+        "attackers": 2.216667,
+        "latches": 2.083333,
+        "upright": 0.91826,
+        "falls": 1.183333,
+        "far": 0.1
+      },
+      "elapsed": 879.26
+    },
+    {
+      "step": 65,
+      "training": {
+        "reward": 13.096399,
+        "pincer": 0.470344,
+        "sides": 0.474161,
+        "threat": 0.842578,
+        "near": 2.341406,
+        "catchup": 0.676607,
+        "hit": 0.95,
+        "damage": 54.08125,
+        "attackers": 2.725,
+        "latches": 2.80625,
+        "upright": 0.934172,
+        "falls": 1.16875,
+        "far": 0.08125
+      },
+      "peak": 14.23693,
+      "elapsed": 896.095
+    },
+    {
+      "step": 66,
+      "training": {
+        "reward": 12.66576,
+        "pincer": 0.479922,
+        "sides": 0.443024,
+        "threat": 0.844344,
+        "near": 2.162906,
+        "catchup": 0.646603,
+        "hit": 0.91875,
+        "damage": 57.3375,
+        "attackers": 2.3625,
+        "latches": 2.5625,
+        "upright": 0.92507,
+        "falls": 1.09375,
+        "far": 0.0625
+      },
+      "peak": 13.868095,
+      "elapsed": 914.575
+    },
+    {
+      "step": 67,
+      "training": {
+        "reward": 10.987314,
+        "pincer": 0.342641,
+        "sides": 0.32797,
+        "threat": 0.831359,
+        "near": 1.944844,
+        "catchup": 0.59038,
+        "hit": 0.84375,
+        "damage": 35.74375,
+        "attackers": 1.9375,
+        "latches": 1.2875,
+        "upright": 0.931066,
+        "falls": 1.0625,
+        "far": 0.15
+      },
+      "peak": 11.89983,
+      "elapsed": 932.821
+    },
+    {
+      "step": 68,
+      "training": {
+        "reward": 10.415465,
+        "pincer": 0.30775,
+        "sides": 0.312384,
+        "threat": 0.784047,
+        "near": 1.942844,
+        "catchup": 0.582681,
+        "hit": 0.81875,
+        "damage": 37.19375,
+        "attackers": 2.025,
+        "latches": 1.5625,
+        "upright": 0.893312,
+        "falls": 1.60625,
+        "far": 0.15625
+      },
+      "peak": 11.104616,
+      "elapsed": 951.172
+    },
+    {
+      "step": 69,
+      "training": {
+        "reward": 10.723335,
+        "pincer": 0.314203,
+        "sides": 0.317118,
+        "threat": 0.837734,
+        "near": 2.017188,
+        "catchup": 0.598004,
+        "hit": 0.83125,
+        "damage": 29.825,
+        "attackers": 1.925,
+        "latches": 1.6,
+        "upright": 0.910254,
+        "falls": 1.33125,
+        "far": 0.13125
+      },
+      "peak": 12.357773,
+      "elapsed": 967.7
+    },
+    {
+      "step": 70,
+      "training": {
+        "reward": 11.961554,
+        "pincer": 0.399031,
+        "sides": 0.410257,
+        "threat": 0.857969,
+        "near": 2.323937,
+        "catchup": 0.662341,
+        "hit": 0.8625,
+        "damage": 45.43125,
+        "attackers": 2.36875,
+        "latches": 2.08125,
+        "upright": 0.886332,
+        "falls": 1.375,
+        "far": 0.025
+      },
+      "peak": 12.884043,
+      "elapsed": 989.382
+    },
+    {
+      "step": 71,
+      "training": {
+        "reward": 11.515996,
+        "pincer": 0.375422,
+        "sides": 0.366603,
+        "threat": 0.800016,
+        "near": 2.135687,
+        "catchup": 0.617534,
+        "hit": 0.9125,
+        "damage": 39.3125,
+        "attackers": 2.20625,
+        "latches": 1.4,
+        "upright": 0.897848,
+        "falls": 1.40625,
+        "far": 0.0375
+      },
+      "peak": 13.149668,
+      "elapsed": 1010.485
+    },
+    {
+      "step": 72,
+      "training": {
+        "reward": 11.663076,
+        "pincer": 0.407719,
+        "sides": 0.382447,
+        "threat": 0.832016,
+        "near": 2.055859,
+        "catchup": 0.61398,
+        "hit": 0.8,
+        "damage": 44.5125,
+        "attackers": 2.0875,
+        "latches": 1.90625,
+        "upright": 0.934324,
+        "falls": 0.975,
+        "far": 0.24375
+      },
+      "peak": 12.264536,
+      "validation": {
+        "reward": 11.985246,
+        "pincer": 0.409292,
+        "sides": 0.415447,
+        "threat": 0.819833,
+        "near": 2.196375,
+        "catchup": 0.645051,
+        "hit": 0.916667,
+        "damage": 44.916667,
+        "attackers": 2.266667,
+        "latches": 2.133333,
+        "upright": 0.927937,
+        "falls": 1.166667,
+        "far": 0.166667
+      },
+      "elapsed": 1032.681
+    },
+    {
+      "step": 73,
+      "training": {
+        "reward": 10.940821,
+        "pincer": 0.324281,
+        "sides": 0.303664,
+        "threat": 0.823203,
+        "near": 2.014625,
+        "catchup": 0.60527,
+        "hit": 0.85625,
+        "damage": 31.2625,
+        "attackers": 1.9875,
+        "latches": 1.3625,
+        "upright": 0.942352,
+        "falls": 1.00625,
+        "far": 0.08125
+      },
+      "peak": 12.261573,
+      "elapsed": 1047.544
+    },
+    {
+      "step": 74,
+      "training": {
+        "reward": 11.146129,
+        "pincer": 0.334328,
+        "sides": 0.328449,
+        "threat": 0.82,
+        "near": 2.120781,
+        "catchup": 0.627043,
+        "hit": 0.85,
+        "damage": 34.8875,
+        "attackers": 1.8875,
+        "latches": 1.6,
+        "upright": 0.948336,
+        "falls": 0.775,
+        "far": 0.16875
+      },
+      "peak": 11.79793,
+      "elapsed": 1064.919
+    },
+    {
+      "step": 75,
+      "training": {
+        "reward": 11.622385,
+        "pincer": 0.385125,
+        "sides": 0.39245,
+        "threat": 0.824703,
+        "near": 2.145984,
+        "catchup": 0.608402,
+        "hit": 0.89375,
+        "damage": 39.14375,
+        "attackers": 2.1,
+        "latches": 1.8875,
+        "upright": 0.910531,
+        "falls": 1.1875,
+        "far": 0.15625
+      },
+      "peak": 12.46132,
+      "elapsed": 1080.077
+    },
+    {
+      "step": 76,
+      "training": {
+        "reward": 12.284188,
+        "pincer": 0.418234,
+        "sides": 0.424396,
+        "threat": 0.850875,
+        "near": 2.235047,
+        "catchup": 0.646124,
+        "hit": 0.89375,
+        "damage": 44.15,
+        "attackers": 2.49375,
+        "latches": 2.2125,
+        "upright": 0.912992,
+        "falls": 1.36875,
+        "far": 0.08125
+      },
+      "peak": 13.480395,
+      "elapsed": 1094.947
+    },
+    {
+      "step": 77,
+      "training": {
+        "reward": 11.136276,
+        "pincer": 0.372391,
+        "sides": 0.357018,
+        "threat": 0.786594,
+        "near": 1.974016,
+        "catchup": 0.600026,
+        "hit": 0.9125,
+        "damage": 32.65625,
+        "attackers": 1.875,
+        "latches": 1.35625,
+        "upright": 0.918207,
+        "falls": 1.2375,
+        "far": 0.075
+      },
+      "peak": 11.718802,
+      "elapsed": 1110.157
+    },
+    {
+      "step": 78,
+      "training": {
+        "reward": 10.642337,
+        "pincer": 0.335016,
+        "sides": 0.333678,
+        "threat": 0.804906,
+        "near": 2.009391,
+        "catchup": 0.598941,
+        "hit": 0.90625,
+        "damage": 27.90625,
+        "attackers": 1.6875,
+        "latches": 1.3,
+        "upright": 0.899105,
+        "falls": 1.4125,
+        "far": 0.225
+      },
+      "peak": 11.500299,
+      "elapsed": 1124.908
+    },
+    {
+      "step": 79,
+      "training": {
+        "reward": 10.399678,
+        "pincer": 0.330172,
+        "sides": 0.322453,
+        "threat": 0.778172,
+        "near": 1.811625,
+        "catchup": 0.558884,
+        "hit": 0.84375,
+        "damage": 36.6875,
+        "attackers": 1.98125,
+        "latches": 1.55,
+        "upright": 0.872996,
+        "falls": 1.48125,
+        "far": 0.26875
+      },
+      "peak": 11.390821,
+      "elapsed": 1140.052
+    },
+    {
+      "step": 80,
+      "training": {
+        "reward": 11.709545,
+        "pincer": 0.378219,
+        "sides": 0.38447,
+        "threat": 0.810266,
+        "near": 2.207047,
+        "catchup": 0.644294,
+        "hit": 0.925,
+        "damage": 41.28125,
+        "attackers": 2.275,
+        "latches": 2.025,
+        "upright": 0.899469,
+        "falls": 1.39375,
+        "far": 0.1375
+      },
+      "peak": 12.555484,
+      "validation": {
+        "reward": 11.747359,
+        "pincer": 0.403125,
+        "sides": 0.408977,
+        "threat": 0.8175,
+        "near": 2.11925,
+        "catchup": 0.626487,
+        "hit": 0.866667,
+        "damage": 46.8,
+        "attackers": 2.25,
+        "latches": 2.15,
+        "upright": 0.915646,
+        "falls": 1.3,
+        "far": 0.166667
+      },
+      "elapsed": 1163.281
+    },
+    {
+      "step": 81,
+      "training": {
+        "reward": 13.220696,
+        "pincer": 0.50125,
+        "sides": 0.463927,
+        "threat": 0.821547,
+        "near": 2.391594,
+        "catchup": 0.682552,
+        "hit": 0.93125,
+        "damage": 51.6625,
+        "attackers": 2.48125,
+        "latches": 2.53125,
+        "upright": 0.948953,
+        "falls": 0.91875,
+        "far": 0.1125
+      },
+      "peak": 13.937314,
+      "elapsed": 1179.462
+    },
+    {
+      "step": 82,
+      "training": {
+        "reward": 10.946581,
+        "pincer": 0.356641,
+        "sides": 0.329457,
+        "threat": 0.832969,
+        "near": 2.053984,
+        "catchup": 0.622213,
+        "hit": 0.875,
+        "damage": 32.1875,
+        "attackers": 1.74375,
+        "latches": 1.3625,
+        "upright": 0.91843,
+        "falls": 1.225,
+        "far": 0.1375
+      },
+      "peak": 11.677279,
+      "elapsed": 1194.104
+    },
+    {
+      "step": 83,
+      "training": {
+        "reward": 11.50659,
+        "pincer": 0.365641,
+        "sides": 0.359739,
+        "threat": 0.842172,
+        "near": 2.172484,
+        "catchup": 0.624622,
+        "hit": 0.83125,
+        "damage": 35.34375,
+        "attackers": 2.1125,
+        "latches": 1.26875,
+        "upright": 0.944285,
+        "falls": 1,
+        "far": 0.125
+      },
+      "peak": 12.275359,
+      "elapsed": 1208.661
+    },
+    {
+      "step": 84,
+      "training": {
+        "reward": 9.71688,
+        "pincer": 0.235328,
+        "sides": 0.248985,
+        "threat": 0.80325,
+        "near": 1.864531,
+        "catchup": 0.593125,
+        "hit": 0.775,
+        "damage": 22.225,
+        "attackers": 1.65625,
+        "latches": 0.6625,
+        "upright": 0.923871,
+        "falls": 1.29375,
+        "far": 0.35625
+      },
+      "peak": 10.435716,
+      "elapsed": 1223.633
+    },
+    {
+      "step": 85,
+      "training": {
+        "reward": 12.783851,
+        "pincer": 0.459953,
+        "sides": 0.44509,
+        "threat": 0.826516,
+        "near": 2.277859,
+        "catchup": 0.650364,
+        "hit": 0.9625,
+        "damage": 47.23125,
+        "attackers": 2.53125,
+        "latches": 2.59375,
+        "upright": 0.93923,
+        "falls": 1.05,
+        "far": 0.0875
+      },
+      "peak": 13.789595,
+      "elapsed": 1238.479
+    },
+    {
+      "step": 86,
+      "training": {
+        "reward": 12.601621,
+        "pincer": 0.463156,
+        "sides": 0.453397,
+        "threat": 0.823641,
+        "near": 2.234078,
+        "catchup": 0.639506,
+        "hit": 0.9375,
+        "damage": 46.55625,
+        "attackers": 2.6125,
+        "latches": 2.625,
+        "upright": 0.896504,
+        "falls": 1.38125,
+        "far": 0.09375
+      },
+      "peak": 13.275876,
+      "elapsed": 1254.693
+    },
+    {
+      "step": 87,
+      "training": {
+        "reward": 11.138054,
+        "pincer": 0.323984,
+        "sides": 0.351971,
+        "threat": 0.849859,
+        "near": 2.062109,
+        "catchup": 0.614762,
+        "hit": 0.86875,
+        "damage": 37.5,
+        "attackers": 2.05,
+        "latches": 1.9125,
+        "upright": 0.943953,
+        "falls": 1.20625,
+        "far": 0.25625
+      },
+      "peak": 11.807717,
+      "elapsed": 1270.151
+    },
+    {
+      "step": 88,
+      "training": {
+        "reward": 10.183775,
+        "pincer": 0.281844,
+        "sides": 0.299508,
+        "threat": 0.831469,
+        "near": 1.899969,
+        "catchup": 0.577102,
+        "hit": 0.70625,
+        "damage": 34.06875,
+        "attackers": 1.7625,
+        "latches": 1.3875,
+        "upright": 0.907035,
+        "falls": 1.3,
+        "far": 0.14375
+      },
+      "peak": 10.98297,
+      "validation": {
+        "reward": 12.023979,
+        "pincer": 0.407958,
+        "sides": 0.407305,
+        "threat": 0.825375,
+        "near": 2.15675,
+        "catchup": 0.642007,
+        "hit": 0.9,
+        "damage": 45.5,
+        "attackers": 2.383333,
+        "latches": 2.283333,
+        "upright": 0.930406,
+        "falls": 1.216667,
+        "far": 0.1
+      },
+      "elapsed": 1291.059
+    },
+    {
+      "step": 89,
+      "training": {
+        "reward": 11.235438,
+        "pincer": 0.360422,
+        "sides": 0.34522,
+        "threat": 0.808234,
+        "near": 1.963109,
+        "catchup": 0.602331,
+        "hit": 0.975,
+        "damage": 31.24375,
+        "attackers": 2.08125,
+        "latches": 1.75,
+        "upright": 0.927387,
+        "falls": 1.15625,
+        "far": 0.175
+      },
+      "peak": 12.186274,
+      "elapsed": 1305.529
+    },
+    {
+      "step": 90,
+      "training": {
+        "reward": 12.359527,
+        "pincer": 0.439703,
+        "sides": 0.443696,
+        "threat": 0.810438,
+        "near": 2.226594,
+        "catchup": 0.649056,
+        "hit": 0.925,
+        "damage": 49.26875,
+        "attackers": 2.3875,
+        "latches": 2.125,
+        "upright": 0.91441,
+        "falls": 1.24375,
+        "far": 0.03125
+      },
+      "peak": 13.115079,
+      "elapsed": 1321.16
+    },
+    {
+      "step": 91,
+      "training": {
+        "reward": 11.136406,
+        "pincer": 0.311422,
+        "sides": 0.3381,
+        "threat": 0.866812,
+        "near": 2.123687,
+        "catchup": 0.599091,
+        "hit": 0.95,
+        "damage": 35.61875,
+        "attackers": 2.23125,
+        "latches": 2.0125,
+        "upright": 0.895031,
+        "falls": 1.3875,
+        "far": 0.0375
+      },
+      "peak": 12.293782,
+      "elapsed": 1336.27
+    },
+    {
+      "step": 92,
+      "training": {
+        "reward": 10.694822,
+        "pincer": 0.293797,
+        "sides": 0.319303,
+        "threat": 0.819688,
+        "near": 2.108563,
+        "catchup": 0.621331,
+        "hit": 0.84375,
+        "damage": 27.875,
+        "attackers": 1.91875,
+        "latches": 0.9625,
+        "upright": 0.928191,
+        "falls": 1.19375,
+        "far": 0.14375
+      },
+      "peak": 11.426593,
+      "elapsed": 1351.642
+    },
+    {
+      "step": 93,
+      "training": {
+        "reward": 11.756002,
+        "pincer": 0.427109,
+        "sides": 0.404857,
+        "threat": 0.846797,
+        "near": 2.295187,
+        "catchup": 0.664869,
+        "hit": 0.85,
+        "damage": 32.80625,
+        "attackers": 1.81875,
+        "latches": 1.38125,
+        "upright": 0.910191,
+        "falls": 1.2375,
+        "far": 0.1625
+      },
+      "peak": 12.975296,
+      "elapsed": 1367.627
+    },
+    {
+      "step": 94,
+      "training": {
+        "reward": 10.147133,
+        "pincer": 0.274734,
+        "sides": 0.308931,
+        "threat": 0.831031,
+        "near": 1.891422,
+        "catchup": 0.566854,
+        "hit": 0.7375,
+        "damage": 25.84375,
+        "attackers": 1.74375,
+        "latches": 1.2125,
+        "upright": 0.905008,
+        "falls": 1.24375,
+        "far": 0.06875
+      },
+      "peak": 11.161073,
+      "elapsed": 1384.055
+    },
+    {
+      "step": 95,
+      "training": {
+        "reward": 12.441234,
+        "pincer": 0.458516,
+        "sides": 0.433703,
+        "threat": 0.833453,
+        "near": 2.216797,
+        "catchup": 0.634864,
+        "hit": 0.91875,
+        "damage": 47.6875,
+        "attackers": 2.6,
+        "latches": 2.49375,
+        "upright": 0.89627,
+        "falls": 1.4875,
+        "far": 0.075
+      },
+      "peak": 13.611855,
+      "elapsed": 1400.598
+    },
+    {
+      "step": 96,
+      "training": {
+        "reward": 12.806091,
+        "pincer": 0.462203,
+        "sides": 0.456875,
+        "threat": 0.826969,
+        "near": 2.378781,
+        "catchup": 0.66988,
+        "hit": 0.975,
+        "damage": 54.16875,
+        "attackers": 2.53125,
+        "latches": 2.88125,
+        "upright": 0.922828,
+        "falls": 1.21875,
+        "far": 0.125
+      },
+      "peak": 13.940713,
+      "validation": {
+        "reward": 11.65124,
+        "pincer": 0.388833,
+        "sides": 0.391706,
+        "threat": 0.820333,
+        "near": 2.088042,
+        "catchup": 0.619222,
+        "hit": 0.933333,
+        "damage": 43.616667,
+        "attackers": 2.283333,
+        "latches": 1.7,
+        "upright": 0.91026,
+        "falls": 1.416667,
+        "far": 0.1
+      },
+      "elapsed": 1423.916
+    },
+    {
+      "step": 97,
+      "training": {
+        "reward": 11.746025,
+        "pincer": 0.410406,
+        "sides": 0.383855,
+        "threat": 0.865922,
+        "near": 2.132375,
+        "catchup": 0.645436,
+        "hit": 0.83125,
+        "damage": 35.59375,
+        "attackers": 1.89375,
+        "latches": 1.54375,
+        "upright": 0.943348,
+        "falls": 1.00625,
+        "far": 0.23125
+      },
+      "peak": 12.528959,
+      "elapsed": 1440.611
+    },
+    {
+      "step": 98,
+      "training": {
+        "reward": 11.538905,
+        "pincer": 0.375812,
+        "sides": 0.38388,
+        "threat": 0.800156,
+        "near": 2.053,
+        "catchup": 0.620832,
+        "hit": 0.9125,
+        "damage": 38.9625,
+        "attackers": 2.0125,
+        "latches": 1.74375,
+        "upright": 0.946273,
+        "falls": 0.91875,
+        "far": 0.15625
+      },
+      "peak": 12.141167,
+      "elapsed": 1458.134
+    },
+    {
+      "step": 99,
+      "training": {
+        "reward": 11.007429,
+        "pincer": 0.346531,
+        "sides": 0.340941,
+        "threat": 0.803156,
+        "near": 1.975125,
+        "catchup": 0.591935,
+        "hit": 0.875,
+        "damage": 28.3875,
+        "attackers": 1.85,
+        "latches": 1.08125,
+        "upright": 0.930504,
+        "falls": 1.125,
+        "far": 0.1
+      },
+      "peak": 11.570799,
+      "elapsed": 1474.949
+    },
+    {
+      "step": 100,
+      "training": {
+        "reward": 12.549066,
+        "pincer": 0.448984,
+        "sides": 0.423672,
+        "threat": 0.835031,
+        "near": 2.249594,
+        "catchup": 0.646706,
+        "hit": 0.85,
+        "damage": 48.4375,
+        "attackers": 2.49375,
+        "latches": 2.2625,
+        "upright": 0.936297,
+        "falls": 1.0375,
+        "far": 0.03125
+      },
+      "peak": 13.387887,
+      "elapsed": 1493.18
+    },
+    {
+      "step": 101,
+      "training": {
+        "reward": 12.753177,
+        "pincer": 0.468641,
+        "sides": 0.447543,
+        "threat": 0.868703,
+        "near": 2.382422,
+        "catchup": 0.675099,
+        "hit": 0.9375,
+        "damage": 43.26875,
+        "attackers": 2.34375,
+        "latches": 2.58125,
+        "upright": 0.929191,
+        "falls": 1.0625,
+        "far": 0.24375
+      },
+      "peak": 13.648752,
+      "elapsed": 1510.774
+    },
+    {
+      "step": 102,
+      "training": {
+        "reward": 10.997522,
+        "pincer": 0.317531,
+        "sides": 0.306017,
+        "threat": 0.805906,
+        "near": 1.99925,
+        "catchup": 0.602917,
+        "hit": 0.95,
+        "damage": 34.54375,
+        "attackers": 1.9625,
+        "latches": 1.225,
+        "upright": 0.949234,
+        "falls": 0.8625,
+        "far": 0.075
+      },
+      "peak": 11.799867,
+      "elapsed": 1528.05
+    },
+    {
+      "step": 103,
+      "training": {
+        "reward": 10.694455,
+        "pincer": 0.385984,
+        "sides": 0.36219,
+        "threat": 0.791297,
+        "near": 1.866391,
+        "catchup": 0.575044,
+        "hit": 0.7875,
+        "damage": 33.68125,
+        "attackers": 1.8375,
+        "latches": 1.13125,
+        "upright": 0.863266,
+        "falls": 1.6125,
+        "far": 0.3125
+      },
+      "peak": 11.49394,
+      "elapsed": 1545.588
+    },
+    {
+      "step": 104,
+      "training": {
+        "reward": 11.619254,
+        "pincer": 0.413422,
+        "sides": 0.392892,
+        "threat": 0.786266,
+        "near": 2.00925,
+        "catchup": 0.613292,
+        "hit": 0.8875,
+        "damage": 32.1875,
+        "attackers": 1.9125,
+        "latches": 1.25625,
+        "upright": 0.941375,
+        "falls": 0.85625,
+        "far": 0.13125
+      },
+      "peak": 12.362269,
+      "validation": {
+        "reward": 11.884827,
+        "pincer": 0.408792,
+        "sides": 0.408713,
+        "threat": 0.828792,
+        "near": 2.123083,
+        "catchup": 0.630912,
+        "hit": 0.866667,
+        "damage": 40.983333,
+        "attackers": 2.166667,
+        "latches": 2.216667,
+        "upright": 0.920865,
+        "falls": 1.116667,
+        "far": 0.066667
+      },
+      "elapsed": 1568.706
+    },
+    {
+      "step": 105,
+      "training": {
+        "reward": 12.236862,
+        "pincer": 0.422688,
+        "sides": 0.403587,
+        "threat": 0.831953,
+        "near": 2.244312,
+        "catchup": 0.64567,
+        "hit": 0.925,
+        "damage": 43.4125,
+        "attackers": 2.65,
+        "latches": 2.25,
+        "upright": 0.899434,
+        "falls": 1.6,
+        "far": 0.125
+      },
+      "peak": 13.032175,
+      "elapsed": 1585.134
+    },
+    {
+      "step": 106,
+      "training": {
+        "reward": 12.353719,
+        "pincer": 0.402469,
+        "sides": 0.407007,
+        "threat": 0.814109,
+        "near": 2.273703,
+        "catchup": 0.660128,
+        "hit": 0.98125,
+        "damage": 45.63125,
+        "attackers": 2.74375,
+        "latches": 1.8875,
+        "upright": 0.931707,
+        "falls": 1.29375,
+        "far": 0.11875
+      },
+      "peak": 13.187854,
+      "elapsed": 1600.498
+    },
+    {
+      "step": 107,
+      "training": {
+        "reward": 10.836292,
+        "pincer": 0.326484,
+        "sides": 0.323051,
+        "threat": 0.770063,
+        "near": 1.79875,
+        "catchup": 0.563768,
+        "hit": 0.91875,
+        "damage": 36.9125,
+        "attackers": 2.13125,
+        "latches": 0.94375,
+        "upright": 0.935395,
+        "falls": 1.05,
+        "far": 0.16875
+      },
+      "peak": 11.483125,
+      "elapsed": 1614.937
+    },
+    {
+      "step": 108,
+      "training": {
+        "reward": 11.085717,
+        "pincer": 0.366734,
+        "sides": 0.368084,
+        "threat": 0.825719,
+        "near": 2.033625,
+        "catchup": 0.61225,
+        "hit": 0.76875,
+        "damage": 31.8375,
+        "attackers": 1.88125,
+        "latches": 1.1875,
+        "upright": 0.920539,
+        "falls": 1.2,
+        "far": 0.29375
+      },
+      "peak": 11.712429,
+      "elapsed": 1629.295
+    },
+    {
+      "step": 109,
+      "training": {
+        "reward": 10.415495,
+        "pincer": 0.326438,
+        "sides": 0.322227,
+        "threat": 0.840672,
+        "near": 1.802438,
+        "catchup": 0.551281,
+        "hit": 0.75625,
+        "damage": 33.11875,
+        "attackers": 1.73125,
+        "latches": 1.3375,
+        "upright": 0.901258,
+        "falls": 1.25,
+        "far": 0.16875
+      },
+      "peak": 11.50916,
+      "elapsed": 1645.179
+    },
+    {
+      "step": 110,
+      "training": {
+        "reward": 11.883808,
+        "pincer": 0.411625,
+        "sides": 0.392452,
+        "threat": 0.758438,
+        "near": 2.052437,
+        "catchup": 0.614503,
+        "hit": 0.91875,
+        "damage": 46.1375,
+        "attackers": 2.55625,
+        "latches": 1.4875,
+        "upright": 0.904121,
+        "falls": 1.375,
+        "far": 0.05
+      },
+      "peak": 12.850699,
+      "elapsed": 1663.491
+    },
+    {
+      "step": 111,
+      "training": {
+        "reward": 12.174587,
+        "pincer": 0.454937,
+        "sides": 0.432674,
+        "threat": 0.808625,
+        "near": 2.240281,
+        "catchup": 0.646565,
+        "hit": 0.925,
+        "damage": 42.91875,
+        "attackers": 2.4,
+        "latches": 1.65,
+        "upright": 0.884648,
+        "falls": 1.69375,
+        "far": 0.175
+      },
+      "peak": 12.934412,
+      "elapsed": 1682.143
+    },
+    {
+      "step": 112,
+      "training": {
+        "reward": 10.551374,
+        "pincer": 0.336906,
+        "sides": 0.3474,
+        "threat": 0.810125,
+        "near": 1.964328,
+        "catchup": 0.594758,
+        "hit": 0.76875,
+        "damage": 29.1,
+        "attackers": 1.70625,
+        "latches": 1.13125,
+        "upright": 0.90857,
+        "falls": 1.1625,
+        "far": 0.16875
+      },
+      "peak": 11.490136,
+      "validation": {
+        "reward": 11.931897,
+        "pincer": 0.40075,
+        "sides": 0.405648,
+        "threat": 0.826667,
+        "near": 2.147792,
+        "catchup": 0.635922,
+        "hit": 0.933333,
+        "damage": 43.833333,
+        "attackers": 2.316667,
+        "latches": 2.116667,
+        "upright": 0.919646,
+        "falls": 1.233333,
+        "far": 0.116667
+      },
+      "elapsed": 1703.689
+    }
+  ],
+  "winner": {
+    "step": 88,
+    "weights": [
+      0.393987,
+      -0.72526,
+      0.616727,
+      -0.23089,
+      -1.055443,
+      0.960728,
+      1.302249,
+      0.50775,
+      1.836039,
+      0.574552,
+      -0.81359,
+      -0.224128,
+      0.871187,
+      1.573678,
+      0.790252,
+      -0.31554,
+      -0.61594,
+      -0.337565,
+      0.118995,
+      -0.468646,
+      0.662834,
+      -0.439211,
+      1.520232,
+      -0.642589,
+      0.646807,
+      0.799803,
+      -1.658879,
+      1.588077,
+      -1.218207,
+      0.564694,
+      1.108054,
+      -0.172077,
+      0.268057,
+      -0.154478,
+      0.43296,
+      -0.329954,
+      -0.567933,
+      1.10497,
+      -1.363586,
+      0.827188,
+      0.47821,
+      -0.177975,
+      2.046807,
+      0.160206,
+      0.634153,
+      -0.932354,
+      0.069888,
+      0.553345,
+      -1.70252,
+      -0.316086,
+      0.701721,
+      -1.194995,
+      -0.586844,
+      -1.04055,
+      0.826811,
+      -0.02593,
+      -0.54544,
+      0.601183,
+      -0.691049,
+      0.107577,
+      0.771928,
+      0.177991,
+      1.083615,
+      0.375042,
+      -0.27993,
+      1.272394,
+      0.997777,
+      0.431817,
+      -0.055012,
+      0.097628,
+      -0.469016,
+      -2.367334,
+      0.378907,
+      -0.322615,
+      -0.796509,
+      0.894652,
+      -0.473675,
+      0.323247,
+      0.535339,
+      0.334694,
+      -0.547517,
+      -1.272172,
+      -0.509484,
+      0.201338
+    ],
+    "validation": {
+      "reward": 12.023979,
+      "pincer": 0.407958,
+      "sides": 0.407305,
+      "threat": 0.825375,
+      "near": 2.15675,
+      "catchup": 0.642007,
+      "hit": 0.9,
+      "damage": 45.5,
+      "attackers": 2.383333,
+      "latches": 2.283333,
+      "upright": 0.930406,
+      "falls": 1.216667,
+      "far": 0.1
+    }
+  },
+  "test": {
+    "first": 18370051,
+    "n": 480,
+    "off": {
+      "reward": 10.94488,
+      "pincer": 0.306234,
+      "sides": 0.320595,
+      "threat": 0.815891,
+      "near": 2.033833,
+      "catchup": 0.615104,
+      "hit": 0.85,
+      "damage": 40.660417,
+      "attackers": 2.004167,
+      "latches": 1.725,
+      "upright": 0.937427,
+      "falls": 0.98125,
+      "far": 0.047917
+    },
+    "on": {
+      "reward": 11.445748,
+      "pincer": 0.366667,
+      "sides": 0.371011,
+      "threat": 0.819573,
+      "near": 2.100917,
+      "catchup": 0.62502,
+      "hit": 0.86875,
+      "damage": 42.585417,
+      "attackers": 2.110417,
+      "latches": 1.95625,
+      "upright": 0.925799,
+      "falls": 1.189583,
+      "far": 0.125
+    },
+    "paired": {
+      "reward": {
+        "delta": 0.500868,
+        "lo": 0.319837,
+        "hi": 0.699942,
+        "plus": 295,
+        "minus": 185
+      },
+      "pincer": {
+        "delta": 0.060432,
+        "lo": 0.046349,
+        "hi": 0.075141,
+        "plus": 310,
+        "minus": 108
+      },
+      "sides": {
+        "delta": 0.050417,
+        "lo": 0.039864,
+        "hi": 0.061151,
+        "plus": 354,
+        "minus": 125
+      },
+      "threat": {
+        "delta": 0.003682,
+        "lo": -0.00276,
+        "hi": 0.010099,
+        "plus": 236,
+        "minus": 100
+      },
+      "near": {
+        "delta": 0.067083,
+        "lo": 0.031505,
+        "hi": 0.102755,
+        "plus": 278,
+        "minus": 197
+      },
+      "catchup": {
+        "delta": 0.009916,
+        "lo": 0.001812,
+        "hi": 0.017996,
+        "plus": 269,
+        "minus": 211
+      },
+      "hit": {
+        "delta": 0.01875,
+        "lo": -0.0125,
+        "hi": 0.05,
+        "plus": 34,
+        "minus": 25
+      },
+      "damage": {
+        "delta": 1.925,
+        "lo": -0.25,
+        "hi": 4.083333,
+        "plus": 224,
+        "minus": 200
+      },
+      "attackers": {
+        "delta": 0.10625,
+        "lo": 0.039583,
+        "hi": 0.175,
+        "plus": 138,
+        "minus": 103
+      },
+      "latches": {
+        "delta": 0.23125,
+        "lo": 0.05,
+        "hi": 0.41875,
+        "plus": 144,
+        "minus": 107
+      },
+      "upright": {
+        "delta": -0.011628,
+        "lo": -0.019602,
+        "hi": -0.003555,
+        "plus": 138,
+        "minus": 223
+      },
+      "falls": {
+        "delta": 0.208333,
+        "lo": 0.097917,
+        "hi": 0.322917,
+        "plus": 177,
+        "minus": 103
+      },
+      "far": {
+        "delta": 0.077083,
+        "lo": 0.039583,
+        "hi": 0.116667,
+        "plus": 44,
+        "minus": 15
+      }
+    },
+    "byGroup": [
+      {
+        "n": 160,
+        "off": {
+          "reward": 11.181244,
+          "pincer": 0.326266,
+          "sides": 0.335187,
+          "threat": 0.817375,
+          "near": 2.098094,
+          "catchup": 0.62938,
+          "hit": 0.825,
+          "damage": 40.325,
+          "attackers": 2,
+          "latches": 2.21875,
+          "upright": 0.945664,
+          "falls": 0.7875,
+          "far": 0.0625
+        },
+        "on": {
+          "reward": 11.865109,
+          "pincer": 0.411562,
+          "sides": 0.404504,
+          "threat": 0.816453,
+          "near": 2.203328,
+          "catchup": 0.646158,
+          "hit": 0.81875,
+          "damage": 43.0625,
+          "attackers": 2.11875,
+          "latches": 2.5625,
+          "upright": 0.936551,
+          "falls": 1.09375,
+          "far": 0.1625
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.683865,
+            "lo": 0.330822,
+            "hi": 1.024519,
+            "plus": 99,
+            "minus": 61
+          },
+          "pincer": {
+            "delta": 0.085297,
+            "lo": 0.061203,
+            "hi": 0.110422,
+            "plus": 118,
+            "minus": 25
+          },
+          "sides": {
+            "delta": 0.069317,
+            "lo": 0.051253,
+            "hi": 0.087811,
+            "plus": 133,
+            "minus": 27
+          },
+          "threat": {
+            "delta": -0.000922,
+            "lo": -0.015281,
+            "hi": 0.013313,
+            "plus": 79,
+            "minus": 32
+          },
+          "near": {
+            "delta": 0.105234,
+            "lo": 0.040531,
+            "hi": 0.167969,
+            "plus": 98,
+            "minus": 61
+          },
+          "catchup": {
+            "delta": 0.016778,
+            "lo": 0.001884,
+            "hi": 0.032381,
+            "plus": 95,
+            "minus": 65
+          },
+          "hit": {
+            "delta": -0.00625,
+            "lo": -0.0625,
+            "hi": 0.05,
+            "plus": 10,
+            "minus": 11
+          },
+          "damage": {
+            "delta": 2.7375,
+            "lo": -1.14375,
+            "hi": 6.6375,
+            "plus": 68,
+            "minus": 68
+          },
+          "attackers": {
+            "delta": 0.11875,
+            "lo": -0.0125,
+            "hi": 0.25,
+            "plus": 47,
+            "minus": 36
+          },
+          "latches": {
+            "delta": 0.34375,
+            "lo": -0.01875,
+            "hi": 0.7125,
+            "plus": 48,
+            "minus": 36
+          },
+          "upright": {
+            "delta": -0.009113,
+            "lo": -0.023609,
+            "hi": 0.005473,
+            "plus": 45,
+            "minus": 72
+          },
+          "falls": {
+            "delta": 0.30625,
+            "lo": 0.1125,
+            "hi": 0.51875,
+            "plus": 67,
+            "minus": 30
+          },
+          "far": {
+            "delta": 0.1,
+            "lo": 0.03125,
+            "hi": 0.175,
+            "plus": 20,
+            "minus": 7
+          }
+        }
+      },
+      {
+        "n": 160,
+        "off": {
+          "reward": 10.970916,
+          "pincer": 0.317594,
+          "sides": 0.328224,
+          "threat": 0.810656,
+          "near": 2.009422,
+          "catchup": 0.601085,
+          "hit": 0.8875,
+          "damage": 34.2125,
+          "attackers": 2.0875,
+          "latches": 1.0375,
+          "upright": 0.924906,
+          "falls": 1.1375,
+          "far": 0.05625
+        },
+        "on": {
+          "reward": 11.267868,
+          "pincer": 0.359891,
+          "sides": 0.365352,
+          "threat": 0.817656,
+          "near": 2.036641,
+          "catchup": 0.603913,
+          "hit": 0.90625,
+          "damage": 33.2875,
+          "attackers": 2.10625,
+          "latches": 1.13125,
+          "upright": 0.911137,
+          "falls": 1.3625,
+          "far": 0.0875
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.296952,
+            "lo": -0.027445,
+            "hi": 0.643313,
+            "plus": 96,
+            "minus": 64
+          },
+          "pincer": {
+            "delta": 0.042297,
+            "lo": 0.019797,
+            "hi": 0.066688,
+            "plus": 99,
+            "minus": 39
+          },
+          "sides": {
+            "delta": 0.037128,
+            "lo": 0.018829,
+            "hi": 0.054762,
+            "plus": 112,
+            "minus": 48
+          },
+          "threat": {
+            "delta": 0.007,
+            "lo": -0.003047,
+            "hi": 0.017672,
+            "plus": 73,
+            "minus": 41
+          },
+          "near": {
+            "delta": 0.027219,
+            "lo": -0.033547,
+            "hi": 0.089781,
+            "plus": 82,
+            "minus": 75
+          },
+          "catchup": {
+            "delta": 0.002827,
+            "lo": -0.010374,
+            "hi": 0.015808,
+            "plus": 78,
+            "minus": 82
+          },
+          "hit": {
+            "delta": 0.01875,
+            "lo": -0.03125,
+            "hi": 0.075,
+            "plus": 11,
+            "minus": 8
+          },
+          "damage": {
+            "delta": -0.925,
+            "lo": -4.08125,
+            "hi": 2.23125,
+            "plus": 75,
+            "minus": 75
+          },
+          "attackers": {
+            "delta": 0.01875,
+            "lo": -0.1,
+            "hi": 0.14375,
+            "plus": 41,
+            "minus": 41
+          },
+          "latches": {
+            "delta": 0.09375,
+            "lo": -0.125,
+            "hi": 0.30625,
+            "plus": 44,
+            "minus": 30
+          },
+          "upright": {
+            "delta": -0.01377,
+            "lo": -0.027766,
+            "hi": 0.000352,
+            "plus": 46,
+            "minus": 82
+          },
+          "falls": {
+            "delta": 0.225,
+            "lo": 0.025,
+            "hi": 0.43125,
+            "plus": 60,
+            "minus": 37
+          },
+          "far": {
+            "delta": 0.03125,
+            "lo": -0.01875,
+            "hi": 0.0875,
+            "plus": 9,
+            "minus": 4
+          }
+        }
+      },
+      {
+        "n": 160,
+        "off": {
+          "reward": 10.682479,
+          "pincer": 0.274844,
+          "sides": 0.298372,
+          "threat": 0.819641,
+          "near": 1.993984,
+          "catchup": 0.614845,
+          "hit": 0.8375,
+          "damage": 47.44375,
+          "attackers": 1.925,
+          "latches": 1.91875,
+          "upright": 0.941711,
+          "falls": 1.01875,
+          "far": 0.025
+        },
+        "on": {
+          "reward": 11.204267,
+          "pincer": 0.328547,
+          "sides": 0.343178,
+          "threat": 0.824609,
+          "near": 2.062781,
+          "catchup": 0.624989,
+          "hit": 0.88125,
+          "damage": 51.40625,
+          "attackers": 2.10625,
+          "latches": 2.175,
+          "upright": 0.929711,
+          "falls": 1.1125,
+          "far": 0.125
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.521788,
+            "lo": 0.223789,
+            "hi": 0.838205,
+            "plus": 100,
+            "minus": 60
+          },
+          "pincer": {
+            "delta": 0.053703,
+            "lo": 0.028172,
+            "hi": 0.079266,
+            "plus": 93,
+            "minus": 44
+          },
+          "sides": {
+            "delta": 0.044806,
+            "lo": 0.026956,
+            "hi": 0.061468,
+            "plus": 109,
+            "minus": 50
+          },
+          "threat": {
+            "delta": 0.004969,
+            "lo": -0.003172,
+            "hi": 0.012219,
+            "plus": 84,
+            "minus": 27
+          },
+          "near": {
+            "delta": 0.068797,
+            "lo": 0.011797,
+            "hi": 0.126797,
+            "plus": 98,
+            "minus": 61
+          },
+          "catchup": {
+            "delta": 0.010144,
+            "lo": -0.005004,
+            "hi": 0.02392,
+            "plus": 96,
+            "minus": 64
+          },
+          "hit": {
+            "delta": 0.04375,
+            "lo": -0.0125,
+            "hi": 0.1,
+            "plus": 13,
+            "minus": 6
+          },
+          "damage": {
+            "delta": 3.9625,
+            "lo": -0.10625,
+            "hi": 7.99375,
+            "plus": 81,
+            "minus": 57
+          },
+          "attackers": {
+            "delta": 0.18125,
+            "lo": 0.0625,
+            "hi": 0.3,
+            "plus": 50,
+            "minus": 26
+          },
+          "latches": {
+            "delta": 0.25625,
+            "lo": -0.08125,
+            "hi": 0.63125,
+            "plus": 52,
+            "minus": 41
+          },
+          "upright": {
+            "delta": -0.012,
+            "lo": -0.025094,
+            "hi": 0.001504,
+            "plus": 47,
+            "minus": 69
+          },
+          "falls": {
+            "delta": 0.09375,
+            "lo": -0.075,
+            "hi": 0.2625,
+            "plus": 50,
+            "minus": 36
+          },
+          "far": {
+            "delta": 0.1,
+            "lo": 0.0375,
+            "hi": 0.175,
+            "plus": 15,
+            "minus": 4
+          }
+        }
+      }
+    ],
+    "grouped": {
+      "flee": {
+        "n": 192,
+        "off": {
+          "reward": 7.628467,
+          "pincer": 0.073021,
+          "sides": 0.117139,
+          "threat": 0.752005,
+          "near": 1.436328,
+          "catchup": 0.518015,
+          "hit": 0.625,
+          "damage": 3.963542,
+          "attackers": 0.661458,
+          "latches": 0.135417,
+          "upright": 0.9861,
+          "falls": 0.291667,
+          "far": 0.072917
+        },
+        "on": {
+          "reward": 8.269391,
+          "pincer": 0.149245,
+          "sides": 0.17177,
+          "threat": 0.755937,
+          "near": 1.562253,
+          "catchup": 0.538631,
+          "hit": 0.692708,
+          "damage": 4.635417,
+          "attackers": 0.78125,
+          "latches": 0.171875,
+          "upright": 0.9714,
+          "falls": 0.619792,
+          "far": 0.255208
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.640925,
+            "lo": 0.461155,
+            "hi": 0.811382,
+            "plus": 135,
+            "minus": 57
+          },
+          "pincer": {
+            "delta": 0.076224,
+            "lo": 0.062305,
+            "hi": 0.090651,
+            "plus": 132,
+            "minus": 7
+          },
+          "sides": {
+            "delta": 0.054631,
+            "lo": 0.04755,
+            "hi": 0.061824,
+            "plus": 171,
+            "minus": 20
+          },
+          "threat": {
+            "delta": 0.003932,
+            "lo": -0.012357,
+            "hi": 0.018802,
+            "plus": 122,
+            "minus": 49
+          },
+          "near": {
+            "delta": 0.125924,
+            "lo": 0.078203,
+            "hi": 0.173411,
+            "plus": 131,
+            "minus": 60
+          },
+          "catchup": {
+            "delta": 0.020616,
+            "lo": 0.010616,
+            "hi": 0.030271,
+            "plus": 121,
+            "minus": 71
+          },
+          "hit": {
+            "delta": 0.067708,
+            "lo": -0.005208,
+            "hi": 0.140625,
+            "plus": 34,
+            "minus": 21
+          },
+          "damage": {
+            "delta": 0.671875,
+            "lo": -0.052083,
+            "hi": 1.395833,
+            "plus": 76,
+            "minus": 65
+          },
+          "attackers": {
+            "delta": 0.119792,
+            "lo": 0.03125,
+            "hi": 0.208333,
+            "plus": 48,
+            "minus": 26
+          },
+          "latches": {
+            "delta": 0.036458,
+            "lo": -0.015625,
+            "hi": 0.09375,
+            "plus": 18,
+            "minus": 11
+          },
+          "upright": {
+            "delta": -0.014701,
+            "lo": -0.021025,
+            "hi": -0.008727,
+            "plus": 24,
+            "minus": 71
+          },
+          "falls": {
+            "delta": 0.328125,
+            "lo": 0.213542,
+            "hi": 0.453125,
+            "plus": 59,
+            "minus": 15
+          },
+          "far": {
+            "delta": 0.182292,
+            "lo": 0.104167,
+            "hi": 0.260417,
+            "plus": 35,
+            "minus": 7
+          }
+        }
+      },
+      "stop": {
+        "n": 96,
+        "off": {
+          "reward": 12.842883,
+          "pincer": 0.427109,
+          "sides": 0.431323,
+          "threat": 0.833177,
+          "near": 2.263542,
+          "catchup": 0.648132,
+          "hit": 1,
+          "damage": 70.333333,
+          "attackers": 2.864583,
+          "latches": 3.1875,
+          "upright": 0.917201,
+          "falls": 1.229167,
+          "far": 0.020833
+        },
+        "on": {
+          "reward": 13.599483,
+          "pincer": 0.506589,
+          "sides": 0.49596,
+          "threat": 0.837083,
+          "near": 2.339531,
+          "catchup": 0.664138,
+          "hit": 0.989583,
+          "damage": 72.458333,
+          "attackers": 3.0625,
+          "latches": 3.802083,
+          "upright": 0.91597,
+          "falls": 1.322917,
+          "far": 0.03125
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.7566,
+            "lo": 0.265211,
+            "hi": 1.259259,
+            "plus": 56,
+            "minus": 40
+          },
+          "pincer": {
+            "delta": 0.079479,
+            "lo": 0.041016,
+            "hi": 0.118255,
+            "plus": 64,
+            "minus": 28
+          },
+          "sides": {
+            "delta": 0.064638,
+            "lo": 0.035854,
+            "hi": 0.095235,
+            "plus": 65,
+            "minus": 31
+          },
+          "threat": {
+            "delta": 0.003906,
+            "lo": -0.001406,
+            "hi": 0.010911,
+            "plus": 43,
+            "minus": 28
+          },
+          "near": {
+            "delta": 0.07599,
+            "lo": -0.002734,
+            "hi": 0.158151,
+            "plus": 54,
+            "minus": 41
+          },
+          "catchup": {
+            "delta": 0.016007,
+            "lo": -0.004623,
+            "hi": 0.038119,
+            "plus": 55,
+            "minus": 41
+          },
+          "hit": {
+            "delta": -0.010417,
+            "lo": -0.03125,
+            "hi": 0,
+            "plus": 0,
+            "minus": 1
+          },
+          "damage": {
+            "delta": 2.125,
+            "lo": -3.614583,
+            "hi": 7.875,
+            "plus": 47,
+            "minus": 48
+          },
+          "attackers": {
+            "delta": 0.197917,
+            "lo": 0,
+            "hi": 0.395833,
+            "plus": 38,
+            "minus": 25
+          },
+          "latches": {
+            "delta": 0.614583,
+            "lo": 0.145833,
+            "hi": 1.072917,
+            "plus": 48,
+            "minus": 25
+          },
+          "upright": {
+            "delta": -0.00123,
+            "lo": -0.02013,
+            "hi": 0.020039,
+            "plus": 36,
+            "minus": 53
+          },
+          "falls": {
+            "delta": 0.09375,
+            "lo": -0.1875,
+            "hi": 0.364583,
+            "plus": 41,
+            "minus": 28
+          },
+          "far": {
+            "delta": 0.010417,
+            "lo": -0.020833,
+            "hi": 0.041667,
+            "plus": 2,
+            "minus": 1
+          }
+        }
+      },
+      "jink": {
+        "n": 96,
+        "off": {
+          "reward": 13.07944,
+          "pincer": 0.436693,
+          "sides": 0.44084,
+          "threat": 0.891927,
+          "near": 2.565417,
+          "catchup": 0.701413,
+          "hit": 1,
+          "damage": 58.041667,
+          "attackers": 2.6875,
+          "latches": 2.864583,
+          "upright": 0.913366,
+          "falls": 1.15625,
+          "far": 0.03125
+        },
+        "on": {
+          "reward": 13.19977,
+          "pincer": 0.47375,
+          "sides": 0.475884,
+          "threat": 0.890182,
+          "near": 2.513333,
+          "catchup": 0.6845,
+          "hit": 0.979167,
+          "damage": 60.625,
+          "attackers": 2.84375,
+          "latches": 2.9375,
+          "upright": 0.883776,
+          "falls": 1.552083,
+          "far": 0.041667
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.12033,
+            "lo": -0.333777,
+            "hi": 0.580263,
+            "plus": 49,
+            "minus": 47
+          },
+          "pincer": {
+            "delta": 0.037057,
+            "lo": 0.00099,
+            "hi": 0.074531,
+            "plus": 59,
+            "minus": 35
+          },
+          "sides": {
+            "delta": 0.035044,
+            "lo": 0.008604,
+            "hi": 0.059961,
+            "plus": 59,
+            "minus": 37
+          },
+          "threat": {
+            "delta": -0.001745,
+            "lo": -0.01099,
+            "hi": 0.006172,
+            "plus": 23,
+            "minus": 12
+          },
+          "near": {
+            "delta": -0.052083,
+            "lo": -0.132318,
+            "hi": 0.031224,
+            "plus": 41,
+            "minus": 52
+          },
+          "catchup": {
+            "delta": -0.016913,
+            "lo": -0.036314,
+            "hi": 0.00285,
+            "plus": 42,
+            "minus": 54
+          },
+          "hit": {
+            "delta": -0.020833,
+            "lo": -0.052083,
+            "hi": 0,
+            "plus": 0,
+            "minus": 2
+          },
+          "damage": {
+            "delta": 2.583333,
+            "lo": -3.760417,
+            "hi": 8.875,
+            "plus": 49,
+            "minus": 45
+          },
+          "attackers": {
+            "delta": 0.15625,
+            "lo": -0.010417,
+            "hi": 0.322917,
+            "plus": 28,
+            "minus": 20
+          },
+          "latches": {
+            "delta": 0.072917,
+            "lo": -0.520833,
+            "hi": 0.6875,
+            "plus": 35,
+            "minus": 41
+          },
+          "upright": {
+            "delta": -0.02959,
+            "lo": -0.051042,
+            "hi": -0.007383,
+            "plus": 34,
+            "minus": 53
+          },
+          "falls": {
+            "delta": 0.395833,
+            "lo": 0.114583,
+            "hi": 0.65625,
+            "plus": 45,
+            "minus": 24
+          },
+          "far": {
+            "delta": 0.010417,
+            "lo": -0.041667,
+            "hi": 0.0625,
+            "plus": 4,
+            "minus": 3
+          }
+        }
+      },
+      "orbit": {
+        "n": 96,
+        "off": {
+          "reward": 13.545141,
+          "pincer": 0.521328,
+          "sides": 0.496531,
+          "threat": 0.850339,
+          "near": 2.467552,
+          "catchup": 0.689944,
+          "hit": 1,
+          "damage": 67,
+          "attackers": 3.145833,
+          "latches": 2.302083,
+          "upright": 0.884368,
+          "falls": 1.9375,
+          "far": 0.041667
+        },
+        "on": {
+          "reward": 13.890705,
+          "pincer": 0.554505,
+          "sides": 0.539671,
+          "threat": 0.858724,
+          "near": 2.527214,
+          "catchup": 0.699199,
+          "hit": 0.989583,
+          "damage": 70.572917,
+          "attackers": 3.083333,
+          "latches": 2.697917,
+          "upright": 0.886452,
+          "falls": 1.833333,
+          "far": 0.041667
+        },
+        "paired": {
+          "reward": {
+            "delta": 0.345564,
+            "lo": -0.158539,
+            "hi": 0.879453,
+            "plus": 55,
+            "minus": 41
+          },
+          "pincer": {
+            "delta": 0.033177,
+            "lo": -0.004271,
+            "hi": 0.070625,
+            "plus": 55,
+            "minus": 38
+          },
+          "sides": {
+            "delta": 0.04314,
+            "lo": 0.012888,
+            "hi": 0.073552,
+            "plus": 59,
+            "minus": 37
+          },
+          "threat": {
+            "delta": 0.008385,
+            "lo": 0.000104,
+            "hi": 0.017917,
+            "plus": 48,
+            "minus": 11
+          },
+          "near": {
+            "delta": 0.059661,
+            "lo": -0.030547,
+            "hi": 0.154453,
+            "plus": 52,
+            "minus": 44
+          },
+          "catchup": {
+            "delta": 0.009256,
+            "lo": -0.014975,
+            "hi": 0.032656,
+            "plus": 51,
+            "minus": 45
+          },
+          "hit": {
+            "delta": -0.010417,
+            "lo": -0.03125,
+            "hi": 0,
+            "plus": 0,
+            "minus": 1
+          },
+          "damage": {
+            "delta": 3.572917,
+            "lo": -2.583333,
+            "hi": 9.8125,
+            "plus": 52,
+            "minus": 42
+          },
+          "attackers": {
+            "delta": -0.0625,
+            "lo": -0.25,
+            "hi": 0.114583,
+            "plus": 24,
+            "minus": 32
+          },
+          "latches": {
+            "delta": 0.395833,
+            "lo": -0.083333,
+            "hi": 0.864583,
+            "plus": 43,
+            "minus": 30
+          },
+          "upright": {
+            "delta": 0.002083,
+            "lo": -0.021165,
+            "hi": 0.025911,
+            "plus": 44,
+            "minus": 46
+          },
+          "falls": {
+            "delta": -0.104167,
+            "lo": -0.416667,
+            "hi": 0.229167,
+            "plus": 32,
+            "minus": 36
+          },
+          "far": {
+            "delta": 0,
+            "lo": -0.0625,
+            "hi": 0.0625,
+            "plus": 3,
+            "minus": 4
+          }
+        }
+      }
+    },
+    "guarded": {
+      "n": 240,
+      "off": {
+        "reward": 10.421729,
+        "pincer": 0.287125,
+        "sides": 0.304719,
+        "threat": 0.815854,
+        "near": 1.971885,
+        "catchup": 0.60342,
+        "hit": 0.75,
+        "damage": 29.3625,
+        "attackers": 1.745833,
+        "latches": 0.841667,
+        "upright": 0.92476,
+        "falls": 1.1,
+        "far": 0.029167
+      },
+      "on": {
+        "reward": 10.985212,
+        "pincer": 0.351875,
+        "sides": 0.358229,
+        "threat": 0.817344,
+        "near": 2.056927,
+        "catchup": 0.615428,
+        "hit": 0.775,
+        "damage": 33.120833,
+        "attackers": 1.866667,
+        "latches": 1.008333,
+        "upright": 0.917021,
+        "falls": 1.291667,
+        "far": 0.120833
+      },
+      "paired": {
+        "reward": {
+          "delta": 0.563483,
+          "lo": 0.276041,
+          "hi": 0.855104,
+          "plus": 145,
+          "minus": 95
+        },
+        "pincer": {
+          "delta": 0.06475,
+          "lo": 0.044698,
+          "hi": 0.086937,
+          "plus": 154,
+          "minus": 55
+        },
+        "sides": {
+          "delta": 0.053511,
+          "lo": 0.037156,
+          "hi": 0.070176,
+          "plus": 173,
+          "minus": 67
+        },
+        "threat": {
+          "delta": 0.00149,
+          "lo": -0.00724,
+          "hi": 0.010198,
+          "plus": 112,
+          "minus": 54
+        },
+        "near": {
+          "delta": 0.085042,
+          "lo": 0.028104,
+          "hi": 0.138312,
+          "plus": 140,
+          "minus": 98
+        },
+        "catchup": {
+          "delta": 0.012008,
+          "lo": -0.000728,
+          "hi": 0.02489,
+          "plus": 133,
+          "minus": 107
+        },
+        "hit": {
+          "delta": 0.025,
+          "lo": -0.033333,
+          "hi": 0.083333,
+          "plus": 27,
+          "minus": 21
+        },
+        "damage": {
+          "delta": 3.758333,
+          "lo": 0.616667,
+          "hi": 6.9125,
+          "plus": 108,
+          "minus": 92
+        },
+        "attackers": {
+          "delta": 0.120833,
+          "lo": 0.008333,
+          "hi": 0.233333,
+          "plus": 75,
+          "minus": 58
+        },
+        "latches": {
+          "delta": 0.166667,
+          "lo": -0.029167,
+          "hi": 0.370833,
+          "plus": 60,
+          "minus": 46
+        },
+        "upright": {
+          "delta": -0.00774,
+          "lo": -0.020492,
+          "hi": 0.004734,
+          "plus": 72,
+          "minus": 105
+        },
+        "falls": {
+          "delta": 0.191667,
+          "lo": 0.016667,
+          "hi": 0.3625,
+          "plus": 83,
+          "minus": 52
+        },
+        "far": {
+          "delta": 0.091667,
+          "lo": 0.041667,
+          "hi": 0.15,
+          "plus": 22,
+          "minus": 6
+        }
+      }
+    },
+    "open": {
+      "n": 240,
+      "off": {
+        "reward": 11.46803,
+        "pincer": 0.325344,
+        "sides": 0.336471,
+        "threat": 0.815927,
+        "near": 2.095781,
+        "catchup": 0.626787,
+        "hit": 0.95,
+        "damage": 51.958333,
+        "attackers": 2.2625,
+        "latches": 2.608333,
+        "upright": 0.950094,
+        "falls": 0.8625,
+        "far": 0.066667
+      },
+      "on": {
+        "reward": 11.906284,
+        "pincer": 0.381458,
+        "sides": 0.383793,
+        "threat": 0.821802,
+        "near": 2.144906,
+        "catchup": 0.634611,
+        "hit": 0.9625,
+        "damage": 52.05,
+        "attackers": 2.354167,
+        "latches": 2.904167,
+        "upright": 0.934578,
+        "falls": 1.0875,
+        "far": 0.129167
+      },
+      "paired": {
+        "reward": {
+          "delta": 0.438254,
+          "lo": 0.224379,
+          "hi": 0.651494,
+          "plus": 150,
+          "minus": 90
+        },
+        "pincer": {
+          "delta": 0.056115,
+          "lo": 0.036573,
+          "hi": 0.075438,
+          "plus": 156,
+          "minus": 53
+        },
+        "sides": {
+          "delta": 0.047323,
+          "lo": 0.03361,
+          "hi": 0.060036,
+          "plus": 181,
+          "minus": 58
+        },
+        "threat": {
+          "delta": 0.005875,
+          "lo": -0.003958,
+          "hi": 0.015562,
+          "plus": 124,
+          "minus": 46
+        },
+        "near": {
+          "delta": 0.049125,
+          "lo": 0.00376,
+          "hi": 0.094427,
+          "plus": 138,
+          "minus": 99
+        },
+        "catchup": {
+          "delta": 0.007825,
+          "lo": -0.002412,
+          "hi": 0.018553,
+          "plus": 136,
+          "minus": 104
+        },
+        "hit": {
+          "delta": 0.0125,
+          "lo": -0.0125,
+          "hi": 0.0375,
+          "plus": 7,
+          "minus": 4
+        },
+        "damage": {
+          "delta": 0.091667,
+          "lo": -2.925,
+          "hi": 3.029167,
+          "plus": 116,
+          "minus": 108
+        },
+        "attackers": {
+          "delta": 0.091667,
+          "lo": 0,
+          "hi": 0.179167,
+          "plus": 63,
+          "minus": 45
+        },
+        "latches": {
+          "delta": 0.295833,
+          "lo": -0.0125,
+          "hi": 0.595833,
+          "plus": 84,
+          "minus": 61
+        },
+        "upright": {
+          "delta": -0.015516,
+          "lo": -0.025685,
+          "hi": -0.005951,
+          "plus": 66,
+          "minus": 118
+        },
+        "falls": {
+          "delta": 0.225,
+          "lo": 0.0875,
+          "hi": 0.3625,
+          "plus": 94,
+          "minus": 51
+        },
+        "far": {
+          "delta": 0.0625,
+          "lo": 0.008333,
+          "hi": 0.116667,
+          "plus": 22,
+          "minus": 9
+        }
+      }
+    }
+  }
+}

@@ -58,8 +58,10 @@ for(const name of rigs){
   eyes.update(target,0);
   heads.push({name,eyes});
 }
-assert.equal(heads.length,11);
-console.log('OK: all 22 eye nodes on the actual GLBs, ten paired surfaces, shader direction, moving target and sudden head turns.');
+assert.equal(heads.length,26);
+assert.equal(new Set(heads.map(h=>h.name)).size,26);
+assert.ok(heads.some(h=>h.name==='hoodie_premium'));
+console.log('OK: all 52 eye nodes on the actual GLBs, 25 paired surfaces, shader direction, moving target and sudden head turns.');
 const p=new V(3,1.62,0),runs=[];
 for(let i=0;i<2400;i++){
   p.z=Math.sin(i*.016);
@@ -68,4 +70,4 @@ for(let i=0;i<2400;i++){
   if(i>=400)runs.push(performance.now()-start);
 }
 runs.sort((a,b)=>a-b);
-console.log('CPU time for 11 gaze updates per frame, excluding rendering. Median',runs[1000].toFixed(3),'ms, p95',runs[1900].toFixed(3),'ms.');
+console.log('CPU time for 26 gaze updates per frame, excluding rendering. Median',runs[1000].toFixed(3),'ms, p95',runs[1900].toFixed(3),'ms.');
