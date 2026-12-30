@@ -3,6 +3,7 @@ import {readFile} from 'node:fs/promises';
 import loadMujoco from '@mujoco/mujoco';
 import {Horde,loadCast} from '../src/hordeWorld.ts';
 import {lungeSize,styleFor,scaleLunge} from '../src/lunge.ts';
+import {personas} from '../src/persona.ts';
 import {liveHunt} from '../src/huntPolicy.ts';
 const asset=f=>readFile(new URL('../public/'+f,import.meta.url),'utf8');
 const [mj,assets]=await Promise.all([loadMujoco(),loadCast(f=>asset('lab/'+f))]);
@@ -41,4 +42,24 @@ try{
   assert.notEqual(f.posture(0),plan,'the body model should take priority');
   assert.throws(()=>f.setStyles([a],styles));
 }finally{h.dispose()}
+const full=await loadCast(f=>asset('lab/'+f),true);
+const lab=new Horde(mj,full,52,undefined,true,0,false,undefined,false,false,{hunt:config});
+try{
+  const evidence=JSON.parse(await readFile(new URL('../../evidence/hunt/styles.json',import.meta.url),'utf8'));
+  const ids=full.cast.map(c=>c.id);
+  assert.equal(ids.length,26);
+  for(const [role,key] of personas.entries()){
+    const {released}=evidence[key];
+    assert.deepEqual(config.styles[key].ids,released);
+    assert.ok(released.every(id=>ids.includes(id)&&!config.lunges[id]));
+    config.mix=key;
+    lab.reset(91);
+    for(const [i,id] of ids.entries()){
+      assert.equal(lab.hunt.roles[i],role);
+      const w=config.lunges[id]??styleFor(config.styles,id,role);
+      assert.equal(!!w,!!config.lunges[id]||released.includes(id),id+' / '+key);
+      assert.deepEqual(lab.fight.posture(i)?.w,w,id+' / '+key);
+    }
+  }
+}finally{lab.dispose()}
 console.log('Close attack posture follows the live identity through reset and handoff.');
