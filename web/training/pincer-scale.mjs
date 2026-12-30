@@ -57,7 +57,7 @@ function fixtures(n,round,seed,final){
       seconds:final?16:round===0?10:12};
   });
 }
-function population(best,parents,round,n){
+export function population(best,parents,round,n){
   const rng=random(930331+round*17001);
   const noise=()=>Math.sqrt(-2*Math.log(1-rng()))*Math.cos(2*Math.PI*rng());
   const pool=[{name:'independent',weights:zero},...parents];
