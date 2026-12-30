@@ -694,6 +694,18 @@ The [guard analysis](../web/training/guard-openings.mjs) checks for attacks by a
 
 Use all layouts with defence enabled, including those where the player never connected with a block. Keep contacts up to the player's first 100 HP and count only complete recovery periods. A teammate must strike strictly after the catch and strictly before the control becomes available. For each defence, count the first teammate to get through and sum damage by all other zombies in that interval. A prior pair requires the defender's target and that first teammate to have rushed together in the preceding four seconds. Each interval has its own clock. This measurement describes what happens in the chase and plays no part in choosing a controller.
 
+### Which walkers should join?
+
+The [participation experiment](../web/training/crew-screen.mjs) reuses the first 160 calibration starts from the pace study. It asks whether a smaller group can carry the wave while the rest keep their ordinary pursuit. We tried eight rules based on the local call, the zombie's role, its distance from the player or its previous choice. Seven use a full response when selected. One asks the learned `guard` selector to choose a pace when the call is strong enough. All use the learned oscillator and strength gates.
+
+The top three by the same calibration score continue to 480 starts. **Space** allows a runner to join when it starts a decision more than 4.36 m from the player. **Split** allows Aggressive and Clever walkers to join. **Lead** lets Boisterous walkers lead when they have a neighbour. Any walker can answer a sufficiently loud call. The second round includes the first 160 starts, so the ranking is exploratory.
+
+```sh
+cd web
+JOBS=3 node training/crew-screen.mjs results/crews.json
+node training/crew-screen.mjs --verify
+```
+
 ## Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
