@@ -38,7 +38,8 @@ try{
     const poses=data.qpos.slice(),snap=h.frame();
     assert.deepEqual(snap.hunt.roles,Uint8Array.from(sims,(_,i)=>persona(seed,i,h.hunt.config.mix)));
     assert.ok(snap.hunt.call.every(v=>v===0)&&snap.hunt.heard.every(v=>v===0));
-    let height=false,burst=0;
+    assert.ok(snap.hunt.aim.every(x=>x===0)&&snap.hunt.plan.every(v=>v===-1));
+    let height=false,burst=0,aimed=0;
     for(let k=0;k<ticks;k++){
       h.tick();
       for(const [i,gate] of h.rush.blend.entries()){
@@ -51,6 +52,15 @@ try{
         assert.ok(data.qpos.every(Number.isFinite)&&data.qvel.every(Number.isFinite));
         height ||= sims.some(s=>s.ground&&s.felt.some(v=>Math.abs(v)>.1));
         assert.ok(h.hunt.risk.every(Number.isFinite));
+        assert.ok(h.hunt.aim.every(Number.isFinite));
+        for(const i of sims.keys()){
+          const seconds=h.hunt.aim[3*i+2];
+          if(!seconds)continue;
+          assert.ok(seconds>.79&&seconds<2.41);
+          assert.equal(h.hunt.roles[i],3);
+          assert.ok(h.hunt.flock.seen[i]&&!sims[i].crawler);
+          aimed++;
+        }
         assert.ok(data.xfrc_applied.every(v=>v===0)&&data.qfrc_applied.every(v=>v===0));
         assert.equal(sims[0].warningCount(),0);
       }
@@ -60,13 +70,15 @@ try{
     assert.equal(h.student.stats().failed,false);
     const f=h.fight.measure;
     assert.ok(f.hands<=f.handContacts&&f.mouths<=f.mouthContacts&&f.maxForce<=650.001);
-    return {burst,poses,final:data.qpos.slice(),motion:data.qvel.slice(),scores:{...f}};
+    assert.ok(snap.hunt.aim.every(x=>x===0)&&snap.hunt.plan.every(v=>v===-1));
+    return {burst,aimed,poses,final:data.qpos.slice(),motion:data.qvel.slice(),scores:{...f}};
   }
   assert.equal(h.rush.capable.reduce((a,b)=>a+b,0),6);
   h.hunt.config.mix='fast';
   assert.ok(chase(434,180).burst>0);
   h.hunt.config.mix='mixed';
   const a=chase(81,240);
+  assert.ok(a.aimed>0,'no visible clever pursuit');
   chase(972,45);
   assert.deepEqual(chase(81,240),a,'full-cast chase diverged after reset');
   console.log('26 powered bodies, 128 clear placements, sensing and replay passed. Max draws',draws);
