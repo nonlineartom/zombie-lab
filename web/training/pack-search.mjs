@@ -2,7 +2,6 @@
 // only scalar episode summaries. The main thread owns all search state.
 import {mkdir,readFile,writeFile,appendFile,rename} from 'node:fs/promises';
 import {Worker} from 'node:worker_threads';
-import {once} from 'node:events';
 import {join} from 'node:path';
 import assert from 'node:assert/strict';
 import {random} from './interaction-rollout.mjs';
@@ -11,19 +10,53 @@ const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
 const clean=(_,n)=>typeof n==='number'?+n.toFixed(6):n;
 const summarize=rows=>Object.fromEntries(Object.keys(rows[0]).map(k=>[k,mean(rows.map(r=>r[k]))]));
 export function batch(url,type,n,options){
-  const workers=Array.from({length:n},()=>new Worker(new URL(url),{workerData:{type,options}}));
+  assert.ok(Number.isInteger(n)&&n>0);
+  let failed=false,closed=false;
+  const workers=Array.from({length:n},()=>{
+    const worker=new Worker(new URL(url),{workerData:{type,options}});
+    let failure,pending,ended=false;
+    // Keep the first solver error. Waiting for an exit after the worker
+    // has already stopped can hang cleanup or hide the failing assertion.
+    const exit=new Promise(resolve=>{
+      worker.once('error',error=>{
+        failure=error;pending?.reject(error);pending=undefined;
+      });
+      worker.once('exit',code=>{
+        ended=true;
+        if(!closed||code)failure??=new Error(type+' worker exited unexpectedly with code '+code);
+        if(pending)pending.reject(failure??new Error(type+' exited during a batch'));
+        pending=undefined;resolve();
+      });
+    });
+    worker.on('message',data=>{pending?.resolve(data);pending=undefined});
+    return {
+      run(items){
+        if(failure)throw failure;
+        if(pending||ended||closed)throw Error('Unavailable '+type+' worker');
+        return new Promise((resolve,reject)=>{
+          pending={resolve,reject};
+          worker.postMessage(items);
+        });
+      },
+      async close(){
+        if(!ended)worker.postMessage(null);
+        await exit;return failure;
+      },
+    };
+  });
   return {
     async run(tasks){
-      const chunks=await Promise.all(workers.map(async (w,i)=>{
-        const ready=once(w,'message');
-        w.postMessage(tasks.filter((_,k)=>k%n===i));
-        return (await ready)[0];
-      }));
-      return tasks.map((_,k)=>chunks[k%n][Math.floor(k/n)]);
+      try{
+        const chunks=await Promise.all(workers.map((w,i)=>w.run(tasks.filter((_,k)=>k%n===i))));
+        return tasks.map((_,k)=>chunks[k%n][Math.floor(k/n)]);
+      }catch(error){failed=true;throw error}
     },
-    async close(){await Promise.all(workers.map(async w=>{
-      const exit=once(w,'exit');w.postMessage(null);assert.equal((await exit)[0],0);
-    }))},
+    async close(){
+      if(closed)return;
+      closed=true;
+      const errors=await Promise.all(workers.map(w=>w.close()));
+      if(!failed&&errors.some(Boolean))throw errors.find(Boolean);
+    },
   };
 }
 
