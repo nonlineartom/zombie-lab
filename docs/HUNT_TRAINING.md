@@ -334,6 +334,8 @@ The independent check uses 96 fourteen-second layouts at 977 and 5,977 walkers w
 
 Every 0.2 seconds, pair each walker with the nearest visible neighbour from its last scan. Count the pairs where both surge. The chance rate is the product of the source and receiver surge fractions in that same frame. Subtract it before comparing policies so that a single rush across the whole map cannot earn local coordination credit. Resample complete layouts for intervals.
 
+The first fit selected generation 100 with messages and 120 without. The [held-out results](../evidence/hunt/pulse.json) show changes in joint surges above chance of +0.817 and +0.284 percentage points against the existing controller, at the smaller and larger scales respectively. Against scrambled senders the gains were +0.223 and +0.024 points. The 95% interval at the larger scale against scrambled senders was [+0.017, +0.031] points. The gain in complete cycles per walker at that scale was 0.068 [0.066, 0.071], below the 0.08 release criterion. The [coupled](../evidence/hunt/pulse-coupled.json) and [independent](../evidence/hunt/pulse-solo.json) weights are archived.
+
 The [interactive comparison](../evidence/hunt/Pack_rush.html) records four versions of each of two held-out loops, entries 29 and 77. The recorder checks the measurements against the original trials. Before writing the page it reconstructs the centimetre positions from compressed deltas, checks the starts and recounts the marked surges. The browser test checks both crowd sizes and switching from large to small at desktop and phone widths.
 
 ### Trying a different attack on the same approach

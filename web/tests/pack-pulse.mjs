@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {PackPulse,pulseSize} from '../src/packPulse.ts';
 import {PackAcceleration} from '../src/packAcceleration.ts';
 import {Hunt} from '../src/hunt.ts';
@@ -76,4 +77,17 @@ const {f:district}=flow(trial,'quiet');
 for(let t=0;t<24;t++)district.step(1/30,0,0);
 assert.ok(district.hunt.heard.every(v=>v===0));
 assert.ok(district.hunt.pulse.pace.some(v=>v!==1));
+const get=async k=>JSON.parse(await readFile(new URL('../../evidence/hunt/'+k+'.json',import.meta.url),'utf8'));
+const report=await get('pulse');
+assert.equal(report.layouts,96);
+assert.equal(report.eligible,report.bySize.every(t=>t.passed));
+for(const [key,mode] of [['coupled','coupled'],['solo','free']]){
+  const {weights}=await get('pulse-'+key);
+  assert.equal(weights.length,pulseSize);
+  const scene={...trial,weights};
+  const r=run(scene,mode,true);
+  assert.deepEqual(r.start,a.start);
+  assert.deepEqual(r,run(scene,mode,true));
+  assert.notDeepEqual(r.x,a.x);
+}
 console.log('Phase exchange, quiet, independent rhythms, fixed role draws and exact replay passed.');
