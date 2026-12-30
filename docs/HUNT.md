@@ -43,6 +43,10 @@ Try [eleven pursuers on start 193824393](http://localhost:4173/master.html?scene
 
 On start **69437** with drift and defence, Fast lands a left hand at **1.625 s**. Aggressive clips the player at **1.715 s**, draws a parry at **1.720 s** and bites at **2.055 s**. Try the same setup without automatic defence. Then try Weave or Stand still. The page address remembers these choices.
 
+**Try the hand experiment.** On start **69440**, compare [Left lead](http://localhost:4173/contact.html?body=runner&seed=69440&lead=left) with [Right lead](http://localhost:4173/contact.html?body=runner&seed=69440&lead=right). With Left lead all four Runners land their first damaging hand strike with the left. With Right lead the first three strike with the right while Clever still lands the left. This is a chosen example. The model biases shoulder and elbow motion. Either hand can still hit first. Choose **Usual hands** to restore the ordinary attacks.
+
+The experiment is available only in this comparison, on the 21 upright bodies with two working hands. The ambush, yards and district keep their usual hands.
+
 * Click a mark to pause on an event. A solid mark means damage, a diamond means a loaded grip and an open circle means a parry or shove. The arrows beside the contact count step through every mark, even two contacts in the same frame. The keyboard equivalents are **[** and **]**.
 * A label such as **Grip attempt** is the selected approach. The health readout changes only on damaging physical contact. **Impacts** shows the contact point. Event times use 5 ms physics steps. A selected contact shows the pose at the end of that 20 ms control step.
 * Drag to orbit all four views, scroll to zoom, click a panel to enlarge or use **1–4**. **Esc** restores the grid. **Space** pauses, the left and right arrows step 20 ms, **R** repeats, **G** toggles defence and **N** tries the next start.

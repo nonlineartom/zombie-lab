@@ -8,7 +8,7 @@ type Pose={pos:Float32Array;rot:Float32Array};
 type Snapshot=Pose & {t:number;vx:number;vy:number;up:boolean;plan:number;
   fight:ReturnType<Interaction['stats']>};
 type Rig={id:string;names:string[];root:number;skull:null|{x:number;y:number;z:number;r:number};
-  rest:Pose;player:number;suffix:string;crawler:boolean};
+  rest:Pose;player:number;suffix:string;crawler:boolean;canLead:boolean};
 export type Bout={role:number;frames:Snapshot[];events:(Hit&{side:number})[];damage:number;first:number|null};
 export type Run={seed:number;motion:string;defend:boolean;binding:Rig;rows:Bout[];duration:number};
 type Contact=Bout['events'][number];

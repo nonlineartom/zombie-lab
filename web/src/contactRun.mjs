@@ -4,6 +4,10 @@ import {individual} from './contactTrial.mjs';
 import {liveHunt} from './huntPolicy.ts';
 import {personas} from './persona.ts';
 
+// The hand experiment qualified on individual approaches only. Keep
+// its weights here in the comparison worker, outside the live pack.
+import leadModel from '../../evidence/hunt/lead-neural.json' with {type:'json'};
+
 const {strike,attack,lunges,styles}=liveHunt({mix:'mixed',shuffle:0,quiet:false});
 export const motions=['drift','weave','hold'];
 export const duration=4.4;
@@ -27,17 +31,20 @@ export function comparison(mj,assets){
     if(who<0)throw Error('Missing body '+id);
     if(binding?.id===id)return who;
     lab?.close();lab=individual(mj,assets);
-    const {s,pack}=lab.body(who),{model,data}=pack;
+    const {s,pack,fight}=lab.body(who),{model,data}=pack;
     const names=Array.from({length:model.nbody-model.nmocap},(_,i)=>mj.mj_id2name(model,1,i)??'');
     const g=mj.mj_name2id(model,5,'head'+s.suffix);
     const skull=g<0?null:{x:data.geom_xpos[3*g],y:data.geom_xpos[3*g+1],
       z:data.geom_xpos[3*g+2],r:model.geom_size[3*g]};
     binding={id,names,rest:pose(pack,names.length),player:s.playerBody,
-      suffix:s.suffix,root:s.pelvis,skull,crawler:s.crawler};
+      suffix:s.suffix,root:s.pelvis,skull,crawler:s.crawler,
+      canLead:!s.crawler&&fight.arms[0].every(a=>a.hand.g>=0)};
     return who;
   }
-  function run({id,seed,motion,defend}){
+  function run({id,seed,motion,defend,lead=''}) {
     const who=select(id),rows=[];
+    if(!['','left','right'].includes(lead))throw Error('Unknown lead');
+    const preference=binding.canLead&&lead?{...leadModel,side:+(lead==='right')}:undefined;
     const {fight}=lab.body(who);
     let first;
     for(const role of personas.keys()){
@@ -49,7 +56,8 @@ export function comparison(mj,assets){
           t:pack.data.time,plan:f.choices()[0],fight:stats,up:s.crawler||s.posture().up});
       };
       const scene=approach(who,seed,motion,defend,role);
-      const r=lab.run({...scene,capture});
+      const r=lab.run({...scene,capture,lead:preference});
+      if(preference&&r.lead!==preference.side)throw Error('Unexpected lead assignment');
       if(frames.length!==Math.round(duration*50)+1||events.reduce((v,e)=>v+e.damage,0)!==r.damage||
          r.maxForce>650.001||r.hands>r.handContacts||r.mouths>r.mouthContacts){
         throw Error('Unverified contact sequence');

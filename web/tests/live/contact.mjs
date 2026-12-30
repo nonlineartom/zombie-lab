@@ -59,14 +59,31 @@ async function inspect(w,h){
     assert.equal(await ev('document.querySelectorAll(".strip .guard").length'),0);
     await key('KeyG');await ready();
     assert.deepEqual(await ev('[...document.querySelectorAll(".strip button")].map(b=>b.title)'),events);
-    await ev('const choose=(id,s)=>{const b=document.getElementById(id);b.value=s;b.dispatchEvent(new Event("change"))};choose("body","armless");choose("motion","weave")');
+    await ev('const choose=(id,s)=>{const b=document.getElementById(id);b.value=s;b.dispatchEvent(new Event("change"))};choose("lead","left")');
     await ready();
+    assert.ok(await ev('location.search.includes("lead=left")&&!document.querySelector("#lead").disabled'));
+    await ev('choose("lead","")');await ready();
+    assert.deepEqual(await ev('[...document.querySelectorAll(".strip button")].map(b=>b.title)'),events);
+    assert.ok(await ev('!location.search.includes("lead=")'));
+    // The illustrated Runner case. The same three roles change the
+    // striking hand while Clever leads with the left both times.
+    for(let j=0;j<3;j++){await key('KeyN');await ready()}
+    await ev('choose("lead","left")');await ready();
+    assert.match(await read('#start'),/69440 · Hand trial/);
+    const hands=()=>ev('[...document.querySelectorAll(".strip")].map(e=>[...e.querySelectorAll("button")].map(b=>b.title).find(t=>t.includes("hand"))?.split(" · ")[1])');
+    assert.deepEqual(await hands(),['Left hand −3 HP','Left hand −5 HP','Left hand −6 HP','Left hand −7 HP']);
+    await ev('choose("lead","right")');await ready();
+    assert.ok(await ev('location.search.includes("lead=right")'));
+    assert.deepEqual(await hands(),['Right hand −5 HP','Right hand −6 HP','Right hand −4 HP','Left hand −7 HP']);
+    await ev('choose("body","armless");choose("motion","weave")');
+    await ready();
+    assert.ok(await ev('document.querySelector("#lead").disabled&&!location.search.includes("lead=")'));
     assert.ok(await ev('document.title.startsWith("Armless man")&&location.search.includes("motion=weave")'));
     assert.equal(await ev('[...document.querySelectorAll(".strip button")].some(b=>/hand|grip/i.test(b.title))'),false);
     await key('KeyN');await ready();
-    assert.match(await read('#start'),/69438/);
+    assert.match(await read('#start'),/69441/);
     assert.deepEqual(page.logs.filter(x=>/error|exception|invalid_operation/i.test(x)),[]);
-    console.log(w+'×'+h,'four attacks,',events.length,'contacts, guard, new start, armless and seeking OK');
+    console.log(w+'×'+h,'four attacks,',events.length,'contacts, hand trials, guard, new start, armless and seeking OK');
   }finally{await page.close()}
 }
 await inspect(1280,740);

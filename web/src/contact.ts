@@ -6,6 +6,7 @@ import type {Hit} from './interaction.ts';
 
 const $=(id:string)=>document.getElementById(id)!;
 const body=$('body') as HTMLSelectElement,motion=$('motion') as HTMLSelectElement;
+const lead=$('lead') as HTMLSelectElement;
 const scrub=$('time') as HTMLInputElement,clock=$('clock'),grid=$('grid'),wait=$('wait');
 const scene=contactView($('canvas') as HTMLCanvasElement);
 const worker=new Worker(new URL('./contact.worker.mjs',import.meta.url),{type:'module'});
@@ -152,9 +153,10 @@ function submit(){
   for(const [key,value] of Object.entries({body:id,motion:motion.value,seed,guard:+defend})){
     query.set(key,String(value));
   }
+  if(lead.value)query.set('lead',lead.value);else query.delete('lead');
   history.replaceState(null,'',params);
   document.title=nameOf(id)+' · Attack comparison · Zombie Lab';
-  worker.postMessage({request:++request,base:location.href,id,motion:motion.value,seed,defend});
+  worker.postMessage({request:++request,base:location.href,id,motion:motion.value,seed,defend,lead:lead.value});
 }
 worker.onerror=e=>error(e.message||'The simulation worker could not start.');
 worker.onmessage=async({data}:{data:Run&{request:number;error?:string}})=>{
@@ -164,8 +166,11 @@ worker.onmessage=async({data}:{data:Run&{request:number;error?:string}})=>{
     wait.textContent='Fitting '+nameOf(data.binding.id).toLowerCase()+'…';
     await scene.prepare(data);
     if(data.request!==request)return;
+    lead.disabled=!data.binding.canLead;
+    lead.title=lead.disabled?'Needs an upright gait and two working hands':'Experimental hand preference for these four approaches only';
+    if(lead.disabled){lead.value='';query.delete('lead');history.replaceState(null,'',params)}
     run=data;annotate(data);scrub.max=String(Math.round(1000*data.duration));
-    $('start').textContent='Start '+seed+' · Matched pace · '+data.duration.toFixed(1)+' s';
+    $('start').textContent='Start '+seed+' · '+(lead.value?'Hand trial':'Matched pace')+' · '+data.duration.toFixed(1)+' s';
     grid.setAttribute('aria-busy','false');wait.hidden=true;
     time=previous=0;layout();play(true);update(data);
   }catch(e){if(data.request===request)error(String(e))}
@@ -180,6 +185,7 @@ $('next').onclick=()=>{seed=(seed+1)>>>0;submit()};
 $('defend').onclick=()=>{defend=!defend;submit()};
 body.onchange=()=>{body.blur();submit()};
 motion.onchange=()=>{motion.blur();submit()};
+lead.onchange=()=>{lead.blur();submit()};
 scrub.oninput=()=>seek(+scrub.value*.001);
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey||e.target instanceof HTMLSelectElement)return;
@@ -202,6 +208,7 @@ async function start(){
   for(const z of roster(manifest)){
     if(manifest.rigs?.includes(z.id))body.add(new Option(z.name,z.id));
   }
+  lead.value=query.get('lead')??'';if(!lead.value)lead.value='';
   body.value=query.get('body')??'runner';if(!body.value)body.value='runner';
   motion.value=query.get('motion')??'drift';if(!motion.value)motion.value='drift';
   submit();requestAnimationFrame(frame);
