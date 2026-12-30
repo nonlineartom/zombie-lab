@@ -455,6 +455,22 @@ For each fixed start, body and role, check whether changing just the other three
 
 Use `RESUME=1` for interrupted sampling or evaluation with unchanged inputs. The release script checks the PyTorch and TypeScript outputs, then rebuilds the report from the individual trials before publishing any weights.
 
+### Changing one personality in a crowd
+
+In [the single-edit test](../web/training/hunt-edit.mjs), take a complete 26-body yard. Choose one pursuer and run the same start with each of its four possible jobs. This includes its original role. Use the same role override as a shared game link. Assert that all starting poses and body traits match, that the other 25 roles stay fixed and that the individual draw stays at zero. On the first start replay the original with an explicit role order and check every event and the final pose.
+
+Each of the 26 bodies takes a turn in all 16 combinations of Mixed or Wild, clustered or scattered placement, guard on or off, and autopilot or fixed commands. Each combination has its own seed. This gives 416 independent starts and 1,664 sixteen-second chases. The fixed commands still allow pushes and collisions to move the player.
+
+```sh
+cd web
+JOBS=6 node training/hunt-edit.mjs results/one-edit
+READ_ONLY=1 node training/hunt-edit.mjs results/one-edit results/reviewed-edit.json
+```
+
+During the first four seconds, measure the selected body's ground speed and the component of its displacement towards the player's position at the previous tick. Record the mean absolute steering output in radians and the fraction of time with the call indicator lit. All 200 ticks count, even falls. Over the full chase, measure time near the player while upright or crawling and count falls. Score combat until the first 100 HP have been lost. The bit mask in each row identifies teammates who dealt damage and excludes the edited body.
+
+For a single start there are six pairs of roles. Summarise how often two draws differ across these six comparisons. Also count the starts on which at least one change was possible. Compare each role to the average of the other three on that start. For the intervals, resample 416 whole starts with replacement 2,000 times, keeping each quartet together. Repeat for each player type separately. A change elsewhere in the crowd can follow from different collisions, a different player response, hearing a call or reaching the damage cap sooner.
+
 ### Recheck a release
 
 After `npm run sync` in `web/`, run `npm run verify:hunt` with Node 26. The [read-only check](../web/scripts/check-hunt.mjs) recomputes averages and paired intervals from all 4,160 Ambush, Yard and Full Cast scores. It then loads the current controllers and replays three complete starts per arena, 54 chases in total, including each defence setting and control policy. It checks every recorded field to the precision of the published rows. Use `FULL_HUNT_AUDIT=1 JOBS=4 npm run verify:hunt` to run all 4,160 physics replays. These comparisons use the original Node and MuJoCo setup. Other JS engines can diverge after contact.
