@@ -1126,10 +1126,14 @@ async function film(){
   // future ticks for the same 30 Hz sampling used by the interactive view.
   const smooth=!!crowd&&!param.has('node')&&(mode==='track'||mode==='wide');
   const density=!!crowd&&param.has('density');
+  const notes=import.meta.env.DEV&&hunt&&param.has('notes')?
+    (await import('./huntFilm.ts')).huntFilm(binding,view.screenPoint,param):undefined;
   const drawImpacts=import.meta.env.DEV&&param.has('chain')?(await import('./impactView.ts')).showImpacts:undefined;
+  const audio=import.meta.env.DEV&&notes&&param.has('foley')?
+    (await import('./huntFilm.ts')).soundtrack(binding,view.screenPoint,stage.width,n,param.has('fps50')?50:25):undefined;
   const trailFilm=waves&&(param.has('pulse')||param.has('label'));
   const sensorFilm=!!crowd&&(param.has('signals')||param.has('paths'));
-  const tracing=param.has('brains'),watchFalls=param.has('falls'),annotated=!!drawImpacts||trailFilm||sensorFilm||density||param.has('meters')||tracing||param.has('trace')||watchFalls;
+  const tracing=param.has('brains'),watchFalls=param.has('falls'),annotated=!!notes||!!drawImpacts||trailFilm||sensorFilm||density||param.has('meters')||tracing||param.has('trace')||watchFalls;
   const slate=document.createElement('canvas');
   slate.width=stage.width;slate.height=stage.height;
   const pen=slate.getContext('2d')!;
@@ -1153,7 +1157,19 @@ async function film(){
     if(view.mass){view.mass.inspection.on=!!observer&&!watchFalls||(tracing&&(fly===undefined||fly>.47));view.mass.inspection.proxy=observer?.index}
     if(view.mass&&observer&&param.has('steps')&&param.has('isolate'))view.mass.inspection.other=observer.walker;
     view.draw(current,current,1,.02*step,observer,fly,ahead);
-    if(view.mass&&(view.watch.enabled&&param.has('meters')||param.has('steps')&&observer&&observer.walker>=0)){
+    if(notes){
+      pen.drawImage(stage,0,0);
+      if(trailFilm)drawPack?.(pen,current);
+      notes(pen,current);
+      if(audio){
+        audio.add(current,i);
+        if(i===n-1){
+          const res=await fetch(sink+'/audio',{method:'POST',body:await audio.mix(),
+            headers:{'content-type':'application/octet-stream'}});
+          if(!res.ok)throw Error('Audio rejected');
+        }
+      }
+    }else if(view.mass&&(view.watch.enabled&&param.has('meters')||param.has('steps')&&observer&&observer.walker>=0)){
       const {flow}=view.mass,i=observer?.walker??view.watch.walker;
       pen.drawImage(stage,0,0);pen.save();
       const left=Math.round(100*flow.steps.stepLeft[i]),right=Math.round(100*flow.steps.stepRight[i]);
@@ -1416,7 +1432,7 @@ async function film(){
       }else if(!hit&&trial?.bearing&&!(param.has('reveal')&&param.has('clutch')))mark(trial.bearing,'#66eddb');
     }
     const fight=current.fight,e=fight?.event;
-    if(annotated&&!drawImpacts&&!watchFalls&&fight&&e&&current.t-e.t<.64&&(!observer||observer.slot===e.i)){
+    if(annotated&&!notes&&!drawImpacts&&!watchFalls&&fight&&e&&current.t-e.t<.64&&(!observer||observer.slot===e.i)){
       const id=current.handoff?.ids[e.i];
       const name=id===undefined?nameOf(binding.rigs[e.i].id).toUpperCase():'#'+id;
       const verb={hand:'HAND HIT',mouth:'MOUTH HIT',grip:'LATCHED',parry:'PARRIED',shove:'SHOVED'}[e.kind];

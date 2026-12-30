@@ -107,7 +107,9 @@ export class Sound {
   private pull = 0; private usual = 0; private sinceCry = 9; private winded = 0; private jolt = 0; private thud = 0; private near = 9; private low = false; // off its feet; a crawler lives there, so for it this stays false
   private when = 0; // audio time of the physics step being handled
 
-  private ctx: AudioContext | null = null;
+  private ctx: AudioContext | OfflineAudioContext | null = null;
+  private offlineTime?:number;
+  private get now(){return this.offlineTime??this.ctx?.currentTime??0}
   private noise!: AudioBuffer; private grit!: AudioBuffer; private cloth!: AudioBuffer; private slime!: AudioBuffer; private drift!: AudioBuffer;
   private bus!: GainNode; private monitor!: GainNode; private tap!: MediaStreamAudioDestinationNode;
   private floor!: GainNode; private mouth!: GainNode; private own!: GainNode;
@@ -118,7 +120,20 @@ export class Sound {
 
   constructor(volume: number, muted: boolean) { this.volume = volume; this.isMuted = muted; }
 
-  get ready() { return this.ctx?.state === 'running'; }
+  get ready() { return this.offlineTime!==undefined || this.ctx?.state === 'running'; }
+  /** Schedule the same voices against video time without using a speaker,
+   * microphone, media stream or wall clock. */
+  static forFilm(ctx:OfflineAudioContext){
+    const sound=new Sound(1,false);
+    sound.offlineTime=0;
+    sound.ctx=ctx;
+    sound.build(ctx);
+    return sound;
+  }
+  cue(t:number){
+    if(this.offlineTime===undefined||!Number.isFinite(t)||t<this.offlineTime)throw Error('Bad film time');
+    this.offlineTime=t;
+  }
   get level() { return this.volume; }
   get muted() { return this.isMuted; }
   /** Volume and mute are the listening level only. A recording always gets the sound at full level. */
@@ -147,16 +162,16 @@ export class Sound {
     try { this.build(this.ctx = new AudioContext({ latencyHint: 'interactive' })); } // no sound device, or none allowed: the game and its recordings go on without
     catch (e) { console.warn('No sound:', e); this.ctx?.close().catch(() => {}); this.ctx = this.tone = this.pulses = null; }
   }
-  private build(c: AudioContext) {
-    c.resume().catch(() => {});
+  private build(c: AudioContext | OfflineAudioContext) {
+    if(this.offlineTime===undefined)c.resume().catch(() => {});
     this.makeGrain();
     const rate = c.sampleRate, gain = (v: number, to?: AudioNode | AudioParam) => { const n = c.createGain(); n.gain.value = v; if (to) n.connect(to as AudioNode); return n; };
     this.monitor = gain(this.isMuted ? 0 : this.volume * this.volume, c.destination);
-    this.tap = c.createMediaStreamDestination();
+    if('createMediaStreamDestination' in c)this.tap = c.createMediaStreamDestination();
     // Loud moments are pressed down first; what is left can never pass the ceiling, however much falls at once. Straight below a third.
     const ceiling = c.createWaveShaper(), curve = new Float32Array(2049), top = 0.6, knee = 0.34;
     for (let i = 0; i < curve.length; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); curve[i] = Math.sign(x) * (a < knee ? a : knee + (top - knee) * Math.tanh((a - knee) / (top - knee))); }
-    ceiling.curve = curve; ceiling.oversample = '2x'; ceiling.connect(this.monitor); ceiling.connect(this.tap);
+    ceiling.curve = curve; ceiling.oversample = '2x'; ceiling.connect(this.monitor); if(this.tap)ceiling.connect(this.tap);
     const limit = c.createDynamicsCompressor(); limit.threshold.value = -20; limit.knee.value = 14; limit.ratio.value = 5; limit.attack.value = 0.003; limit.release.value = 0.2;
     limit.connect(gain(0.5, ceiling)); // the curve covers twice full scale
     this.bus = gain(0.48, limit);
@@ -226,7 +241,7 @@ export class Sound {
   }
   /** Gives the throat this zombie's folds. The old ones fade out, so nothing clicks. */
   private grow() {
-    const c = this.ctx!, t = c.currentTime, v = this.voice, h = this.throat;
+    const c = this.ctx!, t = this.now, v = this.voice, h = this.throat;
     for (const f of [this.tone, this.pulses]) if (f) { f.gain.gain.cancelScheduledValues(t); f.gain.gain.setTargetAtTime(0, t, 0.015); f.source.stop(t + 0.15); }
     const folds = (b: AudioBuffer, to: AudioNode): Folds => { const source = c.createBufferSource(), gain = c.createGain(); source.buffer = b; source.loop = true; gain.gain.value = 0; source.connect(gain); gain.connect(to); h.pitch.connect(source.playbackRate); source.start(t, Math.random() * b.duration); return { source, gain }; };
     this.tone = folds(this.beats(v.f0, 0.05 + 0.05 * v.creak, v.rough, v.air, 0.62), h.cracked);
@@ -235,7 +250,7 @@ export class Sound {
   }
 
   /** The sound track for a recording: before volume and mute. null until unlocked. */
-  get stream(): MediaStream | null { return this.ctx ? this.tap.stream : null; }
+  get stream(): MediaStream | null { return this.ctx ? this.tap?.stream??null : null; }
 
   // ---------- one-shot sounds ----------
   private burst(to: AudioNode, from: AudioBuffer, type: BiquadFilterType, freq: number, q: number, level: number, length: number, attack = 0.002, delay = 0, fall = 0.5) {
@@ -303,7 +318,7 @@ export class Sound {
   /** Frames have stopped coming (tab in the background): fade out whatever is held. The next frame() brings it back. */
   hush() {
     if (!this.ctx) return;
-    for (const g of [this.throat.out, ...this.drags.map((s) => s.gain)]) g.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05);
+    for (const g of [this.throat.out, ...this.drags.map((s) => s.gain)]) g.gain.setTargetAtTime(0, this.now, 0.05);
   }
 
   // ---------- driven by the simulation ----------
@@ -404,9 +419,22 @@ export class Sound {
     this.renderVoice(true, at, at);
   }
 
+  /** One sound for each observed contact event, including a successful
+   * defense. No new speaker, and no access to simulation controls. */
+  packContact(kind:'hand'|'grip'|'mouth'|'parry'|'shove',damage:number){
+    if(!this.ready||this.isMuted)return;
+    this.when=this.now;
+    const hard=kind==='parry',wet=kind==='mouth',hold=kind==='grip';
+    const strength=.23+.69*clamp(damage/12);
+    this.thump(this.own,hard?120:hold?83:64,hold?.12:strength*.61,hold?.09:.16);
+    this.burst(this.own,wet?this.slime:hold?this.cloth:this.noise,
+      'bandpass',hard?1160:hold?900:wet?1380:470,.57,strength*1.2,wet?.18:.105);
+    if(!hold)this.burst(this.own,this.cloth,'bandpass',1640,.38,.55,.13,.01,.015);
+  }
+
   private renderVoice(alive: boolean, floorAt: { x: number; y: number; z: number }, headAt: { x: number; y: number; z: number }) {
     if (!this.ready || !this.tone || !this.pulses) return;
-    const t = this.ctx!.currentTime, set = (p: AudioParam, v: number, slow = 0.03) => p.setTargetAtTime(Number.isFinite(v) ? v : 0, t, slow);
+    const t = this.now, set = (p: AudioParam, v: number, slow = 0.03) => p.setTargetAtTime(Number.isFinite(v) ? v : 0, t, slow);
     for (const [pan, at] of [[this.floorPan, floorAt], [this.headPan, headAt]] as const) { set(pan.positionX, at.x, 0.015); set(pan.positionY, at.y, 0.015); set(pan.positionZ, at.z, 0.015); }
     this.drags.forEach((d, i) => {
       // soles pushed along the floor have a lower ceiling than a body, and every drag gives way to a blow, or the hiss would drown it

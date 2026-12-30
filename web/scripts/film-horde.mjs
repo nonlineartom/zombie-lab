@@ -6,7 +6,7 @@ import {readStrain,signalGain} from '../src/wildCrowd.ts';
 import {createServer} from 'vite';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
-import {mkdtemp,rm,readFile} from 'node:fs/promises';
+import {mkdtemp,rm,readFile,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {randomUUID} from 'node:crypto';
@@ -37,6 +37,10 @@ function tick(){
 if(!Number.isInteger(count)||count<=0||count>2000)throw Error('Invalid frame count');
 const nonce=randomUUID(),profile=await mkdtemp(join(tmpdir(),'zl-film-'));
 params.set('film',nonce);
+const foley=params.has('foley');
+if(foley&&(!params.has('hunt')||!params.has('notes')||params.has('node')))throw Error('Foley requires the live hunt with notes');
+const pcm=join(profile,'sound.f32'),movie=foley?join(profile,'pictures.mp4'):file;
+let received=false;
 let n=0,renderer,encoder,vite,timeout,world,pool,binding;
 let lastCrossing=0,lastTouch=0,lastTransfer=0;
 try{
@@ -176,6 +180,23 @@ try{
           res.setHeader('Content-Type','application/json');
           res.end(JSON.stringify({...f,pos:[...f.pos],rot:[...f.rot]}));return;
         }
+        if(foley&&req.url==='/audio'){
+          const bytes=count*48000/fps*8;
+          if(received||n!==count-1||req.method!=='POST'||req.headers.origin!==('http://'+req.headers.host)
+              ||req.headers['content-type']!=='application/octet-stream'||Number(req.headers['content-length'])!==bytes){
+            res.writeHead(403).end();return;
+          }
+          try{
+            const parts=[];
+            for await(const chunk of req)parts.push(chunk);
+            const sound=Buffer.concat(parts);
+            if(sound.length!==bytes)throw Error('Truncated audio');
+            await writeFile(pcm,sound);
+            received=true;
+            res.end('ok');
+          }catch(e){res.writeHead(500).end();fail(e)}
+          return;
+        }
         if(req.method!=='POST'||req.headers.origin!==('http://'+req.headers.host)||req.headers['content-type']!=='image/jpeg'||n>=count){
           res.writeHead(403).end();return;
         }
@@ -196,7 +217,7 @@ try{
     }}]});
   await vite.listen();
   const hd=params.has('hd'),cinema=params.has('cine');
-  encoder=spawn('ffmpeg',['-nostdin','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-vf','scale='+(cinema?(params.has('proof')?'832:390':'1920:900'):hd?'1280:720':'960:540')+':flags=lanczos:out_range=tv'+(cinema?':in_color_matrix=bt601:out_color_matrix=bt709':'')+',format=yuv420p','-color_range','tv','-c:v','libx264','-profile:v',cinema?'high':'baseline','-preset','fast','-crf',cinema?'14':hd?'21':'19',...cinema?['-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709']:[],'-movflags','+faststart',file],{stdio:['pipe','ignore','inherit']});
+  encoder=spawn('ffmpeg',['-nostdin','-loglevel','error','-y','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','-','-vf','scale='+(cinema?(params.has('proof')?'832:390':'1920:900'):hd?'1280:720':'960:540')+':flags=lanczos:out_range=tv'+(cinema?':in_color_matrix=bt601:out_color_matrix=bt709':'')+',format=yuv420p','-color_range','tv','-c:v','libx264','-profile:v',cinema?'high':'baseline','-preset','fast','-crf',cinema?'14':hd?'21':'19',...cinema?['-color_primaries','bt709','-colorspace','bt709','-color_trc','bt709']:[],'-movflags','+faststart',movie],{stdio:['pipe','ignore','inherit']});
   const exit=once(encoder,'exit');
   encoder.on('error',fail);encoder.stdin.on('error',fail);
   const page=vite.resolvedUrls.local[0]+'horde.html?'+params;
@@ -206,6 +227,15 @@ try{
   timeout=setTimeout(()=>fail(Error('Stalled after '+n+' frames')),(cinema?90000:30000)+count*(cinema?1200:400));
   await finished;
   if((await exit)[0])throw Error('Encoding failed');
+  if(foley){
+    if(!received)throw Error('Missing hunt audio');
+    const duration=count/fps,end=Math.min(.09,duration*.4);
+    const fade='afade=t=in:d='+Math.min(.04,end)+',afade=t=out:st='+(duration-end).toFixed(4)+':d='+end;
+    const mux=spawn('ffmpeg',['-nostdin','-loglevel','error','-y','-i',movie,'-f','f32le',
+      '-ar','48000','-ac','2','-i',pcm,'-map','0:v:0','-map','1:a:0','-af',fade,
+      '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',file],{stdio:'inherit'});
+    if((await once(mux,'exit'))[0])throw Error('Audio mux failed');
+  }
   impacts?.verify();
   if(world?.burst)console.log(JSON.stringify(world.burst.stats()));
   if(world?.fight)console.log(JSON.stringify(world.fight.stats()));

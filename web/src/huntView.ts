@@ -1,5 +1,6 @@
 import type {Binding,Frame} from './hordeWorld.ts';
 import {personas,type Temperament} from './persona.ts';
+import {HuntAudio} from './huntAudio.ts';
 import {Sound} from './sound.ts';
 
 export const colours=['#ff8877','#ffdc71','#65ebcc','#c2a1ff'];
@@ -28,7 +29,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     <select id="mix" aria-label="Pack personalities" title="Change the pack and replay this layout"></select>
     <button id="reshuffle" title="Shuffle individual personalities on this layout (U)">Shuffle</button>
     <button id="tags" title="Show or hide individual role markers (Y)">Tags</button>
-    <button id="calls" title="Listen to nearby rally calls" aria-pressed="false">Sound</button>
+    <button id="calls" title="Listen to nearby calls and contact sounds" aria-pressed="false">Sound</button>
   </div><div id="roles" aria-label="Follow a nearby zombie by personality"></div>
   <div id="listening">
     <button id="relay" title="Replay with or without responses to nearby calls (O)"></button>
@@ -91,18 +92,15 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
   forecast.id='forecast';forecast.hidden=true;
   group.append(forecast);
   hud.prepend(group);hud.append(panel);
-  let last=-1,caller=-1,until=0;
-  const wasCalling=new Uint8Array(heads.length);
+  const listener=new HuntAudio(binding,sound);
   function update(f:Frame,subject:number,eyes:boolean,paused:boolean,obscured:boolean){
     const h=f.hunt;
     if(!h)return;
     selected=subject;
     for(const ids of members)ids.length=0;
     group.hidden=!showTags||eyes||obscured;
-    const x=f.pos,p=3*binding.player;
-    const dt=f.t-last;
-    if(dt<0||f.t===0){caller=-1;until=0;wasCalling.fill(0);sound.hush()}
-    let voice=-1,loudest=0,calling=0,listening=0;
+    const x=f.pos;
+    let calling=0,listening=0;
     for(let i=0;i<markers.length;i++){
       const role=h.roles[i],k=heads[i]*3;
       members[role].push(i);
@@ -120,9 +118,6 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
           tag.classList.toggle('following',i===subject);
         }
       }
-      const strength=call/(1+.055*Math.hypot(x[k]-x[p],x[k+1]-x[p+1]));
-      if(call>.55&&!wasCalling[i]&&strength>loudest){voice=i;loudest=strength}
-      if(call>.55||call<.32)wasCalling[i]=+(call>.55);
     }
     for(let j=0;j<keys.length;j++){
       const ids=members[j],b=keys[j],n=String(ids.length);
@@ -158,21 +153,7 @@ export function huntView(binding:Binding,stage:HTMLCanvasElement,options:HuntSet
     }
     if(status.textContent!==label)status.textContent=label;
     status.style.color=colour;
-    // The vocal synthesiser follows a rising activation, never the other
-    // way around. Listen to at most one voice. Silence cannot affect the hunt.
-    if(!sound.muted&&!paused&&dt>0&&last>=0&&!document.hidden){
-      const start=voice>=0&&f.t>=until;
-      if(start){caller=voice;until=f.t+1.05}
-      if(caller>=0){
-        const k=heads[caller]*3,at=screen(x[k],x[k+1],x[k+2]);
-        const pan=Math.max(-1,Math.min(1,2*at.x/stage.width-1));
-        const distance=Math.hypot(x[k]-x[p],x[k+1]-x[p+1]);
-        sound.rally(binding.rigs[caller].id,Math.min(.08,dt),start?h.call[caller]:0,
-          {x:pan*2,y:0,z:-Math.max(1,distance*.55)});
-        if(f.t>until+.4){caller=-1;sound.hush()}
-      }
-    }else if(paused||dt<0)sound.hush();
-    last=f.t;
+    listener.update(f,screen,stage.width,paused||document.hidden);
   }
   return {update,hush:()=>sound.hush()};
 }
