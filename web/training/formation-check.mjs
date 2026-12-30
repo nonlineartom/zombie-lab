@@ -113,6 +113,38 @@ export function acceptable(fit,summary){
     live.value.delta>.035&&live.hp.delta>=-.25&&live.hit.delta>=-.012&&
     live.two.delta>=-.01&&live.chain.delta>=-.009&&live.falls.delta<=.09;
 }
+export function trialJobs(i,start=trialStart){
+  return [true,false].map(guard=>({seed:start+i*41,group:i%3,
+    route:Math.floor(i/3)%routes.length,guard,replay:i<3}));
+}
+export function results(rows,config,fit){
+  const {n,start,winner,smoke}=config;
+  assert.equal(rows.length,2*n);
+  for(let i=0;i<n;i++){
+    for(const [j,t] of trialJobs(i,start).entries()){
+      const row=rows[2*i+j];
+      assert.deepEqual(obj(Object.keys(t),k=>row[k]),t);
+      const byDraw=new Map();
+      for(const mode of modes){
+        const a=row[mode];
+        assert.ok(fields.every(k=>Number.isFinite(a[k])));
+        assert.ok(Number.isInteger(a.draw)&&a.draw>=0&&a.draw<deals.length);
+        assert.ok(a.hp>=0&&a.hp<=100&&a.hit===+(a.hp>0));
+        assert.ok(a.two===+(a.attackers>=2)&&a.chain<=a.two&&a.two<=a.hit);
+        assert.equal(row[mode].draw,rows[2*i][mode].draw,'Defence must not affect the draw');
+        if(byDraw.has(a.draw))assert.deepEqual(a,byDraw.get(a.draw));
+        byDraw.set(a.draw,a);
+      }
+    }
+  }
+  const summary=summarize(rows,winner);
+  const eligible=!smoke&&acceptable(fit,summary);
+  const part=f=>summarize(rows.filter(f),winner);
+  return {...config,eligible,summary,guarded:part(r=>r.guard),open:part(r=>!r.guard),
+    teams:ambushTeams.map((_,k)=>part(r=>r.group===k)),
+    ...(!smoke?{pilot:part(r=>!routes[r.route]),commands:part(r=>routes[r.route])}:{})};
+}
+
 if(isMainThread&&import.meta.main){
   const [joint='../scratch/formation1',independent='../scratch/formation2',anatomy='../scratch/formation3',
     dir='results/formation-check']=process.argv.slice(2);
@@ -130,9 +162,7 @@ if(isMainThread&&import.meta.main){
   try{
     for(let offset=0;offset<n;offset+=30){
       const path=join(dir,'batch-'+offset+'.json'),size=Math.min(30,n-offset);
-      const jobs=Array.from({length:size},(_,j)=>j+offset).flatMap(i=>[true,false].map(guard=>({
-        seed:start+i*41,group:i%3,route:Math.floor(i/3)%routes.length,guard,replay:i<3,
-      })));
+      const jobs=Array.from({length:size},(_,j)=>j+offset).flatMap(i=>trialJobs(i,start));
       let batchRows;
       if(process.env.RESUME)try{batchRows=await load(path)}catch(e){if(e.code!=='ENOENT')throw e}
       if(!batchRows){
@@ -145,12 +175,8 @@ if(isMainThread&&import.meta.main){
       console.log(offset+size,'/',n,'layouts',rows.length*modes.length,'whole chases');
     }
   }finally{await pool.close()}
-  const summary=summarize(rows,winner);
-  const eligible=!smoke&&acceptable(fits[winner],summary);
-  const part=f=>summarize(rows.filter(f),winner);
-  const report={...config,eligible,summary,guarded:part(r=>r.guard),open:part(r=>!r.guard),
-    teams:ambushTeams.map((_,k)=>part(r=>r.group===k)),
-    ...(!smoke?{pilot:part(r=>!routes[r.route]),commands:part(r=>routes[r.route])}:{})};
+  const report=results(rows,config,fits[winner]);
+  const {eligible,summary}=report;
   await writeFile(join(dir,'report.json'),JSON.stringify(report)+'\n');
   console.log('Pack assignment',winner,'eligible',eligible,'HP change',summary.vs.mixed.hp);
 }

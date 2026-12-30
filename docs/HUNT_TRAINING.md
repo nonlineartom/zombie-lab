@@ -294,8 +294,32 @@ The continuous reach experiment gives each working hand a small recurrent networ
   node training/reach-learn.mjs results/reach1
   NO_PEERS=1 node training/reach-learn.mjs results/reach2
   node training/reach-check.mjs
+  node training/reach-release.mjs
 )
 ```
+
+### Assigning four personalities
+
+For each of 3,600 starts, run all 24 ways of giving the four bodies one personality each. This produces 86,400 eight-second chases. Keep the complete set of choices together for training (2,400 starts), validation (400), testing (400) and transfer to the team with the giant (400). Guard is on for half of each group. The player in 60% of these trials uses the usual autopilot. The rest use the same movement and defence commands on each of the 24 runs.
+
+At spawn the model sees anatomy, individual traits, heading, the formation around the player and the four private draws for each pursuer. It gets no player commands, defence setting or future positions. A shared encoder scores each body for each role. A second network reads the four embeddings in role order, together with the six pairwise products. Its 16 outputs predict outcomes including a bite, a grip and two different attackers hitting within 800 ms. Two separate fits remove either the joint network or the spatial observations. The independent fit still gets local crowding as part of each body's observation.
+
+The loss includes the error in ranking assignments **within the same start**. Use validation to choose the checkpoint, sampling strength and network. The draw keeps at least one chance in 120 for every arrangement and at most 16% for the favourite. Score the resulting distribution against the 24 actual outcomes per test start. Finally sample one arrangement per method on 900 fresh layouts and play each with and without defence for ten seconds. The [release criteria](../web/training/formation-check.mjs) apply once to the validation winner. A failed candidate stays in the research results.
+
+```sh
+(cd web && JOBS=6 node training/formation-sample.mjs results/formation1 120571003)
+train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation1 --threads 3
+train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation2 --threads 3 --independent
+train/.venv/bin/python train/hunt/formation.py web/results/formation1 scratch/formation3 --threads 3 --no-geometry
+(
+  cd web
+  node tests/formation.mjs ../scratch/formation1 ../scratch/formation2 ../scratch/formation3
+  JOBS=7 node training/formation-check.mjs
+  node training/formation-release.mjs
+)
+```
+
+Use `RESUME=1` for interrupted sampling or evaluation with unchanged inputs. The release script checks the PyTorch and TypeScript outputs, then rebuilds the report from the individual trials before publishing any weights.
 
 ### Recheck a release
 
