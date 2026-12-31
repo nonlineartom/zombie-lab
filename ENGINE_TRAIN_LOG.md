@@ -234,3 +234,16 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **`e1_legless` FINISHED** (120M steps, PID 71808 exited cleanly): final `ground=[0.748, 0.595, 0.635, 0.678, 0.599]`, `T=0.66`, `t_ok=0.70`, `up=0.88`, `W/kg=2.9`. `dr=0` eval (`eval_legless.sh`, PID 72175) running.
 - **Launched `e1_humanoid11_s2`** (PID 72172, 160M steps, 2,046 envs, 4T, `--init runs/e1_humanoid11/latest.pt --terrain 1` omitting `--tlev` to restore `tlk`, `t_tough=0.20, t_up=t_dn=0.06, dr_sol=0.20, dr_touch=0.15, dr_delay=0.04, --mirror 0`, `--anneal {}`).
 - Wave 1B nearing finish: `e1_mutant_arm` `135.8M/140M` (`ground=[0.528, 0.458, 0.498, 0.570, 0.400]`, `T=0.50`, ETA ~23:09Z); `e1_bloated_giant` `126.0M/140M` (`ground=[0.408, 0.326, 0.436, 0.470, 0.300]`, `T=0.39`, `rise=0.89`, `W/kg=6.5`, `burst=0.066`, ETA ~23:20Z).
+
+## Wave 1B Complete & Cast-2 Outliers (`knuckle_brute`, `ball`) Launched (2026-12-31T23:22Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 694 GiB free.
+- **`e1_legless` `dr=0` gate PASS** (`eval_legless.log`):
+  - `terrain_eval.py` (vs `legless_0430.pt`): `0.25`: came 70%->**77%** (up 84%, falls 0.8->**0.4**) | `0.50`: came 52%->**69%** (+17 pts, up 83%, falls 1.2->**0.5**) | `0.75`: came 46%->**60%** (+14 pts, up 83%, falls 1.7->**0.6**).
+  - `recover.py` (`0 / 0.6` within 20s): **68% / 69%** (baseline 68/71%). `eval_power.py`: **peak 10 W/kg** (worst 12, **0% >15**).
+- **`e1_mutant_arm` FINISHED** (140M steps, PID 10590 exited cleanly): final `ground=[0.546, 0.465, 0.515, 0.575, 0.407]`, `T=0.51`, `t_ok=0.60`, `up=0.76`, `rise=0.77`, `own=0.74`, `W/kg=5.1`, `burst=0.006`.
+- **`e1_bloated_giant` FINISHED** (140M steps, PID 21284 exited cleanly): final `ground=[0.438, 0.339, 0.475, 0.494, 0.316]`, `T=0.42`, `t_ok=0.61`, `up=0.68`, `rise=0.87`, `own=0.89`, `W/kg=6.7`, `burst=0.072`.
+  - Clean `dr=0` evals (`eval_w1b.sh`, PID 90664, 2T) launched for `e1_mutant_arm` and `e1_bloated_giant`.
+- **`e1_humanoid11_s2`** (PID 72172): **24.9M / 160M** (24k sps, ETA ~00:55Z), `ground=[0.640, 0.574, 0.613, 0.741, 0.507]`, all 11 bodies `T=0.61-0.65`.
+- **Launched Cast-2 terrain outliers** (100M steps, 1,020 envs, 3T each, omitting `--tlev` to restore `tlk`, `t_tough=0.40, t_up=t_dn=0.05`, DR `[10,50]` with `dr_sol=0.20, dr_touch=0.15, dr_delay=0.04`, `--mirror 0`):
+  - `e1_knuckle_brute` (PID 90660, from `cast2_knuckle_brute.pt`, `w_clamber=7, w_climb=4, c_lift=0.4, vig_muscle=0.6, std_min=0.16`).
+  - `e1_ball` (PID 90661, from `cast2_ball.pt`, `w_clamber=7, w_climb=4, c_lift=0.4, p_bear=0.25, std_min=0.16`).
