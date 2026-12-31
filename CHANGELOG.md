@@ -42,9 +42,10 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 
 ### Active run: Wave 1A on `ogma` (M6, `/Volumes/ogma-store`)
 
-- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **123.1M check (2h)** — 17k sps, `ground=[0.465, 0.505, 0.458, 0.598, 0.418]`, all 11 at `T=0.45–0.53` (`t_ok=0.52–0.63`), `W/kg 4.4–6.3`.
-- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`, full DR): **103.8M check (2h)** — 14k sps, `T=0.41` (`blocks=0.465, walls=0.547`, `t_ok=0.62`), `W/kg=5.5`, ~55 min left.
-- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`, full DR): **96.6M check (2h)** — 13k sps, `T=0.33` (`blocks=0.377, walls=0.448`, `t_ok=0.63`), `W/kg=6.9`, ~68 min left.
+- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **182.0M check (3h)** — 17k sps, `ground=[0.535, 0.545, 0.520, 0.681, 0.454]`, all 11 at `T=0.50–0.61` (`t_ok=0.49–0.69`), `W/kg 4.4–6.1`, ~55 min left.
+- `e1_one_arm` (150M steps, from `one_arm_0650.pt`, full DR): **COMPLETE (3h)** — `ground=[0.452, 0.505, 0.425, 0.635, 0.380]`, `T=0.49`, `t_ok=0.60`, `rise=0.71`, `W/kg=5.2` (awaiting Wave 1 gate).
+- `e1_lanky_stalker` (150M steps, from `lanky_stalker_0650.pt`, full DR): **143.6M check (3h)** — `T=0.40` (`walls=0.533`), `t_ok=0.56`, `rise=0.79`, `W/kg=6.6`, ~7 min left.
+- `e1_mutant_arm` (140M steps, 1,020 envs, 3 threads, from `mutant_arm_0610.pt`, `t_up=t_dn=0.05`, DR `[20,70]`): **LAUNCHED (Wave 1B)** into `e1_one_arm` slot.
 
 ## 30 December 2026
 

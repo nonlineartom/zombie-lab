@@ -159,3 +159,10 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - `e1_humanoid11` (PID 23709, 123.1M / 240M, 17k sps, ~1.9h left): `ground=[0.465, 0.505, 0.458, 0.598, 0.418]`, all 11 bodies at `T=0.45-0.53`, `t_ok=0.52-0.63`, `up=0.71-0.79`, `rise=0.71-0.87`, `W/kg=4.4-6.3` (`hoodie_teen 6.0`).
 - `e1_one_arm` (PID 23710, 103.8M / 150M, 14k sps, ~55 min left): `ground=[0.331, 0.465, 0.319, 0.547, 0.300]`, `T=0.41`, `t_ok=0.62`, `rise=0.78`, `own=0.83`, `W/kg=5.5`.
 - `e1_lanky_stalker` (PID 23711, 96.6M / 150M, 13k sps, ~68 min left): `ground=[0.272, 0.377, 0.261, 0.448, 0.243]`, `T=0.33`, `t_ok=0.63`, `rise=0.77`, `own=0.76`, `W/kg=6.9`.
+
+## Wave 1A Check-in #3 & Wave 1B Start — 3h Mark (2026-12-31T20:30Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 694 GiB free.
+- **`e1_one_arm` FINISHED** (150M steps, PID 23710 exited cleanly): final `ground=[0.452, 0.505, 0.425, 0.635, 0.380]`, `T=0.49`, `t_ok=0.60`, `rise=0.71`, `own=0.72`, `W/kg=5.2`. (Will run full `reach.py`/`recover.py`/`power.py` gate at Wave 1 end.)
+- `e1_lanky_stalker` (PID 23711, 143.6M / 150M, ~7 min left): `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.40`, `t_ok=0.56`, `rise=0.79`, `own=0.81`, `W/kg=6.6`.
+- `e1_humanoid11` (PID 23709, 182.0M / 240M, ~55 min left): `ground=[0.535, 0.545, 0.520, 0.681, 0.454]`, all 11 bodies at `T=0.50-0.61` (`chef/runner 0.61, nurse 0.60`), `t_ok=0.49-0.69`, `W/kg=4.4-6.1`.
+- **Wave 1B started:** Launched `e1_mutant_arm` (140M steps, 1,020 envs, 3 threads, from `mutant_arm_0610.pt`, `t_up=t_dn=0.05`, DR `[20, 70]`).
