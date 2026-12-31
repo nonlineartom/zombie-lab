@@ -6,6 +6,37 @@ These dated milestones describe `main`. [Research in progress](docs/README.md#re
 has separate models and measurements. See the [crowd research changelog](https://github.com/nonlineartom/zombie-lab/blob/46b0bd7040310cc7db37c0c89d2c1295c3c68ac5/train/attention/CHANGELOG.md)
 for experimental weights, trials and replays. Dates group related work across commits.
 
+## 31 December 2026 — Engine-readiness training & optimization (`train/engine-26-terrain`)
+
+Branch cut from `main` (`3b15291`) to prepare all 26 bodies, terrain sensing, LOD pose banks, and portable neural brains for integration into a custom destructible-environment zombie survival game engine (physics backend undecided; additional skins to be placed on top of the trained nets).
+
+### Training-only sim-to-sim domain randomization (`8c4aec4`)
+
+- Added six zero-default, training-only parameters to [zenv.c](train/zfast/zenv.c): `dr_mass` (body mass/inertia + `mj_setConst`), `dr_pd` (PD `kp`/`kv` preserved through `tone()` lumbar updates), `dr_damp` (joint damping), `dr_sol` (positive contact `solref` timeconst, floored at 4 ms), `dr_touch` (touch gain + Gaussian noise), and `dr_delay` (1-step 20 ms action-hold jitter).
+- Verified `dr=0` parity via `zfast.check_env`: `office_worker` (≤ `4.02e-6` / `0.00`), `one_arm` (`0.00` / `0.00`), `legless` (`2.98e-8`). Full-DR smoke test ran cleanly at 28,605 sps (`bad=0`, zero NaNs).
+- Confirmed `train/zfast/mirror.py` does not include the 51 terrain inputs, so all `--terrain 1` runs use `--mirror 0`.
+
+### Cast-1 `CLIMBS` torque unification (`8c4aec4`)
+
+- Baseline `step_height.py` showed the 9 legged non-giant Cast-1 bodies could only push up from 2–7 cm steps (`lanky_stalker` 10–12 cm) vs 18–20 cm typical blocks at 80% difficulty, with knee margins 1.87–2.15 (Cast-2 `CLIMBS` bodies: 2.76–3.18).
+- Applied Cast-2 `CLIMBS` scaling (`hip_y` and `knee` `forcerange ×1.4`, `wmax ×0.75`, preserving peak power) to `office_worker`, `nurse`, `builder`, `hoodie_teen`, `farmer`, `hoodie_premium`, `one_arm`, `mutant_arm`, `lanky_stalker` and updated `CLIMBS` in [bodygen.py](train/bodygen.py). Left `bloated_giant` (knee margin 2.87, step 16/12 cm) and `legless` untouched.
+- Post-patch knee margins rose to 2.62–3.01 and step heights to 5–15 cm (`lanky_stalker` 20–26 cm); `zfast.check_env` parity passed (≤ `3.22e-6`).
+
+### Pre-upgrade baselines & post-freeze Cast-2 audit ([ENGINE_TRAIN_LOG.md](ENGINE_TRAIN_LOG.md))
+
+- Flat-trained Cast-1 on `any 1.0` rubble (`reach.py`, n=96): `bloated_giant` 10%, `builder` 17%, `mutant_arm` 17%, `one_arm` 18%, `farmer` 20%, `office_worker` 27%, `hoodie_premium` 30%, `lanky_stalker` 33%, `hoodie_teen` 37%, `nurse` 43%. Baseline rise power exceeded 20 W/kg on `hoodie_teen` (22 W/kg) and `bloated_giant` (23 W/kg).
+- Post-freeze Cast-2 audit (`~/zombie-lab-cast2` vs shipped `train/runs/keep/`):
+  - `t2_one_leg/latest.pt`: 0.6-rubble recovery jumped 87% → **99%** (`terrain_eval` 79/76/72 → 73/68/66).
+  - `t5_half_crawler/latest.pt`: `terrain_eval` at 0.50 jumped 31% → **43%**, 0.75 jumped 25% → **30%**.
+  - `t6_big_head/latest.pt`: `any 1.0` reach jumped 85% → **95%** (blocks 1.0: 65% → 78%).
+  - `t7_tiny_husk/latest.pt`: uses `feeble=0.18` and regressed on blocks/walls 0.8 (skipped).
+
+### Active run: Wave 1A on `ogma` (M6, `/Volumes/ogma-store`)
+
+- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, warm-started from `cast2_people5.pt`, `feeble=0`, `tlev=0.35`, DR annealed over 10–60M steps): unified 11-humanoid terrain generalist for future reskins. Early ~23.6M check: 18k sps, `kl=0.016`, `std=0.15`, `T=0.34–0.38`, `t_ok=0.60–0.78`.
+- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`): ~20.2M check: 15k sps, `rise=0.90`, `own=0.92`, `t_ok=0.81`, `T=0.16`.
+- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`): ~18.3M check: 14k sps, `rise=0.90`, `own=0.89`, `t_ok=0.78`, `T=0.15`.
+
 ## 30 December 2026
 
 **Crowd behaviour**

@@ -1,0 +1,143 @@
+# Zombie Engine-Readiness Training Log
+Started: 2026-12-31T17:10:20Z
+Branch: train/engine-26-terrain (base 3b15291)
+Host: ogma (Apple M6, 12 cores, 32 GB RAM), workspace /Volumes/ogma-store/zombie-engine-train
+
+## Step 1: Cast-1 Margins & Step Heights
+```
+office_worker     73.7 kg  hip  1.93  knee  2.03  spine  1.50  l_shoulder  6.16  r_shoulder  6.13
+nurse             60.2 kg  hip  2.04  knee  2.14  spine  1.54  l_shoulder  7.21  r_shoulder  7.02
+builder          146.1 kg  hip  1.84  knee  2.02  spine  1.46  l_shoulder  7.18  r_shoulder  6.75
+hoodie_teen       77.1 kg  hip  1.70  knee  1.93  spine  1.36  l_shoulder  5.91  r_shoulder  5.99
+farmer            74.6 kg  hip  2.19  knee  2.10  spine  1.71  l_shoulder  6.19  r_shoulder  6.13
+hoodie_premium    81.6 kg  hip  1.66  knee  1.87  spine  1.33  l_shoulder  6.00  r_shoulder  6.09
+one_arm           78.1 kg  hip  2.02  knee  2.10  spine  1.59  l_shoulder 249.62  r_shoulder  6.28
+mutant_arm        75.6 kg  hip  1.67  knee  1.92  spine  1.18  l_shoulder  8.78  r_shoulder  5.52
+lanky_stalker     30.9 kg  hip  1.83  knee  2.15  spine  1.27  l_shoulder  4.52  r_shoulder  4.58
+bloated_giant    475.6 kg  hip  1.72  knee  2.87  spine  2.03  l_shoulder  9.86  r_shoulder  9.48
+legless           26.8 kg  spine  0.99  l_shoulder 11.67  r_shoulder 12.02
+knuckle_brute    395.5 kg  hip  2.40  knee  2.95  spine  2.20  l_shoulder  6.31  r_shoulder  6.57
+ball              93.3 kg  hip  1.80  knee  3.58  spine  1.47  l_shoulder  5.86  r_shoulder  5.77
+half_crawler      43.5 kg  spine  0.95  r_shoulder  9.91
+---
+office_worker  leg 0.78 m; can push up from a step of L 0.04 R 0.07 m; tallest block at 80 % ground 0.51 m, typical 0.20 m
+nurse          leg 0.71 m; can push up from a step of L 0.06 R 0.07 m; tallest block at 80 % ground 0.46 m, typical 0.18 m
+builder        leg 0.75 m; can push up from a step of L 0.06 R 0.02 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+hoodie_teen    leg 0.72 m; can push up from a step of L 0.07 R 0.07 m; tallest block at 80 % ground 0.48 m, typical 0.19 m
+farmer         leg 0.77 m; can push up from a step of L 0.03 R 0.07 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+hoodie_premium leg 0.73 m; can push up from a step of L 0.06 R 0.03 m; tallest block at 80 % ground 0.47 m, typical 0.18 m
+one_arm        leg 0.76 m; can push up from a step of L 0.07 R 0.05 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+mutant_arm     leg 0.62 m; can push up from a step of L 0.06 R 0.04 m; tallest block at 80 % ground 0.42 m, typical 0.16 m
+lanky_stalker  leg 1.04 m; can push up from a step of L 0.10 R 0.12 m; tallest block at 80 % ground 0.66 m, typical 0.26 m
+bloated_giant  leg 0.68 m; can push up from a step of L 0.16 R 0.12 m; tallest block at 80 % ground 0.46 m, typical 0.18 m
+knuckle_brute  leg 0.72 m; can push up from a step of L 0.18 R 0.16 m; tallest block at 80 % ground 0.52 m, typical 0.20 m
+ball           leg 0.42 m; can push up from a step of L 0.19 R 0.17 m; tallest block at 80 % ground 0.28 m, typical 0.11 m
+```
+
+## Step 1: Cast-1 Baselines (flat-floor checkpoints on uneven ground)
+### reach.py (.4,.8,1.0; kinds 2,4,0; n=96)
+```
+office_worker keep/final2_40M.pt             n~60 | blocks 0.4: 37%/48% nans | blocks 0.8: 17%/25% nans | blocks 1: 8%/13% nans | walls 0.4: 43%/62% 16s | walls 0.8: 20%/33% nans | walls 1: 10%/23% nans | any 0.4: 55%/73% 13s | any 0.8: 22%/40% nans | any 1: 10%/27% nans
+nurse         keep/final2_40M.pt             n~60 | blocks 0.4: 43%/62% 17s | blocks 0.8: 15%/27% nans | blocks 1: 10%/23% nans | walls 0.4: 47%/62% 16s | walls 0.8: 25%/37% nans | walls 1: 12%/28% nans | any 0.4: 67%/82% 11s | any 0.8: 25%/50% nans | any 1: 18%/43% nans
+builder       keep/final2_40M.pt             n~60 | blocks 0.4: 27%/42% nans | blocks 0.8: 8%/17% nans | blocks 1: 10%/13% nans | walls 0.4: 25%/47% nans | walls 0.8: 8%/23% nans | walls 1: 3%/17% nans | any 0.4: 37%/60% 19s | any 0.8: 13%/30% nans | any 1: 8%/17% nans
+hoodie_teen   keep/final2_40M.pt             n~60 | blocks 0.4: 57%/63% 12s | blocks 0.8: 18%/27% nans | blocks 1: 18%/22% nans | walls 0.4: 63%/70% 11s | walls 0.8: 27%/37% nans | walls 1: 17%/28% nans | any 0.4: 67%/80% 9s | any 0.8: 37%/57% 22s | any 1: 20%/37% nans
+farmer        keep/final2_40M.pt             n~60 | blocks 0.4: 32%/43% nans | blocks 0.8: 10%/18% nans | blocks 1: 13%/17% nans | walls 0.4: 23%/43% nans | walls 0.8: 8%/23% nans | walls 1: 2%/13% nans | any 0.4: 40%/63% 18s | any 0.8: 13%/25% nans | any 1: 10%/20% nans
+hoodie_premium keep/final2_40M.pt             n~60 | blocks 0.4: 35%/48% nans | blocks 0.8: 17%/20% nans | blocks 1: 13%/22% nans | walls 0.4: 50%/62% 15s | walls 0.8: 20%/40% nans | walls 1: 10%/25% nans | any 0.4: 62%/75% 13s | any 0.8: 25%/47% nans | any 1: 15%/30% nans
+one_arm       keep/one_arm_0650.pt           n~60 | blocks 0.4: 57%/63% 12s | blocks 0.8: 12%/17% nans | blocks 1: 10%/18% nans | walls 0.4: 58%/70% 11s | walls 0.8: 20%/32% nans | walls 1: 17%/18% nans | any 0.4: 58%/65% 12s | any 0.8: 13%/22% nans | any 1: 8%/18% nans
+mutant_arm    keep/mutant_arm_0610.pt        n~60 | blocks 0.4: 27%/38% nans | blocks 0.8: 3%/10% nans | blocks 1: 0%/3% nans | walls 0.4: 25%/38% nans | walls 0.8: 3%/10% nans | walls 1: 5%/7% nans | any 0.4: 47%/65% 16s | any 0.8: 8%/18% nans | any 1: 7%/17% nans
+lanky_stalker keep/lanky_stalker_0650.pt     n~61 | blocks 0.4: 46%/59% 16s | blocks 0.8: 13%/20% nans | blocks 1: 15%/20% nans | walls 0.4: 41%/54% 20s | walls 0.8: 23%/34% nans | walls 1: 11%/20% nans | any 0.4: 66%/85% 10s | any 0.8: 28%/44% nans | any 1: 25%/33% nans
+bloated_giant keep/giant_g7.pt               n~61 | blocks 0.4: 21%/33% nans | blocks 0.8: 3%/8% nans | blocks 1: 5%/8% nans | walls 0.4: 10%/38% nans | walls 0.8: 2%/10% nans | walls 1: 3%/11% nans | any 0.4: 25%/46% nans | any 0.8: 7%/20% nans | any 1: 3%/10% nans
+legless        keep/legless_0430.pt               0.00: came   5% up  78% falls 0.6 v 0.11/0.15 | 0.25: came  68% up  79% falls 0.8 v 0.09/0.15 | 0.50: came  48% up  77% falls 1.2 v 0.07/0.15 | 0.75: came  40% up  73% falls 1.6 v 0.05/0.15 | 1.00: came  32% up  71% falls 2.2 v 0.04/0.15
+```
+### recover.py (0 and 0.6)
+```
+office_worker ground 0: within 5 s 84%, 10 s 98%, 20 s 100%
+office_worker ground 0.6: within 5 s 49%, 10 s 82%, 20 s 95%
+nurse         ground 0: within 5 s 94%, 10 s 100%, 20 s 100%
+nurse         ground 0.6: within 5 s 66%, 10 s 85%, 20 s 94%
+builder       ground 0: within 5 s 59%, 10 s 94%, 20 s 99%
+builder       ground 0.6: within 5 s 24%, 10 s 68%, 20 s 89%
+hoodie_teen   ground 0: within 5 s 56%, 10 s 95%, 20 s 98%
+hoodie_teen   ground 0.6: within 5 s 46%, 10 s 74%, 20 s 86%
+farmer        ground 0: within 5 s 56%, 10 s 86%, 20 s 96%
+farmer        ground 0.6: within 5 s 28%, 10 s 62%, 20 s 85%
+hoodie_premium ground 0: within 5 s 74%, 10 s 97%, 20 s 99%
+hoodie_premium ground 0.6: within 5 s 38%, 10 s 74%, 20 s 91%
+one_arm       ground 0: within 5 s 96%, 10 s 98%, 20 s 98%
+one_arm       ground 0.6: within 5 s 63%, 10 s 76%, 20 s 87%
+mutant_arm    ground 0: within 5 s 98%, 10 s 99%, 20 s 99%
+mutant_arm    ground 0.6: within 5 s 69%, 10 s 84%, 20 s 92%
+lanky_stalker ground 0: within 5 s 98%, 10 s 100%, 20 s 100%
+lanky_stalker ground 0.6: within 5 s 52%, 10 s 69%, 20 s 82%
+bloated_giant ground 0: within 5 s 45%, 10 s 90%, 20 s 99%
+bloated_giant ground 0.6: within 5 s 14%, 10 s 48%, 20 s 73%
+legless       ground 0: within 5 s 53%, 10 s 58%, 20 s 68%
+legless       ground 0.6: within 5 s 54%, 10 s 61%, 20 s 71%
+```
+### power.py (Cast-1 shipped bundles)
+```
+office_worker   peak 18 W/kg (worst 19), over 15 W/kg 5% of the rise, hands 0.11
+nurse           peak 17 W/kg (worst 20), over 15 W/kg 6% of the rise, hands 0.07
+builder         peak 15 W/kg (worst 17), over 15 W/kg 0% of the rise, hands 0.07
+hoodie_teen     peak 22 W/kg (worst 26), over 15 W/kg 20% of the rise, hands 0.11
+farmer          peak 15 W/kg (worst 19), over 15 W/kg 1% of the rise, hands 0.07
+hoodie_premium  peak 18 W/kg (worst 21), over 15 W/kg 7% of the rise, hands 0.08
+one_arm         peak 15 W/kg (worst 17), over 15 W/kg 1% of the rise, hands 0.06
+mutant_arm      peak 18 W/kg (worst 22), over 15 W/kg 3% of the rise, hands 0.06
+lanky_stalker   peak 19 W/kg (worst 27), over 15 W/kg 10% of the rise, hands 0.18
+bloated_giant   peak 23 W/kg (worst 27), over 15 W/kg 36% of the rise, hands 0.21
+```
+
+## Step 1: Post-Freeze Cast-2 Audit (shipped keep/ vs ~/zombie-lab-cast2)
+```
+ball          keep/cast2_ball.pt             n~60 | blocks 0.4: 55%/65% 14s | blocks 0.8: 23%/28% nans | blocks 1: 17%/32% nans | walls 0.4: 53%/68% 14s | walls 0.8: 18%/37% nans | walls 1: 10%/20% nans | any 0.4: 65%/82% 13s | any 0.8: 33%/63% 22s | any 1: 30%/45% nans
+ball          t6_ball/latest.pt              n~60 | blocks 0.4: 50%/63% 15s | blocks 0.8: 23%/38% nans | blocks 1: 15%/25% nans | walls 0.4: 48%/65% 16s | walls 0.8: 23%/38% nans | walls 1: 15%/25% nans | any 0.4: 60%/78% 13s | any 0.8: 37%/50% nans | any 1: 25%/40% nans
+big_head      keep/cast2_big_head.pt         n~60 | blocks 0.4: 77%/80% 10s | blocks 0.8: 72%/78% 11s | blocks 1: 58%/65% 13s | walls 0.4: 75%/78% 11s | walls 0.8: 72%/75% 11s | walls 1: 68%/73% 12s | any 0.4: 88%/95% 10s | any 0.8: 88%/95% 10s | any 1: 73%/85% 10s
+big_head      t6_big_head/latest.pt          n~60 | blocks 0.4: 73%/78% 10s | blocks 0.8: 70%/80% 10s | blocks 1: 62%/78% 13s | walls 0.4: 77%/78% 10s | walls 0.8: 73%/77% 10s | walls 1: 68%/72% 11s | any 0.4: 87%/93% 9s | any 0.8: 82%/93% 9s | any 1: 83%/95% 10s
+tiny_husk     keep/cast2_tiny_husk.pt        n~60 | blocks 0.4: 85%/88% 7s | blocks 0.8: 70%/78% 9s | blocks 1: 58%/65% 12s | walls 0.4: 83%/83% 8s | walls 0.8: 63%/68% 11s | walls 1: 55%/65% 11s | any 0.4: 87%/95% 7s | any 0.8: 78%/92% 8s | any 1: 67%/82% 10s
+tiny_husk     t7_tiny_husk/latest.pt         n~60 | blocks 0.4: 83%/87% 7s | blocks 0.8: 68%/73% 11s | blocks 1: 52%/67% 13s | walls 0.4: 82%/83% 8s | walls 0.8: 67%/72% 10s | walls 1: 52%/60% 14s | any 0.4: 87%/95% 7s | any 0.8: 85%/95% 7s | any 1: 75%/82% 10s
+half_crawler   keep/cast2_half_crawler.pt         0.00: came   5% up  84% falls 0.4 v 0.06/0.12 | 0.25: came  47% up  88% falls 0.4 v 0.05/0.11 | 0.50: came  31% up  88% falls 0.4 v 0.04/0.11 | 0.75: came  25% up  87% falls 0.5 v 0.03/0.11
+half_crawler   t5_half_crawler/latest.pt          0.00: came   4% up  84% falls 0.4 v 0.07/0.12 | 0.25: came  49% up  87% falls 0.4 v 0.05/0.11 | 0.50: came  43% up  87% falls 0.4 v 0.03/0.11 | 0.75: came  30% up  83% falls 0.4 v 0.02/0.11
+one_leg        keep/cast2_one_leg.pt              0.00: came  16% up  89% falls 0.7 v 0.16/0.22 | 0.25: came  79% up  90% falls 0.7 v 0.15/0.21 | 0.50: came  76% up  89% falls 0.7 v 0.13/0.21 | 0.75: came  72% up  90% falls 0.7 v 0.12/0.22
+one_leg        t2_one_leg/latest.pt               0.00: came  15% up  94% falls 0.8 v 0.15/0.22 | 0.25: came  73% up  94% falls 0.9 v 0.14/0.21 | 0.50: came  68% up  94% falls 1.0 v 0.13/0.21 | 0.75: came  66% up  92% falls 1.0 v 0.11/0.21
+half_crawler  ground 0: within 5 s 57%, 10 s 61%, 20 s 71%
+half_crawler  ground 0: within 5 s 58%, 10 s 61%, 20 s 71%
+one_leg       ground 0.6: within 5 s 80%, 10 s 84%, 20 s 87%
+one_leg       ground 0.6: within 5 s 96%, 10 s 97%, 20 s 99%
+ball          ground 0.6: within 5 s 44%, 10 s 71%, 20 s 90%
+ball          ground 0.6: within 5 s 42%, 10 s 69%, 20 s 88%
+knuckle_brute keep/cast2_knuckle_brute.pt    n~60 | blocks 0.4: 63%/70% 10s | blocks 0.8: 40%/45% nans | blocks 1: 25%/32% nans | walls 0.4: 65%/68% 11s | walls 0.8: 20%/27% nans | walls 1: 13%/22% nans | any 0.4: 78%/85% 10s | any 0.8: 52%/70% 13s | any 1: 38%/52% 28s
+riot_officer  keep/cast2_people5.pt          n~60 | blocks 0.4: 70%/78% 9s | blocks 0.8: 45%/55% 19s | blocks 1: 37%/45% nans | walls 0.4: 73%/77% 9s | walls 0.8: 53%/58% 14s | walls 1: 37%/52% 26s | any 0.4: 83%/95% 8s | any 0.8: 65%/82% 11s | any 1: 50%/68% 15s
+bride         keep/cast2_people5.pt          n~60 | blocks 0.4: 80%/85% 7s | blocks 0.8: 57%/63% 14s | blocks 1: 35%/48% nans | walls 0.4: 78%/82% 8s | walls 0.8: 57%/65% 13s | walls 1: 53%/60% 14s | any 0.4: 88%/95% 7s | any 0.8: 65%/83% 11s | any 1: 57%/78% 13s
+chef          keep/cast2_people5.pt          n~60 | blocks 0.4: 55%/65% 12s | blocks 0.8: 40%/48% nans | blocks 1: 33%/43% nans | walls 0.4: 73%/77% 11s | walls 0.8: 43%/62% 16s | walls 1: 32%/45% nans | any 0.4: 73%/92% 10s | any 0.8: 52%/82% 14s | any 1: 45%/70% 20s
+old_woman     keep/cast2_people5.pt          n~60 | blocks 0.4: 45%/63% 16s | blocks 0.8: 18%/27% nans | blocks 1: 15%/28% nans | walls 0.4: 50%/65% 16s | walls 0.8: 27%/47% nans | walls 1: 22%/40% nans | any 0.4: 43%/73% 17s | any 0.8: 23%/55% 23s | any 1: 22%/47% nans
+runner        keep/cast2_people5.pt          n~60 | blocks 0.4: 85%/88% 8s | blocks 0.8: 58%/70% 11s | blocks 1: 48%/58% 17s | walls 0.4: 87%/87% 6s | walls 0.8: 83%/85% 8s | walls 1: 60%/68% 11s | any 0.4: 90%/95% 6s | any 0.8: 80%/90% 8s | any 1: 73%/78% 9s
+```
+
+## Step 2/CLIMBS: Cast-1 Margins & Step Heights AFTER CLIMBS (hip_y & knee x1.4, wmax x0.75)
+```
+office_worker     73.7 kg  hip  2.70  knee  2.84  spine  1.50  l_shoulder  6.16  r_shoulder  6.13
+nurse             60.2 kg  hip  2.86  knee  2.99  spine  1.54  l_shoulder  7.21  r_shoulder  7.02
+builder          146.1 kg  hip  2.57  knee  2.83  spine  1.46  l_shoulder  7.18  r_shoulder  6.75
+hoodie_teen       77.1 kg  hip  2.38  knee  2.70  spine  1.36  l_shoulder  5.91  r_shoulder  5.99
+farmer            74.6 kg  hip  3.07  knee  2.95  spine  1.71  l_shoulder  6.19  r_shoulder  6.13
+hoodie_premium    81.6 kg  hip  2.32  knee  2.62  spine  1.33  l_shoulder  6.00  r_shoulder  6.09
+one_arm           78.1 kg  hip  2.83  knee  2.93  spine  1.59  l_shoulder 249.62  r_shoulder  6.28
+mutant_arm        75.6 kg  hip  2.33  knee  2.69  spine  1.18  l_shoulder  8.78  r_shoulder  5.52
+lanky_stalker     30.9 kg  hip  2.56  knee  3.01  spine  1.27  l_shoulder  4.52  r_shoulder  4.58
+---
+office_worker  leg 0.78 m; can push up from a step of L 0.07 R 0.14 m; tallest block at 80 % ground 0.51 m, typical 0.20 m
+nurse          leg 0.71 m; can push up from a step of L 0.13 R 0.13 m; tallest block at 80 % ground 0.46 m, typical 0.18 m
+builder        leg 0.75 m; can push up from a step of L 0.11 R 0.05 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+hoodie_teen    leg 0.72 m; can push up from a step of L 0.14 R 0.14 m; tallest block at 80 % ground 0.48 m, typical 0.19 m
+farmer         leg 0.77 m; can push up from a step of L 0.05 R 0.15 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+hoodie_premium leg 0.73 m; can push up from a step of L 0.12 R 0.05 m; tallest block at 80 % ground 0.47 m, typical 0.18 m
+one_arm        leg 0.76 m; can push up from a step of L 0.15 R 0.10 m; tallest block at 80 % ground 0.50 m, typical 0.19 m
+mutant_arm     leg 0.62 m; can push up from a step of L 0.12 R 0.07 m; tallest block at 80 % ground 0.42 m, typical 0.16 m
+lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest block at 80 % ground 0.66 m, typical 0.26 m
+```
+
+## Step 3: Wave 1A Launched (2026-12-31T17:31:25Z)
+- e1_humanoid11 (pid 23709)
+- e1_one_arm (pid 23710)
+- e1_lanky_stalker (pid 23711)
