@@ -172,3 +172,14 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - `e1_mutant_arm` healthy (PID 10590, 7.8M / 140M, 13k sps, `up=0.85, rise=0.87, t_ok=0.72, T=0.17, kl=0.015`).
 - `e1_humanoid11` (PID 23709, 193.8M / 240M, ~45 min left): `ground=[0.553, 0.549, 0.534, 0.694, 0.462]`, `chef=0.63, runner=0.62, bride=0.60`.
 - Launched **`e1_bloated_giant`** (140M steps, 1,020 envs, 3 threads, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, `t_up=t_dn=0.05`, DR `[20, 70]`, `--mirror 0`).
+
+## `e1_humanoid11` Complete & `e1_legless` Launched — Wave 1B (2026-12-31T21:30Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 694 GiB free.
+- **`e1_humanoid11` FINISHED** (240M steps, PID 23709 exited cleanly at ~21:25Z, `std=0.12`, `kl=0.016`, `17k sps`):
+  - Final `ground (broken, blocks, rubble, walls, mixed)`: **`[0.617, 0.576, 0.595, 0.737, 0.497]`** (`tlev=0.607`, `tlk=[0.621, 0.577, 0.598, 0.739, 0.499]`, `level_chr=0.015`).
+  - Per-body final metrics (239.6M): `chef` `T=0.67` (`W/kg=4.6`), `runner` `T=0.66` (`6.1`), `nurse` `T=0.65` (`5.2`), `bride` `T=0.64` (`5.2`), `riot_officer` `T=0.62` (`5.3`), `old_woman` `T=0.60` (`4.3`), `hoodie_teen` `T=0.59` (`5.9`), `farmer` `T=0.58` (`5.0`), `office_worker` `T=0.57` (`5.4`), `builder` `T=0.57` (`5.2`), `hoodie_premium` `T=0.54` (`5.3`); `t_ok=0.46-0.63`, `up=0.67-0.77`, `rise=0.69-0.90`.
+  - Early gate evals (`reach.py`, `recover.py`, `score.py --only rise --procs 2`, and zero-shot `train/reskin_probe.py`) launched in background (`eval_w1_part1.sh`, PID 73949, 2 threads).
+- **`e1_mutant_arm`** (PID 10590, 47.0M / 140M, 13k sps, ~1h58m left): `ground=[0.257, 0.367, 0.253, 0.402, 0.236]`, `T=0.30-0.31`, `t_ok=0.66-0.70`, `up=0.78-0.80`, `rise=0.79-0.83`, `own=0.74-0.86`, `W/kg=5.4`.
+- **`e1_bloated_giant`** (PID 21284, 38.5M / 140M, 13k sps, ~2h10m left): `ground=[0.185, 0.210, 0.186, 0.257, 0.169]`, `T=0.22`, `t_ok=0.62`, `up=0.71`, `rise=0.89`, `own=0.93`, `W/kg=7.0`, `burst=0.092`.
+- **Launched `e1_legless`** (PID 71808, 120M steps, 1,020 envs, 3T, `--init runs/keep/legless_0430.pt --terrain 1 --tlev 0.15 --std-min 0.12 --reset-std 0.18 --mirror 0`, `feeble=0, cr_flat=0.35, w_clamber=4, fric=0.5-1.3, t_flat=0.2, t_up=t_dn=0.05`, `t_event` `[0.05,0.20,5,35]`, `t_loose` `[0.05,0.15,5,35]`, DR `[20,60]`): started cleanly at `20k sps` (`1.3M`: `up=0.91, rise=0.43, rise0=0.79, T=0.16, t_ok=0.85, W/kg=3.1, kl=0.016`, ETA ~23:10Z).
+- Added [train/reskin_probe.py](train/reskin_probe.py) (zero-shot unseen humanoid XML robustness probe).

@@ -40,13 +40,15 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 - **Destructible terrain & sensing:** Dirty-chunk **`32×32 @ 5 cm` lazy multi-layer heightfield cache** dropped probe cost from `1,593 ns` (`mj_ray` 500 boxes = `6.22 ms` @ 64z) to **`1.22 ns` (`0.005 ms` @ 64z — 1,306× faster)**, `6.49 MB` (64×64 m) / `25.97 MB` (128×128 m), **`114 µs`** per 9-chunk blast rebuild. Closed-loop `n=192` ablations confirmed keep `5 cm` / `50 Hz` (`20 cm` degraded `r30` −2.6 to −4.2 pts, `tiny_husk` falls +17%). Caught idle parked mocap box tax (`+65.2%` at 110 vs `+0.7%` at 12) → per-island `12–16` box rubble proxy pools with `mjENBL_SLEEP` (−26% to −38%).
 - **3-tier crowd LOD & 5 Hz brains:** ALL shipped `main` + 3 portable `research/crowd-attention` weights total **`263.98 KB FP32`** (keep FP32 in L2). Native C SoA 8-wide ran **10,000 zombies staggered 5 Hz in `0.0623 ms/f` core (`0.2855 ms/f` w/ 100% active attention/recall/renewal, 1T)**. Flagged `SwarmRoutes` O(V³) Floyd-Warshall, `SoundMemory` FIFO eviction, `WindowNet` hardcoded 26-ID one-hot, and `physicalBudget.ts` `[11,17,23]` cap (expand to `48–64` Tier-0 slots).
 
-### Active run: Wave 1A on `ogma` (M6, `/Volumes/ogma-store`)
+### Wave 1 progress on `ogma` (M6, `/Volumes/ogma-store`)
 
-- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **182.0M check (3h)** — 17k sps, `ground=[0.535, 0.545, 0.520, 0.681, 0.454]`, all 11 at `T=0.50–0.61` (`t_ok=0.49–0.69`), `W/kg 4.4–6.1`, ~55 min left.
-- `e1_one_arm` (150M steps, from `one_arm_0650.pt`, full DR): **COMPLETE (3h)** — `ground=[0.452, 0.505, 0.425, 0.635, 0.380]`, `T=0.49`, `t_ok=0.60`, `rise=0.71`, `W/kg=5.2` (awaiting Wave 1 gate).
-- `e1_lanky_stalker` (150M steps, from `lanky_stalker_0650.pt`, full DR): **COMPLETE (3h10m)** — `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.41`, `rise=0.82`, `W/kg=6.6` (awaiting Wave 1 gate).
-- `e1_mutant_arm` (140M steps, from `mutant_arm_0610.pt`, DR `[20,70]`): running cleanly (`7.8M`, 13k sps, `up=0.85, rise=0.87, t_ok=0.72`).
-- `e1_bloated_giant` (140M steps, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, DR `[20,70]`): **LAUNCHED (Wave 1B)** into `e1_lanky_stalker` slot.
+- `e1_humanoid11` (240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **COMPLETE (~21:25Z)** — final `ground=[0.617, 0.576, 0.595, 0.737, 0.497]`, all 11 bodies `T=0.54–0.67`, `W/kg 4.3–6.1` (`hoodie_teen` 5.9 mean vs 22 W/kg peak baseline). Early gate evals (`reach.py`, `recover.py`, `power`, `reskin_probe.py`) running on 2 spare cores.
+- `e1_one_arm` (150M steps, from `one_arm_0650.pt`, full DR): **COMPLETE** — `ground=[0.452, 0.505, 0.425, 0.635, 0.380]`, `T=0.49`, `t_ok=0.60`, `rise=0.71`, `W/kg=5.2` (early gate eval running).
+- `e1_lanky_stalker` (150M steps, from `lanky_stalker_0650.pt`, full DR): **COMPLETE** — `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.41`, `rise=0.82`, `W/kg=6.6` (early gate eval running).
+- `e1_mutant_arm` (140M steps, from `mutant_arm_0610.pt`, DR `[20,70]`): **47.0M / 140M** (13k sps, `T=0.30`, `t_ok=0.66–0.70`, `W/kg=5.4`, ETA ~23:30Z).
+- `e1_bloated_giant` (140M steps, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, DR `[20,70]`): **38.5M / 140M** (13k sps, `T=0.22`, `rise=0.89`, `W/kg=7.0`, `burst=0.092`, ETA ~23:40Z).
+- `e1_legless` (120M steps, from `legless_0430.pt`, `--std-min 0.12 --mirror 0`, `cr_flat=0.35, w_clamber=4`, DR `[20,60]`): **LAUNCHED (21:28Z)** at 20k sps (`1.3M`: `up=0.91, t_ok=0.85, T=0.16, W/kg=3.1`, ETA ~23:10Z).
+- Added [train/reskin_probe.py](train/reskin_probe.py) for zero-shot unseen humanoid XML robustness evaluation.
 
 ## 30 December 2026
 
