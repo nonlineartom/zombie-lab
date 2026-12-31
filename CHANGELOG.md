@@ -49,6 +49,7 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 - `e1_bloated_giant` (140M steps, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, DR `[20,70]`): **38.5M / 140M** (13k sps, `T=0.22`, `rise=0.89`, `W/kg=7.0`, `burst=0.092`, ETA ~23:40Z).
 - `e1_legless` (120M steps, from `legless_0430.pt`, `--std-min 0.12 --mirror 0`, `cr_flat=0.35, w_clamber=4`, DR `[20,60]`): **LAUNCHED (21:28Z)** at 20k sps (`1.3M`: `up=0.91, t_ok=0.85, T=0.16, W/kg=3.1`, ETA ~23:10Z).
 - Added [train/reskin_probe.py](train/reskin_probe.py) for zero-shot unseen humanoid XML robustness evaluation.
+- **Eval-DR fix & `e1_humanoid11_s2` decision (~21:55Z):** Caught that `reach.py`, `recover.py`, and `terrain_eval.py` inherited `dr_*` and `fric_lo/hi` from checkpoint `env_params`; patched all three to default to `dr=0, fric=0.7-1.2` (overridable via `--set`). Early `e1_humanoid11` gate showed strong `blocks`/`walls` parity (e.g. `runner` walls 1.0: 68->80%, `bride` walls 0.8: 65->75%) but -8 to -15 pts at `dr=0` on `any 0.8/1.0` (`broken`/`rubble`/`mixed` under-trained under `t_tough=0.55`). Lowered `t_tough` live to `0.20` on `e1_mutant_arm`/`e1_bloated_giant` and queued `e1_humanoid11_s2` (+160M, `t_tough=0.20`) into the freed `e1_legless` slot.
 
 ## 30 December 2026
 

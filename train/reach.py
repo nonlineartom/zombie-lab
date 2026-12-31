@@ -11,7 +11,7 @@ for f in a.cks.split(","):
         out = []
         for k in [int(x) for x in a.kinds.split(",")]:
             for L in [float(x) for x in a.levels.split(",")]:
-                P = dict(ck["env_params"]); P.update(assist=0, push=0, chr_p=1, p_crouch=0, p_bear=0, p_fallen=0, charge=0, p_crowd=0, t_flat=0, t_up=0, t_dn=0, episode_s=40, t_kind=k, bot_still=1, t_event=.35, t_loose=.25, t_tough=0); P.update(json.loads(a.set))
+                P = dict(ck["env_params"]); P.update(dr_mass=0, dr_pd=0, dr_damp=0, dr_sol=0, dr_touch=0, dr_delay=0, fric_lo=0.7, fric_hi=1.2, assist=0, push=0, chr_p=1, p_crouch=0, p_bear=0, p_fallen=0, charge=0, p_crowd=0, t_flat=0, t_up=0, t_dn=0, episode_s=40, t_kind=k, bot_still=1, t_event=.35, t_loose=.25, t_tough=0); P.update(json.loads(a.set))
                 e = BatchEnv([b], a.n, a.threads, 41, params=P, terrain=True); e.set_tlev(L); e.set_tlev(L); o, _ = e.reset()
                 if len(mu) != e.nobs: widen(ck, e.nobs); W = {k_: v.numpy() for k_, v in ck["net"].items()}; mu, sd = ck["rms"]["mean"], np.sqrt(np.array(ck["rms"]["var"]) + 1e-8)
                 m = e_m = compile_model(body_path(b), True); g = m.geom("abdomen").id; arm = max([abs(m.body(f'{q}_forearm').pos[2]) + abs(m.body(f'{q}_hand').pos[2]) + .1 for q in 'lr' if mujoco.mj_name2id(m, 1, f'{q}_forearm') >= 0] or [0]); near = max(max(.75, m.geom_size[g][0] + .42) + .1, .9 * arm + .22);  # arm's length from his skin

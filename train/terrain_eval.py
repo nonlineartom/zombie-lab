@@ -11,7 +11,7 @@ for ckf in a.cks.split(","):
     for b in a.bodies.split(","):
         out = []
         for L in [float(x) for x in a.levels.split(",")]:
-            P = dict(ck["env_params"]); P.update(assist=0, push=0, chr_p=1, p_crouch=0, p_bear=0, p_fallen=0.3, charge=0, p_crowd=0, t_flat=0 if L else 1, t_up=0, t_dn=0, t_event=.35, t_loose=.25, episode_s=15, t_high=.62, t_tilt=.24); P.update(json.loads(a.set))
+            P = dict(ck["env_params"]); P.update(dr_mass=0, dr_pd=0, dr_damp=0, dr_sol=0, dr_touch=0, dr_delay=0, fric_lo=0.7, fric_hi=1.2, assist=0, push=0, chr_p=1, p_crouch=0, p_bear=0, p_fallen=0.3, charge=0, p_crowd=0, t_flat=0 if L else 1, t_up=0, t_dn=0, t_event=.35, t_loose=.25, episode_s=15, t_high=.62, t_tilt=.24); P.update(json.loads(a.set))
             e = BatchEnv([b], a.n, a.threads, 77, params=P, terrain=True)
             if not hasattr(e, "nobs"): raise SystemExit
             if flat != e.nobs and "w" not in ck: widen(ck, e.nobs)

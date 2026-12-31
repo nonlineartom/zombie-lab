@@ -183,3 +183,21 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **`e1_bloated_giant`** (PID 21284, 38.5M / 140M, 13k sps, ~2h10m left): `ground=[0.185, 0.210, 0.186, 0.257, 0.169]`, `T=0.22`, `t_ok=0.62`, `up=0.71`, `rise=0.89`, `own=0.93`, `W/kg=7.0`, `burst=0.092`.
 - **Launched `e1_legless`** (PID 71808, 120M steps, 1,020 envs, 3T, `--init runs/keep/legless_0430.pt --terrain 1 --tlev 0.15 --std-min 0.12 --reset-std 0.18 --mirror 0`, `feeble=0, cr_flat=0.35, w_clamber=4, fric=0.5-1.3, t_flat=0.2, t_up=t_dn=0.05`, `t_event` `[0.05,0.20,5,35]`, `t_loose` `[0.05,0.15,5,35]`, DR `[20,60]`): started cleanly at `20k sps` (`1.3M`: `up=0.91, rise=0.43, rise0=0.79, T=0.16, t_ok=0.85, W/kg=3.1, kl=0.016`, ETA ~23:10Z).
 - Added [train/reskin_probe.py](train/reskin_probe.py) (zero-shot unseen humanoid XML robustness probe).
+
+## `e1_humanoid11` Gate Diagnostic & Eval-DR Fix (2026-12-31T21:55Z)
+- **Bug caught in eval scripts:** `train/reach.py`, `train/recover.py`, and `train/terrain_eval.py` inherited `ck["env_params"]` without zeroing `dr_*` or standardizing `fric_lo/fric_hi`. Thus `e1_humanoid11` ran under FULL DR (`dr_mass=0.10, dr_pd=0.15, dr_damp=0.15, dr_sol=0.25, dr_touch=0.20, dr_delay=0.08, fric=0.5-1.3`) while `cast2_people5.pt` ran at `dr=0, fric=0.7-1.2`.
+- **DR-stressed diagnostic (`eval_w1_part1.log`, 5 Cast-2 people, `n~56` vs `cast2_people5` `n~60`):**
+  - `riot_officer`: `any 0.4/0.8/1.0` 95/82/68% -> 80/55/43% (-15/-27/-25), `blocks 1.0` 45->30%, `walls 0.4/0.8/1.0` 77/58/52% -> 88/59/46%.
+  - `bride`: `any 0.4/0.8/1.0` 95/83/78% -> 88/70/66% (-7/-13/-12), `blocks 1.0` 48->54%, `walls 0.8` 65->75%.
+  - `chef`: `any 0.4/0.8/1.0` 92/82/70% -> 71/59/48% (-21/-23/-22), `blocks 0.4` 65->79%, `walls 0.4` 77->82%.
+  - `old_woman`: `any 0.4/0.8/1.0` 73/55/47% -> 59/41/30% (-14/-14/-17), `blocks 0.4/0.8` 63/27% -> 70/32%.
+  - `runner`: `any 0.4/0.8/1.0` 95/90/78% -> 88/79/70% (-7/-11/-8), `walls 0.4/1.0` 87/68% -> 95/80%.
+- **Apples-to-apples `dr=0, fric=0.7-1.2` diagnostic (`riot_officer` & `chef`):**
+  - `riot_officer`: `any 0.8/1.0` jumped 55/43% -> **72%/59%** (-10/-9 pts vs `cast2_people5` 82/68%).
+  - `chef`: `any 0.8/1.0` jumped 59/48% -> **74%/55%** (-8/-15 pts vs `cast2_people5` 82/70%).
+- **Root cause:** Two factors: (1) eval-DR confounder (`reach.py`/`recover.py`/`terrain_eval.py` now patched to default `dr_*=0, fric=0.7-1.2` before `--set`), and (2) real under-training on non-tough terrains (`broken`/`rubble`/`mixed`) because `e1_humanoid11` ran 240M steps across 11 bodies (21.8M/body vs 86M/body in `cast2_people5`) with `t_tough=0.55` (ending `tlk=[0.621, 0.577, 0.598, 0.739, 0.499]` vs `cast2_people5` `[0.853, 0.686, 0.806, 0.866, 0.615]`).
+- **Action:**
+  - Patched `reach.py`, `recover.py`, `terrain_eval.py` to zero DR & standardize `fric=0.7-1.2` by default.
+  - Lowered `t_tough` live to `0.20` via `control.json` on active `e1_mutant_arm` (`67.9M/140M`, `T=0.36`) and `e1_bloated_giant` (`58.8M/140M`, `T=0.26`, `burst=0.081`).
+  - Planned Stage-2 continuation **`e1_humanoid11_s2`** (+160M steps from `e1_humanoid11/latest.pt`, omitting `--tlev` to restore `tlk`, `t_tough=0.20`, `t_up=t_dn=0.06`, DR active) once `e1_legless` (`30.7M/120M`, `19k sps`, `T=0.31`, `t_ok=0.83`) frees its slot (~22:55Z).
+  - Launched clean `dr=0` Wave-1 part-1 eval (`eval_w1_clean.sh`, PID 941, 2T) covering `e1_one_arm`, `e1_lanky_stalker`, `e1_humanoid11` (6 Cast-1 bodies), `recover.py`, `eval_power.py`, and `reskin_probe.py`.
