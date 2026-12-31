@@ -141,3 +141,7 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - e1_humanoid11 (pid 23709)
 - e1_one_arm (pid 23710)
 - e1_lanky_stalker (pid 23711)
+
+## Optimization Study Complete (2026-12-31T18:08Z)
+- Full report committed to `docs/MID_TIER_PC_OPTIMIZATION.md`.
+- Recommendation for Step 6: add optional terrain DAgger distillation (`Lite [176,128]` / `[144,112]`) + per-row INT8w binary export track alongside FP32 teachers.
