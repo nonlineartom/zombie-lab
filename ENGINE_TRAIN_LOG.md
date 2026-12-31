@@ -201,3 +201,20 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - Lowered `t_tough` live to `0.20` via `control.json` on active `e1_mutant_arm` (`67.9M/140M`, `T=0.36`) and `e1_bloated_giant` (`58.8M/140M`, `T=0.26`, `burst=0.081`).
   - Planned Stage-2 continuation **`e1_humanoid11_s2`** (+160M steps from `e1_humanoid11/latest.pt`, omitting `--tlev` to restore `tlk`, `t_tough=0.20`, `t_up=t_dn=0.06`, DR active) once `e1_legless` (`30.7M/120M`, `19k sps`, `T=0.31`, `t_ok=0.83`) frees its slot (~22:55Z).
   - Launched clean `dr=0` Wave-1 part-1 eval (`eval_w1_clean.sh`, PID 941, 2T) covering `e1_one_arm`, `e1_lanky_stalker`, `e1_humanoid11` (6 Cast-1 bodies), `recover.py`, `eval_power.py`, and `reskin_probe.py`.
+
+## Wave 1 Clean `dr=0` Part-1 Results & Mid-Run Check (2026-12-31T22:22Z)
+- Confirmed `control.json` `{"env": {"t_tough": 0.2}}` picked up on both `e1_mutant_arm` (line 116) and `e1_bloated_giant` (line 101).
+- Active Wave 1B (`/` 13 GiB free, `ogma-store` 694 GiB free):
+  - `e1_legless` (PID 71808): **65.3M / 120M** (21k sps, ETA ~23:05Z), `ground=[0.500, 0.438, 0.461, 0.480, 0.439]`, `T=0.47`, `t_ok=0.74-0.77`, `up=0.90`, `W/kg=2.9`.
+  - `e1_mutant_arm` (PID 10590): **92.0M / 140M** (14k sps, ETA ~23:18Z), `ground=[0.407, 0.434, 0.387, 0.520, 0.342]` (`broken`/`rubble` jumped +11.7/+10.5 pts after `t_tough=0.20`), `T=0.42`, `t_ok=0.64`, `rise=0.82`, `own=0.87`, `W/kg=5.3`.
+  - `e1_bloated_giant` (PID 21284): **82.3M / 140M** (14k sps, ETA ~23:28Z), `ground=[0.297, 0.288, 0.305, 0.399, 0.239]`, `T=0.31`, `t_ok=0.66`, `rise=0.90`, `own=0.89`, `W/kg=6.6`, `burst=0.076` (down from 0.114).
+- Clean `dr=0` `reach.py` (`any 1.0`, 30 s, vs flat-trained Cast-1 baseline, `eval_w1_clean.log` still running `power` + `reskin_probe.py`):
+  - `office_worker`: 27% -> **47%** (+20) | `rec 0/0.6`: **100% / 97%** | `power`: **14 W/kg** (worst 16, 0% >15)
+  - `nurse`: 43% -> **67%** (+24) | `rec 0/0.6`: **100% / 99%** | `power`: **15 W/kg** (worst 16, 1% >15)
+  - `builder`: 17% -> **34%** (+17) | `rec 0/0.6`: **99% / 92%** | `power`: **11 W/kg** (worst 12, 0% >15)
+  - `hoodie_teen`: 37% -> **81%** (+44) | `rec 0/0.6`: **100% / 98%**
+  - `farmer`: 20% -> **40%** (+20) | `rec 0/0.6`: **99% / 94%**
+  - `hoodie_premium`: 30% -> **57%** (+27) | `rec 0/0.6`: **99% / 96%**
+  - `one_arm`: 18% -> **42%** (+24) | `rec 0/0.6`: **100% / 91%** (was 98/87)
+  - `lanky_stalker`: 33% -> **59%** (+26) | `rec 0/0.6`: **100% / 89%** (was 100/82)
+  - Cast-2 5 inside `e1_humanoid11` `rec 0/0.6` (before `s2`): `riot_officer` 100/96, `bride` 100/99, `chef` 100/99, `old_woman` 99/95, `runner` 99/97 (vs `cast2_people5` 99/99, 100/99, 99/99, 100/98, 99/99).
