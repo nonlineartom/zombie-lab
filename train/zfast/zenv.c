@@ -104,7 +104,9 @@ static inline double sq(double x) { return x * x; }
   /* share of uneven worlds that are blocks or walls, the two that beat them (29 Dec); 0: all five alike */ \
   X(t_tough, 0) \
   /* 1: the player stands still (for tests) */ \
-  X(bot_still, 0)
+  X(bot_still, 0) \
+  /* training-only sim-to-sim domain randomization (0 = disabled; zero parity impact) */ \
+  X(dr_mass, 0) X(dr_pd, 0) X(dr_damp, 0) X(dr_sol, 0) X(dr_touch, 0) X(dr_delay, 0)
 enum {
 #define X(n, v) P_##n,
   PARAMS(X)
@@ -212,6 +214,7 @@ typedef struct {
   int tkind, tnear[MAXT], ntnear; double D, tlev, gz, gp, gh[2], gf[2], gl[2], rough, scan[NSCAN], sole[NFEEL], tprog, task, tevent, gmax, trecyc, wall, tl[6];  // tl: difficulty of each kind of ground, each at its own pace
  
   double tp[MAXT][3], tq[MAXT][4], tn[MAXT][9], tv[MAXT], tgoal[MAXT], ttilt[MAXT][2]; int tloose[MAXT];
+  double pd_scale, touch_scale, touch_noise; int dr_dirty;
 } Env;
 
 typedef struct Pool Pool;
@@ -484,7 +487,7 @@ static void t_sense(Env* e, const double* P, int first) {
 }
 static int is_ground(const Body* b, int g) { return g == b->floor || (b->nt && g >= b->tgeom[0] && g <= b->tgeom[b->nt - 1]); }
 
-static void observe(const Env* e, float* o) {
+static void observe(Env* e, float* o) {
   const Body* b = e->b;
   const mjtNum *q = e->d->qpos, *v = e->d->qvel, *s = e->d->sensordata;
   double R[9], buf[256];
@@ -498,7 +501,11 @@ static void observe(const Env* e, float* o) {
   for (int k = 0; k < b->nact; k++) buf[i++] = q[b->jq[k]];
   for (int k = 0; k < b->nact; k++) buf[i++] = v[b->jv[k]] * 0.1;
   for (int k = 0; k < b->nact; k++) buf[i++] = e->prev[k];
-  for (int k = 0; k < b->ntouch; k++) buf[i++] = fmin(s[k] / b->weight, 3.0);
+  for (int k = 0; k < b->ntouch; k++) {
+    double tk = s[k] / b->weight;
+    if (e->touch_noise > 0 || e->touch_scale != 1.0) tk = clampd(tk * e->touch_scale + (e->touch_noise > 0 ? e->touch_noise * rn(e) : 0.0), 0.0, 3.0);
+    buf[i++] = fmin(tk, 3.0);
+  }
   double tx = q[b->pxq] - q[b->rq], ty = q[b->pyq] - q[b->rq + 1], tz = b->player_z + e->gp - q[b->rq + 2];
   double hd = hypot(tx, ty), nrm = fmax(sqrt(tx * tx + ty * ty + tz * tz), 1e-6);
   for (int k = 0; k < 3; k++) buf[i++] = TL(tx / nrm, ty / nrm, tz / nrm, k);
@@ -534,10 +541,10 @@ static void tone(Env* e) {
   if (e->feeble != 0) for (int i = 0; i < b->nact; i++) if (b->limb[i] == 2 || b->limb[i] == 3 || b->limb[i] == -1) e->lim[i] *= 1 - e->feeble * (1 - stand);
   // The spine has also set bent: forward by stoop, to the left by side_t (rad). A constant pull in the motor's own spring, in the same proportion as its stiffness.
   for (int i = 0; i < b->nact; i++) if (b->lumbar[i]) {
-    double kp = b->m->actuator_gainprm[mjNGAIN * i];
+    double kp = b->m->actuator_gainprm[mjNGAIN * i] * e->pd_scale;
     e->m->actuator_biasprm[mjNBIAS * i] = kp * k * stand * (b->lumbar[i] == 2 ? e->stoop : b->lumbar[i] == 3 && e->bent ? -e->side_t : 0);
-    e->m->actuator_gainprm[mjNGAIN * i] = b->m->actuator_gainprm[mjNGAIN * i] * k;
-    for (int j = 1; j < 3; j++) e->m->actuator_biasprm[mjNBIAS * i + j] = b->m->actuator_biasprm[mjNBIAS * i + j] * k;
+    e->m->actuator_gainprm[mjNGAIN * i] = kp * k;
+    for (int j = 1; j < 3; j++) e->m->actuator_biasprm[mjNBIAS * i + j] = b->m->actuator_biasprm[mjNBIAS * i + j] * e->pd_scale * k;
   }
 }
 // Muscle: full torque when still or lengthening, falling in a straight line to nothing at wmax while shortening.
@@ -725,6 +732,20 @@ static void env_reset(Pool* p, Env* e) {
   Body* b = e->b;
   mjModel* m = e->m;
   mjData* d = e->d;
+  e->pd_scale = 1.0; e->touch_scale = 1.0; e->touch_noise = 0.0;
+  if (P[P_dr_mass] > 0 || (e->dr_dirty & 1)) {
+    mju_copy(m->body_mass, b->m->body_mass, m->nbody);
+    mju_copy(m->body_inertia, b->m->body_inertia, 3 * m->nbody);
+    if (P[P_dr_mass] > 0) {
+      double ms = rr(e, 1.0 - P[P_dr_mass], 1.0 + P[P_dr_mass]);
+      for (int bi = 0; bi < m->nbody; bi++) if (m->body_rootid[bi] == b->pelvis) {
+        m->body_mass[bi] = b->m->body_mass[bi] * ms;
+        for (int k = 0; k < 3; k++) m->body_inertia[3 * bi + k] = b->m->body_inertia[3 * bi + k] * ms;
+      }
+      e->dr_dirty |= 1;
+    } else e->dr_dirty &= ~1;
+    mj_setConst(m, d);
+  }
   mj_resetData(m, d);
   double zx = rr(e, -5, 5), zy = rr(e, -5, 5), yaw = rr(e, -M_PI, M_PI), u = ru(e);
   int fallen = u < P[P_p_fallen], crouch = !fallen && u < P[P_p_fallen] + P[P_p_crouch] && b->nleg == 2;
@@ -747,6 +768,32 @@ static void env_reset(Pool* p, Env* e) {
   for (int g = 0; g < m->ngeom; g++)
     if (is_ground(b, g) || m->body_rootid[m->geom_bodyid[g]] == b->pelvis) m->geom_friction[3 * g] = b->m->geom_friction[3 * g] * fr;
   mju_copy(m->actuator_gainprm, b->m->actuator_gainprm, mjNGAIN * m->nu); mju_copy(m->actuator_biasprm, b->m->actuator_biasprm, mjNBIAS * m->nu);  // tone may have loosened them
+  if (P[P_dr_damp] > 0 || (e->dr_dirty & 2)) {
+    mju_copy(m->dof_damping, b->m->dof_damping, m->nv);
+    if (P[P_dr_damp] > 0) {
+      double ds = rr(e, 1.0 - P[P_dr_damp], 1.0 + P[P_dr_damp]);
+      for (int i = 0; i < b->nact; i++) m->dof_damping[b->jv[i]] = b->m->dof_damping[b->jv[i]] * ds;
+      e->dr_dirty |= 2;
+    } else e->dr_dirty &= ~2;
+  }
+  if (P[P_dr_sol] > 0 || (e->dr_dirty & 4)) {
+    mju_copy(m->geom_solref, b->m->geom_solref, 2 * m->ngeom);
+    if (P[P_dr_sol] > 0) {
+      double ss = rr(e, 1.0 - P[P_dr_sol], 1.0 + P[P_dr_sol]);
+      for (int g = 0; g < m->ngeom; g++)
+        if ((is_ground(b, g) || m->body_rootid[m->geom_bodyid[g]] == b->pelvis) && b->m->geom_solref[2 * g] > 0)
+          m->geom_solref[2 * g] = fmax(0.004, b->m->geom_solref[2 * g] * ss);
+      e->dr_dirty |= 4;
+    } else e->dr_dirty &= ~4;
+  }
+  if (P[P_dr_pd] > 0) {
+    e->pd_scale = rr(e, 1.0 - P[P_dr_pd], 1.0 + P[P_dr_pd]);
+    for (int i = 0; i < b->nact; i++) {
+      m->actuator_gainprm[mjNGAIN * i] = b->m->actuator_gainprm[mjNGAIN * i] * e->pd_scale;
+      for (int j = 1; j < 3; j++) m->actuator_biasprm[mjNBIAS * i + j] = b->m->actuator_biasprm[mjNBIAS * i + j] * e->pd_scale;
+    }
+  }
+  if (P[P_dr_touch] > 0) { e->touch_scale = rr(e, 1.0 - P[P_dr_touch], 1.0 + P[P_dr_touch]); e->touch_noise = 0.02 * P[P_dr_touch]; }
   mjtNum* q = d->qpos;
   q[b->rq] = zx; q[b->rq + 1] = zy;
   double ang = rr(e, 0, 2 * M_PI), dist = rr(e, 2, 8);
@@ -922,8 +969,9 @@ static void env_step(Pool* p, int idx) {
   const int na = b->nact;
   const float* act = p->act + (size_t)idx * na;
   double beta = P[P_act_filter], rate = 0;
+  int hold = P[P_dr_delay] > 0 && ru(e) < P[P_dr_delay];
   for (int i = 0; i < na; i++) {
-    double a = clampd(act[i], -1, 1);
+    double a = hold ? e->raw[i] : clampd(act[i], -1, 1);
     rate += sq(a - e->raw[i]);
     e->raw[i] = a;
     e->prev[i] = beta * e->prev[i] + (1 - beta) * a;
@@ -1476,7 +1524,7 @@ Pool* zs_new(int n, int nthread, int nbody, const char** mjb, const int* env_bod
     e->b = p->bodies[env_body[i]];
     e->m = mj_copyModel(NULL, e->b->m);
     e->d = mj_makeData(e->m);
-    e->level = e->level_chr = 1.0; e->tlev = 0.1; for (int k = 0; k < 6; k++) e->tl[k] = 0.1;
+    e->level = e->level_chr = 1.0; e->tlev = 0.1; for (int k = 0; k < 6; k++) e->tl[k] = 0.1; e->pd_scale = 1.0; e->touch_scale = 1.0;
     rseed(e, seed * 1000003ULL + i);
   }
   pthread_mutex_init(&p->mu, NULL); pthread_cond_init(&p->cv, NULL); pthread_cond_init(&p->cv_done, NULL);

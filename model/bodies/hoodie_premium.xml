@@ -178,14 +178,14 @@
     <position name="a_r_elbow" class="z" joint="r_elbow" kp="54.5196" kv="4.0890" forcerange="-68.1495 68.1495" user="10"/>
     <position name="a_l_hip_x" class="z" joint="l_hip_x" kp="235.6629" kv="21.4239" forcerange="-101.7635 101.7635" user="6.5"/>
     <position name="a_l_hip_z" class="z" joint="l_hip_z" kp="128.5434" kv="10.7120" forcerange="-58.9157 58.9157" user="6.5"/>
-    <position name="a_l_hip_y" class="z" joint="l_hip_y" kp="299.9346" kv="27.8511" forcerange="-155.3233 155.3233" user="6.5"/>
-    <position name="a_l_knee" class="z" joint="l_knee" kp="299.9346" kv="27.8511" forcerange="-160.6793 160.6793" user="8"/>
+    <position name="a_l_hip_y" class="z" joint="l_hip_y" kp="299.9346" kv="27.8511" forcerange="-217.4526 217.4526" user="4.875"/>
+    <position name="a_l_knee" class="z" joint="l_knee" kp="299.9346" kv="27.8511" forcerange="-224.9510 224.9510" user="6.0"/>
     <position name="a_l_ankle_y" class="z" joint="l_ankle_y" kp="139.2554" kv="10.7120" forcerange="-96.4076 96.4076" user="7"/>
     <position name="a_l_ankle_x" class="z" joint="l_ankle_x" kp="74.9837" kv="5.3560" forcerange="-42.8478 42.8478" user="7"/>
     <position name="a_r_hip_x" class="z" joint="r_hip_x" kp="235.6629" kv="21.4239" forcerange="-101.7635 101.7635" user="6.5"/>
     <position name="a_r_hip_z" class="z" joint="r_hip_z" kp="128.5434" kv="10.7120" forcerange="-58.9157 58.9157" user="6.5"/>
-    <position name="a_r_hip_y" class="z" joint="r_hip_y" kp="299.9346" kv="27.8511" forcerange="-155.3233 155.3233" user="6.5"/>
-    <position name="a_r_knee" class="z" joint="r_knee" kp="299.9346" kv="27.8511" forcerange="-160.6793 160.6793" user="8"/>
+    <position name="a_r_hip_y" class="z" joint="r_hip_y" kp="299.9346" kv="27.8511" forcerange="-217.4526 217.4526" user="4.875"/>
+    <position name="a_r_knee" class="z" joint="r_knee" kp="299.9346" kv="27.8511" forcerange="-224.9510 224.9510" user="6.0"/>
     <position name="a_r_ankle_y" class="z" joint="r_ankle_y" kp="139.2554" kv="10.7120" forcerange="-96.4076 96.4076" user="7"/>
     <position name="a_r_ankle_x" class="z" joint="r_ankle_x" kp="74.9837" kv="5.3560" forcerange="-42.8478 42.8478" user="7"/>
     <motor name="a_player_x" joint="player_x" gear="1" ctrllimited="true" ctrlrange="-700 700"/>

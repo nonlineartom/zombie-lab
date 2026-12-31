@@ -176,7 +176,7 @@ PROPORTION = dict(ball=(2.0, 2.15), big_head=(1.2, 1.75), one_leg=(1.75, 1.0), t
 
 # Slow strength for climbing (29 Dec 2026): one leg could push the body up a step of only 4 to 8 cm (step_height.py). Hips and knees 1.4 times as strong and
 # a quarter slower, so their peak power, force times speed, stays where it was: about 3 N m per kg at the knee, a fit adult's.
-CLIMBS = {"riot_officer", "bride", "chef", "old_woman", "runner", "armless", "scythe_arm", "stilt_legs", "two_heads", "tiny_husk"}
+CLIMBS = {"office_worker", "nurse", "builder", "hoodie_teen", "farmer", "hoodie_premium", "one_arm", "mutant_arm", "lanky_stalker", "riot_officer", "bride", "chef", "old_woman", "runner", "armless", "scythe_arm", "stilt_legs", "two_heads", "tiny_husk"}
 DRAGS = {"one_leg"}
 PULL = dict(half_crawler=1.55, one_leg=1.6)  # measured 28 Dec 2026: 0.92 and 0.55 of the drag before
 
