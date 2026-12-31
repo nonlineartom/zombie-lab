@@ -218,3 +218,19 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `one_arm`: 18% -> **42%** (+24) | `rec 0/0.6`: **100% / 91%** (was 98/87)
   - `lanky_stalker`: 33% -> **59%** (+26) | `rec 0/0.6`: **100% / 89%** (was 100/82)
   - Cast-2 5 inside `e1_humanoid11` `rec 0/0.6` (before `s2`): `riot_officer` 100/96, `bride` 100/99, `chef` 100/99, `old_woman` 99/95, `runner` 99/97 (vs `cast2_people5` 99/99, 100/99, 99/99, 100/98, 99/99).
+
+## Wave 1 Clean Power + Reskin Probe Complete, `e1_legless` Done & `e1_humanoid11_s2` Launched (2026-12-31T23:05Z)
+- **Wave-1 part-1 `eval_power.py` (`score.py --only rise --trials 20 --procs 2`) — all 13 pass `<= 20 W/kg`!**
+  - `office_worker` **14** (worst 16, 0% >15, hands 0.05) | `nurse` **15** (16, 1%, 0.06) | `builder` **11** (12, 0%, 0.05)
+  - `hoodie_teen` **17** (19, 7%, 0.05; down from **22 W/kg** baseline!) | `farmer` **12** (12, 0%, 0.04) | `hoodie_premium` **14** (16, 0%, 0.06)
+  - `riot_officer` **14** (17, 0%, 0.05) | `bride` **15** (18, 1%, 0.06) | `chef` **12** (13, 0%, 0.06) | `old_woman` **9** (11, 0%, 0.04) | `runner` **20** (23, 15%, 0.06)
+  - `one_arm` **15** (18, 1%, 0.05) | `lanky_stalker` **20** (25, 17%, 0.19)
+- **Zero-shot reskin probe (`train/reskin_probe.py`, `e1_humanoid11/latest.pt` on unseen humanoid XML variants, `n=44-64`):**
+  - `base_ow`: flat up 75% (0.27 m/s) | `reach0.6` 68%/82% | `rec0` 100%/100% | `rec0.6` 97%/100%
+  - `heavy_p12` (+12% mass): flat up 74% (0.27) | `reach0.6` 75%/82% | `rec0` 98%/100% | `rec0.6` 91%/98%
+  - `light_m12` (-12% mass): flat up 76% (0.28) | `reach0.6` 73%/84% | `rec0` 100%/100% | `rec0.6` 100%/100%
+  - `long_limb10` (+10% limbs): flat up 75% (0.27) | `reach0.6` 77%/84% | `rec0` 100%/100% | `rec0.6` 92%/97%
+  - `asym_combo` (+12% mass, -15% force, +/-8% asym leg): flat up 66% (0.25) | `reach0.6` 43%/64% | `rec0` 81%/100% | `rec0.6` 72%/91%
+- **`e1_legless` FINISHED** (120M steps, PID 71808 exited cleanly): final `ground=[0.748, 0.595, 0.635, 0.678, 0.599]`, `T=0.66`, `t_ok=0.70`, `up=0.88`, `W/kg=2.9`. `dr=0` eval (`eval_legless.sh`, PID 72175) running.
+- **Launched `e1_humanoid11_s2`** (PID 72172, 160M steps, 2,046 envs, 4T, `--init runs/e1_humanoid11/latest.pt --terrain 1` omitting `--tlev` to restore `tlk`, `t_tough=0.20, t_up=t_dn=0.06, dr_sol=0.20, dr_touch=0.15, dr_delay=0.04, --mirror 0`, `--anneal {}`).
+- Wave 1B nearing finish: `e1_mutant_arm` `135.8M/140M` (`ground=[0.528, 0.458, 0.498, 0.570, 0.400]`, `T=0.50`, ETA ~23:09Z); `e1_bloated_giant` `126.0M/140M` (`ground=[0.408, 0.326, 0.436, 0.470, 0.300]`, `T=0.39`, `rise=0.89`, `W/kg=6.5`, `burst=0.066`, ETA ~23:20Z).
