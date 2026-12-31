@@ -145,3 +145,10 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 ## Optimization Study Complete (2026-12-31T18:08Z)
 - Full report committed to `docs/MID_TIER_PC_OPTIMIZATION.md`.
 - Recommendation for Step 6: add optional terrain DAgger distillation (`Lite [176,128]` / `[144,112]`) + per-row INT8w binary export track alongside FP32 teachers.
+
+## Wave 1A Check-in #1 — 1h Mark (2026-12-31T18:31Z)
+- Internal SSD: 13 GiB free (untouched). `/Volumes/ogma-store`: 694 GiB free.
+- `e1_humanoid11` (PID 23709, 61.5M / 240M, 17.4k sps, ~2.85h left): `kl=0.016`, `std=0.14`, `ground=[0.380, 0.408, 0.375, 0.432, 0.366]`, `T` climbed linearly `0.346 -> 0.400` with `t_ok=0.65-0.71`. `builder` caught up (`up 0.70, rise 0.78, rise0 0.87, t_ok 0.67`). All 11 `W/kg 4.6-6.4` (`hoodie_teen 6.2`). All 6 DR params now at 100% ramp.
+- `e1_one_arm` (PID 23710, 52.2M / 150M, 14.6k sps, ~1.86h left): `ground=[0.195, 0.347, 0.191, 0.362, 0.188]`, `T 0.100 -> 0.256`, `t_ok=0.76-0.84`, `rise=0.84`, `own=0.85`, `W/kg=5.5`.
+- `e1_lanky_stalker` (PID 23711, 48.3M / 150M, 13.5k sps, ~2.10h left): `ground=[0.168, 0.288, 0.165, 0.296, 0.161]`, `T 0.100 -> 0.222`, `t_ok=0.69-0.79`, `rise=0.87`, `own=0.90`, `W/kg=6.8`.
+- **Curriculum pacing fix via `control.json`:** Because `2,046` envs runs half as many episode rounds per million steps as `1,020` envs and `t_ok` sits at `65-84%`, raised symmetric `t_up=t_dn` (`0.03 -> 0.07` on `e1_humanoid11`, `0.03 -> 0.05` on `e1_one_arm` and `e1_lanky_stalker`) so equilibrium stays unchanged at 50% while letting the terrain ladder reach `T ~ 0.7-0.85` within the step budget.

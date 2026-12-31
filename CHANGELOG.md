@@ -42,9 +42,9 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 
 ### Active run: Wave 1A on `ogma` (M6, `/Volumes/ogma-store`)
 
-- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, warm-started from `cast2_people5.pt`, `feeble=0`, `tlev=0.35`, DR annealed over 10–60M steps): unified 11-humanoid terrain generalist for future reskins. Early ~23.6M check: 18k sps, `kl=0.016`, `std=0.15`, `T=0.34–0.38`, `t_ok=0.60–0.78`.
-- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`): ~20.2M check: 15k sps, `rise=0.90`, `own=0.92`, `t_ok=0.81`, `T=0.16`.
-- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`): ~18.3M check: 14k sps, `rise=0.90`, `own=0.89`, `t_ok=0.78`, `T=0.15`.
+- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, DR at 100% ramp): **61.5M check (1h)** — 17.4k sps, `T=0.346→0.400` (`walls=0.432`, `t_ok=0.65–0.71`), `builder` caught up (`up 0.70, rise 0.78`), `W/kg 4.6–6.4`. Raised symmetric `t_up=t_dn=0.07` so the ladder reaches `T≈0.7–0.85` inside 240M steps.
+- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`): **52.2M check (1h)** — 14.6k sps, `T=0.100→0.256` (`blocks=0.347, walls=0.362`, `t_ok=0.76–0.84`), `rise=0.84`, `W/kg=5.5`. Raised symmetric `t_up=t_dn=0.05`.
+- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`): **48.3M check (1h)** — 13.5k sps, `T=0.100→0.222` (`blocks=0.288, walls=0.296`, `t_ok=0.69–0.79`), `rise=0.87`, `W/kg=6.8`. Raised symmetric `t_up=t_dn=0.05`.
 
 ## 30 December 2026
 
