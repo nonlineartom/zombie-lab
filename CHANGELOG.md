@@ -44,8 +44,9 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 
 - `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **182.0M check (3h)** — 17k sps, `ground=[0.535, 0.545, 0.520, 0.681, 0.454]`, all 11 at `T=0.50–0.61` (`t_ok=0.49–0.69`), `W/kg 4.4–6.1`, ~55 min left.
 - `e1_one_arm` (150M steps, from `one_arm_0650.pt`, full DR): **COMPLETE (3h)** — `ground=[0.452, 0.505, 0.425, 0.635, 0.380]`, `T=0.49`, `t_ok=0.60`, `rise=0.71`, `W/kg=5.2` (awaiting Wave 1 gate).
-- `e1_lanky_stalker` (150M steps, from `lanky_stalker_0650.pt`, full DR): **143.6M check (3h)** — `T=0.40` (`walls=0.533`), `t_ok=0.56`, `rise=0.79`, `W/kg=6.6`, ~7 min left.
-- `e1_mutant_arm` (140M steps, 1,020 envs, 3 threads, from `mutant_arm_0610.pt`, `t_up=t_dn=0.05`, DR `[20,70]`): **LAUNCHED (Wave 1B)** into `e1_one_arm` slot.
+- `e1_lanky_stalker` (150M steps, from `lanky_stalker_0650.pt`, full DR): **COMPLETE (3h10m)** — `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.41`, `rise=0.82`, `W/kg=6.6` (awaiting Wave 1 gate).
+- `e1_mutant_arm` (140M steps, from `mutant_arm_0610.pt`, DR `[20,70]`): running cleanly (`7.8M`, 13k sps, `up=0.85, rise=0.87, t_ok=0.72`).
+- `e1_bloated_giant` (140M steps, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, DR `[20,70]`): **LAUNCHED (Wave 1B)** into `e1_lanky_stalker` slot.
 
 ## 30 December 2026
 

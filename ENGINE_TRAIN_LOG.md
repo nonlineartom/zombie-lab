@@ -166,3 +166,9 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - `e1_lanky_stalker` (PID 23711, 143.6M / 150M, ~7 min left): `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.40`, `t_ok=0.56`, `rise=0.79`, `own=0.81`, `W/kg=6.6`.
 - `e1_humanoid11` (PID 23709, 182.0M / 240M, ~55 min left): `ground=[0.535, 0.545, 0.520, 0.681, 0.454]`, all 11 bodies at `T=0.50-0.61` (`chef/runner 0.61, nurse 0.60`), `t_ok=0.49-0.69`, `W/kg=4.4-6.1`.
 - **Wave 1B started:** Launched `e1_mutant_arm` (140M steps, 1,020 envs, 3 threads, from `mutant_arm_0610.pt`, `t_up=t_dn=0.05`, DR `[20, 70]`).
+
+## `e1_lanky_stalker` Complete & `e1_bloated_giant` Launched (2026-12-31T20:40Z)
+- **`e1_lanky_stalker` FINISHED** (150M steps, PID 23711): final `ground=[0.379, 0.422, 0.354, 0.533, 0.318]`, `T=0.41`, `t_ok=0.54`, `rise=0.82`, `own=0.84`, `W/kg=6.6`.
+- `e1_mutant_arm` healthy (PID 10590, 7.8M / 140M, 13k sps, `up=0.85, rise=0.87, t_ok=0.72, T=0.17, kl=0.015`).
+- `e1_humanoid11` (PID 23709, 193.8M / 240M, ~45 min left): `ground=[0.553, 0.549, 0.534, 0.694, 0.462]`, `chef=0.63, runner=0.62, bride=0.60`.
+- Launched **`e1_bloated_giant`** (140M steps, 1,020 envs, 3 threads, from `giant_g7.pt`, `super_wkg=10.0, super_walk=6.5, c_super=0.8`, `t_up=t_dn=0.05`, DR `[20, 70]`, `--mirror 0`).
