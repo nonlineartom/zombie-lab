@@ -57,6 +57,10 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_mutant_arm` **COMPLETE** (140M, `ground=[0.546, 0.465, 0.515, 0.575, 0.407]`, `T=0.51`, `W/kg=5.1`) and `e1_bloated_giant` **COMPLETE** (140M, `ground=[0.438, 0.339, 0.475, 0.494, 0.316]`, `T=0.42`, `rise=0.87`, `W/kg=6.7`, `burst=0.072`); `dr=0` evals running (`eval_w1b.sh`).
   - `e1_humanoid11_s2` at `24.9M/160M` (24k sps, ETA ~00:55Z, `T=0.61-0.65`).
   - Launched **`e1_knuckle_brute`** and **`e1_ball`** (100M steps, 3T each, restored `tlk`, `t_tough=0.40`, DR `[10,50]`, `--mirror 0`).
+- **Wave 1B final `dr=0` gate (~23:42Z):**
+  - `e1_mutant_arm` **PASS**: `any 1.0` reach **17%->57%** (+40 pts), `rec 0/0.6` **100%/94%**, peak **16 W/kg** (2% >15).
+  - `e1_bloated_giant`: `any 1.0` reach **10%->48%** (+38 pts), `rec 0/0.6` **100%/84%** (+11 pts on rubble!), peak **21 W/kg** (20% >15 vs 23 W/kg / 36% baseline); queued 40M-step **`e1_bloated_giant_pow`** (`super_wkg=8.0, c_super=1.2`) to pull cleanly `<= 20 W/kg`.
+  - Active progress: `e1_humanoid11_s2` `45.8M/160M` (`ground=[0.692, 0.589, 0.653, 0.756, 0.534]`, `T=0.61-0.68`, ETA ~01:13Z); `e1_knuckle_brute` `15.7M/100M` (`T=0.69`); `e1_ball` `16.3M/100M` (`T=0.58`).
 
 ## 30 December 2026
 

@@ -247,3 +247,19 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **Launched Cast-2 terrain outliers** (100M steps, 1,020 envs, 3T each, omitting `--tlev` to restore `tlk`, `t_tough=0.40, t_up=t_dn=0.05`, DR `[10,50]` with `dr_sol=0.20, dr_touch=0.15, dr_delay=0.04`, `--mirror 0`):
   - `e1_knuckle_brute` (PID 90660, from `cast2_knuckle_brute.pt`, `w_clamber=7, w_climb=4, c_lift=0.4, vig_muscle=0.6, std_min=0.16`).
   - `e1_ball` (PID 90661, from `cast2_ball.pt`, `w_clamber=7, w_climb=4, c_lift=0.4, p_bear=0.25, std_min=0.16`).
+
+## Wave 1B Final `dr=0` Gate Results & Option B Decision (2026-12-31T23:42Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 694 GiB free.
+- **`e1_mutant_arm` (140M) — PASS:**
+  - `reach.py` (`dr=0`, `n~60`): `blocks 0.4/0.8/1.0` = `73%/32%/23%` | `walls` = `75%/38%/38%` | `any` = `90%/67%/**57%**` (**+40 pts** vs 17% baseline!).
+  - `recover.py` (`0 / 0.6`, 20 s): **100% / 94%** (baseline 99% / 92%).
+  - `eval_power.py`: **peak 16 W/kg** (worst 21, 2% >15, hands 0.04).
+- **`e1_bloated_giant` (140M) — huge gains, 1 W/kg over cap -> queued 40M power-polish (`e1_bloated_giant_pow`):**
+  - `reach.py` (`dr=0`, `n~61`): `blocks 0.4/0.8/1.0` = `70%/33%/23%` | `walls` = `66%/33%/21%` | `any` = `75%/49%/**48%**` (**+38 pts** vs 10% baseline!).
+  - `recover.py` (`0 / 0.6`, 20 s): **100% / 84%** (baseline 99% / **73%, +11 pts!**).
+  - `eval_power.py`: **peak 21 W/kg** (worst 25, 20% >15, hands 0.17; improved from 23 W/kg, 36% >15 baseline).
+  - **Decision:** Run 40M-step power-polish `e1_bloated_giant_pow` (`super_wkg=8.0, super_walk=6.0, c_super=1.2`, DR active, omitting `--tlev`) in the next freed slot (~01:30Z); promote ONLY if peak `<= 20 W/kg` and `any 0.8/1.0` & `rec0.6` stay within `-3 pts` of `e1_bloated_giant`.
+- Active runs (23:42Z):
+  - `e1_humanoid11_s2` (PID 72172): **45.8M / 160M** (20-21k sps, ETA ~01:13Z), `ground=[0.692, 0.589, 0.653, 0.756, 0.534]`, all 11 bodies `T=0.61-0.68`.
+  - `e1_knuckle_brute` (PID 90660): **15.7M / 100M** (13k sps, ETA ~01:30Z), `ground=[0.834, 0.568, 0.746, 0.726, 0.557]`, `T=0.69, rise=0.90, own=0.92, W/kg=6.7`.
+  - `e1_ball` (PID 90661): **16.3M / 100M** (13k sps, ETA ~01:29Z), `ground=[0.616, 0.449, 0.682, 0.678, 0.432]`, `T=0.58, rise=0.80, own=0.82, W/kg=5.8`.
