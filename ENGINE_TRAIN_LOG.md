@@ -152,3 +152,10 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - `e1_one_arm` (PID 23710, 52.2M / 150M, 14.6k sps, ~1.86h left): `ground=[0.195, 0.347, 0.191, 0.362, 0.188]`, `T 0.100 -> 0.256`, `t_ok=0.76-0.84`, `rise=0.84`, `own=0.85`, `W/kg=5.5`.
 - `e1_lanky_stalker` (PID 23711, 48.3M / 150M, 13.5k sps, ~2.10h left): `ground=[0.168, 0.288, 0.165, 0.296, 0.161]`, `T 0.100 -> 0.222`, `t_ok=0.69-0.79`, `rise=0.87`, `own=0.90`, `W/kg=6.8`.
 - **Curriculum pacing fix via `control.json`:** Because `2,046` envs runs half as many episode rounds per million steps as `1,020` envs and `t_ok` sits at `65-84%`, raised symmetric `t_up=t_dn` (`0.03 -> 0.07` on `e1_humanoid11`, `0.03 -> 0.05` on `e1_one_arm` and `e1_lanky_stalker`) so equilibrium stays unchanged at 50% while letting the terrain ladder reach `T ~ 0.7-0.85` within the step budget.
+
+## Wave 1A Check-in #2 — 2h Mark (2026-12-31T19:31Z)
+- Internal SSD: 13 GiB free (untouched). `/Volumes/ogma-store`: 694 GiB free.
+- All 3 `control.json` updates (`t_up=t_dn`) picked up cleanly; `kl=0.015-0.016`.
+- `e1_humanoid11` (PID 23709, 123.1M / 240M, 17k sps, ~1.9h left): `ground=[0.465, 0.505, 0.458, 0.598, 0.418]`, all 11 bodies at `T=0.45-0.53`, `t_ok=0.52-0.63`, `up=0.71-0.79`, `rise=0.71-0.87`, `W/kg=4.4-6.3` (`hoodie_teen 6.0`).
+- `e1_one_arm` (PID 23710, 103.8M / 150M, 14k sps, ~55 min left): `ground=[0.331, 0.465, 0.319, 0.547, 0.300]`, `T=0.41`, `t_ok=0.62`, `rise=0.78`, `own=0.83`, `W/kg=5.5`.
+- `e1_lanky_stalker` (PID 23711, 96.6M / 150M, 13k sps, ~68 min left): `ground=[0.272, 0.377, 0.261, 0.448, 0.243]`, `T=0.33`, `t_ok=0.63`, `rise=0.77`, `own=0.76`, `W/kg=6.9`.

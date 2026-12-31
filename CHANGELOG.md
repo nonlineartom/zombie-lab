@@ -42,9 +42,9 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 
 ### Active run: Wave 1A on `ogma` (M6, `/Volumes/ogma-store`)
 
-- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, DR at 100% ramp): **61.5M check (1h)** — 17.4k sps, `T=0.346→0.400` (`walls=0.432`, `t_ok=0.65–0.71`), `builder` caught up (`up 0.70, rise 0.78`), `W/kg 4.6–6.4`. Raised symmetric `t_up=t_dn=0.07` so the ladder reaches `T≈0.7–0.85` inside 240M steps.
-- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`): **52.2M check (1h)** — 14.6k sps, `T=0.100→0.256` (`blocks=0.347, walls=0.362`, `t_ok=0.76–0.84`), `rise=0.84`, `W/kg=5.5`. Raised symmetric `t_up=t_dn=0.05`.
-- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`): **48.3M check (1h)** — 13.5k sps, `T=0.100→0.222` (`blocks=0.288, walls=0.296`, `t_ok=0.69–0.79`), `rise=0.87`, `W/kg=6.8`. Raised symmetric `t_up=t_dn=0.05`.
+- `e1_humanoid11` (PID 23709, 240M steps, 2,046 envs, 4 threads, from `cast2_people5.pt`, `feeble=0`, full DR): **123.1M check (2h)** — 17k sps, `ground=[0.465, 0.505, 0.458, 0.598, 0.418]`, all 11 at `T=0.45–0.53` (`t_ok=0.52–0.63`), `W/kg 4.4–6.3`.
+- `e1_one_arm` (PID 23710, 150M steps, 1,020 envs, 3 threads, from `one_arm_0650.pt`, full DR): **103.8M check (2h)** — 14k sps, `T=0.41` (`blocks=0.465, walls=0.547`, `t_ok=0.62`), `W/kg=5.5`, ~55 min left.
+- `e1_lanky_stalker` (PID 23711, 150M steps, 1,020 envs, 3 threads, from `lanky_stalker_0650.pt`, full DR): **96.6M check (2h)** — 13k sps, `T=0.33` (`blocks=0.377, walls=0.448`, `t_ok=0.63`), `W/kg=6.9`, ~68 min left.
 
 ## 30 December 2026
 
