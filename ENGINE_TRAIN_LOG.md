@@ -434,3 +434,18 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `office_worker`: `lift_hand_share=0.07`, `hand_share=0.07`, `lift_knee_share=0.45`, `all_fours_s=0.34s`, `peak=16 W/kg` (`hands_used=19/20`).
   - `nurse`: `lift_hand_share=0.07`, `hand_share=0.07`, `lift_knee_share=0.42`, `all_fours_s=0.36s`, `peak=15 W/kg` (`hands_used=17/20`).
 - Stopped early per `< 0.10` rule; launched sharper `e2_hands_v2` (`w_handlift=85, w_hands=2.8, kneel_cap=0.35, c_kneel=30, c_vz=2.2`, 90M steps, seed 303).
+
+### Phase 2 Wave A1 — `e2_hands_v2` (30M Stop), Hands-First Retirement & `e1_hands_humanoid11` Reskin Gate (2027-01-01T13:04Z)
+- `e2_hands_v2` (`w_handlift=85, w_hands=2.8, kneel_cap=0.35, c_kneel=30, c_vz=2.2`, PID `41739`) stopped cleanly at 32.7M steps due to severe reward hacking / complete rise collapse:
+  - 1.3M: `office_worker` `up 0.39 rise 0.30 own 0.44 stand 0.42 v 0.11/0.58 rew 3.07`; `nurse` `up 0.43 rise 0.38 own 0.36 stand 0.56 v 0.12/0.58 rew 3.26`.
+  - 2.6M: `office_worker` `up 0.53 rise 0.53 own 0.35 stand 0.52 v 0.16/0.56 rew 3.41`.
+  - 32.7M: ALL 11 bodies collapsed (`up 0.03-0.09, rise 0.00-0.01, rise0 0.00, own 0.00, stand 0.03-0.11, v -0.01..0.02`), yet `rew` climbed to `3.69-5.90` (`office_worker 5.48, nurse 5.34, riot_officer 5.90`).
+  - `score.py --only rise --trials 20` (30M `latest.pt`): `office_worker` `rose 0/20`, `Floor to standing >12s`, `peak 17 (20) W/kg`; `nurse` `rose 0/20`, `Floor to standing >12s`, `peak 15 (18) W/kg`.
+- **Root cause (`train/zfast/zenv.c:1203`)**: `r_hands` pays `P_w_hands * down * min(fw/0.15, 1) * front + P_w_handlift * down * min(fw, 0.35) * max(front, 0) * clamp(comv, -0.6, 0.6)` per hand. At `w_hands=2.8, w_handlift=85`, staying `down=1` on both hands pays up to `+5.6/step` indefinitely, dominating standing. Below that (`e1_hands_humanoid11` 90M, `e2_hands_humanoid11` 35M), `CLIMBS` knees already stand in `99.7%` of trials (`11-18 W/kg`) with `lift_hand_share=0.05-0.07`. Hands-first tuning retired for Phase 2.
+- `reskin_probe.py runs/e1_hands_humanoid11/latest.pt --n 64 --threads 4` (`dr=0`):
+  - `base_ow`: flat up 74% v 0.28 | `reach0.6` 70%/84% (n=44) | `rec0` 98%/100% | `rec0.6` 98%/100% (**FAIL: 84% < 85%**)
+  - `heavy_p12`: flat up 73% v 0.26 | `reach0.6` 70%/82% (n=44) | `rec0` 98%/100% | `rec0.6` 91%/95% (PASS)
+  - `light_m12`: flat up 74% v 0.28 | `reach0.6` 75%/86% (n=44) | `rec0` 100%/100% | `rec0.6` 100%/100% (PASS)
+  - `long_limb10`: flat up 74% v 0.26 | `reach0.6` 68%/82% (n=44) | `rec0` 100%/100% | `rec0.6` 97%/98% (PASS)
+  - `asym_combo`: flat up 68% v 0.27 | `reach0.6` 59%/80% (n=44) | `rec0` 84%/98% | `rec0.6` 73%/89% (**FAIL: 89% < 90%**)
+- **Decision**: retained current `runs/keep/engine_humanoid11_base.pt` + `runs/keep/engine_hunt_rush11.pt` (`e1_hands_humanoid11/latest.pt` kept locally on `ogma`); proceeding directly to Wave B1 3x3T outlier PPO runs (`e2_bloated_giant`, `e2_ball`, `e2_half_crawler`).
