@@ -58,8 +58,8 @@ void zlab_search_run(const float *w13203, const float x93[93], float *out_along,
 float zlab_escape_bearing(const float *w9245, const float x84[84], float range);
 void zlab_traffic_run(const float *w8626, const float x84[84], float out35[35]);
 void zlab_window_run(const float *blob9017, int body_idx, const float x58[58], float out21[21]);
-/* Morphology-conditioned WindowNetV2: blob = center[58]+gain[58]+m_center[8]+m_gain[8]+w[8005] */
-void zlab_window_v2_run(const float *blob8137, const float x58[58], const float morph8[8], float out21[21]);
+/* Morphology-conditioned WindowNetV2: blob = center[58]+gain[58]+m_center[8]+m_gain[8]+w[7749] */
+void zlab_window_v2_run(const float *blob7881, const float x58[58], const float morph8[8], float out21[21]);
 void zlab_formation_run(const float *blob2561, const float x112[112], float out384[384]);
 
 void zlab_attack_run(const float *w241, float mem8[8], float *prev_gap,

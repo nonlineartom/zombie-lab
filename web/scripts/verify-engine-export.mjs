@@ -174,8 +174,11 @@ for (const pid of allPolicyIds) {
 const brainsIdxPath = resolve(exportRoot, 'brains/index.json');
 check(existsSync(brainsIdxPath), 'Missing brains/index.json');
 const bIdx = JSON.parse(await readFile(brainsIdxPath, 'utf8'));
-check(bIdx.totalBrains === 27, `Expected 27 brains, got ${bIdx.totalBrains}`);
-check(bIdx.totalParams === 67580, `Expected 67580 brain params, got ${bIdx.totalParams}`);
+check(bIdx.totalBrains === 28, `Expected 28 brains, got ${bIdx.totalBrains}`);
+check(bIdx.totalParams === 75329, `Expected 75329 brain params, got ${bIdx.totalParams}`);
+const zbrnPath = resolve(exportRoot, 'brains/brains.zbrn');
+check(existsSync(zbrnPath), 'Missing brains/brains.zbrn');
+if (existsSync(zbrnPath)) { const zb = await readFile(zbrnPath); check(zb.byteLength > 280000 && zb.subarray(0, 8).toString('ascii') === 'ZBRN0001', 'Invalid brains.zbrn header/size'); }
 for (const b of bIdx.brains ?? []) {
   check(!/advisor/i.test(b.name), `Unexpected TrailAdvisor in brains: ${b.name}`);
   const bPath = resolve(exportRoot, 'brains', b.file ?? `${b.name}.json`);

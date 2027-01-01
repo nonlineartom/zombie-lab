@@ -3,9 +3,9 @@
   "excluded": [
     "TrailAdvisor (offline lab planning aid)"
   ],
-  "totalBrains": 27,
-  "totalParams": 67580,
-  "totalFp32Bytes": 270320,
+  "totalBrains": 28,
+  "totalParams": 75329,
+  "totalFp32Bytes": 301316,
   "brains": [
     {
       "name": "swarm_pack",
@@ -303,6 +303,18 @@
       "fp32Bytes": 4440,
       "parityVectors": 16,
       "sha256": "6f162fc0c53b172c64fdb664fafe2cffff012a46e7934b1b36b596c1899aacf0"
+    },
+    {
+      "name": "window_net_v2",
+      "file": "window_net_v2.json",
+      "branch": "train/engine-26-terrain",
+      "arch": "MLP(58+8 morph->64->40->21,tanh)",
+      "cadence": "0.5Hz",
+      "tier": "T0",
+      "params": 7749,
+      "fp32Bytes": 30996,
+      "parityVectors": 32,
+      "sha256": "86edbe3355bd9f6ec60b3e4bc058a9ca15df01bcc39199c3b4b52e29196be779"
     }
   ]
 }

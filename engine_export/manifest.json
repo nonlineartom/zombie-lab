@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2027-01-01T12:25:56.623Z",
+  "generated_at": "2027-01-01T12:27:50.757Z",
   "branch": "train/engine-26-terrain",
   "reskin_base": "engine_humanoid11",
   "pursuit_split": {
@@ -13,8 +13,8 @@
     "pursuit_policies": 2,
     "total_50hz_policies": 19,
     "lite_gated_policies": 11,
-    "brains": 27,
-    "brain_params": 67580
+    "brains": 28,
+    "brain_params": 75329
   },
   "bodies": [
     {
@@ -972,9 +972,9 @@
   },
   "brains": {
     "index": "brains/index.json",
-    "total_brains": 27,
-    "total_params": 67580,
-    "total_fp32_bytes": 270320,
+    "total_brains": 28,
+    "total_params": 75329,
+    "total_fp32_bytes": 301316,
     "excluded": [
       "TrailAdvisor (offline lab planning aid)"
     ]
@@ -1044,13 +1044,13 @@
     "brains/attack_bite.json": "8931a3722e7ed85c214c1932645c0b2afb5e3e7bb04736107ab565a1168e317a",
     "brains/attack_hold.json": "e524a6987e5e1e8628cff05686dfbfa12076517f8ca5676056e81f4ecb9cef8f",
     "brains/attack_net.json": "145fb98d574a55c7d4c23be806ea5bef6a95c7cae0e7a6cf3785d780f3afed98",
-    "brains/brains.zbrn": "3fadc1b4fd40452ad5ba3adf7e0df0a113e8c8922fc6f95d8cd51b6f95428015",
+    "brains/brains.zbrn": "5cf76e7cb13079029797eb2e8821bae1a03698f897bd12abd60abd4860666b14",
     "brains/crowd_attention.json": "04af04f912d7c88f0ffab7c219f02b87d18c37af1ffeaf2c7b35da2d91d463da",
     "brains/escape_net.json": "679b03a3d096a172c8e12b720d8471f13ec6320ee288209444be13959b0911ec",
     "brains/fever_gate.json": "b5fa5c1195cb9af00c3ddc4c7b7110e1d8405eeb22dbe712c2a65108bc7a1fbb",
     "brains/formation_net.json": "ce2dfcab9ab68b024ca8767b942e4184cd48975a8780c4c239df851f9fd71454",
     "brains/hunt_net.json": "24fcecb65a37200b67375b1c930372b010dc0e5a64461471e20c00eb1e30d8fa",
-    "brains/index.json": "4267f5fb3027b84fa97a348a4ae38274d19dc58fa5cf46635a3613bc9c33800d",
+    "brains/index.json": "7394081da397edaf657cdd3be4f889d100b9d504cd6935abc3ccc7dd18218358",
     "brains/lunge_weights.json": "d6b3a4a10c390665e4bb00c8d37d0f1bb70f096d69aa7752ad535b899989ebaf",
     "brains/neck_attention.json": "8ade4780edcddcfa974d2af28cdc390d9dc780f91b2905faa467e97aae745045",
     "brains/pack_pulse.json": "161f4515ae95e512af9ccf578341b82086454ea7c76d1c983f517ae271f2a066",
@@ -1068,6 +1068,7 @@
     "brains/wild_crowd_experts.json": "ff50de079f31dac33a5edf3f952f469905f621a26fdb123e7c01806d0b542dcd",
     "brains/wild_crowd_variants.json": "ad88be39e6cf93d704149336545ae8fc7216e7613c358bccdc47028c7d5bd1f0",
     "brains/window_net.json": "11d7140412e3ee96918fc46c6860b9418414ad06acbd965943505cedc2dc36bd",
+    "brains/window_net_v2.json": "86edbe3355bd9f6ec60b3e4bc058a9ca15df01bcc39199c3b4b52e29196be779",
     "lod/crowd-walk-26.bin": "eb140e3ea4286cf23baab39783f9e4391cb20326be3ad487be66e8ff00dd1320",
     "lod/gait-loops-26.json": "405e1ad1eab194ea4e86926091dd4962fe0498c174cecd65d7af8cae400a274c",
     "lod/promotion-26.bin": "652e35943be18394340d7138b64fdbc01820cbb805c824cb782ec7a8a91d9eec",

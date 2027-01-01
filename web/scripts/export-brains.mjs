@@ -434,6 +434,19 @@ const gitJson = (path) => JSON.parse(execFileSync('git', ['show', `origin/resear
   });
 }
 
+// 16) Include roster-agnostic WindowNetV2 (trained by train/horde/train_window_v2.py) if present
+try {
+  const { readFile: rf } = await import('node:fs/promises');
+  const w2raw = await rf(resolve(brainsDir, 'window_net_v2.json'));
+  const w2 = JSON.parse(w2raw.toString('utf8'));
+  index.push({
+    name: w2.name, file: 'window_net_v2.json', branch: w2.branch, arch: w2.arch,
+    cadence: w2.cadence, tier: w2.tier, params: w2.params, fp32Bytes: w2.params * 4,
+    parityVectors: w2.parity_vectors.length,
+    sha256: createHash('sha256').update(w2raw).digest('hex'),
+  });
+} catch { /* optional if not yet trained */ }
+
 await writeFile(resolve(brainsDir, 'index.json'), JSON.stringify({
   version: 1,
   excluded: ['TrailAdvisor (offline lab planning aid)'],
