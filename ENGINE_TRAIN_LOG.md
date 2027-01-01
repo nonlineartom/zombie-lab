@@ -341,3 +341,13 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - **`t6_big_head/latest.pt` (PROMOTED -> `runs/keep/engine_big_head.pt`):** 9-cell mean **`82.7%` (+4.5 pts; `blocks 1.0`: 78%, `any 1.0`: 95%!)**, `rec 0/0.6` **100/100%** (5s rubble 99%).
   - `e1_big_head/latest.pt`: 9-cell mean `79.2%` (`any 1.0`: 92%), `rec 0/0.6` **100/100%**, peak **15 W/kg** (1% >15, hands 0.20). Kept `t6_big_head` as strict `dr=0` winner (`e1_big_head` archived as DR alt).
 - Active: `e1_tiny_husk` (`37.9M/40M`, ~2 min left), `e1_armless` (`13.7M/40M`, ETA ~04:00Z), `e1_scythe_arm` (`11.8M/40M`, ETA ~04:07Z).
+
+## `tiny_husk` Retained, `e1_armless` Complete & `e1_two_heads` Launched (2027-01-01T04:02Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`tiny_husk` `dr=0` gate (`eval_th.log`) -> RETAINED `runs/keep/cast2_tiny_husk.pt`:**
+  - `cast2_tiny_husk.pt`: 9-cell mean `reach.py` **`75.7%`** (`blocks 1.0`: **65%**), `rec 0/0.6` **100/100%**, peak **16 W/kg** (worst 21, 3% >15).
+  - `e1_tiny_husk/latest.pt`: 9-cell mean `reach.py` `71.2%` (`blocks 1.0`: 48%), `rec 0/0.6` 100/99%, peak 16 W/kg (worst 19, 2% >15). Retained `cast2_tiny_husk.pt` per strict zero-regression rule (`e1_tiny_husk` archived as DR alt).
+- **`e1_armless` FINISHED** (40M DR polish): `tlk=[0.971, 0.809, 0.959, 0.932, 0.796]` (`tlev=0.893`). `dr=0` eval (`eval_arm.sh`, PID 84518) running.
+- **Launched final Cast-2 wildcard `e1_two_heads`** (PID 84515, 40M DR polish, 3T, from `cast2_two_heads.pt`, omitting `--tlev`, `feeble=0, t_tough=0.20`, DR `[5,30]`, `--mirror 0`).
+- Confirmed all hands-up params (`p_fallen`, `kneel_cap`, `p_bear`, `kneel_hand`, `w_hands`, `w_handlift`) exist in `train/zfast/zenv.c`.
+- Active: `e1_scythe_arm` (`37.9M/40M`, ~2.5 min left), `e1_stilt_legs` (`22.2M/40M`, ETA ~04:23Z), `e1_two_heads` (ETA ~04:42Z).

@@ -84,6 +84,7 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_hunt_rush11` **COMPLETE** (`runs/keep/engine_hunt_rush11.pt`: 48M steps, `tlk=[0.310, 0.322, 0.307, 0.321, 0.300]`, matching `hunt_dash_40M.pt` across all 11 humanoids with mild DR).
   - `e1_big_head` **COMPLETE** (40M, `T=0.97`, `dr=0` eval running). Launched `e1_armless` and `e1_scythe_arm` (40M DR polish each, `--mirror 0`) alongside `e1_tiny_husk` (`24.2M/40M`).
 - **`big_head` gate (~03:31Z):** Promoted `t6_big_head/latest.pt` -> `runs/keep/engine_big_head.pt` (9-cell `reach.py` mean **82.7%** vs shipped 78.2% / `e1_big_head` 79.2%; `blocks 1.0` 65->**78%**, `any 1.0` 85->**95%**, `rec 0/0.6` **100/100%**).
+- **`tiny_husk` retained, `e1_armless` complete & `e1_two_heads` launched (~04:02Z):** Retained `cast2_tiny_husk.pt` (9-cell mean **75.7%** vs `e1_tiny_husk` 71.2%, `rec 0/0.6` **100/100%**, peak **16 W/kg**). `e1_armless` **COMPLETE** (40M, `tlk=[0.971, 0.809, 0.959, 0.932, 0.796]`, `dr=0` eval running); launched final Cast-2 wildcard **`e1_two_heads`** (40M DR polish, `--mirror 0`).
 
 ## 30 December 2026
 
