@@ -28,6 +28,8 @@ __pycache__/
 MUJOCO_LOG.TXT
 /web/dist/
 /web/public/lab/
+/web/game/public/lab/
+/web/game/dist/
 /web/.vite/
 /web/results/
 /archive/

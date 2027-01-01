@@ -1,0 +1,71 @@
+// One zombie as it is drawn. It wears its skin over the solver's bodies; the picture never feeds back.
+import * as T from 'three';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { Skin, type RestPose } from '../../src/skin.ts';
+import type { Geom, SlotInfo } from './world.ts';
+
+const V = T.Vector3, Q = T.Quaternion, MAX = 14;
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = new Map<string, Promise<ArrayBuffer>>();
+/** The file only, so that later waves are there when they are needed. */
+export const fetchRig = (id: string) => { let p = files.get(id); if (!p) { p = fetch(`lab/zombies/${id}.glb`).then((r) => { if (!r.ok) throw Error(`${id} did not load`); return r.arrayBuffer(); }); files.set(id, p); p.catch(() => files.delete(id)); } return p; };
+
+const WOUND = `
+float wn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 k=vec4(0.,1.,113.,114.)+dot(i,vec3(1.,113.,57.));vec4 a=fract(sin(k)*43758.5453),b=fract(sin(k+57.)*43758.5453);vec4 z=mix(a,b,f.z);vec2 y=mix(z.xz,z.yw,f.x);return mix(y.x,y.y,f.y);}
+`;
+export class Rig {
+  readonly id: string; readonly skin: Skin; readonly groups = new Map<string, T.Group>(); readonly info: SlotInfo;
+  private wounds = Array.from({ length: MAX }, () => new T.Vector4(0, -99, 0, 0)); private next = 0; private gone = { value: 0 }; private meshes: T.SkinnedMesh[] = []; private bones: T.Mesh[] = []; private rest: Map<string, { p: T.Vector3; q: T.Quaternion }>; private xray = false;
+
+  private constructor(info: SlotInfo, model: T.Object3D, world: T.Group) {
+    this.info = info; this.id = info.id;
+    this.rest = new Map(info.bodies.map(([n], i) => [n, { p: new V(info.restPos[3 * i], info.restPos[3 * i + 1], info.restPos[3 * i + 2]), q: new Q(info.restQuat[4 * i + 1], info.restQuat[4 * i + 2], info.restQuat[4 * i + 3], info.restQuat[4 * i]) }]));
+    for (const [n] of info.bodies) { const g = new T.Group(); this.groups.set(n, g); world.add(g); }
+    const swap = (v: T.Vector3) => new V(v.x, v.z, -v.y), k = info.skull, rest: RestPose = { pos: (n) => { const r = this.rest.get(n); return r ? swap(r.p) : null; }, quat: (n) => this.rest.get(n)?.q.clone() ?? null, skull: k ? { at: swap(new V(k[0], k[1], k[2])), r: k[3] } : null };
+    this.skin = new Skin(model, (n) => this.groups.get(n) ?? null, world.quaternion, rest, true);
+    const v = new V(), uniforms = { wounds: { value: this.wounds }, gone: this.gone };
+    this.skin.root.updateMatrixWorld(true);
+    this.skin.root.traverse((o) => {
+      const m = o as T.SkinnedMesh; if (!m.isMesh) return; if (!m.isSkinnedMesh) { m.castShadow = false; return; }
+      this.meshes.push(m); const n = m.geometry.attributes.position.count, bind = new Float32Array(3 * n);
+      for (let i = 0; i < n; i++) m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).toArray(bind, 3 * i); // where each point of the skin stands in the bind pose: wounds stay on it
+      m.geometry.setAttribute('aBind', new T.BufferAttribute(bind, 3));
+      const mat = m.material as T.MeshStandardMaterial; mat.side = T.FrontSide; mat.envMapIntensity = 1.3;
+      mat.onBeforeCompile = (s) => {
+        Object.assign(s.uniforms, uniforms); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aBind;varying vec3 vBind;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind=aBind;');
+        s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vBind;uniform vec4 wounds[${MAX}];uniform float gone;${WOUND}`)
+          .replace('#include <map_fragment>', `#include <map_fragment>\nfloat gn=wn(vBind*26.)*.65+wn(vBind*71.)*.35;if(gone>0.&&gn<gone)discard;
+            float soak=0.,hole=0.;for(int i=0;i<${MAX};i++){vec3 d=vBind-wounds[i].xyz;if(d.y<0.)d.y*=.42;float l=length(d),r=wounds[i].w;if(r>0.){soak=max(soak,1.-smoothstep(r*.55,r*2.1,l+gn*.05));hole=max(hole,1.-smoothstep(r*.2,r*.42,length(vBind-wounds[i].xyz)+gn*.012));}}
+            diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.008,.006),soak*.88);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.018,.002,.002),hole);`)
+          .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.24,soak);')
+          .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nif(gone>0.)totalEmissiveRadiance+=vec3(1.,.28,.05)*smoothstep(gone+.07,gone,gn)*1.6;');
+      };
+      mat.customProgramCacheKey = () => 'deadweight-skin'; mat.needsUpdate = true;
+    });
+    this.show(false);
+  }
+  static async load(info: SlotInfo, world: T.Group) { const g = await loader.parseAsync((await fetchRig(info.id)).slice(0), ''); return new Rig(info, g.scene, world); }
+
+  /** The solver's own shapes, for the X-ray: they are all there is to shoot at. */
+  shapes(geoms: Geom[], name: (body: number) => string) {
+    for (const b of this.bones) { b.removeFromParent(); b.geometry.dispose(); (b.material as T.Material).dispose(); } this.bones = [];
+    for (const g of geoms) {
+      const [a, b, c] = g.size, geo = g.type === 2 ? new T.SphereGeometry(a, 14, 10) : g.type === 3 ? new T.CapsuleGeometry(a, 2 * b, 5, 12).rotateX(Math.PI / 2) : g.type === 5 ? new T.CylinderGeometry(a, a, 2 * b, 14).rotateX(Math.PI / 2) : new T.BoxGeometry(2 * a, 2 * b, 2 * c);
+      const m = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0x101816, emissive: 0x3fd0a0, emissiveIntensity: 0.42, roughness: 0.6 })); m.position.fromArray(g.pos); m.quaternion.set(g.quat[1], g.quat[2], g.quat[3], g.quat[0]); m.visible = this.xray; m.userData.part = name(g.body); this.groups.get(m.userData.part)?.add(m); this.bones.push(m);
+    }
+  }
+  setXray(on: boolean) { this.xray = on; for (const b of this.bones) b.visible = on; this.show(this.shown); }
+  /** Colour each limb by the strength it has left. */
+  tint(limbs: ArrayLike<number>, o: number, dead: boolean, hp: number) {
+    if (!this.xray) return; for (const b of this.bones) { const n = b.userData.part as string, side = n[0] === 'r' ? 1 : 0, k = dead ? 0 : /^[lr]_(upper|fore|hand)/.test(n) ? limbs[o + side] : /^[lr]_/.test(n) ? limbs[o + 2 + side] : hp; (b.material as T.MeshStandardMaterial).emissive.setHSL(0.44 * k, 0.75, dead ? 0.08 : 0.42); }
+  }
+  shown = false;
+  show(on: boolean) { this.shown = on; this.skin.root.visible = on && !this.xray; for (const g of this.groups.values()) g.visible = on; }
+  clean() { for (const w of this.wounds) w.set(0, -99, 0, 0); this.next = 0; this.gone.value = 0; for (const m of this.meshes) m.castShadow = true; }
+  /** 0 whole, 1 gone to ash. */
+  fade(k: number) { this.gone.value = k; if (k > 0.3) for (const m of this.meshes) m.castShadow = false; }
+  /** p: on the body, in that body's own frame. */
+  wound(body: string, p: T.Vector3, size: number) { const r = this.rest.get(body); if (!r) return; const w = p.clone().applyQuaternion(r.q).add(r.p); this.wounds[this.next++ % MAX].set(w.x, w.z, -w.y, size); }
+  pose() { this.skin.update(); }
+  free() { for (const g of this.groups.values()) g.removeFromParent(); for (const b of this.bones) { b.geometry.dispose(); (b.material as T.Material).dispose(); } this.skin.root.removeFromParent(); this.skin.dispose(); files.delete(this.id); }
+}
