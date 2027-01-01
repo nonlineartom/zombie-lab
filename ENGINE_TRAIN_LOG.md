@@ -333,3 +333,11 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `e1_armless` (PID 35423, from `cast2_armless.pt`).
   - `e1_scythe_arm` (PID 35424, from `cast2_scythe_arm.pt`).
 - Active: `e1_tiny_husk` (`24.2M/40M`, `ground=[0.975, 0.886, 0.971, 0.954, 0.842]`, ETA ~03:28Z), `e1_armless`, `e1_scythe_arm`.
+
+## `e1_big_head` Gate -> `t6_big_head` Promoted (2027-01-01T03:31Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`big_head` `dr=0` comparison (`eval_bh.log`):**
+  - `cast2_big_head.pt`: 9-cell mean `reach.py` `78.2%` (`blocks 1.0`: 65%, `any 1.0`: 85%), `rec 0/0.6` **100/100%**.
+  - **`t6_big_head/latest.pt` (PROMOTED -> `runs/keep/engine_big_head.pt`):** 9-cell mean **`82.7%` (+4.5 pts; `blocks 1.0`: 78%, `any 1.0`: 95%!)**, `rec 0/0.6` **100/100%** (5s rubble 99%).
+  - `e1_big_head/latest.pt`: 9-cell mean `79.2%` (`any 1.0`: 92%), `rec 0/0.6` **100/100%**, peak **15 W/kg** (1% >15, hands 0.20). Kept `t6_big_head` as strict `dr=0` winner (`e1_big_head` archived as DR alt).
+- Active: `e1_tiny_husk` (`37.9M/40M`, ~2 min left), `e1_armless` (`13.7M/40M`, ETA ~04:00Z), `e1_scythe_arm` (`11.8M/40M`, ETA ~04:07Z).
