@@ -62,6 +62,14 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_bloated_giant`: `any 1.0` reach **10%->48%** (+38 pts), `rec 0/0.6` **100%/84%** (+11 pts on rubble!), peak **21 W/kg** (20% >15 vs 23 W/kg / 36% baseline); queued 40M-step **`e1_bloated_giant_pow`** (`super_wkg=8.0, c_super=1.2`) to pull cleanly `<= 20 W/kg`.
   - Active progress: `e1_humanoid11_s2` `45.8M/160M` (`ground=[0.692, 0.589, 0.653, 0.756, 0.534]`, `T=0.61-0.68`, ETA ~01:13Z); `e1_knuckle_brute` `15.7M/100M` (`T=0.69`); `e1_ball` `16.3M/100M` (`T=0.58`).
 
+## 1 January 2027 — `e1_humanoid11_s2`, `e1_knuckle_brute`, `e1_ball` Complete (`train/engine-26-terrain`)
+
+- **`e1_humanoid11_s2` COMPLETE (160M, 400M cumulative):** final `tlk=[0.853, 0.633, 0.798, 0.805, 0.613]` (`tlev=0.740`), all 11 humanoids at **`T=0.69-0.80`** (`W/kg 4.2-6.0`) with full DR — matching `cast2_people5.pt` on broken/rubble/mixed.
+- **`e1_knuckle_brute` COMPLETE (100M):** final `tlk=[0.923, 0.631, 0.833, 0.783, 0.610]` (`tlev=0.756`, **+5.6 to +10.6 pts** across all 5 kinds vs shipped `cast2_knuckle_brute.pt`).
+- **`e1_ball` COMPLETE (100M):** final `tlk=[0.666, 0.480, 0.762, 0.705, 0.459]` (`tlev=0.614`, +8.6 pts on rubble vs `cast2_ball.pt`).
+- **Gate eval running** (`eval_h11s2_kb_ball.sh`: `dr=0` + DR-stressed 5-body comparison + `reskin_probe.py`).
+- **Launched next wave** (`--mirror 0`, omitting `--tlev`): `e1_half_crawler` (100M from `t5_half_crawler/latest.pt`), `e1_bloated_giant_pow` (40M power-polish), and `e1_one_leg` (40M DR polish from `t2_one_leg/latest.pt`).
+
 ## 30 December 2026
 
 **Crowd behaviour**

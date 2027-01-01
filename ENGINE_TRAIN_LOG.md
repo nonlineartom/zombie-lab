@@ -263,3 +263,18 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `e1_humanoid11_s2` (PID 72172): **45.8M / 160M** (20-21k sps, ETA ~01:13Z), `ground=[0.692, 0.589, 0.653, 0.756, 0.534]`, all 11 bodies `T=0.61-0.68`.
   - `e1_knuckle_brute` (PID 90660): **15.7M / 100M** (13k sps, ETA ~01:30Z), `ground=[0.834, 0.568, 0.746, 0.726, 0.557]`, `T=0.69, rise=0.90, own=0.92, W/kg=6.7`.
   - `e1_ball` (PID 90661): **16.3M / 100M** (13k sps, ETA ~01:29Z), `ground=[0.616, 0.449, 0.682, 0.678, 0.432]`, `T=0.58, rise=0.80, own=0.82, W/kg=5.8`.
+
+## `e1_humanoid11_s2`, `e1_knuckle_brute`, `e1_ball` Complete & Next Wave Launched (2027-01-01T01:36Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 694 GiB free.
+- **`e1_humanoid11_s2` FINISHED** (160M steps, 400M cumulative from `cast2_people5.pt`, PID 72172 exited cleanly):
+  - Final `tlk`: **`[0.853, 0.633, 0.798, 0.805, 0.613]`** (`tlev=0.740`, catching `cast2_people5.pt` `[0.853, 0.686, 0.806, 0.866, 0.615]` on broken/rubble/mixed WITH full DR and 11 bodies!).
+  - All 11 bodies finished at **`T=0.69-0.80`**: `chef 0.80, runner 0.80, nurse 0.77, bride 0.76, riot_officer 0.75, old_woman 0.75, hoodie_teen 0.73, office_worker 0.70, farmer 0.70, builder 0.69, hoodie_premium 0.69`; mean `W/kg=4.2-6.0`.
+- **`e1_knuckle_brute` FINISHED** (100M steps, PID 90660 exited cleanly):
+  - Final `tlk`: **`[0.923, 0.631, 0.833, 0.783, 0.610]`** (`tlev=0.756`, up from `cast2_knuckle_brute.pt` `[0.817, 0.572, 0.732, 0.722, 0.554]`, +5.6 to +10.6 pts across all 5 kinds!), `T=0.76, rise=0.87, own=0.89, W/kg=6.8`.
+- **`e1_ball` FINISHED** (100M steps, PID 90661 exited cleanly):
+  - Final `tlk`: **`[0.666, 0.480, 0.762, 0.705, 0.459]`** (`tlev=0.614`, up from `cast2_ball.pt` `[0.614, 0.463, 0.676, 0.697, 0.437]`), `T=0.61, rise=0.72, own=0.79, W/kg=5.8`.
+- **Gate eval (`eval_h11s2_kb_ball.sh`, PID 30509, 2T) launched:** `dr=0` `reach.py`/`recover.py`/`eval_power.py` + DR-stressed 5-body `reach.py` vs `cast2_people5.pt` + `reskin_probe.py`.
+- **Next wave launched (3 concurrent, 9T, `--mirror 0`, omitting `--tlev`):**
+  - `e1_half_crawler` (PID 30504, 100M, from `t5_half_crawler/latest.pt`, `cr_flat=0.42, w_clamber=4, p_fallen=0.35, std_min=0.14`, DR `[10,50]`).
+  - `e1_bloated_giant_pow` (PID 30505, 40M, from `e1_bloated_giant/latest.pt`, `super_wkg=8.0, super_walk=6.0, c_super=1.2, t_tough=0.20`, DR active).
+  - `e1_one_leg` (PID 30506, 40M DR polish, from `t2_one_leg/latest.pt`, `t_tough=0.20, std_min=0.12`, DR `[5,30]`).
