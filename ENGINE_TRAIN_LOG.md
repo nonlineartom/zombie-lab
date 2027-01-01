@@ -455,3 +455,18 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `e2_bloated_giant` (seed 310, `T=0.530`, `burst 0.126->0.048`): 9-cell mean `45.89% -> 47.00%` (`+1.11 pp`; `walls 0.8: 35->41%`, `walls 1.0: 23->31%`, `any 0.8: 48->50%`, `any 1.0: 43%`), `rec 0: 100%->100%`, `rec 0.6: 84%->81%` (**-3 pp**), `peak 21->20 W/kg` (over 15 W/kg `20%->15%`). **FAIL strict gate** (`rec 0.6` drop `-3 pp < -1 pp`) — retained `runs/keep/engine_bloated_giant.pt` (`e2_bloated_giant/latest.pt` kept locally on `ogma`).
   - `e2_ball` (seed 311, `T=0.651` vs `0.577`): 9-cell mean **`49.22% -> 54.33%` (`+5.11 pp`**, beat 8/9 cells; `walls 1.0: 21->38%`, `blocks 0.8: 34->44%`, `any 0.8: 62->64%` `21s->16s`, `any 1.0: 45->52%` `26s`), `rec 0: 100%->100%`, `rec 0.6: 90%->92%` (`+2 pp`), `peak 13 W/kg` (over 15 W/kg `0%`). **PASS -> PROMOTED** to `runs/keep/engine_ball.pt`, exported under invariant policy ID `--id cast2_ball` (`assist=0.00`, INT8w `173,500 B`, `max_err(exp2_p3)=0.01982`, clamped `tlev=0.651`).
   - `e2_half_crawler` (seed 312, `T=0.378` vs `0.352`): 3-level `terrain_eval` `49/38/28% (38.33%) -> 46/38/27% (37.00%)` (**-1.33 pp**), `rec 0/0.6: 71/74% -> 69/72%`, `peak 9 W/kg` (worst `15->13`). **FAIL** — retained `runs/keep/engine_half_crawler.pt`.
+
+### Phase 2 Wave C & D — Lite Re-Distillation, LOD Re-Export & Final Verification (2027-01-01T15:30Z)
+- Re-distilled 9 Lite nets (2 parallel MPS lanes, `--passes 12 --envs 512 --steps 512 --epochs 12 --terrain --export-pt` + `export_int8w.py`), strictly gated at `dr=0`:
+  - **FAIL → PASS (+3):** `engine_one_arm` (`208,144`, `70,504 B`, `any0.8: 57→61%`, `any1.0: 38→39%`, `rec: 0/+1pp`), `cast2_stilt_legs` (`208,144`, `71,516 B`, `any0.8: 75→72% [-3pp]`, `any1.0: 63→61% [-2pp]`, `rec: +1/0pp`), `engine_one_leg` (`176,128`, `53,452 B`, `came: 73.7→71.7% [-2pp]`, `rec: 0/0pp`).
+  - **PASS → FAIL (-1):** `cast2_ball` vs upgraded `engine_ball.pt` (`176,128`, `58,108 B`, `any0.8: 39→42%`, `any1.0: 34→29% [-5pp]`, `rec: 0/0pp`) — routed to `policies_int8w/` to retain full `+5.11 pp` teacher gain.
+  - **Remained FAIL (reverted to HEAD `<0.04` INT8w parity):** `engine_mutant_arm` (`any1.0: -4pp`), `engine_lanky_stalker` (`any1.0: -6pp`), `engine_bloated_giant` (`any1.0: -4pp`), `engine_knuckle_brute` (`any0.8: -6pp`, 208x144 `max_err=0.05843`), `cast2_tiny_husk` (`any1.0: -6pp`, 208x144 `max_err=0.04450`).
+- **Final Lite track:** **13/19 PASS** (**20/26 bodies** on `policies_lite/`; **6/19** on `policies_int8w/`), active mixed runtime track **`1.69 MiB` (`1,773,056 B`)** (vs `2.94 MiB` all-INT8w, `16.09 MiB` FP32 JSON). All temporary `student.pt` deleted.
+- **Wave D verification (ALL exit 0):**
+  - `export-lod-26.mjs ../engine_export`: 26/26 `lowFrames=0` (`ball` `cost=0.0000`, `crowd-walk-26.bin` `1,236,496 B`, `promotion-26.bin` `114,332 B`).
+  - `build-engine-manifest.mjs`: 26 bodies, 19 policies (13 lite-gated), 201 hashed files.
+  - `engine_sdk/` `make clean && make test`: **5/5 PASS** (`test_int8w_parity` 38/38 `worst=0.02690/0.03557`, `4.77 us/z` Lite 1T NEON; `test_brains_parity.py` 26/26 `max_err=5.72e-6`; `test_heightfield` `15.81 us` 64z×51p; `test_horde_10k` `1.02–1.58 ms/f` 1T `drift=0.0`; `test_cpp_compat` C++17 OK).
+  - `verify-engine-export.mjs`: `ok: true`, `maxFp32SelfTest=2.98e-7`, `maxInt8Exp2P3Err=0.03557`, `liteGatedCount=13`, 28 brains / 75,329 params, 0 `.pt`.
+  - `check-attention-handoff.mjs`: `ok: true`, `maxSwitchDrift=0`, `parityMaxErr=2.97e-8`, `1.304 ms/tick`.
+  - `terrain_parity` (`cast2_ball`): `2.1e-6` obs / `2.4e-7 m` qpos OK.
+  - `web` clean `build` (`23 controllers`) / `test` (`autopilot` 27/27) / `test:hunt`: ALL PASS. Static `web/public/crowd-walk.bin` and `evidence/promotion/promotion.bin` untouched.

@@ -1,6 +1,6 @@
 # Zombie Lab `engine_export/` — 26-Body Engine Integration Package
 
-Self-contained, hash-verified export produced on branch `train/engine-26-terrain` for integrating all **26 Zombie Lab bodies**, **19 50 Hz locomotion/pursuit policies**, **27 portable 5 Hz / contact / attention brains**, and **26-body LOD pose & promotion banks** into a custom destructible-environment survival game engine.
+Self-contained, hash-verified export produced on branch `train/engine-26-terrain` for integrating all **26 Zombie Lab bodies**, **19 50 Hz locomotion/pursuit policies**, **28 portable 5 Hz / contact / attention brains** (incl. morphology-conditioned `window_net_v2` + packed `brains/brains.zbrn`), and **26-body LOD pose & promotion banks** into a custom destructible-environment survival game engine.
 
 > Zero `.pt` checkpoints are stored inside `engine_export/`. Full integration guide, before/after tables, and backend trade-offs live in [`../docs/ENGINE_INTEGRATION.md`](../docs/ENGINE_INTEGRATION.md).
 
@@ -14,11 +14,11 @@ Self-contained, hash-verified export produced on branch `train/engine-26-terrain
 | `bodies/` | 528 KB | All 26 `*.xml` + `*.json` body rigs plus `characters.json` (53 files). XML SHA-256s match `policy.meta.model_sha256`. |
 | `policies/<id>/policy.json` | 16 MB | 19 FP32 v2 policy bundles (17 locomotion + 2 pursuit: `hunt_dash`, `hunt_rush11`). Each verified `selfTest() < 2e-4` (observed max `2.98e-7`). |
 | `policies_int8w/<id>/` | 3.5 MB | Per-row symmetric INT8-weight (`zlab-int8w-v1`) quantization of all 19 teacher policies (`100–173.5 KB` each, `max_err(exp2_p3) <= 0.02690`). |
-| `policies_lite/<id>/` | 7.3 MB | 8-pass terrain-DAgger distilled student MLPs (`176,128` standard / `144,112` crawlers) in FP32 (`policy.json`) + `zlab-int8w-v1` (`35.5–58.1 KB` each). **11/19 passed strict `dr=0` gates** (18/26 bodies); 8/19 route to `policies_int8w/`. |
-| `brains/` | 1.7 MB | 27 portable brains (`67,580` params, `263.98 KB FP32`) from `main` (24 brains, `62,002`p) + `research/crowd-attention` (3 brains, `5,578`p; `TrailAdvisor` excluded), with parity vectors and `brains/index.json`. |
+| `policies_lite/<id>/` | 7.5 MB | Terrain-DAgger distilled student MLPs (`144,112`–`208,144`) in FP32 (`policy.json`) + `zlab-int8w-v1` (`35.5–71.5 KB` each). **13/19 passed strict `dr=0` gates** (20/26 bodies); 6/19 route to `policies_int8w/`. |
+| `brains/` | 2.0 MB | 28 portable brains (`75,329` params, incl. `window_net_v2` `7,749`p) + zero-JSON mmap-ready `brains.zbrn` (`ZBRN0001`, 29 entries, `296.89 KB FP32`) from `main` + Phase 2 (25 brains) + `research/crowd-attention` (3 brains; `TrailAdvisor` excluded). |
 | `lod/` | 1.3 MB | `crowd-walk-26.bin` (`1,236,496 B`), `promotion-26.bin` (`114,332 B`), `gait-loops-26.json` — all 26 bodies `lowFrames === 0`. |
 
-Total package size: **~30 MB** (FP32 + INT8w + Lite tracks combined; runtime INT8w/Lite footprint for all 19 active nets is **~1.77 MB** using each body's `recommended_runtime_track`).
+Total package size: **~31 MB** (FP32 + INT8w + Lite tracks combined; active mixed INT8w/Lite runtime footprint for all 19 nets is **`1.69 MiB` (`1,773,056 B`)** using each body's `recommended_runtime_track`).
 
 ---
 
@@ -29,7 +29,7 @@ Total package size: **~30 MB** (FP32 + INT8w + Lite tracks combined; runtime INT
   - `cast2_people5` (5 Cast-2 people) → `hunt_dash` (`policy_id: "hunt_dash"`, `assist_level === 0`, `speed_cmd: 1.82`).
   - `engine_humanoid11` (6 Cast-1 humanoids + future skins) → `hunt_rush11` (`policy_id: "hunt_rush11"`, `assist_level === 0`, `speed_cmd: 1.82`).
 - `manifest.reskin_base`: `"engine_humanoid11"` (universal humanoid base for skin `#27+`; tested zero-shot via `train/reskin_probe.py`).
-- `recommended_runtime_track`: `"policies_lite"` for the 11 gated Lite nets (covering 18/26 bodies), `"policies_int8w"` for the 8 fallback nets (`engine_one_arm`, `engine_mutant_arm`, `engine_lanky_stalker`, `engine_bloated_giant`, `engine_knuckle_brute`, `engine_one_leg`, `cast2_tiny_husk`, `cast2_stilt_legs`).
+- `recommended_runtime_track`: `"policies_lite"` for the 13 gated Lite nets (covering 20/26 bodies), `"policies_int8w"` for the 6 fallback nets (`engine_mutant_arm`, `engine_lanky_stalker`, `engine_bloated_giant`, `engine_knuckle_brute`, `cast2_tiny_husk`, `cast2_ball`).
 
 ---
 
@@ -63,7 +63,7 @@ Little-endian `Float32Array`:
 `{ version: 1, bodyCount: 26, totalLinks, samples: 120, dt, crawlers: ["legless","one_leg","half_crawler"], loops: [...] }` where every entry carries `{ id, policy, crawler, bodyCount, qSize, nAct, travelM, start, end, frames, seconds, distanceM, dx, dy, nominalSpeed, bearingRad, seamCost, lowFrames }`.
 
 ### 5. `brains/index.json`
-Lists all 27 brains (`67,580` params, `263.98 KB FP32`), source branch (`main` vs `research/crowd-attention`), cadence (`50Hz`, `5Hz`, `1.25Hz`, `0.5Hz`, `contact`, `1x/approach`, `1x/episode`), tier, SHA-256 digest, and `>= 16` parity vectors per runnable brain (4–5 summary entries for lookup tables `lunge_weights`/`style_weights`). `TrailAdvisor` is excluded as an offline lab planning aid.
+Lists all 28 brains (`75,329` params, packed alongside metadata into `brains/brains.zbrn` `296.89 KB FP32`), source branch (`main` / `train/engine-26-terrain` / `research/crowd-attention`), cadence (`50Hz`, `5Hz`, `1.25Hz`, `0.5Hz`, `contact`, `1x/approach`, `1x/episode`), tier, SHA-256 digest, and parity vectors per runnable brain (`window_net_v2`: 32 vectors incl. 6 synthetic unseen skins). `TrailAdvisor` is excluded as an offline lab planning aid.
 
 ---
 
@@ -72,8 +72,9 @@ Lists all 27 brains (`67,580` params, `263.98 KB FP32`), source branch (`main` v
 Run from repo root or `web/`:
 
 ```bash
-# 1. Re-export 27 portable brains (reads research/crowd-attention via git show)
+# 1. Re-export 28 portable brains and pack brains.zbrn
 (cd web && node scripts/export-brains.mjs ../engine_export)
+(cd web && node scripts/pack-brains-bin.mjs ../engine_export)
 
 # 2. Re-export 26-body LOD & promotion banks from engine_export/policies/
 (cd web && node scripts/export-lod-26.mjs ../engine_export)

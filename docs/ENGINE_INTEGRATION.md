@@ -12,10 +12,10 @@ Companion performance architecture study: [`MID_TIER_PC_OPTIMIZATION.md`](MID_TI
 - **Zero-regression humanoid split (Option A):** retained `cast2_people5` + `hunt_dash` for the 5 Cast-2 people (`riot_officer`, `bride`, `chef`, `old_woman`, `runner`), and promoted `engine_humanoid11` + `hunt_rush11` for the 6 Cast-1 humanoids (`office_worker`, `nurse`, `builder`, `hoodie_teen`, `farmer`, `hoodie_premium`) + **universal zero-shot reskin base (`#27+`)**.
 - **Cast-1 terrain uplift:** `any 1.0` reach jumped from **10–43%** (flat baselines) to **41–81%**, `rec 0 / 0.6` reached **99–100% / 84–100%** (legged), and `legless` `terrain_eval` jumped `70/52/46% → 77/69/60%` with falls cut more than in half.
 - **Cast-2 outlier & DR polish:** promoted **4** strict winners (`knuckle_brute`, `one_leg`, `half_crawler`, `big_head`); retained **6** shipped baselines (`ball`, `tiny_husk`, `armless`, `scythe_arm`, `stilt_legs`, `two_heads`) where `e1` polish did not strictly win at `dr=0`.
-- **Portable 5 Hz / contact / attention brains:** all **27 brains (`67,580` params, `263.98 KB FP32`)** exported with parity vectors (`TrailAdvisor` excluded). Persistent-ID Tier-1↔Tier-0 handoff verified across 1,000 walkers (`maxSwitchDrift = 0`, `1.31 ms/tick` single-thread JS on M6).
-- **Compression & distillation:** all 19 teacher nets exported as `zlab-int8w-v1` (`100–173.5 KB`, `max_err(exp2_p3) <= 0.02690`) and distilled via 8-pass terrain-DAgger into `policies_lite/` (`35.5–58.1 KB` INT8w, ~**11.7×** smaller than FP32). **11/19 passed strict `dr=0` gates** (all 4 shared nets + 7 wildcards = **18/26 bodies** recommended on `policies_lite/`); **8/19** route automatically to `policies_int8w/`.
+- **Portable 5 Hz / contact / attention brains:** all **28 brains (`75,329` params; packed into zero-JSON mmap-ready `brains/brains.zbrn`, `296.89 KB`)** exported with parity vectors (`TrailAdvisor` excluded). Includes morphology-conditioned **`WindowNetV2`** (`7,749` params, `90.06%` agree / `83.91%` leave-4-out) for unseen reskins `#27+`. Persistent-ID Tier-1↔Tier-0 handoff verified across 1,000 walkers (`maxSwitchDrift = 0`, `1.30 ms/tick` single-thread JS on M6).
+- **Compression & distillation (Phase 2):** all 19 teacher nets exported as `zlab-int8w-v1` (`100–173.5 KB`, `max_err(exp2_p3) <= 0.02690`) and distilled via terrain-DAgger (8–12 pass; widened `[208,144]` on 2 newly promoted wildcards) into `policies_lite/` (`35.5–71.5 KB` INT8w). **13/19 passed strict `dr=0` gates** (all 4 shared nets + 9 wildcards = **20/26 bodies** recommended on `policies_lite/`); **6/19** route automatically to `policies_int8w/`. Active mixed runtime track: **`1.69 MiB` (`1,773,056 B`)**.
 - **26-body LOD & promotion banks:** all **26/26 bodies** exported clean flat-ground stride loops (`lowFrames = 0`, seam cost `0.0002–0.0031`).
-- **Verification:** `check_env.py` (9/9 OK), `terrain_parity` (5/5 OK), `verify-engine-export.mjs` (`ok: true`), `check-attention-handoff.mjs` (`ok: true`), `npm --prefix web run build`, `test`, and `test:hunt` all exit `0`.
+- **Verification:** zero-dep C11/C++17 `engine_sdk/` `make test` (**5/5 suites**: INT8w 38/38, brains 26/26, heightfield, 10k horde, C++17 compat), `verify-engine-export.mjs` (`ok: true`), `check-attention-handoff.mjs` (`ok: true`), `check_env.py` (9/9 OK), `terrain_parity` (6/6 OK incl. upgraded `cast2_ball`), `npm --prefix web run build`, `test`, and `test:hunt` all exit `0`.
 
 ---
 
@@ -42,7 +42,7 @@ Cast-1 legged bodies were first scaled to Cast-2 `CLIMBS` (`8c4aec4`). Baseline 
 | 15 | `old_woman` | 2 | `cast2_people5` (ret.) | `hunt_dash` | 47% survive† / 29% reach* | retained | 100 / 98% | **10** | `policies_lite` |
 | 16 | `runner` | 2 | `cast2_people5` (ret.) | `hunt_dash` | 78% survive† / 79% reach* | retained | 99 / 99% | **19** | `policies_lite` |
 | 17 | `knuckle_brute` | 2 | `engine_knuckle_brute` | — | 52%† (walls 0.8: 27%) | **58%†** (walls 0.8: 45%) | 99 / 99% | **19** | `policies_int8w` |
-| 18 | `ball` | 2 | `cast2_ball` (ret.) | — | 9-cell mean 48.9%† | retained (vs 48.6%) | 100 / 90% | **13** | `policies_lite` |
+| 18 | `ball` | 2 | `cast2_ball` (`e2_ball`) | — | 9-cell mean 49.2%† | **54.3%†** (`+5.1 pp`, `walls 1`: 21→38%) | 100 / **92%** | **13** | `policies_int8w` |
 | 19 | `half_crawler` | 2 | `engine_half_crawler` | — | 46/30/28% (0.25–0.75) | **49/38/28%** | 71 / 74% | **9** (0% >15) | `policies_lite` |
 | 20 | `one_leg` | 2 | `engine_one_leg` | — | 79/76/72% (`rec`: 91/87%) | **77/74/70%** (`rec`: **100/100%**) | **100 / 100%** | **16** (0% >15) | `policies_int8w` |
 | 21 | `big_head` | 2 | `engine_big_head` (`t6`) | — | 9-cell mean 78.2%† (`any 1`: 85%) | **82.7%†** (`any 1`: **95%**) | 100 / 100% | **15** (1% >15) | `policies_lite` |
@@ -93,9 +93,9 @@ When evaluated head-to-head against shipped `cast2_people5.pt` on the 5 Cast-2 p
 
 ---
 
-## 5. INT8w Quantization & 8-Pass Terrain-DAgger Distillation (`policies_lite/`)
+## 5. INT8w Quantization & Terrain-DAgger Distillation (`policies_lite/`)
 
-All 19 teacher policies were quantized via `train/export_int8w.py` (`zlab-int8w-v1`, per-row symmetric INT8 weights, FP16 scales/biases, FP32 obs norm, `elu_exp2_p3`) and distilled via `train/student_distill.py --terrain --passes 8 --steps 512 --envs 256 --epochs 10 --device mps` (`144,112` for 3 crawlers, `176,128` for 16 others).
+All 19 teacher policies were quantized via `train/export_int8w.py` (`zlab-int8w-v1`, per-row symmetric INT8 weights, FP16 scales/biases, FP32 obs norm, `elu_exp2_p3`) and distilled via `train/student_distill.py --terrain --device mps` (8-pass baseline `144,112` crawlers / `176,128` std; Phase 2 12-pass `envs=512, epochs=12` promoted `engine_one_arm` & `cast2_stilt_legs` at `208,144` and `engine_one_leg` at `176,128`).
 
 Gating (`dr=0`): legged locomotion (`reach.py --levels .8,1.0 --kinds 0 --n 256`, drop `<= 3 pp` + `recover.py 0/0.6`, drop `<= 2 pp`), crawlers (`terrain_eval.py .25/.50/.75 --n 128`, drop `<= 3 pp` + `recover.py 0/0.6`, drop `<= 2 pp`), pursuit (`up >= 0.80`, `|dv| <= 5%`, `nans = 0`).
 
@@ -105,23 +105,23 @@ Gating (`dr=0`): legged locomotion (`reach.py --levels .8,1.0 --kinds 0 --n 256`
 | `cast2_people5` | loco (5) | 170,138 | 173,500 B | 0.02238 | `176,128` / 55,754 | 58,108 B | 0.03557 | `any0.8` +0.0, `any1.0` -1.2, `rec` +0.0/-1.2 pp | **PASS** |
 | `hunt_dash` | pursuit (5) | 170,138 | 173,500 B | 0.02517 | `176,128` / 55,754 | 58,108 B | 0.03401 | `up` 0.945→0.955, `dv` -0.04%, `nans` 0 | **PASS** |
 | `hunt_rush11` | pursuit (11†) | 170,138 | 173,500 B | 0.01934 | `176,128` / 55,754 | 58,108 B | 0.03122 | `up` 0.895→0.881, `dv` -3.03%, `nans` 0 | **PASS** |
-| `engine_one_arm` | loco | 168,345 | 171,672 B | 0.01636 | `176,128` / 54,921 | 57,240 B | 0.02318 | `any0.8` -10.0, `any1.0` +0.0, `rec` +0.0/-1.0 pp | FAIL → INT8w |
+| `engine_one_arm` | loco | 168,345 | 171,672 B | 0.01636 | `208,144` / 68,041 | 70,504 B | 0.02655 | `any0.8` +4.0, `any1.0` +1.0, `rec` +0.0/+1.0 pp (12p) | **PASS** |
 | `engine_mutant_arm` | loco | 170,138 | 173,500 B | 0.01442 | `176,128` / 55,754 | 58,108 B | 0.02439 | `any0.8` -5.0, `any1.0` -3.0, `rec` +0.0/+0.0 pp | FAIL → INT8w |
 | `engine_lanky_stalker` | loco | 170,138 | 173,500 B | 0.01549 | `176,128` / 55,754 | 58,108 B | 0.02268 | `any0.8` +3.0, `any1.0` -5.0, `rec` +0.0/-1.0 pp | FAIL → INT8w |
 | `engine_bloated_giant` | loco | 170,138 | 173,500 B | 0.01910 | `176,128` / 55,754 | 58,108 B | 0.02201 | `any0.8` +0.0, `any1.0` -6.0, `rec` +0.0/-1.0 pp | FAIL → INT8w |
 | `engine_legless` | crawl | 101,902 | 104,508 B | 0.01693 | `144,112` / 36,110 | 37,948 B | 0.01577 | `came` 68.7→65.7 (-3.0), `rec` +0.0/+1.0 pp | **PASS** |
 | `engine_knuckle_brute` | loco | 170,138 | 173,500 B | 0.01964 | `176,128` / 55,754 | 58,108 B | 0.02673 | `any0.8` -4.0, `any1.0` -2.0, `rec` +0.0/-1.0 pp | FAIL → INT8w |
-| `cast2_ball` | loco | 170,138 | 173,500 B | 0.01851 | `176,128` / 55,754 | 58,108 B | 0.03732 | `any0.8` +1.0, `any1.0` -3.0, `rec` -1.0/+1.0 pp | **PASS** |
+| `cast2_ball` | loco | 170,138 | 173,500 B | 0.01982 | `176,128` / 55,754 | 58,108 B | 0.02768 | `any0.8` +3.0, `any1.0` -5.0, `rec` +0.0/+0.0 pp vs `e2_ball` | FAIL → INT8w |
 | `engine_half_crawler` | crawl | 97,546 | 100,036 B | 0.01867 | `144,112` / 33,786 | 35,508 B | 0.02568 | `came` 38.3→35.7 (-2.7), `rec` +0.0/+0.0 pp | **PASS** |
-| `engine_one_leg` | crawl | 108,820 | 111,612 B | 0.01905 | `144,112` / 39,812 | 41,836 B | 0.03176 | `came` 73.7→70.0 (-3.7), `rec` +0.0/+0.0 pp | FAIL → INT8w |
+| `engine_one_leg` | crawl | 108,820 | 111,612 B | 0.01905 | `176,128` / 51,284 | 53,452 B | 0.03222 | `came` 73.7→71.7 (-2.0), `rec` +0.0/+0.0 pp (12p) | **PASS** |
 | `engine_big_head` | loco | 170,138 | 173,500 B | 0.01981 | `176,128` / 55,754 | 58,108 B | 0.02855 | `any0.8` +0.0, `any1.0` +0.0, `rec` +0.0/+0.0 pp | **PASS** |
 | `cast2_tiny_husk` | loco | 170,138 | 173,500 B | 0.01988 | `176,128` / 55,754 | 58,108 B | 0.02707 | `any0.8` -1.0, `any1.0` -7.0, `rec` +0.0/-1.0 pp | FAIL → INT8w |
 | `cast2_armless` | loco | 166,552 | 169,844 B | 0.01531 | `176,128` / 54,088 | 56,372 B | 0.03259 | `any0.8` +2.0, `any1.0` +2.0, `rec` +0.0/-1.0 pp | **PASS** |
 | `cast2_scythe_arm` | loco | 170,138 | 173,500 B | 0.01278 | `176,128` / 55,754 | 58,108 B | 0.02640 | `any0.8` +0.0, `any1.0` -1.0, `rec` +0.0/+0.0 pp | **PASS** |
-| `cast2_stilt_legs` | loco | 170,138 | 173,500 B | 0.01450 | `176,128` / 55,754 | 58,108 B | 0.02009 | `any0.8` -4.0, `any1.0` -6.0, `rec` +0.0/+0.0 pp | FAIL → INT8w |
+| `cast2_stilt_legs` | loco | 170,138 | 173,500 B | 0.01450 | `208,144` / 69,018 | 71,516 B | 0.02395 | `any0.8` -3.0, `any1.0` -2.0, `rec` +1.0/+0.0 pp (12p) | **PASS** |
 | `cast2_two_heads` | loco | 170,138 | 173,500 B | 0.02084 | `176,128` / 55,754 | 58,108 B | 0.02494 | `any0.8` -1.0, `any1.0` +5.0, `rec` +0.0/-2.0 pp | **PASS** |
 
-**Mixed runtime track total** (11 Lite + 8 Teacher INT8w): **``1.83 MiB` (`1,918,976 B`)`** across all 19 active nets (vs `~10.2+ MB` FP32 teachers). Every `FAIL` net still retained `+0.0 pp` on `rec 0` and `-1.0..+0.0 pp` on `rec 0.6` — they only dropped `3.7–10 pp` on peak rubble; re-distilling with slightly wider `[208,160]` or more passes would recover those if desired.
+**Mixed runtime track total** (13 Lite + 6 Teacher INT8w): **`1.69 MiB` (`1,773,056 B`)** across all 19 active nets (vs `2.94 MiB` all-INT8w, `16.09 MiB` FP32 JSON). Phase 2 reverted the 5 unchanged-teacher `FAIL` Lite dirs (`mutant_arm`, `lanky_stalker`, `bloated_giant`, `knuckle_brute`, `tiny_husk`) to their clean `< 0.04` INT8w parity versions; all 6 `FAIL` nets route cleanly to `policies_int8w/`.
 
 ---
 
@@ -136,8 +136,8 @@ Gating (`dr=0`): legged locomotion (`reach.py --levels .8,1.0 --kinds 0 --n 256`
 - **Assist metadata:** `assist_level === 0` is enforced strictly on pursuit policies; locomotion policies carry curriculum training metadata (e.g., `engine_half_crawler` `0.99`, others `0.00–0.02`) and **never apply assist at inference**.
 
 ### 5 Hz Crowd, Contact & Attention Brains (`engine_export/brains/`)
-- **27 brains, `67,580` params, `263.98 KB FP32`** (keep in FP32 — fits inside CPU L2 cache):
-  - `main` (24 brains, `62,002` params): `swarm_pack`, `swarm_waves`, `fever_gate`, `hunt_net`, `rally`, `pack_pulse`, `wild_crowd_experts` (×4), `wild_crowd_variants` (×19), `stride_gate`, `surge_gate`, `approach_net`, `search_net`, `escape_net`, `traffic_net`, `window_net` *(warning: hardcodes 26-ID one-hot)*, `formation_net`, `ambush_weights`, `neck_attention` (50 Hz), `attack_net`, `attack_hold`, `attack_bite`, `strike_net`, `lunge_weights`, `style_weights`.
+- **28 brains, `75,329` params (`brains/brains.zbrn`: `29` entries, `75,651` floats, `296.89 KB FP32`)** (keep in FP32 — fits inside CPU L2 cache):
+  - `main` + Phase 2 (25 brains, `69,751` params): `swarm_pack`, `swarm_waves`, `fever_gate`, `hunt_net`, `rally`, `pack_pulse`, `wild_crowd_experts` (×4), `wild_crowd_variants` (×19), `stride_gate`, `surge_gate`, `approach_net`, `search_net`, `escape_net`, `traffic_net`, `window_net` *(legacy 26-ID one-hot)*, **`window_net_v2`** (`7,749` params, 8 continuous morphology features, `90.06%` agree / `83.91%` leave-4-out), `formation_net`, `ambush_weights`, `neck_attention` (50 Hz), `attack_net`, `attack_hold`, `attack_bite`, `strike_net`, `lunge_weights`, `style_weights`.
   - `research/crowd-attention` (3 portable brains, `5,578` params): `crowd_attention` (GRU `6→12` + Read `12→5` + MLP `17→40→24→10`), `recall_net`, `renewal_net`. (`TrailAdvisor` excluded.)
 - **Persistent-ID Tier-1↔Tier-0 handoff:** key `GRU(12)`, `recallEmb(12)`, and `renewEmb(10)` by persistent zombie ID outside the physics slot pool so promotion/demotion carries zero state drift. Verified in `web/scripts/check-attention-handoff.mjs`: **1,000 walkers, 844 promotions, 813 demotions, 568 live-state switches, `maxSwitchDrift = 0`, `parityMaxErr = 2.97e-8`, `1.31 ms` per 5 Hz tick** (measured single-thread JS on M6).
 
@@ -169,10 +169,11 @@ Gating (`dr=0`): legged locomotion (`reach.py --levels .8,1.0 --kinds 0 --n 256`
 
 | Check | Result |
 |---|---|
-| `web/scripts/verify-engine-export.mjs ../engine_export` | **PASS** — 26 bodies, 17 loco + 2 pursuit, `maxFp32SelfTest: 2.98e-7`, `maxInt8Exp2P3Err: 0.03732`, `liteGatedCount: 11`, 27 brains / 67,580 params, 0 `.pt` |
+| `web/scripts/verify-engine-export.mjs ../engine_export` | **PASS** — 26 bodies, 17 loco + 2 pursuit, `maxFp32SelfTest: 2.98e-7`, `maxInt8Exp2P3Err: 0.03557`, `liteGatedCount: 13`, 28 brains / 75,329 params, 0 `.pt` |
+| `engine_sdk/` `make clean && make test` | **PASS (5/5)** — INT8w 38/38 (`worst=0.02690/0.03557`, `4.77 us/z` Lite 1T NEON), brains 26/26 (`max_err=5.72e-6`), heightfield (`15.81 us` 64z×51p), 10k horde (`1.02–1.58 ms/f` 1T, `drift=0.0`), C++17 compat |
 | `web/scripts/check-attention-handoff.mjs ../engine_export` | **PASS** — `parityMaxErr: 2.97e-8`, 844 promo / 813 demo, 568 live switches, `maxSwitchDrift: 0`, `1.31 ms/tick` |
 | `train/zfast/check_env.py` (`office_worker`, `one_arm`, `lanky_stalker`, `legless`, `bloated_giant`) | **9/9 OK** — `max |obs| <= 3.22e-6`, `max |qpos| <= 8.65e-7` |
-| `terrain_parity.mjs` + `train/terrain_parity.py` (5 Cast-1 policies) | **5/5 OK** — first 60 ticks: obs `<= 6.3e-6`, qpos `<= 2.8e-6 m` |
+| `terrain_parity.mjs` + `train/terrain_parity.py` (5 Cast-1 + `cast2_ball`) | **6/6 OK** — first 60 ticks: obs `<= 6.3e-6`, qpos `<= 2.8e-6 m` (`cast2_ball`: `2.1e-6` / `2.4e-7 m`) |
 | `web/tests/ground_reach.mjs` (WASM MuJoCo, `mixed 0.8 20`) | `office_worker` 25%/45% (15s/30s, 0% down <3s); `bloated_giant` 0%/15% (15s/30s, 10% down <3s) |
 | `npm --prefix web run build` | **PASS** (`23 controllers`, `tsc --noEmit && vite build`) |
 | `npm --prefix web test` | **PASS** (incl. `autopilot.mjs` 27/27 `ok`) |
