@@ -124,3 +124,5 @@ MUJOCO_LOG.TXT
 !/evidence/showcase/sound/music-*.wav
 !/evidence/mobile/Zombie-Lab-Aftershock.mp4
 !/evidence/mobile/Zombie-Lab-Aftershock-Phone.mp4
+
+engine_sdk/build/

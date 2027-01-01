@@ -137,7 +137,7 @@
       "params": 13203,
       "fp32Bytes": 52812,
       "parityVectors": 16,
-      "sha256": "ddb7a8de725ca02ad6811cf4193a9f5afbe5332c7f6b9a66043dca32f527342e"
+      "sha256": "6d7e943103c08c99e2a1ba70eacd11901f5bb075c4c2f0d0ee8b7fa2241b69ca"
     },
     {
       "name": "escape_net",
@@ -247,7 +247,7 @@
       "params": 7056,
       "fp32Bytes": 28224,
       "parityVectors": 16,
-      "sha256": "42590e5f2f4782009ff0dff3c96472a3977aa0deb7d415c2bc867fc6a3d4cf49"
+      "sha256": "1f563e7155fb3fede428408c43b934a614e739b3ed8db813f159890b6bb785ad"
     },
     {
       "name": "lunge_weights",

@@ -221,7 +221,7 @@ for (const [name, w, act, seed] of [
   for (let i = 0; i < N_VEC; i++) {
     const inp = vec(93, rng);
     net.predict(Float32Array.from(inp));
-    parity_vectors.push({ input: inp, output: { along: net.along, across: net.across } });
+    parity_vectors.push({ input: inp, output: { along: net.along, side: net.side } });
   }
   await saveBrain('search_net', { name: 'search_net', branch: 'main', arch: 'MLP(93->64->48->83)', cadence: '5Hz', tier: 'T0', params: searchWeights.length, weights: [...searchWeights], parity_vectors });
 }
@@ -321,7 +321,7 @@ for (const [name, w, seed] of [
   for (let i = 0; i < N_VEC; i++) {
     const inp = vec(36, rng);
     net.x.set(inp);
-    parity_vectors.push({ input: inp, output: net.choose(0) });
+    parity_vectors.push({ input: inp, output: Array.from(net.predict(Float32Array.from(inp))), choice0: net.choose(0) });
   }
   await saveBrain('strike_net', { name: 'strike_net', branch: 'main', arch: 'MLP(36->64->48->32)', cadence: '1x/approach', tier: 'T0', params: strikeWeights.length, weights: [...strikeWeights], parity_vectors });
 }
