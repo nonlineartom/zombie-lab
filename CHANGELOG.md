@@ -12,6 +12,7 @@ Branch cut from `main` (`3b15291`) to prepare all 26 bodies, terrain sensing, LO
 
 ### Training-only sim-to-sim domain randomization (`8c4aec4`)
 
+- **Step 2 `e1_hands_humanoid11` (90M) rejected strictly on `hand_share` gate** (`0.052` vs `>=0.20` required; rec0 `99.7%`, `any 0.8/1.0` `55.0%/44.7%` vs `52.3%/39.5%`, peak `11–18 W/kg`); retained `engine_humanoid11_base.pt` + `engine_hunt_rush11.pt` and exported final 2/19 FP32+INT8w policies.
 - **Retained `cast2_two_heads.pt` — all 26 bodies locked in** (`two_heads`: 65.9% vs 64.7% mean reach, 100/98% rec, 13 vs 14 W/kg peak); started Step 2 `e1_hands_humanoid11` A/B (90M, ~29k sps, ETA ~05:35Z).
 - **Retained `cast2_scythe_arm.pt` & `cast2_stilt_legs.pt` after `dr=0` gates** (`scythe_arm`: 62.9% vs 62.7% mean reach, 100/99% vs 100/98% rec, 15 W/kg peak; `stilt_legs`: 67.8% vs 61.3% mean reach, 99/96% vs 100/94% rec, 20 W/kg peak); 25 of 26 bodies locked in (`e1_two_heads` at 32.6M/40M).
 - Added six zero-default, training-only parameters to [zenv.c](train/zfast/zenv.c): `dr_mass` (body mass/inertia + `mj_setConst`), `dr_pd` (PD `kp`/`kv` preserved through `tone()` lumbar updates), `dr_damp` (joint damping), `dr_sol` (positive contact `solref` timeconst, floored at 4 ms), `dr_touch` (touch gain + Gaussian noise), and `dr_delay` (1-step 20 ms action-hold jitter).

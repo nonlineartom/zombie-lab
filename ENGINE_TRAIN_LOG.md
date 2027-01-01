@@ -387,3 +387,12 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - Humanoid split (Option A): `engine_humanoid11` (6 Cast-1 humanoids; Step 2 `e1_hands_humanoid11` A/B running) + `engine_hunt_rush11`; `cast2_people5` (5 Cast-2 people) + `hunt_dash`.
   - Cast-1 wildcards (5): `engine_one_arm`, `engine_mutant_arm`, `engine_lanky_stalker`, `engine_bloated_giant`, `engine_legless`.
   - Cast-2 wildcards (10): `engine_knuckle_brute`, `cast2_ball`, `engine_half_crawler`, `engine_one_leg`, `engine_big_head`, `cast2_tiny_husk`, `cast2_armless`, `cast2_scythe_arm`, `cast2_stilt_legs`, `cast2_two_heads`.
+
+### Step 2 — Hands-Up A/B (`e1_hands_humanoid11`, 90M steps, REJECTED on `hand_share` gate)
+- Warm-started from `engine_humanoid11_base.pt` (`kneel_hand=0.75, kneel_cap=0.65, p_bear=0.25, w_handlift=3.0, w_hands=0.8, p_fallen=0.55`, full DR, `tlk` `[0.905, 0.640, 0.857, 0.827, 0.638]`, `tlev=0.773`).
+- Strict 4-way `dr=0` gate across the 6 Cast-1 humanoids (`office_worker`, `nurse`, `builder`, `hoodie_teen`, `farmer`, `hoodie_premium`):
+  - (a) Mean `hand_share >= 0.20`: **FAIL** — `0.052` (5.2%; `0.06, 0.05, 0.05, 0.05, 0.05, 0.05`) vs base `0.057` (5.7%).
+  - (b) Mean flat rise (`rec 0` 20 s) >= 95%: **PASS** — `99.7%` (`rec 0.6`: `96.7%`).
+  - (c) Mean rubble `reach.py` within −2 pp: **PASS** — `any 0.8`: `52.3% → 55.0%` (+2.7 pp); `any 1.0`: `39.5% → 44.7%` (+5.2 pp).
+  - (d) Peak rise power <= 20 W/kg on all 6: **PASS** — `14, 15, 11, 18, 12, 14` W/kg (base `13, 14, 11, 18, 12, 14`).
+- **Decision:** Rejected strictly per gate (a); retained existing `runs/keep/engine_humanoid11_base.pt` + `runs/keep/engine_hunt_rush11.pt`. (Note: checkpoint retained locally on `ogma` in `train/runs/e1_hands_humanoid11/latest.pt` as a rubble-reach bonus reference if hands-up is revisited later with stronger `w_hands` / lower `kneel_cap`.)
