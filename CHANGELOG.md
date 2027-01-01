@@ -12,6 +12,7 @@ Branch cut from `main` (`3b15291`) to prepare all 26 bodies, terrain sensing, LO
 
 ### Training-only sim-to-sim domain randomization (`8c4aec4`)
 
+- **Retained `cast2_two_heads.pt` — all 26 bodies locked in** (`two_heads`: 65.9% vs 64.7% mean reach, 100/98% rec, 13 vs 14 W/kg peak); started Step 2 `e1_hands_humanoid11` A/B (90M, ~29k sps, ETA ~05:35Z).
 - **Retained `cast2_scythe_arm.pt` & `cast2_stilt_legs.pt` after `dr=0` gates** (`scythe_arm`: 62.9% vs 62.7% mean reach, 100/99% vs 100/98% rec, 15 W/kg peak; `stilt_legs`: 67.8% vs 61.3% mean reach, 99/96% vs 100/94% rec, 20 W/kg peak); 25 of 26 bodies locked in (`e1_two_heads` at 32.6M/40M).
 - Added six zero-default, training-only parameters to [zenv.c](train/zfast/zenv.c): `dr_mass` (body mass/inertia + `mj_setConst`), `dr_pd` (PD `kp`/`kv` preserved through `tone()` lumbar updates), `dr_damp` (joint damping), `dr_sol` (positive contact `solref` timeconst, floored at 4 ms), `dr_touch` (touch gain + Gaussian noise), and `dr_delay` (1-step 20 ms action-hold jitter).
 - Verified `dr=0` parity via `zfast.check_env`: `office_worker` (≤ `4.02e-6` / `0.00`), `one_arm` (`0.00` / `0.00`), `legless` (`2.98e-8`). Full-DR smoke test ran cleanly at 28,605 sps (`bad=0`, zero NaNs).

@@ -375,3 +375,15 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
     - `e1_stilt_legs` (40M DR polish): `74/46/31 | 84/57/38 | 90/70/62` (mean **61.3%**, `walls 1.0` 38%, `any 0.8/1.0` 70/62%)
   - `recover.py` (20 s, `dr=0`): `cast2` **99/96%** vs `e1` 100/94%.
   - `eval_power.py` (`dr=0`): both peak **20 W/kg** (`cast2` worst 25 / 13% >15; `e1` worst 27 / 10% >15).
+
+### `two_heads` `dr=0` Gate (26/26 Bodies Locked In)
+- **`two_heads` (`RETAINED cast2_two_heads.pt`):**
+  - 9-cell `reach.py` (`blocks/walls/any × 0.4/0.8/1.0`, `n~60`, `dr=0`):
+    - `cast2_two_heads.pt`: `75/58/47 | 78/73/50 | 88/67/57` (mean **65.9%**, `blocks 1.0` 47%, `walls 0.8` 73%, `any 1.0` 57%)
+    - `e1_two_heads` (40M DR polish): `75/57/35 | 73/67/52 | 85/73/65` (mean **64.7%**, `blocks 1.0` 35%, `walls 0.8` 67%, `any 1.0` 65%)
+  - `recover.py` (20 s, `dr=0`): `cast2` 100/98% vs `e1` 100/98%.
+  - `eval_power.py` (`dr=0`): `cast2` peak **13 W/kg** (worst 15, 0% >15) vs `e1` peak **14 W/kg** (worst 17, 0% >15).
+- **Final 26-body winning roster (17 locomotion + 2 pursuit = 19 50 Hz nets):**
+  - Humanoid split (Option A): `engine_humanoid11` (6 Cast-1 humanoids; Step 2 `e1_hands_humanoid11` A/B running) + `engine_hunt_rush11`; `cast2_people5` (5 Cast-2 people) + `hunt_dash`.
+  - Cast-1 wildcards (5): `engine_one_arm`, `engine_mutant_arm`, `engine_lanky_stalker`, `engine_bloated_giant`, `engine_legless`.
+  - Cast-2 wildcards (10): `engine_knuckle_brute`, `cast2_ball`, `engine_half_crawler`, `engine_one_leg`, `engine_big_head`, `cast2_tiny_husk`, `cast2_armless`, `cast2_scythe_arm`, `cast2_stilt_legs`, `cast2_two_heads`.
