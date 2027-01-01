@@ -79,6 +79,10 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_one_leg` **PROMOTED** (`runs/keep/engine_one_leg.pt`): `rec 0/0.6` **100%/100%** (shipped 91/87%, **+13 pts** on rubble!), `terrain_eval.py` 77/74/70% (`up` 94%), peak **16 W/kg** (0% >15).
   - `e1_bloated_giant_pow` **REJECTED** (kept peak 21 W/kg while dropping reach 48->34% and `rec0.6` 84->73%); promoted `e1_bloated_giant` -> `runs/keep/engine_bloated_giant.pt`.
   - `e1_half_crawler` **COMPLETE** (100M, `tlk=[0.409, 0.329, 0.344, 0.383, 0.294]`, `dr=0` eval running); launched `e1_tiny_husk` (40M DR polish, `feeble=0`). `e1_big_head` (`33.9M/40M`) and `e1_hunt_rush11` (`27.5M/48M`, 22k sps) finishing shortly.
+- **`e1_half_crawler` promoted, `e1_hunt_rush11` & `e1_big_head` complete (~03:16Z):**
+  - `e1_half_crawler` **PROMOTED** (`runs/keep/engine_half_crawler.pt`: `terrain_eval.py` 49/38/28% vs shipped 46/30/28%, `rec 0/0.6` **71/74%**, peak **9 W/kg**).
+  - `e1_hunt_rush11` **COMPLETE** (`runs/keep/engine_hunt_rush11.pt`: 48M steps, `tlk=[0.310, 0.322, 0.307, 0.321, 0.300]`, matching `hunt_dash_40M.pt` across all 11 humanoids with mild DR).
+  - `e1_big_head` **COMPLETE** (40M, `T=0.97`, `dr=0` eval running). Launched `e1_armless` and `e1_scythe_arm` (40M DR polish each, `--mirror 0`) alongside `e1_tiny_husk` (`24.2M/40M`).
 
 ## 30 December 2026
 

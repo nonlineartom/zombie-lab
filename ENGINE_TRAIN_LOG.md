@@ -320,3 +320,16 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **`e1_half_crawler` FINISHED** (100M steps, PID 30504 exited cleanly): `tlk=[0.409, 0.329, 0.344, 0.383, 0.294]` (`tlev=0.352`, up from `t5_half_crawler` `[0.368, 0.293, 0.297, 0.336, 0.263]` and `cast2_half_crawler` `[0.350, 0.310, 0.305, 0.353, 0.280]`). `dr=0` eval (`eval_hc.sh`, PID 14627) running.
 - **Launched `e1_tiny_husk`** (PID 14624, 40M DR polish, 3T, from `runs/keep/cast2_tiny_husk.pt`, `feeble=0, t_tough=0.20`, DR `[5,30]`, omitting `--tlev`, `--mirror 0`).
 - Active: `e1_big_head` (`33.9M/40M`, `T=0.97`, ETA ~03:02Z), `e1_hunt_rush11` (`27.5M/48M`, 22k sps, ETA ~03:11Z), `e1_tiny_husk` (ETA ~03:35Z).
+
+## `e1_half_crawler` Promoted, `e1_hunt_rush11` & `e1_big_head` Complete, Wildcard Batch 1 Launched (2027-01-01T03:16Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`e1_half_crawler` (frozen to `runs/keep/engine_half_crawler.pt`) — PROMOTED:**
+  - `terrain_eval.py` (`dr=0` vs `cast2_half_crawler` / `t5_half_crawler`): `0.25` 46%/48% -> **49%** (`up` 88%) | `0.50` 30%/41% -> **38%** (+8 pts vs shipped!) | `0.75` 28%/30% -> **28%** (`falls` 0.4 vs 0.5).
+  - `recover.py` (`0 / 0.6`, 20 s): **71% / 74%** (beats shipped `71/72%`, matches `t5` `71/74%`). `eval_power.py`: **peak 9 W/kg** (0% >15).
+- **`e1_hunt_rush11` (frozen to `runs/keep/engine_hunt_rush11.pt`) — COMPLETE (48M steps, mild DR):**
+  - Final `tlk`: **`[0.310, 0.322, 0.307, 0.321, 0.300]`** (`tlev=0.312`, matching `hunt_dash_40M.pt` `[0.307, 0.318, 0.305, 0.320, 0.300]`). All 11 humanoids `up=0.84-0.92`, `v=0.50-0.64 / 1.14-1.26 m/s`, `t_ok=0.60-0.84`, `W/kg=4.1-5.9`.
+- **`e1_big_head` — COMPLETE (40M DR polish):** `tlk=[0.982, 0.945, 0.980, 0.972, 0.951]` (`tlev=0.966`, `T=0.97, W/kg=5.6`). `dr=0` eval (`eval_bh.sh`, PID 35427) running.
+- **Launched Cast-2 DR polish Batch 1** (40M steps, 1,020 envs, 3T each, omitting `--tlev`, `feeble=0, t_tough=0.20`, DR `[5,30]`, `--mirror 0`):
+  - `e1_armless` (PID 35423, from `cast2_armless.pt`).
+  - `e1_scythe_arm` (PID 35424, from `cast2_scythe_arm.pt`).
+- Active: `e1_tiny_husk` (`24.2M/40M`, `ground=[0.975, 0.886, 0.971, 0.954, 0.842]`, ETA ~03:28Z), `e1_armless`, `e1_scythe_arm`.
