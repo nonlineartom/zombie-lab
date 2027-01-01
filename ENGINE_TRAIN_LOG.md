@@ -351,3 +351,13 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **Launched final Cast-2 wildcard `e1_two_heads`** (PID 84515, 40M DR polish, 3T, from `cast2_two_heads.pt`, omitting `--tlev`, `feeble=0, t_tough=0.20`, DR `[5,30]`, `--mirror 0`).
 - Confirmed all hands-up params (`p_fallen`, `kneel_cap`, `p_bear`, `kneel_hand`, `w_hands`, `w_handlift`) exist in `train/zfast/zenv.c`.
 - Active: `e1_scythe_arm` (`37.9M/40M`, ~2.5 min left), `e1_stilt_legs` (`22.2M/40M`, ETA ~04:23Z), `e1_two_heads` (ETA ~04:42Z).
+
+## `armless` Retained, `e1_scythe_arm` & `e1_stilt_legs` Complete (2027-01-01T04:23Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`armless` `dr=0` gate (`eval_arm.log`) -> RETAINED `runs/keep/cast2_armless.pt`:**
+  - `cast2_armless.pt`: 9-cell mean `reach.py` `81.0%` (`any 1.0`: 82%), `rec 0/0.6` **100/100%**, peak **15 W/kg** (1% >15).
+  - `e1_armless/latest.pt`: 9-cell mean `reach.py` `81.0%` (`any 1.0`: 80%, 1s faster on 6 of 9 cells), `rec 0/0.6` 100/99%, peak 15 W/kg (1% >15). Retained `cast2_armless.pt` per strict zero-regression rule (`e1_armless` archived as DR alt).
+- **`e1_scythe_arm` FINISHED** (40M): `tlk=[0.964, 0.743, 0.947, 0.910, 0.746]` (`tlev=0.862`).
+- **`e1_stilt_legs` FINISHED** (40M): `tlk=[0.919, 0.647, 0.847, 0.830, 0.629]` (`tlev=0.774`, up from shipped `0.758`!).
+- Launched `dr=0` gate (`eval_scy_stilt.sh`, PID 2T) for `scythe_arm` & `stilt_legs`.
+- Active: `e1_two_heads` (`18.3M/40M`, 15k sps, ETA ~04:47Z).

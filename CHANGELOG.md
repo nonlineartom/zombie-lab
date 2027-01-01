@@ -85,6 +85,7 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_big_head` **COMPLETE** (40M, `T=0.97`, `dr=0` eval running). Launched `e1_armless` and `e1_scythe_arm` (40M DR polish each, `--mirror 0`) alongside `e1_tiny_husk` (`24.2M/40M`).
 - **`big_head` gate (~03:31Z):** Promoted `t6_big_head/latest.pt` -> `runs/keep/engine_big_head.pt` (9-cell `reach.py` mean **82.7%** vs shipped 78.2% / `e1_big_head` 79.2%; `blocks 1.0` 65->**78%**, `any 1.0` 85->**95%**, `rec 0/0.6` **100/100%**).
 - **`tiny_husk` retained, `e1_armless` complete & `e1_two_heads` launched (~04:02Z):** Retained `cast2_tiny_husk.pt` (9-cell mean **75.7%** vs `e1_tiny_husk` 71.2%, `rec 0/0.6` **100/100%**, peak **16 W/kg**). `e1_armless` **COMPLETE** (40M, `tlk=[0.971, 0.809, 0.959, 0.932, 0.796]`, `dr=0` eval running); launched final Cast-2 wildcard **`e1_two_heads`** (40M DR polish, `--mirror 0`).
+- **`armless` retained, `e1_scythe_arm` & `e1_stilt_legs` complete (~04:23Z):** Retained `cast2_armless.pt` (9-cell mean tied **81.0%**, `rec 0/0.6` **100/100%** vs `100/99%`, peak **15 W/kg**). `e1_scythe_arm` (`tlev=0.862`) and `e1_stilt_legs` (`tlev=0.774`, up from `0.758`) **COMPLETE**; `dr=0` gates running. Final wildcard `e1_two_heads` at `18.3M/40M` (ETA ~04:47Z).
 
 ## 30 December 2026
 
