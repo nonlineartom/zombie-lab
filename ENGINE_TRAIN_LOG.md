@@ -295,3 +295,16 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **`e1_one_leg` FINISHED** (40M DR polish, PID 30506 exited cleanly): `tlk=[0.978, 0.741, 0.966, 0.852, 0.882]` (`tlev=0.884`), `T=0.88, up=0.97, W/kg=4.5`.
 - **Launched `e1_big_head`** (PID 75997, 40M DR polish, 3T, from `t6_big_head/latest.pt`, omitting `--tlev`, `t_tough=0.20`, DR `[5,30]`, `--mirror 0`).
 - Active: `e1_bloated_giant_pow` (`32.6M/40M`, `burst=0.039`, ETA ~02:27Z), `e1_half_crawler` (`55.5M/100M`, `ground=[0.405, 0.324, 0.336, 0.381, 0.287]`, ETA ~02:52Z), `e1_big_head` (just started).
+
+## `e1_humanoid11_s2` / `e1_knuckle_brute` / `e1_ball` Final Gates, `e1_bloated_giant_pow` Done & `e1_hunt_rush11` Launched (2027-01-01T02:35Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`e1_humanoid11_s2` (frozen to `runs/keep/engine_humanoid11_base.pt`) — PASS for 6 Cast-1 humanoids + universal reskin base:**
+  - `eval_power.py` (all 11 <= 20 W/kg!): `office_worker` **13** (0% >15, rec 100/99), `nurse` **14** (0%, 100/100), `builder` **11** (0%, 100/95), `hoodie_teen` **18** (7%, 100/97), `farmer` **12** (0%, 100/94), `hoodie_premium` **14** (0%, 99/98); (5 Cast-2 inside it: `riot_officer` 14, `bride` 14, `chef` 12, `old_woman` 10, `runner` 19).
+  - `reskin_probe.py`: `base_ow` flat 74% (0.28 m/s) `reach0.6` **89%** `rec0/0.6` **100/100%** | `heavy_p12` 82% `100/98%` | `light_m12` 89% `100/100%` | `long_limb10` 77% `100/98%` | `asym_combo` **68%** `97/92%` (up from 64% / 91% in `e1_humanoid11`!).
+- **`e1_knuckle_brute` (frozen to `runs/keep/engine_knuckle_brute.pt`) — PROMOTED:** beats `cast2_knuckle_brute.pt` across all 9 `reach.py` cells (`walls 0.8`: 27->45%, `any 1.0`: 52->58%), `rec 0/0.6`: **99/99%** (5s rubble 86->88%), peak **19 W/kg** (<= 20 W/kg).
+- **`e1_ball` — RETAINED `cast2_ball.pt`:** `rec 0/0.6` tied (100/90%), power tied (**13 W/kg**), `tlk` higher (0.614 vs 0.577), but 9-cell mean `dr=0` `reach.py` was 48.6% vs 48.9% (`walls 1.0`: 20->13%). Kept `cast2_ball.pt` per strict zero-regression rule (`e1_ball` archived as DR-trained alt).
+- Also frozen: `engine_mutant_arm.pt`, `engine_one_arm.pt`, `engine_lanky_stalker.pt`, `engine_legless.pt`.
+- **`e1_bloated_giant_pow` FINISHED** (40M steps): `ground=[0.492, 0.335, 0.541, 0.513, 0.337]`, `T=0.44`, `W/kg=6.0`, **`burst=0.038`** (down from 0.072!).
+- **Added [train/hunt/rush11.zsh](train/hunt/rush11.zsh) & launched `e1_hunt_rush11`** (PID 92727, 48M steps, 2,046 envs, 4T, `--init runs/keep/engine_humanoid11_base.pt --terrain 1 --tlev .25 --mirror 0`, mild DR `dr_mass=0.06, dr_pd=0.10, dr_damp=0.10, fric=0.55-1.25`).
+- Launched `dr=0` eval (`eval_ol_bgp.sh`, PID 92730, 2T) for `e1_one_leg` and `e1_bloated_giant_pow`.
+- Active: `e1_half_crawler` (`79.6M/100M`, 23k sps, ETA ~02:50Z), `e1_big_head` (`13.1M/40M`, `ground=[0.979, 0.952, 0.977, 0.971, 0.949]`, `T=0.97`, ETA ~03:04Z), `e1_hunt_rush11` (ETA ~03:20Z).

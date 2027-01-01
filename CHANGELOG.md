@@ -70,6 +70,11 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
 - **Gate eval running** (`eval_h11s2_kb_ball.sh`: `dr=0` + DR-stressed 5-body comparison + `reskin_probe.py`).
 - **Launched next wave** (`--mirror 0`, omitting `--tlev`): `e1_half_crawler` (100M from `t5_half_crawler/latest.pt`), `e1_bloated_giant_pow` (40M power-polish), and `e1_one_leg` (40M DR polish from `t2_one_leg/latest.pt`).
 - **Option A humanoid split & `e1_one_leg` complete (~02:19Z):** Retained `cast2_people5.pt` (+ `hunt_dash_40M.pt`) for the 5 Cast-2 people (zero regression on `dr=0` and full DR stress); promoted `e1_humanoid11_s2` (pending `power <= 20 W/kg`) for the 6 Cast-1 humanoids (`any 1.0`: `office_worker` 27->43%, `nurse` 43->60%, `builder` 17->43%, `hoodie_teen` 37->81%, `farmer` 20->41%, `hoodie_premium` 30->62%; `rec 0.6` 95-100%) and universal reskin base, to be paired with `e1_hunt_rush11`. `e1_knuckle_brute` beat `cast2_knuckle_brute.pt` across all 9 `reach.py` cells (`walls 0.8`: 27->45%, `any 1.0`: 52->58%); `e1_ball` mixed (`any 1.0`: 45->50%, `walls 1.0`: 20->13%). `e1_one_leg` **COMPLETE** (40M, `tlk=[0.978, 0.741, 0.966, 0.852, 0.882]`, `T=0.88`); launched `e1_big_head` (40M DR polish from `t6_big_head/latest.pt`).
+- **Final gates, `e1_bloated_giant_pow` complete & `e1_hunt_rush11` launched (~02:35Z):**
+  - `e1_humanoid11_s2` frozen as `runs/keep/engine_humanoid11_base.pt` (all 11 bodies **<= 19 W/kg**; 6 Cast-1 bodies **11-18 W/kg**, `rec 0.6` 94-100%; `reskin_probe.py` **89% reach0.6 / 100% rec0.6** base, **68% / 92%** extreme `asym_combo`).
+  - `e1_knuckle_brute` **PROMOTED** (`runs/keep/engine_knuckle_brute.pt`: `rec 0/0.6` 99/99%, peak **19 W/kg**); `cast2_ball.pt` **RETAINED** (`e1_ball` tied `rec`/13 W/kg, -0.3 pp 9-cell mean `reach.py`).
+  - `e1_bloated_giant_pow` **COMPLETE** (40M, `T=0.44`, `burst=0.038` halved from 0.072); `dr=0` eval running alongside `e1_one_leg`.
+  - Added [train/hunt/rush11.zsh](train/hunt/rush11.zsh) and launched **`e1_hunt_rush11`** (48M, 2,046 envs, 4T, mild DR, `--mirror 0`).
 
 ## 30 December 2026
 
