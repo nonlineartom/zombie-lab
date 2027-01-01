@@ -396,3 +396,35 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - (c) Mean rubble `reach.py` within −2 pp: **PASS** — `any 0.8`: `52.3% → 55.0%` (+2.7 pp); `any 1.0`: `39.5% → 44.7%` (+5.2 pp).
   - (d) Peak rise power <= 20 W/kg on all 6: **PASS** — `14, 15, 11, 18, 12, 14` W/kg (base `13, 14, 11, 18, 12, 14`).
 - **Decision:** Rejected strictly per gate (a); retained existing `runs/keep/engine_humanoid11_base.pt` + `runs/keep/engine_hunt_rush11.pt`. (Note: checkpoint retained locally on `ogma` in `train/runs/e1_hands_humanoid11/latest.pt` as a rubble-reach bonus reference if hands-up is revisited later with stronger `w_hands` / lower `kneel_cap`.)
+
+### Step C — 8-Pass Terrain-DAgger Distillation (`policies_lite/`) & `dr=0` Gates
+- Distilled all 19 policies via `train/student_distill.py --terrain --passes 8 --steps 512 --envs 256 --epochs 10 --device mps` (`144,112` for 3 crawlers, `176,128` for 16 others) and quantized via `export_int8w.py` (~10.5 min on 2 MPS lanes).
+- Strict `dr=0` gates (`reach.py --levels .8,1.0 --kinds 0 --n 256`, `terrain_eval.py .25/.50/.75 --n 128` for crawlers, `recover.py 0/0.6`, `gate_pursuit_lite.py`): **11/19 PASS** (**18/26 bodies** on `policies_lite/` incl. all 4 shared nets; **8/19 FAIL** routed to `policies_int8w/`):
+  - `cast2_armless`: **PASS** — any0.8=74.0->76.0(+2.0pp) any1.0=63.0->65.0(+2.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `cast2_ball`: **PASS** — any0.8=31.0->32.0(+1.0pp) any1.0=26.0->23.0(-3.0pp) rec0=-1.0pp rec0.6=+1.0pp
+  - `cast2_people5`: **PASS** — any0.8=57.4->57.4(+0.0pp) any1.0=47.2->46.0(-1.2pp) rec0=+0.0pp rec0.6=-1.2pp
+  - `cast2_scythe_arm`: **PASS** — any0.8=64.0->64.0(+0.0pp) any1.0=53.0->52.0(-1.0pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `cast2_stilt_legs`: **FAIL -> policies_int8w** — any0.8=75.0->71.0(-4.0pp) any1.0=63.0->57.0(-6.0pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `cast2_tiny_husk`: **FAIL -> policies_int8w** — any0.8=78.0->77.0(-1.0pp) any1.0=72.0->65.0(-7.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `cast2_two_heads`: **PASS** — any0.8=68.0->67.0(-1.0pp) any1.0=54.0->59.0(+5.0pp) rec0=+0.0pp rec0.6=-2.0pp
+  - `engine_big_head`: **PASS** — any0.8=75.0->75.0(+0.0pp) any1.0=72.0->72.0(+0.0pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `engine_bloated_giant`: **FAIL -> policies_int8w** — any0.8=27.0->27.0(+0.0pp) any1.0=26.0->20.0(-6.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `engine_half_crawler`: **PASS** — came=38.3->35.7(-2.7pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `engine_humanoid11`: **PASS** — any0.8=48.2->46.7(-1.5pp) any1.0=38.2->38.8(+0.7pp) rec0=-0.2pp rec0.6=-0.3pp
+  - `engine_knuckle_brute`: **FAIL -> policies_int8w** — any0.8=56.0->52.0(-4.0pp) any1.0=40.0->38.0(-2.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `engine_lanky_stalker`: **FAIL -> policies_int8w** — any0.8=48.0->51.0(+3.0pp) any1.0=42.0->37.0(-5.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `engine_legless`: **PASS** — came=68.7->65.7(-3.0pp) rec0=+0.0pp rec0.6=+1.0pp
+  - `engine_mutant_arm`: **FAIL -> policies_int8w** — any0.8=43.0->38.0(-5.0pp) any1.0=34.0->31.0(-3.0pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `engine_one_arm`: **FAIL -> policies_int8w** — any0.8=57.0->47.0(-10.0pp) any1.0=38.0->38.0(+0.0pp) rec0=+0.0pp rec0.6=-1.0pp
+  - `engine_one_leg`: **FAIL -> policies_int8w** — came=73.7->70.0(-3.7pp) rec0=+0.0pp rec0.6=+0.0pp
+  - `hunt_dash`: **PASS** — up=0.945->0.955 v=0.728->0.728 dv=-0.04% nans=0
+  - `hunt_rush11`: **PASS** — up=0.895->0.881 v=0.654->0.634 dv=-3.03% nans=0
+
+### Step D — LOD Export & Full Verification Suite (2027-01-01)
+- `export-lod-26.mjs ../engine_export`: **26/26 bodies `lowFrames=0`**, seam costs `0.0002–0.0031`, `crowd-walk-26.bin` (`1,236,496 B`), `promotion-26.bin` (`114,332 B`), `gait-loops-26.json`.
+- `check_env.py office_worker one_arm lanky_stalker legless bloated_giant`: **9/9 OK** (`max |obs| <= 3.22e-6`, `max |qpos| <= 8.65e-7`).
+- `terrain_parity.mjs` + `train/terrain_parity.py` (5 Cast-1 terrain policies): **5/5 OK** (`inputs <= 6.3e-6`, `positions <= 2.8e-6 m` over first 60 decisions).
+- `ground_reach.mjs` (WASM MuJoCo, `mixed 0.8 20`): `office_worker/engine_humanoid11` 25%/45% (15s/30s, falls 1.35, 0% down <3s); `bloated_giant/engine_bloated_giant` 0%/15% (15s/30s, falls 0.95, 10% down <3s).
+- `check-attention-handoff.mjs ../engine_export`: **PASS** (`parityMaxErr=2.97e-8`, 844 promo / 813 demo, 568 live switches, `maxSwitchDrift=0`, `1.31 ms/tick` single-thread JS on M6).
+- `npm --prefix web run build` (`23 controllers`), `npm --prefix web test` (`autopilot.mjs` 27/27 ok), and `npm --prefix web run test:hunt` (all checks incl. `contact-run`, `rush`, `hunt-cast`): **ALL PASS (exit 0)**.
+- Static LOD files `web/public/crowd-walk.bin` and `evidence/promotion/promotion.bin`: untouched (`git diff --stat` empty).

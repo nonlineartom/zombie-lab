@@ -1,0 +1,308 @@
+{
+  "version": 1,
+  "excluded": [
+    "TrailAdvisor (offline lab planning aid)"
+  ],
+  "totalBrains": 27,
+  "totalParams": 67580,
+  "totalFp32Bytes": 270320,
+  "brains": [
+    {
+      "name": "swarm_pack",
+      "file": "swarm_pack.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 189,
+      "fp32Bytes": 756,
+      "parityVectors": 16,
+      "sha256": "f918dfc6cc0dd892223e67cc5be4ec8bd102a58b557ca47abf9ee84e4f66459c"
+    },
+    {
+      "name": "swarm_waves",
+      "file": "swarm_waves.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 189,
+      "fp32Bytes": 756,
+      "parityVectors": 16,
+      "sha256": "70e39c1b6012ae6ae11dd57b82f01a3ff188452825ee2a988f9947687a6693b3"
+    },
+    {
+      "name": "fever_gate",
+      "file": "fever_gate.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 189,
+      "fp32Bytes": 756,
+      "parityVectors": 16,
+      "sha256": "b5fa5c1195cb9af00c3ddc4c7b7110e1d8405eeb22dbe712c2a65108bc7a1fbb"
+    },
+    {
+      "name": "hunt_net",
+      "file": "hunt_net.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 691,
+      "fp32Bytes": 2764,
+      "parityVectors": 16,
+      "sha256": "24fcecb65a37200b67375b1c930372b010dc0e5a64461471e20c00eb1e30d8fa"
+    },
+    {
+      "name": "rally",
+      "file": "rally.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 32,
+      "fp32Bytes": 128,
+      "parityVectors": 16,
+      "sha256": "10145b5cfcdadb1da43a708660394182b1ad5cb924dcbc435ab7109c0e0c536a"
+    },
+    {
+      "name": "pack_pulse",
+      "file": "pack_pulse.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "all",
+      "params": 100,
+      "fp32Bytes": 400,
+      "parityVectors": 16,
+      "sha256": "161f4515ae95e512af9ccf578341b82086454ea7c76d1c983f517ae271f2a066"
+    },
+    {
+      "name": "wild_crowd_experts",
+      "file": "wild_crowd_experts.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "optional",
+      "params": 756,
+      "fp32Bytes": 3024,
+      "parityVectors": 16,
+      "sha256": "ff50de079f31dac33a5edf3f952f469905f621a26fdb123e7c01806d0b542dcd"
+    },
+    {
+      "name": "wild_crowd_variants",
+      "file": "wild_crowd_variants.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "optional",
+      "params": 3591,
+      "fp32Bytes": 14364,
+      "parityVectors": 16,
+      "sha256": "ad88be39e6cf93d704149336545ae8fc7216e7613c358bccdc47028c7d5bd1f0"
+    },
+    {
+      "name": "stride_gate",
+      "file": "stride_gate.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "T0",
+      "params": 36,
+      "fp32Bytes": 144,
+      "parityVectors": 16,
+      "sha256": "acc619d2c33658c34d38e45c0a549938e0507e524be2e2b248996ca6db6f61b3"
+    },
+    {
+      "name": "surge_gate",
+      "file": "surge_gate.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "T0",
+      "params": 36,
+      "fp32Bytes": 144,
+      "parityVectors": 16,
+      "sha256": "c9892f356471e6e559cae0760401c58dcee6df80499fb5b23955af1889aa04ed"
+    },
+    {
+      "name": "approach_net",
+      "file": "approach_net.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "T0",
+      "params": 3069,
+      "fp32Bytes": 12276,
+      "parityVectors": 16,
+      "sha256": "5e0db40689831b148616ac47367fd0b3f2c49ba34362c3fb698023c153bc8e39"
+    },
+    {
+      "name": "search_net",
+      "file": "search_net.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "T0",
+      "params": 13203,
+      "fp32Bytes": 52812,
+      "parityVectors": 16,
+      "sha256": "ddb7a8de725ca02ad6811cf4193a9f5afbe5332c7f6b9a66043dca32f527342e"
+    },
+    {
+      "name": "escape_net",
+      "file": "escape_net.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "T0",
+      "params": 9245,
+      "fp32Bytes": 36980,
+      "parityVectors": 16,
+      "sha256": "679b03a3d096a172c8e12b720d8471f13ec6320ee288209444be13959b0911ec"
+    },
+    {
+      "name": "traffic_net",
+      "file": "traffic_net.json",
+      "branch": "main",
+      "cadence": "1.25Hz",
+      "tier": "T0",
+      "params": 8626,
+      "fp32Bytes": 34504,
+      "parityVectors": 16,
+      "sha256": "599001ed2001e126b5ff0594588492b9970316fd738fbcf720226069077f0f3e"
+    },
+    {
+      "name": "window_net",
+      "file": "window_net.json",
+      "branch": "main",
+      "cadence": "0.5Hz",
+      "tier": "T0",
+      "params": 8901,
+      "fp32Bytes": 35604,
+      "parityVectors": 16,
+      "sha256": "11d7140412e3ee96918fc46c6860b9418414ad06acbd965943505cedc2dc36bd"
+    },
+    {
+      "name": "formation_net",
+      "file": "formation_net.json",
+      "branch": "main",
+      "cadence": "1x/episode",
+      "tier": "ambush",
+      "params": 2544,
+      "fp32Bytes": 10176,
+      "parityVectors": 16,
+      "sha256": "ce2dfcab9ab68b024ca8767b942e4184cd48975a8780c4c239df851f9fd71454"
+    },
+    {
+      "name": "ambush_weights",
+      "file": "ambush_weights.json",
+      "branch": "main",
+      "cadence": "5Hz",
+      "tier": "ambush",
+      "params": 84,
+      "fp32Bytes": 336,
+      "parityVectors": 16,
+      "sha256": "73bff1435fe51b6edfc120fcd9db4600ae162ab6d05560d5f4f3ec7a73863000"
+    },
+    {
+      "name": "neck_attention",
+      "file": "neck_attention.json",
+      "branch": "main",
+      "cadence": "50Hz",
+      "tier": "T0",
+      "params": 42,
+      "fp32Bytes": 168,
+      "parityVectors": 16,
+      "sha256": "8ade4780edcddcfa974d2af28cdc390d9dc780f91b2905faa467e97aae745045"
+    },
+    {
+      "name": "attack_net",
+      "file": "attack_net.json",
+      "branch": "main",
+      "cadence": "contact",
+      "tier": "T0",
+      "params": 241,
+      "fp32Bytes": 964,
+      "parityVectors": 16,
+      "sha256": "145fb98d574a55c7d4c23be806ea5bef6a95c7cae0e7a6cf3785d780f3afed98"
+    },
+    {
+      "name": "attack_hold",
+      "file": "attack_hold.json",
+      "branch": "main",
+      "cadence": "contact",
+      "tier": "T0",
+      "params": 241,
+      "fp32Bytes": 964,
+      "parityVectors": 16,
+      "sha256": "e524a6987e5e1e8628cff05686dfbfa12076517f8ca5676056e81f4ecb9cef8f"
+    },
+    {
+      "name": "attack_bite",
+      "file": "attack_bite.json",
+      "branch": "main",
+      "cadence": "contact",
+      "tier": "T0",
+      "params": 241,
+      "fp32Bytes": 964,
+      "parityVectors": 16,
+      "sha256": "8931a3722e7ed85c214c1932645c0b2afb5e3e7bb04736107ab565a1168e317a"
+    },
+    {
+      "name": "strike_net",
+      "file": "strike_net.json",
+      "branch": "main",
+      "cadence": "1x/approach",
+      "tier": "T0",
+      "params": 7056,
+      "fp32Bytes": 28224,
+      "parityVectors": 16,
+      "sha256": "42590e5f2f4782009ff0dff3c96472a3977aa0deb7d415c2bc867fc6a3d4cf49"
+    },
+    {
+      "name": "lunge_weights",
+      "file": "lunge_weights.json",
+      "branch": "main",
+      "cadence": "contact",
+      "tier": "T0",
+      "params": 1500,
+      "fp32Bytes": 6000,
+      "parityVectors": 5,
+      "sha256": "d6b3a4a10c390665e4bb00c8d37d0f1bb70f096d69aa7752ad535b899989ebaf"
+    },
+    {
+      "name": "style_weights",
+      "file": "style_weights.json",
+      "branch": "main",
+      "cadence": "contact",
+      "tier": "T0",
+      "params": 1200,
+      "fp32Bytes": 4800,
+      "parityVectors": 4,
+      "sha256": "895ee72a3d54c328fa45a7167b87d97cfcef786f98cde9fcf3e42c3f364ca19f"
+    },
+    {
+      "name": "crowd_attention",
+      "file": "crowd_attention.json",
+      "branch": "research/crowd-attention",
+      "cadence": "5Hz (event-gated)",
+      "tier": "all",
+      "params": 2739,
+      "fp32Bytes": 10956,
+      "parityVectors": 16,
+      "sha256": "04af04f912d7c88f0ffab7c219f02b87d18c37af1ffeaf2c7b35da2d91d463da"
+    },
+    {
+      "name": "recall_net",
+      "file": "recall_net.json",
+      "branch": "research/crowd-attention",
+      "cadence": "5Hz / new bout",
+      "tier": "T1+T2",
+      "params": 1729,
+      "fp32Bytes": 6916,
+      "parityVectors": 16,
+      "sha256": "09a66e8ea28dad8451f5c27a9c44f62b4819db066ba2058a79701eccc19b5b55"
+    },
+    {
+      "name": "renewal_net",
+      "file": "renewal_net.json",
+      "branch": "research/crowd-attention",
+      "cadence": "5Hz / new bout",
+      "tier": "T1+T2 (opt)",
+      "params": 1110,
+      "fp32Bytes": 4440,
+      "parityVectors": 16,
+      "sha256": "6f162fc0c53b172c64fdb664fafe2cffff012a46e7934b1b36b596c1899aacf0"
+    }
+  ]
+}

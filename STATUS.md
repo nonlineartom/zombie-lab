@@ -2,6 +2,17 @@
 
 [Project index](docs/README.md) · [Changelog](CHANGELOG.md) · [Research outside main](docs/README.md#research-outside-main)
 
+## Engine-ready 26-body terrain & export · 1 January 2027
+
+[Integration guide](docs/ENGINE_INTEGRATION.md) · [Export package](engine_export/README.md) · [Mid-tier PC optimization](docs/MID_TIER_PC_OPTIMIZATION.md) · [Training log](ENGINE_TRAIN_LOG.md)
+
+Branch `train/engine-26-terrain` delivers a self-contained, hash-verified [`engine_export/`](engine_export/) package (~30 MB, zero `.pt` files) covering all **26 bodies**, **17 unique 50 Hz locomotion policies + 2 pursuit policies (`hunt_dash`, `hunt_rush11`) = 19 total 50 Hz nets**, **27 portable 5 Hz / contact / attention brains (`67,580` params, `263.98 KB FP32`; `TrailAdvisor` excluded)**, and **26-body LOD/promotion banks** (`lowFrames = 0` across all 26).
+
+- **Option A humanoid split:** retained `cast2_people5` + `hunt_dash` (5 Cast-2 people) and promoted `engine_humanoid11` + `hunt_rush11` (6 Cast-1 humanoids + universal zero-shot reskin base `#27+`). Cast-1 `any 1.0` reach rose from 10–43% (flat) to 41–81%; `legless` climbed `70/52/46% → 77/69/60%`.
+- **Cast-2 polish & Step 2 hands-up A/B:** promoted `knuckle_brute`, `one_leg`, `half_crawler`, `big_head`; retained `ball`, `tiny_husk`, `armless`, `scythe_arm`, `stilt_legs`, `two_heads` under strict `dr=0` gating. Rejected `e1_hands_humanoid11` strictly on `hand_share` (`0.052` vs `>= 0.20`; rubble `any 0.8/1.0` rose `52.3/39.5% → 55.0/44.7%`).
+- **INT8w & Lite distillation:** all 19 teacher nets quantized to `zlab-int8w-v1` (`100–173.5 KB`, `max_err(exp2_p3) <= 0.02690`) and distilled via 8-pass terrain-DAgger (`35.5–58.1 KB` INT8w, ~11.7× smaller than FP32). **11/19 passed strict `dr=0` gates** (18/26 bodies on `policies_lite/` incl. all 4 shared nets); 8/19 route to `policies_int8w/`.
+- **Verified:** `verify-engine-export.mjs`, `check-attention-handoff.mjs` (`maxSwitchDrift=0`, `1.31 ms/tick`), `check_env.py` (9/9 OK), `terrain_parity` (5/5 OK), `ground_reach.mjs`, `web` build / `test` / `test:hunt` all exit `0`. Static `web/public/crowd-walk.bin` and `evidence/promotion/promotion.bin` remain untouched.
+
 ## Pack hunt · 30 December 2026
 
 [Play and compare](docs/HUNT.md) · [Training and checkpoints](docs/HUNT_TRAINING.md) · [55-second film](evidence/hunt/Pack_hunt.mp4) · [Two roles swapped](evidence/hunt/Role_swap.mp4) · [Wild pack with Surges](evidence/hunt/Join_the_rush.mp4) · [Earlier paired rush experiment](evidence/hunt/Yard_surges.mp4) · [Four attacks](evidence/hunt/Four_attacks.mp4) · [Offline replay](evidence/hunt/Pack_replay.html)

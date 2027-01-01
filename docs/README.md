@@ -83,6 +83,14 @@ Earlier experiment notes also link to development clips in the original Mac
 media library. Those paths work locally. A fresh clone includes the films
 above, the measurements and the [instructions for repeating the experiments](PHASE_2_RECIPE_BOOK.md).
 
+## Engine integration & optimization (`train/engine-26-terrain`)
+
+| Subject | Documents |
+| --- | --- |
+| 26-body engine integration, before/after tables, INT8w/Lite & contracts | [Engine integration guide](ENGINE_INTEGRATION.md) · [`engine_export/README.md`](../engine_export/README.md) |
+| Mid-tier PC crowd & destructible-world architecture | [Mid-tier PC optimization](MID_TIER_PC_OPTIMIZATION.md) |
+| Chronological training, gating & verification log | [Engine train log](../ENGINE_TRAIN_LOG.md) |
+
 ## Earlier work
 
 | Period | Reports and working notes |
