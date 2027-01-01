@@ -13,12 +13,13 @@ export const fetchRig = (id: string) => { let p = files.get(id); if (!p) { p = f
 
 /** One download, one set of textures and vertices, however many of them are in the yard. */
 interface Mould { scene: T.Group; lods: T.BufferAttribute[][]; bind: Float32Array[]; skinned: [T.BufferAttribute, T.BufferAttribute][]; users: number }
+// `?lists=3`: browsers keep these files for days, so a new layout needs a new address.
 const moulds = new Map<string, Promise<Mould>>();
 function mould(id: string) {
   let m = moulds.get(id); if (m) return m;
-  m = Promise.all([fetchRig(id), fetch(`lab/zombies/${id}.lod`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]).then(async ([file, lod]) => {
+  m = Promise.all([fetchRig(id), fetch(`lab/zombies/${id}.lod?lists=3`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]).then(async ([file, lod]) => {
     const g = await loader.parseAsync(file.slice(0), ''), lods: T.BufferAttribute[][] = [];
-    if (lod) { const d = new Uint32Array(lod); let k = 1; for (let i = 0; i < d[0]; i++) { const a = d[k], b = d[k + 1]; k += 2; lods.push([new T.BufferAttribute(d.slice(k, k + a), 1), new T.BufferAttribute(d.slice(k + a, k + a + b), 1)]); k += a + b; } }
+    if (lod) { const d = new Uint32Array(lod); let k = 1; for (let i = 0; i < d[0]; i++) { const n = [d[k], d[k + 1], d[k + 2]]; k += 3; lods.push(n.map((c) => { const a = new T.BufferAttribute(d.slice(k, k + c), 1); k += c; return a; })); } }
     return { scene: g.scene, lods, bind: [], skinned: [], users: 0 };
   }); moulds.set(id, m); m.catch(() => moulds.delete(id)); return m;
 }
@@ -33,9 +34,10 @@ function cast(m: Mould) {
 const WOUND = `
 float wn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 k=vec4(0.,1.,113.,114.)+dot(i,vec3(1.,113.,57.));vec4 a=fract(sin(k)*43758.5453),b=fract(sin(k+57.)*43758.5453);vec4 z=mix(a,b,f.z);vec2 y=mix(z.xz,z.yw,f.x);return mix(y.x,y.y,f.y);}
 `;
+export interface Cloth { bind: Float32Array; normals: T.BufferAttribute | null; index: T.BufferAttribute; weight: T.BufferAttribute; uv: T.BufferAttribute | T.InterleavedBufferAttribute; bones: T.Bone[]; lods: T.BufferAttribute[]; material: T.MeshStandardMaterial; ready?: { p: T.BufferAttribute; n: T.BufferAttribute; b: T.BufferAttribute; w: T.BufferAttribute } }
 export class Rig {
   readonly id: string; readonly skin: Skin; readonly groups = new Map<string, T.Group>(); readonly info: SlotInfo;
-  private wounds = Array.from({ length: MAX }, () => new T.Vector4(0, -99, 0, 0)); private next = 0; private gone = { value: 0 }; private meshes: T.SkinnedMesh[] = []; private bones: T.Mesh[] = []; private rest: Map<string, { p: T.Vector3; q: T.Quaternion }>; private xray = false; private mould: Mould; private full: (T.BufferAttribute | null)[] = []; private detail = 0;
+  stance = new Float32Array(0); readonly owner = new Map<string, number>(); private wounds = Array.from({ length: MAX }, () => new T.Vector4(0, -99, 0, 0)); private next = 0; private gone = { value: 0 }; private meshes: T.SkinnedMesh[] = []; private bones: T.Mesh[] = []; private rest: Map<string, { p: T.Vector3; q: T.Quaternion }>; private xray = false; private mould: Mould; private full: (T.BufferAttribute | null)[] = []; private detail = 0;
 
   private constructor(info: SlotInfo, m: Mould, world: T.Group, copy: number) {
     this.mould = m; m.users++; const model = cast(m); this.info = info; this.id = info.id;
@@ -43,6 +45,11 @@ export class Rig {
     for (const [n] of info.bodies) { const g = new T.Group(); this.groups.set(n, g); world.add(g); }
     const swap = (v: T.Vector3) => new V(v.x, v.z, -v.y), k = info.skull, rest: RestPose = { pos: (n) => { const r = this.rest.get(n); return r ? swap(r.p) : null; }, quat: (n) => this.rest.get(n)?.q.clone() ?? null, skull: k ? { at: swap(new V(k[0], k[1], k[2])), r: k[3] } : null };
     this.skin = new Skin(model, (n) => this.groups.get(n) ?? null, world.quaternion, rest, true);
+    { // where each body stands when the skin is in its bind pose (arms out), which is not the solver's rest pose (arms down): what the crowd turns from
+      const G = world.quaternion, names = info.bodies.map(([n]) => n), limb = /^[lr]_/; this.stance = new Float32Array(7 * names.length); names.forEach((n, j) => { const r = this.rest.get(n)!; this.stance.set([r.p.x, r.p.y, r.p.z, r.q.w, r.q.x, r.q.y, r.q.z], 7 * j); });
+      this.skin.root.updateMatrixWorld(true); const driven = (this.skin as unknown as { driven: Map<T.Bone, { body: T.Object3D; offset: T.Quaternion }> }).driven;
+      for (const [bone, d] of driven) { const j = names.findIndex((n) => this.groups.get(n) === d.body); if (j < 0) continue; this.owner.set(bone.name, j); const r = this.rest.get(names[j])!, at = bone.getWorldPosition(new V()), a = new V(at.x, -at.z, at.y), q = d.offset.clone().multiply(bone.getWorldQuaternion(new Q()).invert()).multiply(G).invert(), local = limb.test(names[j]) ? new V() : a.clone().sub(r.p).applyQuaternion(r.q.clone().invert()), p = a.sub(local.applyQuaternion(q)); this.stance.set([p.x, p.y, p.z, q.w, q.x, q.y, q.z], 7 * j); }
+    }
     const v = new V(), uniforms = { wounds: { value: this.wounds }, gone: this.gone };
     this.skin.root.updateMatrixWorld(true);
     this.skin.root.traverse((o) => {
@@ -66,6 +73,15 @@ export class Rig {
     this.show(false);
   }
   private binds(at: number) { const m = this.mould as Mould & { attrs?: T.BufferAttribute[] }; m.attrs ??= []; return (m.attrs[at] ??= new T.BufferAttribute(m.bind[at], 3)); }
+  /** The skin as it stands in the bind pose, for the crowd to wear (crowd.ts). Ask before the first pose(). */
+  private worn: Cloth[] | null = null;
+  cloth(): Cloth[] {
+    return (this.worn ??= this.meshes.map((m, i) => {
+      const g = m.geometry, n = g.attributes.normal, c = n.count, out = new Float32Array(3 * c), v = new V(), turns = m.skeleton.bones.map((b, j) => new T.Matrix3().setFromMatrix4(new T.Matrix4().multiplyMatrices(b.matrixWorld, m.skeleton.boneInverses[j]).multiply(m.bindMatrix))), si = g.attributes.skinIndex; // matrixWorld cancels: the mesh is bound where it stands
+      for (let k = 0; k < c; k++) { v.fromBufferAttribute(n, k).applyMatrix3(turns[si.getComponent(k, 0)]).normalize(); out[3 * k] = v.x; out[3 * k + 1] = -v.z; out[3 * k + 2] = v.y; }
+      return { bind: this.mould.bind[i], normals: new T.BufferAttribute(out, 3), index: si as T.BufferAttribute, weight: g.attributes.skinWeight as T.BufferAttribute, uv: g.attributes.uv, bones: m.skeleton.bones, lods: [this.full[i]!, ...(this.mould.lods[i] ?? [])], material: m.material as T.MeshStandardMaterial };
+    }));
+  }
   /** 0 near, 1 and 2 further off: fewer triangles over the same skin. */
   lod(k: number) { if (k === this.detail) return; this.detail = k; this.meshes.forEach((m, i) => { m.geometry.index = k && this.mould.lods[i] ? this.mould.lods[i][k - 1] : this.full[i]; }); }
   static async load(info: SlotInfo, world: T.Group, copy = 0) { return new Rig(info, await mould(info.id), world, copy); }

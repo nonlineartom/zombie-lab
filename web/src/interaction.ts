@@ -450,7 +450,7 @@ export class Interaction {
       this.mouthLast[i]=t;
     }
     if(blocked||!fresh||(c.mouth?this.mouthNext:this.locked)[i]>t||c.closing<.28||s.out>0)return;
-    const impulse=c.force*this.dt;
+    const impulse=c.force*.005; // over one 200 Hz step, whatever step this world is on
     if(impulse<.055)return;
     // Impact needs closing speed and normal impulse. A resting hand never ticks damage.
     const dmg=Math.max(1,Math.round((c.mouth?10.6:4.4)*Math.min(2.25,.55*c.closing+.55*Math.sqrt(impulse))));

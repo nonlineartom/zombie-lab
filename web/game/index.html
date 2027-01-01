@@ -25,11 +25,12 @@
 <main id="title">
   <h1>Deadweight</h1>
   <p class="lead">Nobody animated these zombies. Each one is a physical body with limited muscles and a small neural network that learned to walk, run, cross rubble, fall and get up.</p>
+  <div class="horde"><label>Zombies at once <output></output><input type="range" min="0" max="100" step="1" /></label><p class="note"></p><label class="tick"><input type="checkbox" /> Nothing can hurt me</label></div>
   <div class="go"><button id="play" disabled>Loading</button><span id="best"></span></div>
   <p class="what">Shoot a leg and that leg loses its strength. Shove one over and it has to work out how to stand.</p>
   <dl class="keys" id="keys"></dl>
 </main>
-<section id="pause" role="dialog" aria-label="Paused"><h2>Paused</h2><div class="go"><button id="resume">Go on</button><button id="mute" class="quiet">Sound off</button><button id="quit" class="quiet">Give up</button></div><dl class="keys"></dl></section>
+<section id="pause" role="dialog" aria-label="Paused"><h2>Paused</h2><div class="horde"><label>Zombies at once, from the next wave <output></output><input type="range" min="0" max="100" step="1" /></label><p class="note"></p><label class="tick"><input type="checkbox" /> Nothing can hurt me</label></div><div class="go"><button id="resume">Go on</button><button id="mute" class="quiet">Sound off</button><button id="quit" class="quiet">Give up</button></div><dl class="keys"></dl></section>
 <section id="over" role="dialog" aria-label="Game over"><h2></h2><p id="over-line"></p><table><tbody id="tally"></tbody></table><div class="go"><button id="again"></button><button id="fresh" class="quiet">Start from wave 1</button></div></section>
 <div id="error" role="alert"></div>
 <script type="module" src="/src/main.ts"></script>

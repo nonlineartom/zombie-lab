@@ -44,3 +44,7 @@ h1 { font-size: clamp(76px, 11.4vw, 200px); margin-left: -0.035em; text-transfor
 @media (prefers-reduced-motion: reduce) { #banner, #hud, #hint { transition: none; } }
 
 #title, #pause, #over { overflow-y: auto; touch-action: pan-y; justify-content: safe flex-end; } #pause, #over { justify-content: safe center; }
+
+.horde { width: min(560px, 100%); display: grid; gap: 2px; } .horde label { font-weight: 600; font-size: 21px; } .horde output { color: var(--lamp); font: 800 34px/1 'Big Shoulders Stencil', Impact, sans-serif; margin-left: 10px; font-variant-numeric: tabular-nums; } .horde .note { color: var(--dim); min-height: 1.35em; }
+.horde input[type='range'] { display: block; width: 100%; height: 34px; margin: 2px 0; appearance: none; background: transparent; cursor: pointer; } .horde input[type='range']::-webkit-slider-runnable-track { height: 6px; background: rgb(233 226 207 / 0.35); } .horde input[type='range']::-moz-range-track { height: 6px; background: rgb(233 226 207 / 0.35); } .horde input[type='range']::-webkit-slider-thumb { appearance: none; width: 18px; height: 30px; margin-top: -12px; background: var(--lamp); border-radius: 2px; } .horde input[type='range']::-moz-range-thumb { width: 18px; height: 30px; background: var(--lamp); border: 0; border-radius: 2px; } .horde input:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+.horde .tick { font-weight: 500; font-size: 18px; display: flex; gap: 9px; align-items: center; cursor: pointer; } .horde .tick input { width: 18px; height: 18px; accent-color: var(--lamp); }

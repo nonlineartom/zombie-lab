@@ -23,7 +23,7 @@ const count = (doc) => doc.getRoot().listMeshes().flatMap((m) => m.listPrimitive
 const PATCH = { runner: [[0.2215, 0.236, 0.031, 0.037, 0.2535, 0.237]] };
 /** Training notes stay at home; the page only checks these. */
 const lean = (m) => ({ model_sha256: m.model_sha256, assist_level: m.assist_level });
-/** Two shorter lists of triangles over the same vertices, for zombies further off: [meshes], then per mesh two counts and the indices. */
+/** Three shorter lists of triangles over the same vertices, for zombies further off: [meshes], then per mesh three counts and the indices. */
 function lighter(id, doc) {
   const out = []; let meshes = 0;
   for (const m of doc.getRoot().listNodes().filter((n) => n.getSkin() && n.getMesh()).flatMap((n) => n.getMesh().listPrimitives())) {
@@ -31,7 +31,8 @@ function lighter(id, doc) {
     for (let i = 0; i < n; i++) { p.getElement(i, e); pos.set(e, 3 * i); t.getElement(i, e); uv.set([e[0], e[1]], 2 * i); }
     let lo = Infinity, hi = -Infinity; for (const v of pos) { lo = Math.min(lo, v); hi = Math.max(hi, v); } for (let i = 0; i < pos.length; i++) pos[i] /= hi - lo;
     const cut = (share, error) => MeshoptSimplifier.simplifyWithAttributes(index, pos, 3, uv, 2, [0.35, 0.35], null, Math.floor((index.length * share) / 3) * 3, error, [])[0], a = cut(0.24, 0.02), b = MeshoptSimplifier.simplifySloppy ? MeshoptSimplifier.simplifyWithAttributes(index, pos, 3, uv, 2, [0.12, 0.12], null, Math.floor((index.length * 0.075) / 3) * 3, 0.06, ['Permissive', 'Prune'])[0] : a;
-    out.push(a.length, b.length, ...a, ...b); meshes++; if (meshes === 1) console.log('  lighter', index.length / 3, a.length / 3, b.length / 3);
+    const c = MeshoptSimplifier.simplifyWithAttributes(index, pos, 3, uv, 2, [0.05, 0.05], null, Math.floor((index.length * 0.022) / 3) * 3, 0.3, ['Permissive', 'Prune'])[0];
+    out.push(a.length, b.length, c.length, ...a, ...b, ...c); meshes++; if (meshes === 1) console.log('  lighter', index.length / 3, a.length / 3, b.length / 3, c.length / 3);
   }
   writeFileSync(join(out_(), `${id}.lod`), Buffer.from(Uint32Array.from([meshes, ...out]).buffer));
 }

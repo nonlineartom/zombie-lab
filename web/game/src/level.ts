@@ -5,7 +5,7 @@ export type Kind = 'wall' | 'container' | 'car' | 'barrier' | 'crate' | 'mast';
 export interface Box { kind: Kind; x: number; y: number; w: number; d: number; h: number }
 export interface Slab { x: number; y: number; z: number; s: [number, number, number]; q: [number, number, number, number] }
 export interface Barrel { x: number; y: number }
-export interface Gate { x: number; y: number; yaw: number; name: string }
+export interface Gate { x: number; y: number; yaw: number; name: string; /** Which group he stands with on the plain, -1 on his own. */ pack?: number }
 
 const T = (globalThis as unknown as { T?: Record<string, number> }).T ?? {};
 /** The high ground: the west end stands on a rise the full width of the field. 5 degrees: measured, the steepest the whole cast can walk up (none of them trained on a slope). */
@@ -20,7 +20,7 @@ export const FAR_GATES = 3;
 /** The three that only crawl would need minutes from a gate: they lie in the field already. */
 export const lairs: Gate[] = [[-3.9, 8.8], [-1.6, -7.6], [1.6, -8.4], [-8.4, -6.2], [-5.6, 0], [3.4, 7.4], [-9.2, 5.2]].map(([x, y]) => ({ x, y, yaw: 3, name: 'lair' }));
 
-function shell(): Box[] {
+function shell(east = true): Box[] {
   const out: Box[] = [], t = 0.5, box = (x: number, y: number, w: number, d: number) => out.push({ kind: 'wall', x, y, w, d, h: WALL + DECK.h });
   const run = (side: 1 | -1, along: 'x' | 'y', half: number, at: number, openings: number[]) => { // a wall with its openings, and the recess behind each
     const p = side * (at + t / 2); let from = -half - t;
@@ -33,7 +33,7 @@ function shell(): Box[] {
     }
     put(from, half + t, p, t);
   };
-  run(1, 'y', HY, HX, [-6.6, 0, 6.6]); run(-1, 'y', HY, HX, []); run(1, 'x', HX, HY, [gates[3].x]); run(-1, 'x', HX, HY, [gates[4].x]);
+  if (east) run(1, 'y', HY, HX, [-6.6, 0, 6.6]); run(-1, 'y', HY, HX, []); run(1, 'x', HX, HY, [gates[3].x]); run(-1, 'x', HX, HY, [gates[4].x]);
   return out;
 }
 export const props: Box[] = [
@@ -45,6 +45,12 @@ export const props: Box[] = [
   { kind: 'mast', x: -10.4, y: -9.9, w: 0.5, d: 0.5, h: 6 }, { kind: 'mast', x: 5.7, y: 10.2, w: 0.5, d: 0.5, h: 6 }, { kind: 'mast', x: 15.6, y: -10.2, w: 0.5, d: 0.5, h: 6 },
 ];
 export const boxes: Box[] = [...shell(), ...props];
+/** In the big hordes only: a container to stand on, and the crates to climb it by. */
+export const lookout: Box[] = [{ kind: 'container', x: -16.1, y: 6.2, w: 2.44, d: 6.1, h: 2.6 }, { kind: 'crate', x: -14.1, y: 6.9, w: 1.4, d: 1.5, h: 2.0 }, { kind: 'crate', x: -14.1, y: 5.3, w: 1.4, d: 1.5, h: 1.05 }];
+export const ROOF = { x: -15.8, y: 5.4 };
+/** For the big hordes the east wall is down and the yard opens on a plain. Page and workers must agree on it before they build anything. */
+export let open = false;
+export function setOpen(on: boolean) { if (on === open) return; open = on; boxes.splice(0, boxes.length, ...shell(!on), ...props, ...(on ? lookout : [])); }
 export const barrels: Barrel[] = [{ x: -3.9, y: -3.2 }, { x: -2.8, y: 6.1 }, { x: 2.8, y: 3.0 }, { x: 6.8, y: -5.4 }, { x: 9.4, y: 2.9 }, { x: 12.0, y: 6.6 }, { x: 12.7, y: -3.1 }];
 export const BARREL = { r: 0.3, h: 0.92 };
 /** The way through the rubble: cleared, for whoever runs. */
@@ -98,7 +104,7 @@ export const insideBox = (x: number, y: number, m = 0) => boxes.find((b) => Math
 
 /** The top of whatever a person can stand on here, by the ball under their feet. */
 export function footing(x: number, y: number, gone: (i: number) => boolean) {
-  let z = hill(x); for (const b of boxes) if (b.h < 2.5 && Math.abs(x - b.x) < b.w / 2 + 0.14 && Math.abs(y - b.y) < b.d / 2 + 0.14) z = Math.max(z, baseOf(b) + b.h);
+  let z = hill(x); for (const b of boxes) if (b.h < 3 && Math.abs(x - b.x) < b.w / 2 + 0.14 && Math.abs(y - b.y) < b.d / 2 + 0.14) z = Math.max(z, baseOf(b) + b.h);
   barrels.forEach((b, i) => { if (!gone(i) && Math.hypot(x - b.x, y - b.y) < BARREL.r + 0.14) z = Math.max(z, hill(b.x) + BARREL.h); }); return z;
 }
 
@@ -112,4 +118,10 @@ export function levelXml(slabs: Slab[]) {
     ...barrels.map((b, i) => `<geom name="barrel_${i}" class="world" type="cylinder" size="${BARREL.r} ${BARREL.h / 2}" pos="${b.x} ${b.y} ${n(hill(b.x) + BARREL.h / 2)}"/>`),
     ...slabs.map((s, i) => `<geom name="slab_${i}" type="box" size="${s.s.map(n).join(' ')}" pos="${n(s.x)} ${n(s.y)} ${n(s.z)}" quat="${s.q.map(n).join(' ')}" contype="0" conaffinity="2" friction="1 0.02 0.01"/>`),
   ].join('\n');
+}
+
+/** Where one on the plain makes for: the open end of the yard, spread over its width and round the ends of its walls, or the player if he has come out. */
+export function aim(x: number, y: number, px: number, py: number) {
+  if (px > HX - 2.5) return { x: px, y: py }; const wide = Math.abs(y); if (wide > 10 && x < HX + 0.9 * (wide - 8)) return { x: HX + 2.6, y: 8 * Math.sign(y) };
+  return { x: HX - 4, y: Math.max(-9, Math.min(9, y * (x > HX + 12 ? 0.45 : 0.8))) };
 }
