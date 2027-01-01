@@ -278,3 +278,20 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
   - `e1_half_crawler` (PID 30504, 100M, from `t5_half_crawler/latest.pt`, `cr_flat=0.42, w_clamber=4, p_fallen=0.35, std_min=0.14`, DR `[10,50]`).
   - `e1_bloated_giant_pow` (PID 30505, 40M, from `e1_bloated_giant/latest.pt`, `super_wkg=8.0, super_walk=6.0, c_super=1.2, t_tough=0.20`, DR active).
   - `e1_one_leg` (PID 30506, 40M DR polish, from `t2_one_leg/latest.pt`, `t_tough=0.20, std_min=0.12`, DR `[5,30]`).
+
+## Option A Decision (Zero-Regression Humanoid Split), `e1_one_leg` Complete & `e1_big_head` Launched (2027-01-01T02:19Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`e1_humanoid11_s2` vs `cast2_people5.pt` (`eval_h11s2_kb_ball.log`, `reach.py` 30 s):**
+  - 5 Cast-2 people (`dr=0`, `cast2_people5` -> `h11_s2`): `riot_officer` `any` 95/82/68 -> 86/69/64, `bride` 95/83/78 -> 91/81/78, `chef` 92/82/70 -> 88/74/48, `old_woman` 73/55/47 -> 76/53/36, `runner` 95/90/78 -> 91/91/81. (Mean `any 0.8/1.0`: 78.4/68.2% -> 73.6/61.4%.)
+  - 5 Cast-2 people (full DR stress `any 0.8/1.0`): `riot_officer` 69/62 -> 64/54, `bride` 75/73 -> 75/66, `chef` 65/60 -> 59/52, `old_woman` 55/51 -> 50/39, `runner` 80/76 -> 73/71.
+  - 6 Cast-1 humanoids (`dr=0`, flat baseline -> `h11_s2`, `any 1.0`): `office_worker` 27->**43%**, `nurse` 43->**60%**, `builder` 17->**43%**, `hoodie_teen` 37->**81%**, `farmer` 20->**41%**, `hoodie_premium` 30->**62%**.
+  - Early `rec 0/0.6`: `office_worker` **100/99%**, `nurse` **100/100%**, `builder` **100/95%**, `hoodie_teen` **100/97%**.
+- **Option A Decision — Zero-Regression Split (18 unique 50 Hz locomotion nets + 2 pursuit nets):**
+  - Retain shipped `runs/keep/cast2_people5.pt` (+ `runs/keep/hunt_dash_40M.pt`) for the 5 Cast-2 people (`riot_officer, bride, chef, old_woman, runner`).
+  - Promote `e1_humanoid11_s2` (once `eval_power.py <= 20 W/kg` finishes) for the 6 Cast-1 humanoids + universal reskin base, paired with new **`e1_hunt_rush11`** (11-body pursuit net).
+- **Cast-2 outliers `reach.py` (`dr=0`, shipped -> `e1_*`):**
+  - `e1_knuckle_brute` **WIN across all 9 cells**: `blocks` 70/45/32 -> **72/50/37**, `walls` 68/27/22 -> **77/45/32**, `any` 85/70/52 -> **93/75/58** (pending `recover`/`power`).
+  - `e1_ball` mixed: `blocks` 65/28/32 -> 62/35/28, `walls` 68/37/20 -> 68/32/13, `any` 82/63/45 -> 87/62/50 (pending `recover`/`power`).
+- **`e1_one_leg` FINISHED** (40M DR polish, PID 30506 exited cleanly): `tlk=[0.978, 0.741, 0.966, 0.852, 0.882]` (`tlev=0.884`), `T=0.88, up=0.97, W/kg=4.5`.
+- **Launched `e1_big_head`** (PID 75997, 40M DR polish, 3T, from `t6_big_head/latest.pt`, omitting `--tlev`, `t_tough=0.20`, DR `[5,30]`, `--mirror 0`).
+- Active: `e1_bloated_giant_pow` (`32.6M/40M`, `burst=0.039`, ETA ~02:27Z), `e1_half_crawler` (`55.5M/100M`, `ground=[0.405, 0.324, 0.336, 0.381, 0.287]`, ETA ~02:52Z), `e1_big_head` (just started).
