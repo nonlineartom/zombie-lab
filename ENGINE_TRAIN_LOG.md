@@ -428,3 +428,9 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - `check-attention-handoff.mjs ../engine_export`: **PASS** (`parityMaxErr=2.97e-8`, 844 promo / 813 demo, 568 live switches, `maxSwitchDrift=0`, `1.31 ms/tick` single-thread JS on M6).
 - `npm --prefix web run build` (`23 controllers`), `npm --prefix web test` (`autopilot.mjs` 27/27 ok), and `npm --prefix web run test:hunt` (all checks incl. `contact-run`, `rush`, `hunt-cast`): **ALL PASS (exit 0)**.
 - Static LOD files `web/public/crowd-walk.bin` and `evidence/promotion/promotion.bin`: untouched (`git diff --stat` empty).
+
+### Phase 2 Wave A1 — `e2_hands_humanoid11` (35M Early Stop) & Launch `e2_hands_v2` (2027-01-01T12:43Z)
+- `e2_hands_humanoid11` (`w_handlift=52, w_hands=1.8, kneel_hand=1.0, kneel_cap=0.50, c_kneel=20, c_vz=1.5`) early 35M check (`score.py --only rise --trials 20`):
+  - `office_worker`: `lift_hand_share=0.07`, `hand_share=0.07`, `lift_knee_share=0.45`, `all_fours_s=0.34s`, `peak=16 W/kg` (`hands_used=19/20`).
+  - `nurse`: `lift_hand_share=0.07`, `hand_share=0.07`, `lift_knee_share=0.42`, `all_fours_s=0.36s`, `peak=15 W/kg` (`hands_used=17/20`).
+- Stopped early per `< 0.10` rule; launched sharper `e2_hands_v2` (`w_handlift=85, w_hands=2.8, kneel_cap=0.35, c_kneel=30, c_vz=2.2`, 90M steps, seed 303).
