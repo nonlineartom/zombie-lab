@@ -361,3 +361,17 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **`e1_stilt_legs` FINISHED** (40M): `tlk=[0.919, 0.647, 0.847, 0.830, 0.629]` (`tlev=0.774`, up from shipped `0.758`!).
 - Launched `dr=0` gate (`eval_scy_stilt.sh`, PID 2T) for `scythe_arm` & `stilt_legs`.
 - Active: `e1_two_heads` (`18.3M/40M`, 15k sps, ETA ~04:47Z).
+
+### `scythe_arm` & `stilt_legs` `dr=0` Gates (Cast-2 Polish)
+- **`scythe_arm` (`RETAINED cast2_scythe_arm.pt`):**
+  - 9-cell `reach.py` (`blocks/walls/any × 0.4/0.8/1.0`, `n~60`, `dr=0`):
+    - `cast2_scythe_arm.pt`: `82/53/32 | 77/50/48 | 92/70/62` (mean **62.9%**, `blocks 0.8` 53%, `any 1.0` 62%)
+    - `e1_scythe_arm` (40M DR polish): `77/45/32 | 78/55/50 | 92/75/60` (mean **62.7%**, `blocks 0.8` 45%, `any 1.0` 60%)
+  - `recover.py` (20 s, `dr=0`): `cast2` **100/99%** vs `e1` 100/98%.
+  - `eval_power.py` (`dr=0`): both peak **15 W/kg** (`cast2` worst 19 / 1% >15; `e1` worst 18 / 1% >15).
+- **`stilt_legs` (`RETAINED cast2_stilt_legs.pt`):**
+  - 9-cell `reach.py` (`n~61`, `dr=0`):
+    - `cast2_stilt_legs.pt`: `80/51/33 | 80/64/61 | 90/84/67` (mean **67.8%**, `walls 1.0` 61%, `any 0.8/1.0` 84/67%)
+    - `e1_stilt_legs` (40M DR polish): `74/46/31 | 84/57/38 | 90/70/62` (mean **61.3%**, `walls 1.0` 38%, `any 0.8/1.0` 70/62%)
+  - `recover.py` (20 s, `dr=0`): `cast2` **99/96%** vs `e1` 100/94%.
+  - `eval_power.py` (`dr=0`): both peak **20 W/kg** (`cast2` worst 25 / 13% >15; `e1` worst 27 / 10% >15).
