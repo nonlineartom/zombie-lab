@@ -10,13 +10,15 @@ type Runner={engine:ReturnType<typeof createFastPolicy>;top:number;bundle:Policy
 const stamp=(b:PolicyBundle,id:string)=>(b.meta.model_sha256 as Record<string,string>|undefined)?.[id];
 function runner(bundle:PolicyBundle,terrain:boolean):Runner{
   const policy=new Policy(bundle);
-  if(bundle.policy_id!==(terrain?'hunt_dash':'hunt_rush')||bundle.meta.assist_level!==0||
+  const id=bundle.policy_id;
+  const source=terrain?(id==='hunt_rush11'?'engine_humanoid11':id==='hunt_dash'?'cast2_people5':''):(id==='hunt_rush'?'family_preview':'');
+  if(!source||bundle.meta.assist_level!==0||
     (bundle.terrain??0)!==(terrain?51:0)||bundle.obs_version!==2||
     bundle.obs_dim!==(terrain?168:117)||bundle.act_dim!==26||
     !bundle.context||!bundle.test_vectors.length||!(policy.selfTest()<2e-4))throw Error('Invalid pursuit policy');
   const top=Math.min(bundle.context.trained.speed[1],bundle.speed_cmd);
   if(!(Number.isFinite(top)&&top>0))throw Error('Invalid pursuit speed');
-  return {engine:createFastPolicy(policy),top,bundle,source:terrain?'cast2_people5':'family_preview'};
+  return {engine:createFastPolicy(policy),top,bundle,source};
 }
 function compatible(a:Runner,{id,policy:{bundle:b}}:Rig){
   const w=a.bundle;
@@ -35,10 +37,11 @@ export class Rush {
   private readonly runners:(Runner|undefined)[];
   readonly capable:Uint8Array;
   readonly blend:Float32Array;
-  constructor(rigs:Rig[],flat?:PolicyBundle,terrain?:PolicyBundle){
+  constructor(rigs:Rig[],flat?:PolicyBundle,terrain?:PolicyBundle,extraTerrain?:PolicyBundle){
     const pool:Runner[]=[];
     if(flat)pool.push(runner(flat,false));
     if(terrain)pool.push(runner(terrain,true));
+    if(extraTerrain)pool.push(runner(extraTerrain,true));
     this.runners=rigs.map(r=>pool.find(a=>compatible(a,r)));
     this.blend=new Float32Array(rigs.length);
     this.capable=Uint8Array.from(this.runners,x=>+!!x);
