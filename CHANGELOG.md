@@ -75,6 +75,10 @@ Four-engineer local M5 Pro benchmark & architecture audit for running all 26 uni
   - `e1_knuckle_brute` **PROMOTED** (`runs/keep/engine_knuckle_brute.pt`: `rec 0/0.6` 99/99%, peak **19 W/kg**); `cast2_ball.pt` **RETAINED** (`e1_ball` tied `rec`/13 W/kg, -0.3 pp 9-cell mean `reach.py`).
   - `e1_bloated_giant_pow` **COMPLETE** (40M, `T=0.44`, `burst=0.038` halved from 0.072); `dr=0` eval running alongside `e1_one_leg`.
   - Added [train/hunt/rush11.zsh](train/hunt/rush11.zsh) and launched **`e1_hunt_rush11`** (48M, 2,046 envs, 4T, mild DR, `--mirror 0`).
+- **Promotions & Cast-2 polish progress (~02:56Z):**
+  - `e1_one_leg` **PROMOTED** (`runs/keep/engine_one_leg.pt`): `rec 0/0.6` **100%/100%** (shipped 91/87%, **+13 pts** on rubble!), `terrain_eval.py` 77/74/70% (`up` 94%), peak **16 W/kg** (0% >15).
+  - `e1_bloated_giant_pow` **REJECTED** (kept peak 21 W/kg while dropping reach 48->34% and `rec0.6` 84->73%); promoted `e1_bloated_giant` -> `runs/keep/engine_bloated_giant.pt`.
+  - `e1_half_crawler` **COMPLETE** (100M, `tlk=[0.409, 0.329, 0.344, 0.383, 0.294]`, `dr=0` eval running); launched `e1_tiny_husk` (40M DR polish, `feeble=0`). `e1_big_head` (`33.9M/40M`) and `e1_hunt_rush11` (`27.5M/48M`, 22k sps) finishing shortly.
 
 ## 30 December 2026
 

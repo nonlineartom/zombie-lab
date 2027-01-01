@@ -308,3 +308,15 @@ lanky_stalker  leg 1.04 m; can push up from a step of L 0.20 R 0.26 m; tallest b
 - **Added [train/hunt/rush11.zsh](train/hunt/rush11.zsh) & launched `e1_hunt_rush11`** (PID 92727, 48M steps, 2,046 envs, 4T, `--init runs/keep/engine_humanoid11_base.pt --terrain 1 --tlev .25 --mirror 0`, mild DR `dr_mass=0.06, dr_pd=0.10, dr_damp=0.10, fric=0.55-1.25`).
 - Launched `dr=0` eval (`eval_ol_bgp.sh`, PID 92730, 2T) for `e1_one_leg` and `e1_bloated_giant_pow`.
 - Active: `e1_half_crawler` (`79.6M/100M`, 23k sps, ETA ~02:50Z), `e1_big_head` (`13.1M/40M`, `ground=[0.979, 0.952, 0.977, 0.971, 0.949]`, `T=0.97`, ETA ~03:04Z), `e1_hunt_rush11` (ETA ~03:20Z).
+
+## `e1_one_leg` Promoted, `e1_bloated_giant_pow` Rejected, `e1_half_crawler` Done & `e1_tiny_husk` Launched (2027-01-01T02:56Z)
+- Internal SSD: 13 GiB free. `/Volumes/ogma-store`: 693 GiB free.
+- **`e1_one_leg` (frozen to `runs/keep/engine_one_leg.pt`) — PROMOTED:**
+  - `recover.py` (`0 / 0.6`, 20 s): **`100% / 100%`** (5s: 99/99%) vs `t2_one_leg` 99/99% vs shipped `cast2_one_leg.pt` **91/87% (+13 pts on rubble recovery!)**.
+  - `terrain_eval.py` (`dr=0`): `0.25`: came 74% (`t2`) -> **77%** (`cast2` 80%, up **94%** vs 91%) | `0.50`: **74%** (ties `cast2`, +6 vs `t2`) | `0.75`: **70%** (+5 vs `t2`, `cast2` 72%, up **94%** vs 90%).
+  - `eval_power.py`: **peak 16 W/kg** (0% >15).
+- **`e1_bloated_giant_pow` — REJECTED (`runs/keep/engine_bloated_giant.pt` retained from `e1_bloated_giant`):**
+  - Tightening `super_wkg=8.0, c_super=1.2` lowered `>15 W/kg` share (20%->9%) **but left peak power at 21 W/kg** (worst 26 vs 25) while dropping `any 1.0` reach **48%->34% (-14 pts)** and `rec 0.6` **84%->73% (-11 pts)**. Kept `e1_bloated_giant` (+38 pts reach, +11 pts rec0.6 vs baseline, 21 W/kg vs 23 W/kg baseline).
+- **`e1_half_crawler` FINISHED** (100M steps, PID 30504 exited cleanly): `tlk=[0.409, 0.329, 0.344, 0.383, 0.294]` (`tlev=0.352`, up from `t5_half_crawler` `[0.368, 0.293, 0.297, 0.336, 0.263]` and `cast2_half_crawler` `[0.350, 0.310, 0.305, 0.353, 0.280]`). `dr=0` eval (`eval_hc.sh`, PID 14627) running.
+- **Launched `e1_tiny_husk`** (PID 14624, 40M DR polish, 3T, from `runs/keep/cast2_tiny_husk.pt`, `feeble=0, t_tough=0.20`, DR `[5,30]`, omitting `--tlev`, `--mirror 0`).
+- Active: `e1_big_head` (`33.9M/40M`, `T=0.97`, ETA ~03:02Z), `e1_hunt_rush11` (`27.5M/48M`, 22k sps, ETA ~03:11Z), `e1_tiny_husk` (ETA ~03:35Z).
