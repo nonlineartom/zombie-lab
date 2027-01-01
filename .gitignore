@@ -55,6 +55,8 @@ MUJOCO_LOG.TXT
 !/train/runs/keep/final2_40M.pt
 !/train/runs/keep/hunt_rush_48M.pt
 !/train/runs/keep/hunt_dash_40M.pt
+!/train/runs/keep/sprint_40M.pt
+!/train/runs/keep/sprint_terrain_40M.pt
 !/train/runs/keep/family_0610.pt
 !/train/runs/keep/hands_first_50M.pt
 !/train/runs/keep/one_arm_0650.pt

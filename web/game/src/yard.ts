@@ -9,7 +9,7 @@ export interface Yard { group: T.Group; barrels: T.Object3D[]; rubble: (s: Slab[
 
 export function buildYard(scene: T.Scene, renderer: T.WebGLRenderer, low: boolean): Yard {
   const group = new T.Group(); scene.add(group);
-  const FOG = 0x25343a; scene.fog = new T.FogExp2(FOG, 0.03); scene.background = new T.Color(FOG);
+  const FOG = 0x25343a; scene.fog = new T.FogExp2(FOG, 0.021); scene.background = new T.Color(FOG);
   const pm = new T.PMREMGenerator(renderer), env = pm.fromScene(new RoomEnvironment(), 0.06).texture; scene.environment = env; scene.environmentIntensity = 0.16; pm.dispose();
   const std = (o: T.MeshStandardMaterialParameters) => new T.MeshStandardMaterial(o), add = (g: T.BufferGeometry, m: T.Material, p: T.Vector3, cast = true, parent: T.Object3D = group) => { const o = new T.Mesh(g, m); o.position.copy(p); o.castShadow = cast; o.receiveShadow = true; parent.add(o); return o; };
 
@@ -42,14 +42,14 @@ export function buildYard(scene: T.Scene, renderer: T.WebGLRenderer, low: boolea
     if (i < 3) { const bar = add(new T.BoxGeometry(0.1, 0.22, 1.5), hot, back.clone().setY(2.5), false); void bar; const s = glow(7.5, 0xff9a4a, 0.5); s.position.copy(back).setY(2.4); group.add(s); }
   });
   const pool = (x: number, y: number, z: number, tx: number, ty: number, colour: number, power: number, angle: number, far: number) => { const l = new T.SpotLight(colour, power, far, angle, 0.7, 1.4); l.position.copy(at(x, y, z)); l.target.position.copy(at(tx, ty, 0)); group.add(l, l.target); lamps.push([l, power]); return l; }, lamps: [T.SpotLight, number][] = [];
-  pool(HX + 3.4, 0, 3.6, 4, 0, 0xff9448, 260, 0.95, 34); // through the breaches, towards the player
+  pool(HX + 3.4, 0, 3.6, 4, 0, 0xff9a52, 620, 1.05, 40); // through the breaches, towards the player
 
   // masts
   const pole = std({ color: 0x4a4f4e, roughness: 0.55, metalness: 0.7 });
   for (const b of boxes.filter((b) => b.kind === 'mast')) {
     const z = baseOf(b); add(new T.CylinderGeometry(0.1, 0.16, 7, 10), pole, at(b.x, b.y, z + 3.5)); add(new T.BoxGeometry(0.5, 0.5, 0.5), wm, at(b.x, b.y, z + 0.25)); const s = Math.sign(-b.y), head = at(b.x, b.y + 0.3 * s, z + 6.9);
     for (const k of [-0.42, 0, 0.42]) { const lamp = add(new T.BoxGeometry(0.34, 0.26, 0.14), hot, head.clone().add(new V(k, 0, 0)), false); lamp.rotation.x = 0.7 * s; }
-    const g = glow(3.4, 0xffc48a, 0.75); g.position.copy(head); group.add(g); pool(b.x, b.y + 0.4 * s, z + 6.8, b.x + 1.5, b.y + 10.5 * s, 0xffc891, 120, 0.92, 26);
+    const g = glow(3.4, 0xffc48a, 0.75); g.position.copy(head); group.add(g); pool(b.x, b.y + 0.4 * s, z + 6.8, b.x + 1.5, b.y + 10.5 * s, 0xffd0a0, 260, 1.0, 30);
   }
   // containers, cars, barriers, crates
   const skins = [[128, 60, 34], [44, 78, 84], [116, 100, 60]].map((c, i) => std(steel(c, 60 + i, [2, 1]))), ends = [0x5a2f1d, 0x24434a, 0x5e5334], wood = std(planks()), bar = std({ ...concrete([1, 1], [150, 146, 136]) }); let ci = 0;

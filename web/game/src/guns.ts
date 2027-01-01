@@ -6,8 +6,8 @@ import { halo } from './yard.ts';
 export interface Arm { id: 'pistol' | 'shotgun' | 'carbine'; name: string; from: number; mag: number; gap: number; auto: boolean; pellets: number; damage: number; impulse: number; spread: number; kick: number; reload: number; start: number; perWave: number; max: number }
 export const ARMS: Arm[] = [
   { id: 'pistol', name: 'Pistol', from: 1, mag: 12, gap: 0.15, auto: false, pellets: 1, damage: 30, impulse: 9, spread: 0.004, kick: 0.02, reload: 1.15, start: Infinity, perWave: 0, max: Infinity },
-  { id: 'shotgun', name: 'Shotgun', from: 1, mag: 6, gap: 0.78, auto: false, pellets: 9, damage: 17, impulse: 11, spread: 0.042, kick: 0.075, reload: 2.1, start: 18, perWave: 14, max: 48 },
-  { id: 'carbine', name: 'Carbine', from: 3, mag: 30, gap: 0.095, auto: true, pellets: 1, damage: 27, impulse: 8, spread: 0.009, kick: 0.012, reload: 1.7, start: 120, perWave: 90, max: 240 },
+  { id: 'shotgun', name: 'Shotgun', from: 1, mag: 6, gap: 0.78, auto: false, pellets: 9, damage: 17, impulse: 11, spread: 0.042, kick: 0.075, reload: 2.1, start: 30, perWave: 0.6, max: 120 },
+  { id: 'carbine', name: 'Carbine', from: 1, mag: 30, gap: 0.095, auto: true, pellets: 1, damage: 27, impulse: 8, spread: 0.009, kick: 0.012, reload: 1.7, start: 240, perWave: 4, max: 600 },
 ];
 const V = T.Vector3;
 export class Hands {

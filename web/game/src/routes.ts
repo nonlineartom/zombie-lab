@@ -33,7 +33,7 @@ export class Routes {
       for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
         if (!di && !dj) continue; const a = i + di, b = j + dj; if (a < 0 || b < 0 || a >= W || b >= H) continue;
         const n = b * W + a; if (this.solid[n] || this.cliff(c, n) || (di && dj && (this.solid[j * W + a] || this.solid[b * W + i]))) continue;
-        const cost = d + C * (di && dj ? 1.4142 : 1) * (1 + 1.2 * this.near[n] + this.bodies[n] + (which ? -0.12 : 3) * this.rough[n]);
+        const cost = d + C * (di && dj ? 1.4142 : 1) * (1 + 1.2 * this.near[n] + this.bodies[n] + (which ? -0.12 : 9) * this.rough[n]);
         if (cost < f[n] - 1e-4) { const fresh = f[n] === Infinity; f[n] = cost; push(q, f, n); void fresh; }
       }
     }
@@ -49,7 +49,7 @@ export class Routes {
   clear(which: 0 | 1, x: number, y: number, tx: number, ty: number) {
     const n = Math.ceil(Math.hypot(tx - x, ty - y) / (C * 0.5));
     let last = cellY(y) * W + cellX(x);
-    for (let k = 1; k <= n; k++) { const c = cellY(y + ((ty - y) * k) / n) * W + cellX(x + ((tx - x) * k) / n); if (k > 2 && k < n - 2 && this.solid[c]) return false; if (this.cliff(last, c)) return false; last = c; if (!which && this.rough[c] > 0.5) return false; }
+    for (let k = 1; k <= n; k++) { const c = cellY(y + ((ty - y) * k) / n) * W + cellX(x + ((tx - x) * k) / n); if (k > 2 && k < n - 2 && this.solid[c]) return false; if (this.cliff(last, c)) return false; last = c; if (!which && this.rough[c] > 0.08) return false; }
     return true;
   }
   /** A point to make for, and how far the player is along the way. */

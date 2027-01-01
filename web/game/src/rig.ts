@@ -1,6 +1,7 @@
 // One zombie as it is drawn. It wears its skin over the solver's bodies; the picture never feeds back.
 import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { clone } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { Skin, type RestPose } from '../../src/skin.ts';
 import type { Geom, SlotInfo } from './world.ts';
@@ -10,15 +11,34 @@ const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), files = new M
 /** The file only, so that later waves are there when they are needed. */
 export const fetchRig = (id: string) => { let p = files.get(id); if (!p) { p = fetch(`lab/zombies/${id}.glb`).then((r) => { if (!r.ok) throw Error(`${id} did not load`); return r.arrayBuffer(); }); files.set(id, p); p.catch(() => files.delete(id)); } return p; };
 
+/** One download, one set of textures and vertices, however many of them are in the yard. */
+interface Mould { scene: T.Group; lods: T.BufferAttribute[][]; bind: Float32Array[]; skinned: [T.BufferAttribute, T.BufferAttribute][]; users: number }
+const moulds = new Map<string, Promise<Mould>>();
+function mould(id: string) {
+  let m = moulds.get(id); if (m) return m;
+  m = Promise.all([fetchRig(id), fetch(`lab/zombies/${id}.lod`).then((r) => (r.ok ? r.arrayBuffer() : null)).catch(() => null)]).then(async ([file, lod]) => {
+    const g = await loader.parseAsync(file.slice(0), ''), lods: T.BufferAttribute[][] = [];
+    if (lod) { const d = new Uint32Array(lod); let k = 1; for (let i = 0; i < d[0]; i++) { const a = d[k], b = d[k + 1]; k += 2; lods.push([new T.BufferAttribute(d.slice(k, k + a), 1), new T.BufferAttribute(d.slice(k + a, k + a + b), 1)]); k += a + b; } }
+    return { scene: g.scene, lods, bind: [], skinned: [], users: 0 };
+  }); moulds.set(id, m); m.catch(() => moulds.delete(id)); return m;
+}
+const plain = (a: T.BufferAttribute | T.InterleavedBufferAttribute) => { const n = a.count, out = a.array instanceof Uint8Array && !a.normalized ? new Uint8Array(4 * n) : new Float32Array(4 * n); for (let i = 0; i < n; i++) for (let c = 0; c < 4; c++) out[4 * i + c] = a.getComponent(i, c); return new T.BufferAttribute(out, 4); };
+/** A body of its own on the shared vertices. Skin re-weights the neck, so each copy starts from fresh weights. */
+function cast(m: Mould) {
+  const o = clone(m.scene) as T.Group;
+  o.traverse((c) => { const k = c as T.SkinnedMesh; if (!k.isMesh) return; const mat = k.material as T.Material; k.material = mat.clone(); if (!k.isSkinnedMesh) return; const g = new T.BufferGeometry(); g.index = k.geometry.index; for (const [n, a] of Object.entries(k.geometry.attributes)) g.setAttribute(n, n === 'skinIndex' || n === 'skinWeight' ? plain(a as T.BufferAttribute) : (a as T.BufferAttribute)); g.boundingSphere = k.geometry.boundingSphere; k.geometry = g; });
+  return o;
+}
+
 const WOUND = `
 float wn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec4 k=vec4(0.,1.,113.,114.)+dot(i,vec3(1.,113.,57.));vec4 a=fract(sin(k)*43758.5453),b=fract(sin(k+57.)*43758.5453);vec4 z=mix(a,b,f.z);vec2 y=mix(z.xz,z.yw,f.x);return mix(y.x,y.y,f.y);}
 `;
 export class Rig {
   readonly id: string; readonly skin: Skin; readonly groups = new Map<string, T.Group>(); readonly info: SlotInfo;
-  private wounds = Array.from({ length: MAX }, () => new T.Vector4(0, -99, 0, 0)); private next = 0; private gone = { value: 0 }; private meshes: T.SkinnedMesh[] = []; private bones: T.Mesh[] = []; private rest: Map<string, { p: T.Vector3; q: T.Quaternion }>; private xray = false;
+  private wounds = Array.from({ length: MAX }, () => new T.Vector4(0, -99, 0, 0)); private next = 0; private gone = { value: 0 }; private meshes: T.SkinnedMesh[] = []; private bones: T.Mesh[] = []; private rest: Map<string, { p: T.Vector3; q: T.Quaternion }>; private xray = false; private mould: Mould; private full: (T.BufferAttribute | null)[] = []; private detail = 0;
 
-  private constructor(info: SlotInfo, model: T.Object3D, world: T.Group) {
-    this.info = info; this.id = info.id;
+  private constructor(info: SlotInfo, m: Mould, world: T.Group, copy: number) {
+    this.mould = m; m.users++; const model = cast(m); this.info = info; this.id = info.id;
     this.rest = new Map(info.bodies.map(([n], i) => [n, { p: new V(info.restPos[3 * i], info.restPos[3 * i + 1], info.restPos[3 * i + 2]), q: new Q(info.restQuat[4 * i + 1], info.restQuat[4 * i + 2], info.restQuat[4 * i + 3], info.restQuat[4 * i]) }]));
     for (const [n] of info.bodies) { const g = new T.Group(); this.groups.set(n, g); world.add(g); }
     const swap = (v: T.Vector3) => new V(v.x, v.z, -v.y), k = info.skull, rest: RestPose = { pos: (n) => { const r = this.rest.get(n); return r ? swap(r.p) : null; }, quat: (n) => this.rest.get(n)?.q.clone() ?? null, skull: k ? { at: swap(new V(k[0], k[1], k[2])), r: k[3] } : null };
@@ -27,10 +47,11 @@ export class Rig {
     this.skin.root.updateMatrixWorld(true);
     this.skin.root.traverse((o) => {
       const m = o as T.SkinnedMesh; if (!m.isMesh) return; if (!m.isSkinnedMesh) { m.castShadow = false; return; }
-      this.meshes.push(m); const n = m.geometry.attributes.position.count, bind = new Float32Array(3 * n);
-      for (let i = 0; i < n; i++) m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).toArray(bind, 3 * i); // where each point of the skin stands in the bind pose: wounds stay on it
-      m.geometry.setAttribute('aBind', new T.BufferAttribute(bind, 3));
-      const mat = m.material as T.MeshStandardMaterial; mat.side = T.FrontSide; mat.envMapIntensity = 1.3;
+      const at = this.meshes.length, shared = this.mould; this.meshes.push(m); const g = m.geometry, n = g.attributes.position.count;
+      if (!shared.bind[at]) { const bind = (shared.bind[at] = new Float32Array(3 * n)); for (let i = 0; i < n; i++) m.getVertexPosition(i, v).applyMatrix4(m.matrixWorld).toArray(bind, 3 * i); } // where each point of the skin stands in the bind pose: wounds stay on it
+      if (!shared.skinned[at]) shared.skinned[at] = [g.attributes.skinIndex as T.BufferAttribute, g.attributes.skinWeight as T.BufferAttribute]; else { g.setAttribute('skinIndex', shared.skinned[at][0]); g.setAttribute('skinWeight', shared.skinned[at][1]); } // the same for every copy: keep one
+      g.setAttribute('aBind', this.binds(at)); this.full.push(g.index);
+      const mat = m.material as T.MeshStandardMaterial; mat.side = T.FrontSide; if (copy) mat.color.setHSL((copy * 0.37) % 1, 0.2, 0.5 + 0.16 * Math.sin(copy * 2.3)).multiplyScalar(1.55); mat.envMapIntensity = 1.3;
       mat.onBeforeCompile = (s) => {
         Object.assign(s.uniforms, uniforms); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aBind;varying vec3 vBind;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvBind=aBind;');
         s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vBind;uniform vec4 wounds[${MAX}];uniform float gone;${WOUND}`)
@@ -44,7 +65,10 @@ export class Rig {
     });
     this.show(false);
   }
-  static async load(info: SlotInfo, world: T.Group) { const g = await loader.parseAsync((await fetchRig(info.id)).slice(0), ''); return new Rig(info, g.scene, world); }
+  private binds(at: number) { const m = this.mould as Mould & { attrs?: T.BufferAttribute[] }; m.attrs ??= []; return (m.attrs[at] ??= new T.BufferAttribute(m.bind[at], 3)); }
+  /** 0 near, 1 and 2 further off: fewer triangles over the same skin. */
+  lod(k: number) { if (k === this.detail) return; this.detail = k; this.meshes.forEach((m, i) => { m.geometry.index = k && this.mould.lods[i] ? this.mould.lods[i][k - 1] : this.full[i]; }); }
+  static async load(info: SlotInfo, world: T.Group, copy = 0) { return new Rig(info, await mould(info.id), world, copy); }
 
   /** The solver's own shapes, for the X-ray: they are all there is to shoot at. */
   shapes(geoms: Geom[], name: (body: number) => string) {
@@ -67,5 +91,8 @@ export class Rig {
   /** p: on the body, in that body's own frame. */
   wound(body: string, p: T.Vector3, size: number) { const r = this.rest.get(body); if (!r) return; const w = p.clone().applyQuaternion(r.q).add(r.p); this.wounds[this.next++ % MAX].set(w.x, w.z, -w.y, size); }
   pose() { this.skin.update(); }
-  free() { for (const g of this.groups.values()) g.removeFromParent(); for (const b of this.bones) { b.geometry.dispose(); (b.material as T.Material).dispose(); } this.skin.root.removeFromParent(); this.skin.dispose(); files.delete(this.id); }
+  free() {
+    for (const g of this.groups.values()) g.removeFromParent(); for (const b of this.bones) { b.geometry.dispose(); (b.material as T.Material).dispose(); } this.skin.root.removeFromParent();
+    if (--this.mould.users <= 0) { this.skin.dispose(); moulds.delete(this.id); files.delete(this.id); } else this.skin.root.traverse((o) => { const m = o as T.SkinnedMesh; if (m.isMesh) { (m.material as T.Material).dispose(); m.skeleton?.dispose(); } });
+  }
 }

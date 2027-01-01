@@ -104,7 +104,12 @@ static inline double sq(double x) { return x * x; }
   /* share of uneven worlds that are blocks or walls, the two that beat them (29 Dec); 0: all five alike */ \
   X(t_tough, 0) \
   /* 1: the player stands still (for tests) */ \
-  X(bot_still, 0)
+  X(bot_still, 0) \
+  /* lead: share of episodes in which the player runs on just ahead, round the arena, so that there is something to run after */ \
+  X(lead, 0) \
+  /* quick: how much faster than its body file every muscle can shorten, at the same peak force. kick_free: how far a knee may fold in the air, rad */ \
+  /* slope: steepest hill, rad. Four episodes in five tilt gravity by up to this, in any direction, which is the same thing */ \
+  X(slope, 0) X(quick, 1) X(kick_free, 1.15)
 enum {
 #define X(n, v) P_##n,
   PARAMS(X)
@@ -491,7 +496,7 @@ static void observe(const Env* e, float* o) {
   pelvis_R(e, R);
   int i = 0;
 #define TL(x, y, z, k) (R[k] * (x) + R[3 + k] * (y) + R[6 + k] * (z))
-  for (int k = 0; k < 3; k++) buf[i++] = -R[6 + k];
+  for (int k = 0; k < 3; k++) { const mjtNum* g_ = e->m->opt.gravity; buf[i++] = g_[0] == 0 && g_[1] == 0 ? -R[6 + k] : (R[k] * g_[0] + R[3 + k] * g_[1] + R[6 + k] * g_[2]) / 9.81; }
   buf[i++] = q[b->rq + 2] - e->gz;
   for (int k = 0; k < 3; k++) buf[i++] = TL(v[b->rv], v[b->rv + 1], v[b->rv + 2], k);
   for (int k = 0; k < 3; k++) buf[i++] = v[b->rv + 3 + k] * 0.25;
@@ -573,7 +578,7 @@ static void phys(Env* e, int n, double vx, double vy, double cap) {
 }
 
 // ---------------------------------------------------------------- scripted player
-enum { M_STILL, M_WANDER, M_FLEE, M_CIRCLE, M_CHARGE, M_CROWD };
+enum { M_STILL, M_WANDER, M_FLEE, M_CIRCLE, M_CHARGE, M_CROWD, M_LEAD };
 enum { PH_IDLE, PH_RUN, PH_ATTACK, PH_PRESS, PH_RETREAT, PH_CROWD };
 #define WALK_V 1.6
 #define RUN_V 4.5
@@ -609,6 +614,13 @@ static void bot_update(Env* e, double zx, double zy, int touching) {
       e->cap = WALK_F;
       e->vx = -ty / dist * e->offset + tx / dist * 0.4 * (dist - 2.5); e->vy = tx / dist * e->offset + ty / dist * 0.4 * (dist - 2.5);
       break;
+    case M_LEAD: {  // phase RUN: on ahead round a wide circle; now and then it stops and is caught. offset: which way round, and how wide
+      if (e->timer <= 0) { int run = e->phase != PH_RUN; e->phase = run ? PH_RUN : PH_IDLE; e->timer = run ? rr(e, 4, 9) : rr(e, 0.8, 2.2); }
+      e->cap = RUN_F; if (e->phase != PH_RUN) { e->vx = e->vy = 0; break; }
+      double r_ = fabs(e->offset), a_ = atan2(zy, zx) + (e->offset > 0 ? 1 : -1) * (3.6 + 0.35 * e->speed_cmd) / r_, gx = r_ * cos(a_) - px, gy = r_ * sin(a_) - py, n_ = hypot(gx, gy), s_ = fmin(3.0 * n_, 5.2);
+      e->vx = s_ * gx / fmax(n_, 1e-6); e->vy = s_ * gy / fmax(n_, 1e-6);
+      return;
+    }
     case M_FLEE:
       if (e->phase == PH_IDLE && dist < b->touch_r + 0.25 && e->timer <= 0) {
         e->phase = PH_RUN; e->timer = rr(e, 1.0, 2.5);
@@ -746,6 +758,7 @@ static void env_reset(Pool* p, Env* e) {
   // MuJoCo takes the larger friction of two touching surfaces, so the floor alone cannot be made slippery: scale both
   for (int g = 0; g < m->ngeom; g++)
     if (is_ground(b, g) || m->body_rootid[m->geom_bodyid[g]] == b->pelvis) m->geom_friction[3 * g] = b->m->geom_friction[3 * g] * fr;
+  if (P[P_slope] > 0) { double sl = ru(e) < 0.8 ? rr(e, 0, P[P_slope]) : 0, sa = rr(e, 0, 2 * M_PI); m->opt.gravity[0] = 9.81 * sin(sl) * cos(sa); m->opt.gravity[1] = 9.81 * sin(sl) * sin(sa); m->opt.gravity[2] = -9.81 * cos(sl); }
   mju_copy(m->actuator_gainprm, b->m->actuator_gainprm, mjNGAIN * m->nu); mju_copy(m->actuator_biasprm, b->m->actuator_biasprm, mjNBIAS * m->nu);  // tone may have loosened them
   mjtNum* q = d->qpos;
   q[b->rq] = zx; q[b->rq + 1] = zy;
@@ -831,7 +844,7 @@ static void env_reset(Pool* p, Env* e) {
     if (up_ > 0) q[b->rq + 2] += up_ + 0.005;
     mj_kinematics(m, d); t_sense(e, P, 1);
   }
-  e->wscale = 1 - P[P_vig_muscle] * (1 - e->ctx[7]); e->limp_flex = P[P_limp_flex];
+  e->wscale = P[P_quick] * (1 - P[P_vig_muscle] * (1 - e->ctx[7])); e->limp_flex = P[P_limp_flex];
   mj_forward(m, d);
   e->strength_ep = P[P_strength] * rr(e, 0.95, 1.05);
   if (fallen) {  // land limp, so the start is a messy heap rather than a pose
@@ -847,6 +860,7 @@ static void env_reset(Pool* p, Env* e) {
   e->crowd = P[P_p_crowd]; e->t_td = -1000; e->tall = 0; e->stun = 0; e->strong = 1; e->bent = P[P_stoop] > 0; e->hpush = 0; e->hmove[0] = e->hmove[1] = 0.1; memset(e->hlast, 0, sizeof e->hlast); e->lean_m = e->ctx[5]; e->side_m = e->side_t; e->held = 0; e->pk[0] = e->pk[1] = -9; e->pk_t[0] = e->pk_t[1] = 9;
   if (fallen && P[P_p_crowd] > 0 && ru(e) < P[P_p_crowd]) { crowd_in(e, rr(e, 0, 2 * M_PI)); e->mode = M_CROWD; mj_forward(m, d); }
   if (P[P_bot_still] > 0) e->mode = M_STILL;
+  if (P[P_lead] > 0 && !fallen && ru(e) < P[P_lead]) { e->mode = M_LEAD; e->phase = PH_RUN; e->timer = rr(e, 5, 10); e->offset = (ru(e) < 0.5 ? -1 : 1) * rr(e, 5.5, 8.5); }
   double sc = sqrt(b->crawler ? 0.35 : b->pel_rest / 1.0);
   e->base_speed = e->speed_cmd = rr(e, P[P_speed_lo], P[P_speed_hi]) * sc;
   e->lurch = ru(e) < P[P_lurch] ? rr(e, 0.2, 1) : 0; e->going = 1; e->lurch_t = rr(e, 1.0, 4.0);
@@ -1291,7 +1305,7 @@ static void env_step(Pool* p, int idx) {
   if (b->nleg && P[P_w_stop] > 0) r_gait += P[P_w_stop] * gate * (1 - clampd(e->speed_cmd / 0.05, 0, 1)) * clampd(1 - hypot(v[b->rv], v[b->rv + 1]) / 0.6, 0, 1);  // slower is better all the way down, or it never finds out how to stop
   if (b->nleg && P[P_w_still] > 0) r_gait += P[P_w_still] * gate * (1 - clampd(e->speed_cmd / 0.1, 0, 1)) * (airborne == 0) * exp(-sq(e->vbar / 0.12));
 
-  for (int k = 0; k < b->nleg; k++) if (!nfoot[k]) cost += 0.5 * gate * (1 - 0.8 * e->rough) * clampd((q[b->jq[b->leg[k].knee]] - 1.15) / 0.5, 0, 1);  // no high kicks
+  for (int k = 0; k < b->nleg; k++) if (!nfoot[k]) cost += 0.5 * gate * (1 - 0.8 * e->rough) * clampd((q[b->jq[b->leg[k].knee]] - P[P_kick_free]) / 0.5, 0, 1);  // no high kicks
   // ---- costs
   double tau2 = 0, pw = 0, pos = 0, qv = 0, lim = 0, qfree = P[P_qvel_free] * (0.6 + 0.6 * vig);
   for (int i = 0; i < na; i++) {

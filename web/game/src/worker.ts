@@ -1,6 +1,7 @@
 import loadMujoco, { type MainModule } from '@mujoco/mujoco';
 import wasmUrl from '@mujoco/mujoco/mujoco.wasm?url';
 import { assets, World, type Assets, type Binding, type Frame, type Input, type Shot } from './world.ts';
+import { Sprint } from './sprint.ts';
 import { Director, type Wave } from './waves.ts';
 import { heap } from './level.ts';
 import { controllerFor } from '../../src/roster.ts';
@@ -8,8 +9,8 @@ import { controllerFor } from '../../src/roster.ts';
 export interface Boot { base: string; seed: number }
 export interface Build { gen: number; wave: Wave; gone: number[]; safe: boolean; at?: { x: number; y: number }; seed: number }
 export interface Play { gen: number; steps: number; input: Input; shots: Shot[]; blasts: [number, number, number][]; barrels: number[]; safe: boolean; skip?: number }
-export type ToWorker = { boot: Boot } | { fetch: string[] } | { build: Build } | { play: Play };
-export type FromWorker = { ready: true } | { binding: Binding } | { frames: (Frame & { left: number })[]; gen: number } | { error: string };
+export type ToWorker = { boot: Boot } | { fetch: string[] } | { info: string[] } | { build: Build } | { play: Play };
+export type FromWorker = { ready: true } | { binding: Binding } | { info: Binding['slots'] } | { frames: (Frame & { left: number })[]; gen: number } | { error: string };
 
 let mj: MainModule, a: Assets, w: World | null = null, d: Director, seed = 1, chain: Promise<void> = Promise.resolve();
 const say = (m: FromWorker, t: Transferable[] = []) => self.postMessage(m, { transfer: t });
@@ -18,9 +19,10 @@ async function handle(m: ToWorker) {
   if ('boot' in m) {
     seed = m.boot.seed; const get = async (u: string) => { const r = await fetch(m.boot.base + u); if (!r.ok) throw Error(`${u} did not load (${r.status})`); return r.text(); };
     const extra = (u: string) => get(u).then((t) => JSON.parse(t)).catch(() => undefined); // the sprint is a bonus: play on without it
-    const [module, core, rush, dash] = await Promise.all([loadMujoco({ locateFile: (f: string) => (f.endsWith('.wasm') ? wasmUrl : f) }), assets(get), extra('hunt-rush.json'), extra('hunt-dash.json')]);
-    mj = module; a = { ...core, rush, dash }; say({ ready: true });
+    const [module, core, flat, rough] = await Promise.all([loadMujoco({ locateFile: (f: string) => (f.endsWith('.wasm') ? wasmUrl : f) }), assets(get), extra('sprint.json'), extra('sprint-rough.json')]);
+    mj = module; a = { ...core, sprints: [flat, rough].filter(Boolean).map((b) => new Sprint(b)) }; say({ ready: true });
   } else if ('fetch' in m) { for (const id of m.fetch) { const c = controllerFor(id, a.manifest); void a.xml(id).catch(() => {}); if (c) void a.policy(c.id).catch(() => {}); } // ahead of the wave that needs them
+  } else if ('info' in m) { const t = await World.build(mj, a, m.info, [], -1, 1); say({ info: t.binding.slots }); t.dispose(); // measures of bodies the page is about to dress
   } else if ('build' in m) {
     waiting--; const b = m.build, next = await World.build(mj, a, b.wave.lineup, heap(seed), b.gen, b.seed, b.gone, b.at);
     w?.dispose(); w = next; w.safe = b.safe; d = new Director(w, b.wave, b.seed, seed); say({ binding: w.binding });

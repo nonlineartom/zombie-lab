@@ -13,10 +13,11 @@ import { ARMS, Hands } from './guns.ts';
 import { Noise } from './noise.ts';
 
 const $ = <E extends HTMLElement>(id: string) => document.getElementById(id) as E, V = T.Vector3, Q = T.Quaternion, clamp = T.MathUtils.clamp, body = document.body;
-const query = new URLSearchParams(location.search), coarse = matchMedia('(pointer: coarse)').matches || query.has('touch'), low = coarse || query.has('low');
+const query = new URLSearchParams(location.search), coarse = matchMedia('(pointer: coarse)').matches || query.has('touch'), low = query.has('low');
 type LiveFrame = Frame & { left: number };
-let seats = low ? 9 : (navigator.hardwareConcurrency ?? 8) >= 8 ? 20 : 14;
-body.classList.toggle('coarse', coarse);
+/** How many at once. Every one of them is fully simulated, so it is measured, not guessed: physics may take 13 of every 20 ms, and the page 12 of every 16. */
+const MOST = Number(query.get('crowd')) || (low ? 30 : 80), KINDS = low ? 12 : 26; let each = 0, work = 0, drawn = MOST; const room = () => Math.max(9, Math.min(MOST, drawn, each ? Math.floor(13 / each) : 20));
+
 
 // ---------- picture ----------
 const EXPOSURE = 1.25;
@@ -34,42 +35,49 @@ const seed = Number(query.get('seed')) || Math.floor(Math.random() * 1e6) + 1, s
 const me = { yaw: 0, pitch: -0.06, hp: 100, hurtAt: -9, x: start.x, y: start.y, z: DECK.h, lift: 0, stride: 0, speed: 0, gun: 0, mags: ARMS.map((a) => a.mag), rest: ARMS.map((a) => a.start), bombs: 2, fireAt: 0, loadAt: 0, loading: false, aim: 0, kick: 0, bloom: 0, shake: 0, grips: 0, fall: 0, dip: 0 };
 const score = { kills: 0, heads: 0, downs: 0, ups: 0, shots: 0, hits: 0 };
 let plan: Wave, n = 0, gen = 0, left = 0, calm = -1, clock = 0, gone: number[] = [], building = false, xray = false, met = new Set<string>();
-const keys = new Set<string>(); let firing = false, fired = false, aiming = false, shoving = false, leaping = false; const stick = { x: 0, y: 0 };
+const keys = new Set<string>(); let firing = false, fired = false, aiming = false, shoving = false, leaping = false;
 const shots: Shot[] = [], blasts: [number, number, number][] = [], lit: number[] = [], bombs: { o: T.Mesh; v: T.Vector3; t: number }[] = [];
 
 // ---------- worker ----------
 const worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' }), post = (m: ToWorker) => worker.postMessage(m);
 let bind: Binding | null = null, rigs: (Rig | null)[] = [], frames: LiveFrame[] = [], simT = 0, owed = 0, asked = 0, bound: (() => void) | null = null, unbound: ((e: Error) => void) | null = null; /** One of each, ever: a second copy of somebody would stand in the yard with no body behind it. */
-const stock = new Map<string, Promise<Rig>>(), made = new Map<string, Rig>();
+const stock = new Map<string, Promise<Rig>>(), made = new Map<string, Rig>(), known = new Map<string, Binding['slots'][number]>(); let told: (() => void) | null = null;
+const nth = (ids: string[], i: number) => ids.slice(0, i).filter((k) => k === ids[i]).length;
 const fail = (m: string) => { const e = $('error'); e.textContent = m; e.style.display = 'block'; console.error(m); };
 let ready: () => void; const physics = new Promise<void>((r) => { ready = r; });
 worker.onerror = (e) => fail(`The physics could not start: ${e.message}`);
 worker.onmessage = ({ data }: { data: FromWorker }) => {
-  if ('ready' in data) ready(); else if ('error' in data) { if (unbound) { unbound(Error(data.error)); bound = unbound = null; } else fail(data.error); }
+  if ('ready' in data) ready(); else if ('info' in data) { for (const s of data.info) known.set(s.id, s); told?.(); told = null; } else if ('error' in data) { if (unbound) { unbound(Error(data.error)); bound = unbound = null; } else fail(data.error); }
   else if ('binding' in data) { swap(data.binding); bound?.(); bound = unbound = null; }
   else { asked--; if (data.gen !== gen || !bind || bind.gen !== gen) return; for (const f of data.frames) { frames.push(f); for (const e of f.events) hear(e, f); } }
 };
 post({ boot: { base: new URL('lab/', location.href).href, seed } });
 
-function rigFor(info: Binding['slots'][number]) { let r = stock.get(info.id); if (!r) { r = Rig.load(info, world).then((rig) => { scene.add(rig.skin.root); made.set(info.id, rig); return rig; }); stock.set(info.id, r); r.catch(() => stock.delete(info.id)); } return r; }
+function rigFor(info: Binding['slots'][number], copy: number) { const key = `${info.id}#${copy}`; let r = stock.get(key); if (!r) { r = Rig.load(info, world, copy).then((rig) => { scene.add(rig.skin.root); made.set(key, rig); return rig; }); stock.set(key, r); r.catch(() => stock.delete(key)); } return r; }
+const breath = () => new Promise<void>((r) => { if (document.hidden) setTimeout(r); else requestAnimationFrame(() => r()); });
+/** Dress the next wave one at a time, while there is time. */
+async function prepare(w: Wave) {
+  const ids = w.lineup, lack = [...new Set(ids)].filter((id) => !known.has(id)); if (lack.length) { const wait = new Promise<void>((r) => { told = r; }); post({ info: lack }); await wait; }
+  for (let i = 0; i < ids.length; i++) { const copy = nth(ids, i); if (stock.has(`${ids[i]}#${copy}`)) continue; await rigFor(known.get(ids[i])!, copy); await breath(); }
+}
 let P = new Float32Array(0), R = new Float32Array(0), homes: string[] = [], shapes: Geom[][] = [];
 /** A new wave's world is ready in the worker: dress it. */
 function swap(b: Binding) {
   bind = b; gen = b.gen; frames = []; simT = 0; owed = 0; P = new Float32Array(3 * b.nbody); R = new Float32Array(4 * b.nbody); homes = []; for (const r of made.values()) r.show(false);
   for (const s of b.slots) for (const [name, i] of s.bodies) homes[i] = name; shapes = b.slots.map((_, i) => b.geoms.filter((g) => g.slot === i)); rigs = b.slots.map(() => null); dead.fill(0);
-  b.slots.forEach((s, i) => { rigFor(s).then((r) => { if (gen !== b.gen) return; r.shapes(shapes[i], (k) => homes[k]); r.setXray(xray); r.clean(); rigs[i] = r; }).catch((e) => fail(String((e as Error).message ?? e))); });
-  if (low) for (const [id, r] of made) if (!b.slots.some((s) => s.id === id)) { r.free(); made.delete(id); stock.delete(id); }
+  const ids = b.slots.map((s) => s.id); b.slots.forEach((s, i) => { rigFor(s, nth(ids, i)).then((r) => { if (gen !== b.gen) return; r.shapes(shapes[i], (k) => homes[k]); r.setXray(xray); r.clean(); rigs[i] = r; }).catch((e) => fail(String((e as Error).message ?? e))); });
+  if (low) for (const [key, r] of made) if (!ids.includes(r.id)) { r.free(); made.delete(key); stock.delete(key); }
 }
 async function build(w: Wave, safe: boolean, where?: { x: number; y: number }) {
-  building = true; try { await Promise.all(w.lineup.map((id) => fetchRig(id).then(tick)));
+  building = true; try { await Promise.all([...new Set(w.lineup)].map((id) => fetchRig(id).then(tick)));
   const g = gen + 1, done = new Promise<void>((ok, no) => { bound = ok; unbound = no; }); const b: Build = { gen: g, wave: w, gone, safe, at: where, seed: seed * 31 + w.n }; gen = g; post({ build: b }); await done;
-  await Promise.all(bind!.slots.map((s) => rigFor(s))); $('error').style.display = 'none'; } catch (e) { gen = bind?.gen ?? 0; throw e; } finally { building = false; }
+  { const ids = bind!.slots.map((s) => s.id); await Promise.all(bind!.slots.map((s, i) => rigFor(s, nth(ids, i)))); } $('error').style.display = 'none'; } catch (e) { gen = bind?.gen ?? 0; throw e; } finally { building = false; }
 }
 let loaded = 0, toLoad = 9; function tick() { if (state !== 'load') return; loaded++; $('play').textContent = `Loading ${Math.min(99, Math.round((100 * loaded) / toLoad))}%`; }
 
 const input = () => {
-  const f = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown')) + stick.y, s = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft')) + stick.x, l = Math.max(Math.hypot(f, s), 1);
-  const run = (keys.has('ShiftLeft') || keys.has('ShiftRight') || Math.hypot(stick.x, stick.y) > 0.96) && f > 0.3 && me.aim < 0.3, v = state === 'play' ? (run ? 4.3 : me.aim > 0.3 ? 1.6 : 2.7) : 0, c = Math.cos(me.yaw), q = Math.sin(me.yaw);
+  const f = Number(keys.has('KeyW') || keys.has('ArrowUp')) - Number(keys.has('KeyS') || keys.has('ArrowDown')), s = Number(keys.has('KeyD') || keys.has('ArrowRight')) - Number(keys.has('KeyA') || keys.has('ArrowLeft')), l = Math.max(Math.hypot(f, s), 1);
+  const run = (keys.has('ShiftLeft') || keys.has('ShiftRight')) && f > 0.3 && me.aim < 0.3, v = state === 'play' ? (run ? 4.3 : me.aim > 0.3 ? 1.6 : 2.7) : 0, c = Math.cos(me.yaw), q = Math.sin(me.yaw);
   return { vx: (v * (f * c + s * q)) / l, vy: (v * (f * q - s * c)) / l, run, yaw: me.yaw, shove: shoving, jump: leaping };
 };
 function simulate(dt: number) {
@@ -78,7 +86,7 @@ function simulate(dt: number) {
   const p: Play = { gen, steps, input: input(), shots: shots.splice(0), blasts: blasts.splice(0), barrels: lit.splice(0), safe: state !== 'play' }; shoving = leaping = false; post({ play: p });
 }
 /** The moment to draw lies between two solver frames, a little behind the newest. */
-let now: LiveFrame | null = null; const up: number[] = [], dead = new Float32Array(64), faded = new Float32Array(64);
+let now: LiveFrame | null = null; const up: number[] = [], dead = new Float32Array(128), faded = new Float32Array(128);
 function pose(dt: number) {
   if (!bind || !frames.length) return; const last = frames[frames.length - 1]; simT += dt; if (simT > last.t) simT = last.t; if (simT < last.t - 0.09) simT = last.t - 0.06; simT += (last.t - 0.03 - simT) * Math.min(dt * 2, 1);
   while (frames.length > 2 && frames[1].t <= simT) frames.shift(); const a = frames[0], b = frames[1] ?? a, k = b === a ? 1 : clamp((simT - a.t) / (b.t - a.t), 0, 1); now = b;
@@ -91,7 +99,8 @@ function pose(dt: number) {
   bind.slots.forEach((s, i) => {
     const r = rigs[i]; if (!r) return; const on = b.state[i] !== 0 && a.state[i] !== 0; if (on !== r.shown) { r.show(on); if (on) r.clean(); } if (!on) return;
     for (const [name, j] of s.bodies) { const g = r.groups.get(name)!; g.position.set(P[3 * j], P[3 * j + 1], P[3 * j + 2]); g.quaternion.set(R[4 * j + 1], R[4 * j + 2], R[4 * j + 3], R[4 * j]); g.updateMatrixWorld(true); }
-    r.pose(); if (r.skin.eyes) r.skin.eyes.update(b.state[i] === 2 ? r.skin.root.position : eye, b.state[i] === 2 ? 0 : dt); r.tint(b.limbs, 4 * i, b.state[i] === 2, b.health[i]);
+    const j0 = 3 * s.bodies[0][1], far = Math.hypot(P[j0] - eye.x, P[j0 + 1] + eye.z) * (camera.fov / 68), k0 = low ? 0.6 : 1; r.lod(far < 7 * k0 ? 0 : far < 15 * k0 ? 1 : 2);
+    r.pose(); if (r.skin.eyes && far < 14) r.skin.eyes.update(b.state[i] === 2 ? r.skin.root.position : eye, b.state[i] === 2 ? 0 : dt); r.tint(b.limbs, 4 * i, b.state[i] === 2, b.health[i]);
     if (b.state[i] === 2) { dead[i] += dt; if (dead[i] > 3.6 || calm > 2.8) { faded[i] = Math.min(faded[i] + dt / 1.3, 1); r.fade(faded[i]); if (faded[i] < 0.9 && Math.random() < 0.5) fx.ash(at(P[3 * s.bodies[0][1]], P[3 * s.bodies[0][1] + 1], P[3 * s.bodies[0][1] + 2])); } } else dead[i] = faded[i] = 0;
   });
 }
@@ -124,7 +133,7 @@ function fire() {
   const a = ARMS[me.gun]; if (clock < me.fireAt || hands.busy || me.loading || state !== 'play') return; if (!me.mags[me.gun]) { noise.click(); me.fireAt = clock + 0.3; reload(); return; }
   me.mags[me.gun]--; me.fireAt = clock + a.gap; score.shots++; const o = phys(camera.position), f = new V(0, 0, -1).applyQuaternion(camera.quaternion), m = hands.muzzle(camera), wide = (a.spread + me.bloom) * (1 - 0.65 * me.aim) * (a.pellets > 1 ? 1 : 1 + 2 * Math.min(me.speed / 4, 1)); let any = false, blood = 0;
   for (let i = 0; i < a.pellets; i++) {
-    const ang = Math.random() * 6.283, w = wide * Math.sqrt(Math.random()), d = f.clone().add(new V(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(w * Math.cos(ang))).add(new V(0, 1, 0).applyQuaternion(camera.quaternion).multiplyScalar(w * Math.sin(ang))).normalize(), pd = phys(d), h = ray(o, pd, coarse ? 0.06 : 0.018), p = o.clone().addScaledVector(pd, h.t), q = at(p.x, p.y, p.z), far = a.pellets > 1 ? clamp(1.25 - h.t / 16, 0.25, 1) : clamp(1.3 - h.t / 60, 0.7, 1);
+    const ang = Math.random() * 6.283, w = wide * Math.sqrt(Math.random()), d = f.clone().add(new V(1, 0, 0).applyQuaternion(camera.quaternion).multiplyScalar(w * Math.cos(ang))).add(new V(0, 1, 0).applyQuaternion(camera.quaternion).multiplyScalar(w * Math.sin(ang))).normalize(), pd = phys(d), h = ray(o, pd, 0.018), p = o.clone().addScaledVector(pd, h.t), q = at(p.x, p.y, p.z), far = a.pellets > 1 ? clamp(1.25 - h.t / 16, 0.25, 1) : clamp(1.3 - h.t / 60, 0.7, 1);
     if (i < 3) fx.tracer(m, q);
     if (h.slot >= 0) { any = true; shots.push({ slot: h.slot, body: h.body, p: [p.x, p.y, p.z], d: [pd.x, pd.y, pd.z], impulse: a.impulse * far, damage: a.damage * far }); if (blood++ < 4) { fx.blood(q, d.clone().multiplyScalar(-0.35), a.pellets > 1 ? 5 : 10); fx.blood(q, d, 5); } const j = h.body, lp = p.clone().sub(new V(P[3 * j], P[3 * j + 1], P[3 * j + 2])).applyQuaternion(qa.set(-R[4 * j + 1], -R[4 * j + 2], -R[4 * j + 3], R[4 * j])); rigs[h.slot]?.wound(homes[j], lp, 0.045 + 0.02 * Math.random()); if (blood === 1) noise.flesh(pan(p.x, p.y), near(p.x, p.y) + 0.25, /^head/.test(homes[j])); }
     else if (h.barrel >= 0) { lit.push(h.barrel); fx.grit(q, at(h.n.x, h.n.y, h.n.z), true); } else if (h.t < 69) { fx.grit(q, at(h.n.x, h.n.y, h.n.z), h.metal); if (i < 2) noise.ring(pan(p.x, p.y), near(p.x, p.y) + 0.1, h.metal); }
@@ -174,29 +183,31 @@ function hud() {
 // ---------- hints, one at a time, until each has been done ----------
 const taught = new Set<string>();
 function hint() {
-  let t = ''; const k = (desk: string, touch: string) => (coarse ? touch : desk);
+  let t = ''; 
   if (state === 'play') {
-    if (me.grips && !taught.has('held')) { t = k('It has hold of you. Shove it off with F', 'It has hold of you. Shove it off'); } else if (me.hp > 0 && closest < 1.6 && !taught.has('shove')) t = k('F shoves. They get up again', 'Shove it back. It will get up again');
-    else if (me.mags[me.gun] === 0 && me.rest[me.gun] > 0 && !me.loading) t = k('R to reload', 'Reload'); else if (n === 1 && clock - began > 5 && !taught.has('aim')) t = k('Right mouse to aim at a distance', 'Aim, then shoot from up here'); else if (n === 1 && clock - began > 22 && !taught.has('gun')) t = k('1 and 2 change gun. G throws a grenade', 'Gun changes weapon. Bomb throws a grenade'); else if (n === 1 && clock - began > 38 && !taught.has('jump')) t = k('Space jumps. You can stand on crates, cars and barriers', 'Jump gets you onto crates, cars and barriers'); else if (n >= 2 && !taught.has('ray') && calm < 0 && clock - began > 8) t = k('X shows what the physics sees', 'X-ray shows what the physics sees');
+    if (me.grips && !taught.has('held')) { t = 'It has hold of you. Shove it off with F'; } else if (me.hp > 0 && closest < 1.6 && !taught.has('shove')) t = 'F shoves. They get up again';
+    else if (me.mags[me.gun] === 0 && me.rest[me.gun] > 0 && !me.loading) t = 'R to reload'; else if (n === 1 && clock - began > 5 && !taught.has('aim')) t = 'Right mouse to aim at a distance'; else if (n === 1 && clock - began > 22 && !taught.has('gun')) t = '1 and 2 change gun. G throws a grenade'; else if (n === 1 && clock - began > 38 && !taught.has('jump')) t = 'Space jumps. You can stand on crates, cars and barriers'; else if (n >= 2 && !taught.has('ray') && calm < 0 && clock - began > 8) t = 'X shows what the physics sees';
   }
   const e = $('hint'); if (t) e.textContent = t; e.classList.toggle('on', !!t);
 }
 
 // ---------- running the game ----------
-function go(s: State) { state = s; body.dataset.state = s; if (s !== 'play') { firing = aiming = false; keys.clear(); stick.x = stick.y = 0; $('t-aim').classList.remove('on'); } }
+function go(s: State) { state = s; body.dataset.state = s; if (s !== 'play') { firing = aiming = false; keys.clear(); } }
 let lightsAt = -99; let began = 0, closest = 99;
 async function begin(from: number) {
-  noise.start(); taughtReset(); Object.assign(me, { yaw: 0, pitch: -0.08, hp: 100, hurtAt: -9, gun: 0, mags: ARMS.map((a) => a.mag), rest: ARMS.map((a) => (from >= a.from ? a.start : 0)), bombs: 2, loading: false, fall: 0, kick: 0, grips: 0 }); Object.assign(score, { kills: 0, heads: 0, downs: 0, ups: 0, shots: 0, hits: 0 });
-  gone = []; for (const b of yard.barrels) b.visible = true; fx.clear(); hands.take('pistol'); for (const b of bombs.splice(0)) b.o.removeFromParent(); n = from - 1; calm = -1; $('feed').replaceChildren(); $('play').textContent = 'Getting ready'; try { await next(start); } catch (e) { $('play').textContent = 'Try again'; throw e; } me.fall = me.aim = 0; go('play'); hud(); if (!query.has('test') && (document.hidden || !document.hasFocus())) pause(); else lock();
+  noise.start(); taughtReset(); Object.assign(me, { yaw: 0, pitch: -0.08, hp: 100, hurtAt: -9, gun: 2, mags: ARMS.map((a) => a.mag), rest: ARMS.map((a) => (from >= a.from ? Math.min(a.max, a.start * Math.max(1, Math.round(from / 2))) : 0)), bombs: 4, loading: false, fall: 0, kick: 0, grips: 0 }); Object.assign(score, { kills: 0, heads: 0, downs: 0, ups: 0, shots: 0, hits: 0 });
+  gone = []; for (const b of yard.barrels) b.visible = true; fx.clear(); hands.take('carbine'); for (const b of bombs.splice(0)) b.o.removeFromParent(); n = from - 1; calm = -1; if (coming && coming.lineup.length < planFor(from).lineup.length) coming = null; /* the title has measured this machine since */ $('feed').replaceChildren(); $('play').textContent = 'Getting ready'; try { await next(start); } catch (e) { $('play').textContent = 'Try again'; throw e; } me.fall = me.aim = 0; go('play'); hud(); if (!query.has('test') && (document.hidden || !document.hasFocus())) pause(); else lock();
 }
 const taughtReset = () => { if (score.kills) return; taught.clear(); };
+let coming: Wave | null = null;
+const planFor = (k: number) => wave(k, room(), seed, KINDS);
 async function next(where: { x: number; y: number }) {
-  n++; plan = wave(n, seats, seed); try { await build(plan, false, where); } catch { n--; throw Error('The connection dropped. Trying again when it is back'); } calm = -1; began = clock; lightsAt = clock; left = plan.total; for (const id of plan.lineup) met.add(id);
-  const fresh = plan.fresh.filter((id) => plan.lineup.includes(id)).map(nameOf); banner(`Wave ${n}`, fresh.length ? fresh.join(', ') : 'All of them know the way by now', 4.2); noise.horn(); hud(); for (const id of wave(n + 1, seats, seed).lineup) fetchRig(id).catch(() => {}); post({ fetch: wave(n + 1, seats, seed).lineup });
+  n++; plan = coming?.n === n ? coming : planFor(n); coming = null; try { await build(plan, false, where); } catch { n--; throw Error('The connection dropped. Trying again when it is back'); } calm = -1; began = clock; lightsAt = clock; left = plan.total; for (const id of plan.lineup) met.add(id);
+  const fresh = plan.fresh.filter((id) => plan.lineup.includes(id)).map(nameOf); banner(`Wave ${n}`, fresh.length ? fresh.join(', ') : 'All of them know the way by now', 4.2); noise.horn(); hud(); { const soon = [...new Set(planFor(n + 1).lineup)]; for (const id of soon) fetchRig(id).catch(() => {}); post({ fetch: soon }); }
 }
 function clear() {
-  calm = 0; const best = Math.max(Number(localStorage.getItem('deadweight-best') ?? 0), n); localStorage.setItem('deadweight-best', String(best)); const was = ARMS.filter((a) => a.from === n + 1);
-  ARMS.forEach((a, i) => { if (n + 1 >= a.from) me.rest[i] = Math.min(a.max, me.rest[i] + (a.from === n + 1 ? a.start : a.perWave)); }); me.bombs = Math.min(4, me.bombs + 2); banner(`Wave ${n} held`, was.length ? `You have a ${was[0].name.toLowerCase()} now` : 'More ammunition, two more grenades', 4); hud();
+  calm = 0; coming = planFor(n + 1); void prepare(coming).catch(() => {}); const best = Math.max(Number(localStorage.getItem('deadweight-best') ?? 0), n); localStorage.setItem('deadweight-best', String(best)); const was = ARMS.filter((a) => a.from === n + 1);
+  ARMS.forEach((a, i) => { if (n + 1 >= a.from) me.rest[i] = Math.min(a.max, me.rest[i] + (a.from === n + 1 ? a.start : Math.round(a.perWave * coming!.total))); }); me.bombs = Math.min(6, me.bombs + 3); banner(`Wave ${n} held`, was.length ? `You have a ${was[0].name.toLowerCase()} now` : 'More ammunition, three more grenades', 4); hud();
 }
 function die() { me.hp = 0; go('over'); me.fall = 0.001; document.exitPointerLock?.(); noise.hurt(true); noise.dread(0); setTimeout(tally, 900); $('over').style.visibility = 'hidden'; }
 function tally() {
@@ -207,18 +218,18 @@ function tally() {
 async function title() {
   go(state === 'load' ? 'load' : 'title'); const cast = ['runner', 'bride', 'riot_officer', 'stilt_legs', 'chef', 'nurse'].slice(0, low ? 5 : 6); toLoad = cast.length + 3; gone = []; for (const b of yard.barrels) b.visible = true; fx.clear(); calm = -1; n = 0;
   await build({ n: 2, lineup: cast, fresh: [], total: cast.length, cap: cast.length, pace: 1, runs: 0 }, true, { x: start.x, y: -2 });
-  asked++; post({ play: { gen, steps: 2, skip: 1150, input: { vx: 0, vy: 0, run: false, yaw: 0 }, shots: [], blasts: [], barrels: [], safe: true } }); titleT = 0; go('title'); const p = $<HTMLButtonElement>('play'); p.disabled = false; p.textContent = 'Play'; const b = Number(localStorage.getItem('deadweight-best') ?? 0); $('best').textContent = b ? `Best wave held: ${b}` : 'Headphones help';
+  asked++; post({ play: { gen, steps: 2, skip: 1150, input: { vx: 0, vy: 0, run: false, yaw: 0 }, shots: [], blasts: [], barrels: [], safe: true } }); titleT = 0; go('title'); if (!coming) { coming = wave(Math.max(1, Number(query.get('wave')) || 1), room(), seed, KINDS); const c = coming; void prepare(c).catch(() => {}); } const p = $<HTMLButtonElement>('play'); p.disabled = coarse; p.textContent = coarse ? 'Needs a mouse and keyboard' : 'Play'; const b = Number(localStorage.getItem('deadweight-best') ?? 0); $('best').textContent = b ? `Best wave held: ${b}` : 'Headphones help';
 }
 let titleT = 0, star = -1; const look = new V(8, 1, 0), stand = new V(1, 1.6, 2);
 
 // ---------- input ----------
-const lock = () => { if (coarse) return; try { void Promise.resolve(renderer.domElement.requestPointerLock()).catch(() => {}); } catch { /* some frames may not take the pointer: the mouse still turns the head */ } };
+const lock = () => { try { void Promise.resolve(renderer.domElement.requestPointerLock()).catch(() => {}); } catch { /* some frames may not take the pointer: the mouse still turns the head */ } };
 const pause = () => { if (state !== 'play') return; go('pause'); noise.hush(true); document.exitPointerLock?.(); }, resume = () => { if (state !== 'pause') return; noise.hush(false); go('play'); lock(); };
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && state === 'play' && !coarse) pause(); });
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && state === 'play') pause(); });
 addEventListener('blur', () => { if (!query.has('test')) pause(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) { if (!query.has('test')) pause(); noise.hush(true); } else if (state !== 'pause') noise.hush(false); });
 const turn = (dx: number, dy: number, k: number) => { const s = k * (1 - 0.5 * me.aim); me.yaw -= dx * s; me.pitch = clamp(me.pitch - dy * s, -1.45, 1.45); hands.look(dx, dy); };
-addEventListener('mousemove', (e) => { if (state === 'play' && !coarse && Math.abs(e.movementX) < 400) turn(e.movementX, e.movementY, 0.0021); });
-addEventListener('mousedown', (e) => { if (state !== 'play' || coarse) return; if (!document.pointerLockElement) lock(); if (e.button === 0) firing = fired = true; if (e.button === 2) { aiming = true; taught.add('aim'); } });
+addEventListener('mousemove', (e) => { if (state === 'play' && Math.abs(e.movementX) < 400) turn(e.movementX, e.movementY, 0.0021); });
+addEventListener('mousedown', (e) => { if (state !== 'play') return; if (!document.pointerLockElement) lock(); if (e.button === 0) firing = fired = true; if (e.button === 2) { aiming = true; taught.add('aim'); } });
 addEventListener('mouseup', (e) => { if (e.button === 0) firing = false; if (e.button === 2) aiming = false; }); addEventListener('contextmenu', (e) => e.preventDefault());
 addEventListener('wheel', (e) => { if (state === 'play' && Math.abs(e.deltaY) > 4 && clock > wheelAt) { wheelAt = clock + 0.25; taught.add('gun'); nextGun(Math.sign(e.deltaY)); } }, { passive: true }); let wheelAt = 0;
 const ray3 = () => { xray = !xray; taught.add('ray'); body.classList.toggle('xray', xray); for (const r of rigs) r?.setXray(xray); };
@@ -228,17 +239,10 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const mute = () => { noise.mute(!noise.muted); $('mute').textContent = noise.muted ? 'Sound on' : 'Sound off'; };
-const list: [string, string][] = coarse ? [['Left thumb', 'walk, push far to run'], ['Right thumb', 'look'], ['Hold the red button', 'fire, and drag to aim']] : [['WASD', 'walk'], ['Shift', 'run'], ['Space', 'jump'], ['Mouse', 'fire, right button aims'], ['F', 'shove'], ['G', 'grenade'], ['R', 'reload'], ['1 2 3', 'guns'], ['X', 'X-ray'], ['M', 'sound']];
+const list: [string, string][] = [['WASD', 'walk'], ['Shift', 'run'], ['Space', 'jump'], ['Mouse', 'fire, right button aims'], ['F', 'shove'], ['G', 'grenade'], ['R', 'reload'], ['1 2 3', 'guns'], ['X', 'X-ray'], ['M', 'sound']];
 for (const k of document.querySelectorAll('.keys')) k.replaceChildren(...list.map(([a, b]) => { const d = document.createElement('div'), t = document.createElement('dt'), s = document.createElement('dd'); t.textContent = a; s.textContent = b; d.append(t, s); return d; }));
 let busy = false; const once = (f: () => Promise<void>) => async () => { if (busy) return; busy = true; try { await f(); } catch (e) { fail(String((e as Error).message ?? e)); } finally { busy = false; } };
 let wanted = false; const first = once(() => begin(Math.max(1, Number(query.get('wave')) || 1))); $('play').onclick = () => { if (busy) wanted = true; else void first(); }; $('again').onclick = once(() => begin(n)); $('fresh').onclick = once(() => begin(1)); $('resume').onclick = resume; $('mute').onclick = mute; $('quit').onclick = once(async () => { noise.hush(false); noise.dread(0); $('hint').classList.remove('on'); const p = $<HTMLButtonElement>('play'); p.disabled = true; p.textContent = 'Loading'; await title(); });
-if (coarse) {
-  let walk = -1, aim = -1; const home = { x: 0, y: 0 }, prev = { x: 0, y: 0 }, knob = $('stick').firstElementChild as HTMLElement;
-  addEventListener('pointerdown', (e) => { if (state !== 'play' || (e.target as HTMLElement).closest('#touch button:not(#t-fire)')) return; if (e.clientX < innerWidth * 0.42 && walk < 0) { walk = e.pointerId; home.x = e.clientX; home.y = e.clientY; } else if (aim < 0) { aim = e.pointerId; prev.x = e.clientX; prev.y = e.clientY; if ((e.target as HTMLElement).id === 't-fire') { firing = fired = true; } } });
-  addEventListener('pointermove', (e) => { if (e.pointerId === walk) { const dx = (e.clientX - home.x) / 52, dy = (e.clientY - home.y) / 52, l = Math.max(1, Math.hypot(dx, dy)); stick.x = dx / l; stick.y = -dy / l; knob.style.transform = `translate(${stick.x * 34}px,${-stick.y * 34}px)`; } if (e.pointerId === aim && state === 'play') { turn(e.clientX - prev.x, e.clientY - prev.y, 0.0052); prev.x = e.clientX; prev.y = e.clientY; } });
-  const end = (e: PointerEvent) => { if (e.pointerId === walk) { walk = -1; stick.x = stick.y = 0; knob.style.transform = ''; } if (e.pointerId === aim) { aim = -1; firing = false; } }; addEventListener('pointerup', end); addEventListener('pointercancel', end);
-  const tap = (id: string, f: () => void) => $(id).addEventListener('pointerdown', (e) => { e.preventDefault(); f(); }); tap('t-aim', () => { aiming = !aiming; taught.add('aim'); $('t-aim').classList.toggle('on', aiming); }); tap('t-shove', shove); tap('t-jump', leap); tap('t-bomb', () => { taught.add('gun'); toss(); }); tap('t-load', reload); tap('t-gun', () => { taught.add('gun'); nextGun(1); }); tap('t-ray', ray3); tap('t-pause', pause);
-}
 
 // ---------- each picture ----------
 let before = performance.now(), slow = 0, groanAt = 0, frameMs = 16, lastZ = 0, fallV = 0; const euler = new T.Euler(0, 0, 0, 'YXZ');
@@ -250,7 +254,7 @@ function adapt(dt: number) {
   slow = frameMs > 21 ? slow + dt : Math.max(0, slow - dt); if (slow > 2 && scale > 0.5) { trial = { t: 2.5, ms: frameMs, from: scale }; scale = Math.max(0.5, scale * 0.8); slow = 0; size(); }
 }
 function frame(t: number) {
-  requestAnimationFrame(frame); const raw = (t - before) / 1000; before = t; if (raw <= 0) return; const dt = Math.min(raw, 0.1); frameMs += (Math.min(raw * 1000, 50) - frameMs) * 0.04; if (state === 'pause') return;
+  requestAnimationFrame(frame); const t0 = performance.now(), raw = (t - before) / 1000; before = t; if (raw <= 0) return; const dt = Math.min(raw, 0.1); frameMs += (Math.min(raw * 1000, 50) - frameMs) * 0.04; if (state === 'pause') return;
   const pace = state === 'over' ? 0.45 : 1; clock += dt; simulate(dt * pace); pose(dt * pace); roll(dt);
   if (state === 'play') {
     if ((firing && ARMS[me.gun].auto) || fired) { if (clock >= me.fireAt && !hands.busy) { fire(); fired = false; } else if (!firing) fired = false; }
@@ -280,8 +284,10 @@ function frame(t: number) {
   yard.frame(clock, camera.position, dt); const h = (innerHeight * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360)); fx.frame(dt, h); hands.frame(dt, me.stride, state === 'play' ? Math.min(me.speed / 4, 1) : 0, clamp(1 - (clock - me.hurtAt) * 3, 0, 1), innerWidth / innerHeight, me.aim);
   renderer.clear(); renderer.render(scene, camera); if (state === 'play') { renderer.clearDepth(); renderer.render(hands.scene, hands.camera); }
   if (Math.floor(clock * 4) !== Math.floor((clock - dt) * 4)) hint();
-adapt(dt); if (now && now.cost > 11 && seats > 7) { seats = Math.max(7, Math.floor(seats * 0.75)); now.cost = 0; } // a slower machine gets fewer at once, and a softer picture
+adapt(dt);
+  if (now && bind) { let live = 0; for (const k of now.state) live += Number(k > 0); if (live > 4) { const e = Math.max(now.cost - 0.5, 0.2) / live; each += (e - each) * (each ? Math.min(dt * 0.4, 1) : 1); } }
+  work += (performance.now() - t0 - work) * 0.03; if (state === 'play' && work > 12 && calm < 0 && drawn > 12 && clock - began > 6) { drawn = Math.max(12, Math.min(drawn, bind!.slots.length) * 0.8 | 0); work = 8; } // the next wave is smaller on a page that cannot keep up
 }
-if (query.has('test')) Object.assign(window, { dw: { me, score, keys, get state() { return state; }, get n() { return n; }, get left() { return left; }, get now() { return now; }, get bind() { return bind; }, get P() { return P; }, get ms() { return frameMs; }, get scale() { return scale; }, get seats() { return seats; }, get closest() { return closest; }, rigs: () => rigs, ghosts: () => { let n = 0; scene.traverse((o) => { if ((o as T.SkinnedMesh).isSkinnedMesh) { let v = true; for (let q: T.Object3D | null = o; q; q = q.parent) v &&= q.visible; if (v && !rigs.some((r, i) => r && now?.state[i] && r.skin.root.getObjectById(o.id))) n++; } }); return n; }, ray, phys, camera, scene, renderer, trigger: (on: boolean) => { firing = on; if (on) fired = true; }, aim: (on: boolean) => { aiming = on; }, shove, leap, toss, take, reload, ray3, hurt, calm: () => calm, asked: () => asked, kill: (i: number) => { const c = bind!.slots[i].bodies.find((b) => b[0] === 'chest')![1]; shots.push({ slot: i, body: c, p: [P[3 * c], P[3 * c + 1], P[3 * c + 2]], d: [1, 0, 0], impulse: 1, damage: 5000 }); }, lit, yard } });
+if (query.has('test')) Object.assign(window, { dw: { me, score, keys, get state() { return state; }, get n() { return n; }, get left() { return left; }, get now() { return now; }, get bind() { return bind; }, get P() { return P; }, get ms() { return frameMs; }, get scale() { return scale; }, get seats() { return room(); }, get each() { return each; }, get work() { return work; }, get stock() { return made.size; }, get closest() { return closest; }, rigs: () => rigs, ghosts: () => { let n = 0; scene.traverse((o) => { if ((o as T.SkinnedMesh).isSkinnedMesh) { let v = true; for (let q: T.Object3D | null = o; q; q = q.parent) v &&= q.visible; if (v && !rigs.some((r, i) => r && now?.state[i] && r.skin.root.getObjectById(o.id))) n++; } }); return n; }, ray, phys, camera, scene, renderer, trigger: (on: boolean) => { firing = on; if (on) fired = true; }, aim: (on: boolean) => { aiming = on; }, shove, leap, toss, take, reload, ray3, hurt, calm: () => calm, asked: () => asked, kill: (i: number) => { const c = bind!.slots[i].bodies.find((b) => b[0] === 'chest')![1]; shots.push({ slot: i, body: c, p: [P[3 * c], P[3 * c + 1], P[3 * c + 2]], d: [1, 0, 0], impulse: 1, damage: 5000 }); }, lit, yard } });
 hud(); requestAnimationFrame(frame); void document.fonts?.load('800 100px "Big Shoulders Stencil"');
 Promise.all([physics.then(tick), title()]).catch((e) => fail(String((e as Error).message ?? e)));

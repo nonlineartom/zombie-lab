@@ -9,7 +9,7 @@ export interface Gate { x: number; y: number; yaw: number; name: string }
 
 const T = (globalThis as unknown as { T?: Record<string, number> }).T ?? {};
 /** The high ground: the west end stands on a rise the full width of the field. 5 degrees: measured, the steepest the whole cast can walk up (none of them trained on a slope). */
-export const DECK = { x0: -HX, x1: -11, h: 2.2, ramp: 24 };
+export const DECK = { x0: -HX, x1: -11, h: T.h ?? 2.2, ramp: 24 };
 
 /** Where they come in: three breaches at the far end, and later one in each flank. */
 export const gates: Gate[] = [
@@ -38,20 +38,22 @@ function shell(): Box[] {
 }
 export const props: Box[] = [
   { kind: 'container', x: -8.6, y: 9.4, w: 6.1, d: 2.44, h: 2.6 }, { kind: 'container', x: 2.4, y: 9.6, w: 6.1, d: 2.44, h: 2.6 }, { kind: 'container', x: 11.4, y: -9.5, w: 6.1, d: 2.44, h: 2.6 },
-  { kind: 'car', x: -6.6, y: -8.3, w: 4.4, d: 1.6, h: 1.15 }, { kind: 'car', x: 8.0, y: 4.6, w: 1.6, d: 4.4, h: 1.15 }, { kind: 'car', x: 14.1, y: 3.2, w: 4.4, d: 1.6, h: 1.15 },
-  { kind: 'barrier', x: -6.2, y: 5.4, w: 0.5, d: 3.2, h: 0.95 }, { kind: 'barrier', x: 2.2, y: -3.4, w: 0.5, d: 3.2, h: 0.95 }, { kind: 'barrier', x: 2.0, y: 3.9, w: 0.5, d: 3.2, h: 0.95 }, { kind: 'barrier', x: 13.5, y: -3.3, w: 0.5, d: 3.2, h: 0.95 },
+  { kind: 'car', x: -6.6, y: -8.3, w: 4.4, d: 1.6, h: 1.15 }, { kind: 'car', x: 8.0, y: 7.4, w: 1.6, d: 4.4, h: 1.15 }, { kind: 'car', x: 14.1, y: 3.2, w: 4.4, d: 1.6, h: 1.15 },
+  { kind: 'barrier', x: -6.2, y: 5.4, w: 0.5, d: 3.2, h: 0.95 }, { kind: 'barrier', x: 13.5, y: -3.3, w: 0.5, d: 3.2, h: 0.95 },
   { kind: 'crate', x: -12.4, y: 2.6, w: 1.4, d: 1.4, h: 1.05 }, { kind: 'crate', x: -9.2, y: -3.6, w: 1.4, d: 1.4, h: 1.05 }, { kind: 'crate', x: 15.1, y: 9.6, w: 1.5, d: 1.5, h: 1.1 }, { kind: 'crate', x: -1.1, y: -9.9, w: 1.4, d: 1.4, h: 1.1 },
-  { kind: 'crate', x: 8.6, y: -2.0, w: 1.5, d: 1.5, h: 1.1 },
+  { kind: 'crate', x: 8.6, y: -3.6, w: 1.5, d: 1.5, h: 1.1 },
   { kind: 'mast', x: -10.4, y: -9.9, w: 0.5, d: 0.5, h: 6 }, { kind: 'mast', x: 5.7, y: 10.2, w: 0.5, d: 0.5, h: 6 }, { kind: 'mast', x: 15.6, y: -10.2, w: 0.5, d: 0.5, h: 6 },
 ];
 export const boxes: Box[] = [...shell(), ...props];
-export const barrels: Barrel[] = [{ x: -3.9, y: -3.2 }, { x: -2.8, y: 6.1 }, { x: 2.8, y: 0.7 }, { x: 6.8, y: -5.4 }, { x: 9.4, y: 1.2 }, { x: 12.0, y: 6.6 }, { x: 12.7, y: -1.0 }];
+export const barrels: Barrel[] = [{ x: -3.9, y: -3.2 }, { x: -2.8, y: 6.1 }, { x: 2.8, y: 3.0 }, { x: 6.8, y: -5.4 }, { x: 9.4, y: 2.9 }, { x: 12.0, y: 6.6 }, { x: 12.7, y: -3.1 }];
 export const BARREL = { r: 0.3, h: 0.92 };
+/** The way through the rubble: cleared, for whoever runs. */
+export const ROAD = { y: 0, half: 1.9 };
 /** Belts of broken ground across the field: how many pieces, how far out of level (m). The sides stay lower for those that never trained on it. */
 export const BELTS = [
-  { x: -2.6, rx: 2.4, y: 0, ry: 5.6, n: 36, top: 0.2 }, // slabs on the slope
-  { x: 4.6, rx: 2.9, y: -0.2, ry: 5.0, n: 44, top: 0.32, mound: true }, // a heap, highest in the middle
-  { x: 11.6, rx: 2.3, y: 0.2, ry: 5.4, n: 32, top: 0.18 },
+  { x: -2.6, rx: 2.4, y: 0, ry: 6.8, n: 54, top: 0.2 }, // slabs on the slope
+  { x: 4.6, rx: 2.9, y: -0.2, ry: 6.6, n: 64, top: 0.32, mound: true }, // a heap, highest in the middle
+  { x: 11.6, rx: 2.3, y: 0.2, ry: 6.6, n: 48, top: 0.18 },
 ];
 export const start = { x: -13.2, y: 0, yaw: 0 };
 
@@ -65,7 +67,7 @@ export function heap(seed: number): Slab[] {
     const x = belt.x + belt.rx * u, y = belt.y + belt.ry * v, sx = 0.24 + 0.52 * r(), sy = 0.22 + 0.42 * r(), top = Math.max((T.top ?? 1) * belt.top * (0.25 + 0.75 * edge) * (0.45 + 0.55 * r()), 0.05);
     const tilt = Math.min(0.2, (0.8 * top) / Math.max(sx, sy)), tx = (r() * 2 - 1) * tilt, ty = (r() * 2 - 1) * tilt, yaw = r() * Math.PI;
     const t = Math.hypot(tx, ty) || 1e-9, b = [Math.cos(t / 2), (tx / t) * Math.sin(t / 2), (ty / t) * Math.sin(t / 2)], c = Math.cos(yaw / 2), s = Math.sin(yaw / 2);
-    if (insideBox(x, y, 0.5) || barrels.some((k) => Math.hypot(k.x - x, k.y - y) < 0.8)) continue;
+    if (Math.abs(y - ROAD.y) < ROAD.half + 0.45 || insideBox(x, y, 0.5) || barrels.some((k) => Math.hypot(k.x - x, k.y - y) < 0.8)) continue;
     out.push({ x, y, z: hill(x) + top - H, s: [sx, sy, H], q: [b[0] * c, b[1] * c + b[2] * s, b[2] * c - b[1] * s, b[0] * s] });
   }
   return out;

@@ -9,16 +9,18 @@ import { Interaction } from '../../src/interaction.ts';
 import { Attention } from '../../src/attention.ts';
 import { TouchSchedule } from '../../src/solverPreset.ts';
 import { SpeedRequest, Traits } from '../../src/traits.ts';
-import { Rush } from '../../src/rush.ts';
+import { varyIndividual } from '../../src/individual.ts';
+import { Sprint } from './sprint.ts';
 import { controllerFor, type Manifest } from '../../src/roster.ts';
 import type { ControllerSpec, Sim } from '../../src/sim.ts';
 import type { Actor } from '../../src/hordeWorld.ts';
-import type { PhysicalHunt } from '../../src/huntPhysical.ts';
 import { barrels, boxes, footing, gates, lairs, baseOf, heapHeight, levelXml, hill, random, start, type Gate, type Slab } from './level.ts';
 import { Routes } from './routes.ts';
 
 /** How far past its own pace each is asked to go, towards the quickest it trained at. */
 const HASTE = 0.8;
+/** How much faster a runner's muscles shorten, at the same strength: hips at 11 rad/s, as in a person sprinting. He learned to run with this (train/hunt/sprint.zsh). */
+const QUICK = 1.7;
 /** Push off the ground, m/s: clears 1.25 m. */
 const JUMP = 4.95;
 export const PARKED = 0, ALIVE = 1, DEAD = 2;
@@ -39,11 +41,11 @@ export interface Binding { gen: number; nbody: number; slots: SlotInfo[]; geoms:
 export interface Frame { gen: number; t: number; pos: Float32Array; rot: Float32Array; x: number; y: number; z: number; vx: number; vy: number; grips: number; state: Uint8Array; health: Float32Array; limbs: Float32Array; up: Uint8Array; events: Event[]; cost: number }
 interface Push { body: number; f: [number, number, number]; m: [number, number, number]; left: number }
 interface Slot {
-  id: string; sim: Sim; act: (o: Float32Array) => Float32Array; traits: Traits; base: number[]; urge: SpeedRequest; route: 0 | 1;
+  id: string; sim: Sim; act: (o: Float32Array) => Float32Array; traits: Traits; keen: number; quick: Float64Array; base: number[]; vigour: number; lean: number; urge: SpeedRequest; route: 0 | 1;
   state: number; hp: number; max: number; limbs: number[]; heads: number[]; pace: number; dead: number; was: boolean;
   hands: number[]; feet: number[]; trunk: number[]; loads: number[]; best: number; stall: number; dof: number; since: number;
 }
-export interface Assets { manifest: Manifest; spec: ControllerSpec; rush?: PolicyBundle; dash?: PolicyBundle; policy: (id: string) => Promise<Policy>; xml: (id: string) => Promise<string> }
+export interface Assets { manifest: Manifest; spec: ControllerSpec; sprints?: Sprint[]; policy: (id: string) => Promise<Policy>; xml: (id: string) => Promise<string> }
 
 export function assets(read: (path: string) => Promise<string>): Promise<Assets> {
   const policies = new Map<string, Promise<Policy>>(), bodies = new Map<string, Promise<string>>();
@@ -62,10 +64,10 @@ const zoneOf = (name: string): Zone => (/^head|^neck/.test(name) ? 'head' : /^[l
 export class World {
   readonly pack: Pack; readonly slots: Slot[] = []; readonly fight: Interaction; readonly binding: Binding;
   readonly routes: Routes; readonly names: string[]; time = 0;
-  private land = new Set<number>(); private attention: Attention; private sensors: TouchSchedule; private rush: Rush | null = null;
+  private land = new Set<number>(); private attention: Attention; private sensors: TouchSchedule; private sprints: (Sprint | undefined)[] = []; private share: Float32Array;
   private slotOf: Int16Array; private pushes: Push[] = []; private events: Event[] = []; private ticks = 0; private r: () => number;
   private barrelGeom: number[]; private barrelOn = barrels.map(() => true); private fuses: { i: number; t: number }[] = []; private shoveAt = -9; private nbody: number; private height: (x: number, y: number) => number;
-  private hunt: { roles: Uint8Array; effort: Float32Array; risk: Float32Array }; private actors: Actor[];
+  private runs: Uint8Array; private actors: Actor[];
   /** Nothing hurts the player, for the title screen. */
   safe = false; cost = 0; lost = 0; private airborne = 0; private me: number; private jumpAt = -9; private biteAt = new Map<number, number>();
 
@@ -97,14 +99,13 @@ export class World {
     }) };
     const n = sims.length, wall = (x: number, y: number) => { const b = boxes.find((b) => Math.abs(x - b.x) < b.w / 2 && Math.abs(y - b.y) < b.d / 2); return b ? baseOf(b) + b.h : Math.max(hill(x), this.height(x, y)); };
     sims.forEach((sim, i) => {
-      const { id, policy } = cast[i], t = new Traits(policy.bundle, new URLSearchParams(), a.manifest.characters), rough = !!policy.bundle.terrain; t.fit(sim, id);
-      sim.ground = wall; // heights are taken from the ground under it; those that trained on broken ground also feel it ahead
+      const { id, policy } = cast[i], t = new Traits(policy.bundle, new URLSearchParams(), a.manifest.characters), rough = !!policy.bundle.terrain; t.fit(sim, id); if (cast.findIndex((c) => c.id === id) !== i) varyIndividual(t, seed, i); // the second nurse is not the first: her own pace and her own weak side
+      sim.ground = (x, y) => { const h = wall(x, y); return this.runs?.[i] ? h - hill(x) + hill((d.qpos as Float64Array)[sim.rootQ]) : h; }; // a runner learned hills as a tilt, not as ground that rises ahead; heights are taken from the ground under it; those that trained on broken ground also feel it ahead
       const at = (re: RegExp) => sim.touchNames.flatMap((s, k) => (re.test(s) ? [sim.firstTouch + k] : [])), hp = TOUGH[id] ?? 100;
-      this.slots.push({ id, sim, act: ((e) => (o: Float32Array) => e.act(o))(createFastPolicy(policy)), traits: t, base: LIMB.map((k) => t.values[k]), urge: new SpeedRequest(this.r), route: rough ? 1 : 0, state: PARKED, hp, max: hp, limbs: [1, 1, 1, 1], heads: this.names.filter((s, b) => this.slotOf[b] === i && /^head/.test(s)).map(() => 1), pace: 1, dead: 0, was: true, hands: this.names.flatMap((m, b) => (this.slotOf[b] === i && /^[lr]_(hand|forearm)/.test(m) ? [b] : [])), feet: at(/heel|toe|foot/), trunk: at(/chest|pelvis|head/), loads: [0, 0], best: 99, stall: 0, dof: sim.nAct + 6, since: 0 });
+      this.slots.push({ id, sim, act: ((e) => (o: Float32Array) => e.act(o))(createFastPolicy(policy)), traits: t, keen: 0.82 + 0.2 * this.r(), quick: Float64Array.from(sim['wmax']), base: LIMB.map((k) => t.values[k]), vigour: t.values.vigour, lean: t.values.lean, urge: new SpeedRequest(this.r), route: rough ? 1 : 0, state: PARKED, hp, max: hp, limbs: [1, 1, 1, 1], heads: this.names.filter((s, b) => this.slotOf[b] === i && /^head/.test(s)).map(() => 1), pace: 1, dead: 0, was: true, hands: this.names.flatMap((m, b) => (this.slotOf[b] === i && /^[lr]_(hand|forearm)/.test(m) ? [b] : [])), feet: at(/heel|toe|foot/), trunk: at(/chest|pelvis|head/), loads: [0, 0], best: 99, stall: 0, dof: sim.nAct + 6, since: 0 });
     });
-    this.hunt = { roles: new Uint8Array(n), effort: new Float32Array(n), risk: new Float32Array(n) };
+    this.runs = new Uint8Array(n); this.share = new Float32Array(n); this.sprints = cast.map((c) => a.sprints?.find((k) => k.fits(c.id, c.policy.bundle)));
     this.actors = this.slots.map((s) => ({ id: s.id, x: 0, y: 0, vx: 0, vy: 0, up: true, crawler: s.sim.crawler, touching: false, supported: false }));
-    if (a.rush || a.dash) this.rush = new Rush(cast, a.rush, a.dash);
     pack.reset(at.x, at.y, sims.map((_, i) => ({ x: 60 + 5 * i, y: 60, yaw: 0, z: 20 })), footing(at.x, at.y, (i) => gone.includes(i))); // he may be standing on something when a wave starts
     this.slots.forEach((_, i) => this.hold(i));
     this.fight.onImpact = (h) => { if (h.kind === 'hand' || h.kind === 'mouth' || h.kind === 'grip') this.events.push({ type: 'strike', slot: h.i, kind: h.kind, damage: this.safe ? 0 : h.damage, x: h.x, y: h.y }); };
@@ -132,7 +133,7 @@ export class World {
     q[r + 3] = c * w0 - n * z0; q[r + 4] = c * x0 - n * y0; q[r + 5] = c * y0 + n * x0; q[r + 6] = c * z0 + n * w0;
     (d.qvel as Float64Array).fill(0, sim.rootV, sim.rootV + s.dof); (d.qacc_warmstart as Float64Array).fill(0, sim.rootV, sim.rootV + s.dof);
     Object.assign(s, { state: ALIVE, hp: s.max, limbs: [1, 1, 1, 1], heads: s.heads.map(() => 1), pace, was: true, best: 99, stall: 0, since: 0, urge: new SpeedRequest(this.r) });
-    this.hunt.roles[i] = runs ? 1 : 0; this.hunt.effort[i] = runs ? 1 : 0;
+    this.runs[i] = Number(runs && !!this.sprints[i]); this.share[i] = 0;
     sim.groundZ = floor; sim.beginControl(!!key); this.attention.heads[i].state.fill(0); this.brace(s);
     this.pack.mj.mj_forward(m, d); let deep = this.overlap(i);
     if (deep.ground > 0.002) { q[r + 2] += deep.ground + 0.01; this.pack.mj.mj_forward(m, d); deep = this.overlap(i); }
@@ -148,7 +149,14 @@ export class World {
   leave(i: number) { const s = this.slots[i]; if (s.state === PARKED) return; s.state = PARKED; this.pushes = this.pushes.filter((p) => this.slotOf[p.body] !== i); this.hold(i); this.events.push({ type: 'leave', slot: i }); }
 
   /** Put what its wounds have left of each limb into the motors, and tell the network. */
-  private brace(s: Slot) { LIMB.forEach((k, j) => { s.traits.values[k] = s.base[j] * (0.12 + 0.88 * s.limbs[j]); }); s.traits.apply(s.sim); }
+  /** On his feet only: nobody springs up off the floor with a sprinter's legs. */
+  private quicken(s: Slot, on: boolean) { const k = on ? QUICK : 1, w = s.sim['wmax']; if (w[0] !== s.quick[0] * k) for (let j = 0; j < s.sim.nAct; j++) w[j] = s.quick[j] * k; }
+  private brace(s: Slot) {
+    const v = s.traits.values, runs = this.runs[this.slots.indexOf(s)]; LIMB.forEach((k, j) => { v[k] = (runs && s.base[j] ? 1 : s.base[j]) * (0.12 + 0.88 * s.limbs[j]); });
+    v.vigour = runs ? 1 : s.vigour; v.lean = runs ? Math.max(s.lean, 0.4) : s.lean; s.traits.apply(s.sim);
+    const z = s.sim; if (runs) { z.spine = 1; z.slack = z.stoop = z.side = 0; z['own'][0] = v.l_arm; z['own'][1] = v.r_arm; } // a runner is a fresh one: nothing set or slack yet
+    this.quicken(s, !!runs);
+  }
 
   private kick(body: number, p: number[], j: number[], steps = 2) {
     const c = this.pack.data.xipos as Float64Array, k = 1 / (steps * 0.005), f = j.map((v) => v * k) as Push['f'], r = [0, 1, 2].map((a) => p[a] - c[3 * body + a]);
@@ -218,16 +226,19 @@ export class World {
       if (s.state === DEAD) { this.fight.speed(i); this.slack(s); return; }
       const up = (a.up = z.posture().up); s.since += dt;
       if (up !== s.was && s.since > 0.5) { s.was = up; if (!z.crawler) this.events.push({ type: up ? 'up' : 'down', slot: i }); }
-      const aim = this.routes.toward(s.route, a.x, a.y, px, py), limp = 0.55 + 0.45 * Math.min(s.limbs[2], s.limbs[3]);
+      const aim = this.routes.toward(this.runs[i] ? 0 : s.route, a.x, a.y, px, py), limp = 0.55 + 0.45 * Math.min(s.limbs[2], s.limbs[3]);
       let tx = aim.x, ty = aim.y;
       if (aim.far > 1.9) { // make room for the one in front
         for (let k = 0; k < this.slots.length; k++) { const o = this.slots[k]; if (k === i || o.state !== ALIVE) continue; const ox = q[o.sim.rootQ] - a.x, oy = q[o.sim.rootQ + 1] - a.y, r = Math.hypot(ox, oy); if (r < 1.1 && r > 0.01) { const n = Math.max(Math.hypot(tx - a.x, ty - a.y), 0.01), ahead = (ox * (tx - a.x) + oy * (ty - a.y)) / (r * n); if (ahead > 0) { const w = 0.8 * (1.1 - r) * n * ahead; tx -= (ox / r) * w; ty -= (oy / r) * w; } } }
         const n = Math.max(Math.hypot(tx - a.x, ty - a.y), 0.01), far = Math.min(Math.max(aim.far, n), 8.4); tx = a.x + ((tx - a.x) * far) / n; ty = a.y + ((ty - a.y) * far) / n;
       }
-      const top = s.traits.ranges.speed![1], want = this.hunt.roles[i] ? Math.max(s.traits.values.speed, 0.85 * top) : (s.traits.values.speed + HASTE * (0.85 * top - s.traits.values.speed)) * s.pace;
-      const speed = s.urge.next(Math.min(top, want * limp * this.fight.speed(i)), s.traits.values.lurch * (this.hunt.roles[i] ? 0.25 : 1), dt);
+      const top = s.traits.ranges.speed![1], want = (s.traits.values.speed + HASTE * (0.85 * top - s.traits.values.speed)) * s.pace;
+      const speed = s.urge.next(Math.min(top, want * limp * this.fight.speed(i)), s.traits.values.lurch * (this.runs[i] ? 0 : 1), dt);
       const obs = z.observe(speed, tx, ty, aim.far > 2.2 ? z.groundZ : undefined), action = s.act(obs);
-      if (this.rush && s.limbs[2] > 0.6 && s.limbs[3] > 0.6) this.rush.run(i, z, a, player, this.hunt as unknown as PhysicalHunt, obs, action);
+      if (this.runs[i]) { // one that runs: flat out over open ground, back to his own gait for the last arm's length, a fall or a bad leg
+        const fit = up && z.out <= 0 && Math.min(s.limbs[2], s.limbs[3]) > 0.55, ux = (tx - a.x) / Math.max(Math.hypot(tx - a.x, ty - a.y), 0.01), uy = (ty - a.y) / Math.max(Math.hypot(tx - a.x, ty - a.y), 0.01), slab = (k: number) => this.height(a.x + k * ux, a.y + k * uy) - hill(a.x + k * ux) > 0.03, open = fit && !slab(0) && !slab(0.6) && !slab(1.2) && !slab(1.8) ? Math.min(1, Math.max(0, (aim.far - 1.1) / 0.9)) : 0; // no running over slabs
+        this.quicken(s, up && z.out <= 0); this.share[i] = Math.min(open, this.share[i] + 0.06); if (this.share[i] > 0.01) this.sprints[i]!.run(z, obs, action, this.share[i], this.sprints[i]!.top * s.keen);
+      }
       z.setAction(z.stir(this.attention.modulate(i, this.fight.modulate(i, action)), this.r));
       if (pz - z.groundZ > 0.55 && aim.far < 2.2 && z.out <= 0 && this.time > (this.biteAt.get(i) ?? 0)) { // you are standing on something: a hand that gets to your boots still hurts
         const onCar = boxes.some((b) => b.kind === 'car' && Math.abs(px - b.x) < b.w / 2 + 0.2 && Math.abs(py - b.y) < b.d / 2 + 0.2), x = this.pack.data.xipos as Float64Array; for (const b of s.hands) if (Math.hypot(x[3 * b] - px, x[3 * b + 1] - py) < (onCar ? 1.2 : 0.86) && x[3 * b + 2] > pz - 0.4) { this.biteAt.set(i, this.time + 1.2); this.events.push({ type: 'strike', slot: i, kind: 'hand', damage: this.safe ? 0 : 7, x: a.x, y: a.y }); break; }
